@@ -259,10 +259,12 @@ async function profilleriYukle() {
     if (!agHatasi(error) || !yedek) throw error;
     S.profiller = yedek; cevrimdisiOl(true); return;
   }
-  S.profiller = data;
+  // Kaldırılan profiller listede görünmez, yalnız yönetici panelinde durur
+  S.profiller = data.filter(p => !p.silindi);
+  S.kaldirilanlar = data.filter(p => p.silindi);
   cevrimdisiOl(false);
   if (kuyruk.length) kuyruguGonder();
-  try { localStorage.setItem(PROFILLER_ANAHTAR, JSON.stringify(data)); } catch { /* yok say */ }
+  try { localStorage.setItem(PROFILLER_ANAHTAR, JSON.stringify(S.profiller)); } catch { /* yok say */ }
 }
 
 function yedektenYukle(profilId) {
@@ -1474,8 +1476,82 @@ function ilerlemeGorunumu(V) {
   ];
 }
 
+// Profil sahibi kendi PIN'ini koyar ya da değiştirir (yönetici panelden yine görür)
+function pinKarti() {
+  const p = S.profil;
+  const pinAlani = ad => h('input', { type: 'password', inputmode: 'numeric', pattern: '[0-9]*', maxlength: '4', autocomplete: 'off', 'aria-label': ad, placeholder: ad });
+  const eski = p.pinli ? pinAlani('Şu anki PIN') : null;
+  const yeni = pinAlani('Yeni PIN'); const tekrar = pinAlani('Yeni PIN (tekrar)');
+  const mesaj = h('p', { class: 'kucuk', role: 'status' });
+  const dugme = h('button', { class: 'btn', type: 'submit' }, p.pinli ? "PIN'i değiştir" : 'PIN koy');
+  const form = h('form', { class: 'pin-form', onsubmit: async e => {
+    e.preventDefault(); mesaj.className = 'kucuk hata';
+    if (!/^[0-9]{4}$/.test(yeni.value)) { mesaj.textContent = 'Yeni PIN 4 rakam olmalı.'; return; }
+    if (yeni.value !== tekrar.value) { mesaj.textContent = 'İki yeni PIN aynı değil.'; return; }
+    if (eski && !/^[0-9]{4}$/.test(eski.value)) { mesaj.textContent = "Şu anki PIN'ini gir."; return; }
+    dugme.disabled = true; mesaj.className = 'kucuk soluk'; mesaj.textContent = 'Kaydediliyor…';
+    const { data, error } = await sb.rpc('ing_pin_degistir', { p_profil: p.id, p_eski: eski?.value || null, p_yeni: yeni.value });
+    dugme.disabled = false; mesaj.className = 'kucuk hata';
+    if (error) { mesaj.textContent = agHatasi(error) ? 'PIN değiştirmek için internet gerekli.' : error.message; return; }
+    if (!data.tamam) {
+      if (eski) eski.value = '';
+      mesaj.textContent = data.kilit
+        ? `Çok fazla yanlış deneme. Kilit saat ${new Date(data.kilit).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })} olunca açılır.`
+        : `Şu anki PIN yanlış. ${data.kalan} deneme hakkın kaldı.`;
+      return;
+    }
+    localStorage.setItem(ANAHTAR_ON + p.id, JSON.stringify({ anahtar: data.anahtar, bitis: data.bitis }));
+    const ilk = !p.pinli;
+    p.pinli = true;
+    const yerel = S.profiller?.find(x => x.id === p.id); if (yerel) yerel.pinli = true;
+    try { localStorage.setItem(PROFILLER_ANAHTAR, JSON.stringify(S.profiller)); } catch { /* yok say */ }
+    const yeniKart = pinKarti(); kart.replaceWith(yeniKart);
+    const m = yeniKart.querySelector('[role=status]'); m.className = 'kucuk basari';
+    m.textContent = ilk ? 'PIN kondu. Bundan sonra bu profile girerken PIN sorulacak.' : "PIN değişti. Diğer cihazlarda yeni PIN'i girmen gerekecek.";
+  } }, ...(eski ? [eski] : []), yeni, tekrar, dugme);
+  const kart = h('div', { class: 'kart' }, h('h2', {}, '🔒 PIN'),
+    h('p', { class: 'soluk kucuk' }, p.pinli ? "PIN'ini buradan değiştirebilirsin. Unutursan yöneticiye sor." : 'Profiline 4 haneli bir PIN koyarsan başkası giremez.'),
+    form, mesaj);
+  return kart;
+}
+
+// Profil sahibi kendi profilini kaldırır. Veri silinmez; yönetici geri getirebilir ya da tamamen silebilir.
+function kaldirKarti() {
+  const p = S.profil;
+  const mesaj = h('p', { class: 'kucuk hata', role: 'status' });
+  const pin = p.pinli ? h('input', { type: 'password', inputmode: 'numeric', pattern: '[0-9]*', maxlength: '4', autocomplete: 'off', placeholder: 'PIN', 'aria-label': 'PIN' }) : null;
+  const onayAlani = h('div', { class: 'pin-form', hidden: true },
+    h('p', { class: 'kucuk' }, `${p.ad} profili listeden kalkar ve bu cihazdan çıkış yapılır. Cevapların ve kelimelerin silinmez; yönetici profili geri getirebilir.`),
+    ...(pin ? [pin] : []),
+    h('button', { class: 'btn tehlike', type: 'button', onclick: async e => {
+      if (pin && !/^[0-9]{4}$/.test(pin.value)) { mesaj.textContent = "Onaylamak için PIN'ini gir."; return; }
+      e.target.disabled = true; mesaj.textContent = '';
+      const { data, error } = await sb.rpc('ing_profil_kaldir', { p_profil: p.id, p_pin: pin?.value || null });
+      e.target.disabled = false;
+      if (error) { mesaj.textContent = agHatasi(error) ? 'Profili kaldırmak için internet gerekli.' : error.message; return; }
+      if (!data.tamam) {
+        if (pin) pin.value = '';
+        mesaj.textContent = data.kilit
+          ? `Çok fazla yanlış deneme. Kilit saat ${new Date(data.kilit).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })} olunca açılır.`
+          : `PIN yanlış. ${data.kalan} deneme hakkın kaldı.`;
+        return;
+      }
+      // Bu cihazdaki izleri temizle
+      for (let i = kuyruk.length - 1; i >= 0; i--) if (kuyrukProfili(kuyruk[i]) === p.id) kuyruk.splice(i, 1);
+      kuyrukKaydet();
+      anahtarSil(p.id); localStorage.removeItem(yedekAnahtar(p.id)); localStorage.removeItem(PROFIL_ANAHTAR);
+      S.profil = null;
+      await profilleriYukle().catch(() => {});
+      toast(`${p.ad} profili kaldırıldı`);
+      location.hash = '#/secim'; yonlendir();
+    } }, 'Evet, profilimi kaldır'),
+    h('button', { class: 'btn ikincil', type: 'button', onclick: () => { onayAlani.hidden = true; ac.hidden = false; mesaj.textContent = ''; } }, 'Vazgeç'));
+  const ac = h('button', { class: 'btn hayalet', type: 'button', onclick: () => { onayAlani.hidden = false; ac.hidden = true; pin?.focus(); } }, 'Profili kaldır');
+  return h('div', { class: 'kart' }, h('h2', {}, 'Profili kaldır'), ac, onayAlani, mesaj);
+}
+
 function sayfaIlerleme() {
-  ekrana(h('section', {}, h('h1', {}, 'İlerleme'), yarisKarti(), ...ilerlemeGorunumu(S),
+  ekrana(h('section', {}, h('h1', {}, 'İlerleme'), yarisKarti(), ...ilerlemeGorunumu(S), pinKarti(), kaldirKarti(),
     h('div', { class: 'ortala' }, h('a', { href: '#/yonetici', class: 'kucuk' }, 'Yönetici'))));
 }
 
@@ -1785,8 +1861,30 @@ async function sayfaYonetici(altSayfa) {
           if (error) return toast(error.message);
           if (S.profil?.id === p.id) Object.assign(S, await veriYukle(p.id));
           toast(`${p.ad}: ilerleme sıfırlandı`);
-        } }, 'İlerlemeyi sıfırla')));
+        } }, 'İlerlemeyi sıfırla'),
+        h('button', { class: 'btn hayalet', onclick: async () => {
+          if (!confirm(`${p.ad} profili listeden kaldırılsın mı? Verisi silinmez, aşağıdaki "Kaldırılan profiller" bölümünden geri alabilirsin.`)) return;
+          await profilYonet(p, 'kaldir', `${p.ad} kaldırıldı`);
+        } }, 'Profili kaldır')));
   });
+  // Kaldırılan profiller: geri al ya da tamamen sil
+  async function profilYonet(p, islem, mesaj) {
+    const { error } = await sb.rpc('ing_profil_yonet', { sifre: S.yoneticiSifre, p_profil: p.id, p_islem: islem });
+    if (error) return toast(agHatasi(error) ? 'İnternet gerekli' : error.message);
+    if (islem !== 'geri' && S.profil?.id === p.id) { localStorage.removeItem(PROFIL_ANAHTAR); S.profil = null; }
+    toast(mesaj); sayfaYonetici();
+  }
+  const kaldirilanKart = (S.kaldirilanlar || []).length ? h('div', { class: 'kart' },
+    h('h2', {}, 'Kaldırılan profiller'),
+    h('p', { class: 'soluk kucuk' }, `Bunlar listede görünmez ama verileri duruyor. "Tamamen sil" cevapları, kelimeleri ve PIN'i kalıcı olarak siler.`),
+    ...S.kaldirilanlar.map(p => h('div', { class: 'kural-kutu', style: 'margin-top:10px' },
+      h('b', {}, p.ad), h('span', { class: 'soluk kucuk' }, ` · kaldırıldı: ${tarihSaat(p.silindi)}`),
+      h('div', { class: 'btnler' },
+        h('button', { class: 'btn ikincil', onclick: () => profilYonet(p, 'geri', `${p.ad} geri geldi`) }, 'Geri al'),
+        h('button', { class: 'btn tehlike', onclick: () => {
+          if (!confirm(`${p.ad} profili ve TÜM verisi (cevaplar, kelimeler, SBS, PIN) kalıcı olarak silinecek. Bu geri alınamaz. Emin misin?`)) return;
+          profilYonet(p, 'kalici', `${p.ad} tamamen silindi`);
+        } }, 'Tamamen sil'))))) : null;
   // Yeni profil: seviyesini kişi ilk girişte kendisi seçer
   const yAd = h('input', { type: 'text', maxlength: 30, required: true, placeholder: 'ör. Annem', autocomplete: 'off' });
   const yPin = h('input', { type: 'text', inputmode: 'numeric', pattern: '[0-9]{4}', maxlength: 4, placeholder: '4 rakam (isteğe bağlı)', autocomplete: 'off' });
@@ -1806,7 +1904,7 @@ async function sayfaYonetici(altSayfa) {
     h('div', { class: 'btnler' }, h('button', { class: 'btn tam', type: 'submit' }, 'Profili ekle')));
   ekrana(h('section', {}, geri,
     h('h1', { style: 'margin-top:10px' }, 'Yönetici paneli'),
-    yarisKarti(), ...kartlar, yeniProfil,
+    yarisKarti(), ...kartlar, yeniProfil, kaldirilanKart,
     h('button', { class: 'btn ikincil tam', onclick: () => { S.yoneticiSifre = null; S.yoneticiAnahtar = null; location.hash = S.profil ? '#/' : '#/secim'; } }, 'Yönetici çıkışı')));
 }
 
