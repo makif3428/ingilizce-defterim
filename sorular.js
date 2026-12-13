@@ -1,6 +1,7 @@
 import { EK } from './pratik_ek.js?v=1';
 import { CEVIRI } from './ceviri.js?v=1';
 import { EK2 } from './pratik_ek2.js?v=1';
+import { EK3 } from './pratik_ek3.js?v=1';
 // Soru bankası.
 // t: 'mc' (şıklı) ya da 'yaz' (cevabı yaz). a: mc'de doğru şıkkın sırası (0'dan), yaz'da kabul edilen cevaplar.
 // ac: cevaptan sonra gösterilen kısa Türkçe açıklama.
@@ -42,6 +43,9 @@ export const KONULAR = {
   // C1
   inversion:       { ad: 'Devrik yapı (Inversion)', sev: 'C1', kural: 'Olumsuz/kısıtlayıcı ifade başa gelince yardımcı fiil özneden önce gelir: Never have I seen… / Not only was he late, but… / Hardly had we arrived when… / No sooner had… than…' },
   collocations:    { ad: 'Kelime öbekleri (Collocations)', sev: 'C1', kural: 'Bazı kelimeler kalıp halinde gider: make a decision, do research, draw criticism, pay attention, take into account, raise awareness, a compelling argument, heavy traffic.' },
+  cleft:           { ad: 'Vurgu cümleleri (It was … that / What …)', sev: 'C1', kural: 'Bir bilgiyi öne çıkarmak için: It was Ali who/that called. / What I need is rest. / All I want is … / It wasn\'t until … that … What ile başlayan kısım tekil sayılır: What surprised me was …' },
+  reporting_passive: { ad: 'It is said that / He is said to', sev: 'C1', kural: 'Söylenti ve genel kanı: It is said/believed/reported that + cümle. Ya da özne başa: He is said to be (şimdi) / to have V3 (geçmiş) / to be -ing (süren). There is said to be …' },
+  word_formation:  { ad: 'Kelime türetme', sev: 'C1', kural: 'Ön ekler: un-, in-, im- (p/m önünde), ir- (r önünde), il- (l önünde), dis-, mis-. Son ekler: isim -tion, -ment, -ness, -ity, -ance/-ence, -al; sıfat -able, -ive, -ful, -less, -ous; fiil -en, -ise/-ize, -ify; zarf -ly.' },
   ileri_yapilar:   { ad: 'İleri yapılar', sev: 'C1', kural: 'Participle clause: Having finished the report, she left. Subjunctive: It is essential that he be/submit… (fiil yalın). It\'s high time we left (past ile).' },
 };
 
@@ -248,5 +252,5 @@ export const PRATIK = [
   { id: 'iy4', konu: 'ileri_yapilar', t: 'mc', s: '___ from the hill, the town looks beautiful.', c: ['Seeing', 'Seen', 'Having seen', 'To see'], a: 1, ac: 'Kasaba "görülüyor": edilgen, Seen.' },
 ];
 
-export const TUM_SORULAR = [...SEVIYE_TESTI, ...PRATIK, ...EK, ...EK2, ...CEVIRI];
+export const TUM_SORULAR = [...SEVIYE_TESTI, ...PRATIK, ...EK, ...EK2, ...EK3, ...CEVIRI];
 export const SORU = Object.fromEntries(TUM_SORULAR.map(q => [q.id, q]));

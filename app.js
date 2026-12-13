@@ -2,12 +2,12 @@
 // telefonda saklıyor, böylece site internetsiz de açılıyor.
 const { createClient } = window.supabase;
 import { SUPABASE_URL, SUPABASE_KEY } from './config.js';
-import { KONULAR, SEVIYELER, TUM_SORULAR, SORU } from './sorular.js?v=4';
+import { KONULAR, SEVIYELER, TUM_SORULAR, SORU } from './sorular.js?v=5';
 import { SBS_SORULAR, BECERILER } from './sbs_sorular.js?v=2';
 import { ceviriNormal } from './ceviri.js?v=1';
 import { OKUMALAR, OKUMA } from './okuma.js?v=4';
 import { DESTELER, DESTE } from './desteler.js?v=2';
-import { MESLEKI_ALANLAR, MESLEKI_SORULAR, MESLEKI_DESTELER } from './mesleki.js?v=1';
+import { MESLEKI_ALANLAR, MESLEKI_SORULAR, MESLEKI_DESTELER } from './mesleki.js?v=2';
 // Mesleki sorular ve desteler arama tablolarına girer (tekrar kutusu ve deste sayfası için)
 // ama genel havuza ve konu listesine girmez: yalnız Mesleki dil sayfasından çalışılır.
 for (const q of MESLEKI_SORULAR) SORU[q.id] = q;
@@ -46,6 +46,27 @@ function tumAnahtarlar() {
   if (S.yoneticiAnahtar) liste.push(S.yoneticiAnahtar);
   return liste;
 }
+// ---------- yapay zekâ (Gemini, Supabase edge function üzerinden) ----------
+// Gemini anahtarı sitede değil, sunucuda durur. Anahtar yoksa ya da internet yoksa özellik sessizce kapanır.
+let yzAcik = null;
+async function yapayZeka(govde) {
+  if (yzAcik === false || cevrimdisi || !S.profil) return null;
+  try {
+    const kes = new AbortController(); const zaman = setTimeout(() => kes.abort(), 15000);
+    const y = await hizliFetch(`${SUPABASE_URL}/functions/v1/ing-yapay-zeka`, {
+      method: 'POST', signal: kes.signal,
+      headers: { 'Content-Type': 'application/json', apikey: SUPABASE_KEY },
+      body: JSON.stringify({ ...govde, profil: S.profil.id }),
+    });
+    clearTimeout(zaman);
+    const j = await y.json().catch(() => ({}));
+    if (j.hata === 'anahtar_yok') { yzAcik = false; return null; }
+    yzAcik = true;
+    return y.ok ? j : { hata: j.hata || 'hata' };
+  } catch { return null; }
+}
+const yzHataMetni = h => ({ sinir: 'Bugünkü yapay zekâ hakkın doldu, yarın yine dene.', kota: 'Yapay zekâ şu an çok yoğun, biraz sonra dene.', izin: "PIN'ini yeniden girmen gerekiyor." }[h] || 'Yapay zekâya şu an ulaşılamadı.');
+
 const sb = createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false }, db: { retry: false, timeout: 10000 }, global: { fetch: hizliFetch } });
 const ana = document.getElementById('ana');
 const PROFIL_ANAHTAR = 'ingDefter.profil';
@@ -392,6 +413,9 @@ const AGAC = {
   inversion: { on: ['conditionals_ileri'], kisa: 'Devrik yapı' },
   collocations: { on: ['phrasal'], kisa: 'Collocations' },
   ileri_yapilar: { on: ['passive', 'gerund_inf'], kisa: 'İleri yapılar' },
+  cleft: { on: ['relative'], kisa: 'It was … that' },
+  reporting_passive: { on: ['passive', 'reported'], kisa: 'It is said that' },
+  word_formation: { on: ['collocations'], kisa: 'Kelime türetme' },
 };
 const konuSoruSayisi = (() => { const m = {}; for (const q of HAVUZ) m[q.konu] = (m[q.konu] || 0) + 1; return m; })();
 
@@ -526,6 +550,22 @@ function oturum({ baslik, sorular, kaynak, donus = { href: '#/', ad: 'Ana sayfay
           h('div', { style: 'font-family:Georgia,serif;font-size:1.1rem;margin:6px 0' }, q.a[0]),
           q.a.length > 1 ? h('div', { class: 'kucuk soluk' }, 'Başka doğrular: ' + q.a.slice(1, 3).join(' · ')) : null,
           h('p', { class: 'kucuk', style: 'margin:8px 0 0' }, 'Senin cevabın da aynı anlamda ve dilbilgisi doğru mu?'),
+          yzAcik === false ? null : (() => {
+            const kutu = h('div', { class: 'yz-kutu' });
+            const dugme = h('button', { class: 'btn hayalet', type: 'button', onclick: async () => {
+              dugme.disabled = true; dugme.textContent = '🤖 Bakıyor…';
+              const yz = await yapayZeka({ tur: 'ceviri', turkce: q.s, cevap: girdi.value.trim(), ornek: q.a[0] });
+              dugme.remove();
+              if (!yz || yz.hata) { kutu.replaceChildren(h('p', { class: 'kucuk soluk' }, yz ? yzHataMetni(yz.hata) : 'Yapay zekâya şu an ulaşılamadı.')); return; }
+              kutu.replaceChildren(h('div', { class: 'yz-cevap' },
+                h('b', {}, yz.dogru ? '🤖 Yapay zekâya göre cevabın doğru.' : '🤖 Yapay zekâya göre cevabında hata var.'),
+                !yz.dogru && yz.duzeltilmis ? h('div', { style: 'font-family:Georgia,serif;margin:6px 0' }, yz.duzeltilmis) : null,
+                yz.aciklama ? h('div', { class: 'kucuk' }, yz.aciklama) : null,
+                h('div', { class: 'kucuk soluk', style: 'margin-top:4px' }, 'Son karar senin: aşağıdan seç.')));
+            } }, '🤖 Yapay zekâya sor');
+            kutu.append(dugme);
+            return kutu;
+          })(),
           h('div', { class: 'btnler' },
             h('button', { class: 'btn ikincil', type: 'button', style: 'flex:1', onclick: () => sonuc(false, girdi.value) }, 'Yanlış yaptım'),
             h('button', { class: 'btn', type: 'button', style: 'flex:1', onclick: () => sonuc(true, girdi.value) }, 'Benimki de doğruydu'))));
@@ -1010,6 +1050,7 @@ function sayfaKelimeler() {
     toast('Kelime eklendi'); sayfaKelimeler();
   };
   en.addEventListener('input', () => { uyari.replaceChildren(); onaylanan = null; });
+  tr.addEventListener('input', () => { if (onaylanan) { uyari.replaceChildren(); onaylanan = null; } });
   const form = h('form', { class: 'kart', onsubmit: async e => {
     e.preventDefault();
     if (kontrolde) return;
@@ -1027,7 +1068,23 @@ function sayfaKelimeler() {
     const kontrol = await yazimKontrol(kelime);
     kontrolde = false; ekleDugme.disabled = false; ekleDugme.textContent = 'Ekle';
     if (en.value.trim().replace(/\s+/g, ' ') !== kelime) return; // bu sırada kelime değiştirildiyse ekleme
-    if (kontrol.bulundu !== false) return ekle(kelime); // bulundu ya da kontrol edilemedi (internet yok vb.): ekle
+    if (kontrol.bulundu !== false) {
+      // Yazım tamam: anlamı yapay zekâya sor (yoksa ya da cevap gelmezse direkt ekle)
+      const anlam = tr.value.trim();
+      kontrolde = true; ekleDugme.disabled = true; ekleDugme.textContent = 'Anlamı kontrol ediliyor…';
+      const yz = await yapayZeka({ tur: 'kelime', kelime, anlam });
+      kontrolde = false; ekleDugme.disabled = false; ekleDugme.textContent = 'Ekle';
+      if (en.value.trim().replace(/\s+/g, ' ') !== kelime || tr.value.trim() !== anlam) return;
+      if (!yz || yz.hata || yz.uygun !== false) return ekle(kelime);
+      onaylanan = kelime.toLowerCase();
+      uyari.replaceChildren(h('div', { class: 'kilit-uyari' },
+        h('b', {}, `🤖 "${anlam}" bu kelimenin anlamı olmayabilir.`),
+        yz.aciklama ? h('div', { class: 'kucuk', style: 'margin-top:6px' }, yz.aciklama) : null,
+        yz.dogru_anlam ? h('div', { style: 'margin-top:8px' }, 'Yaygın anlamı: ',
+          h('button', { type: 'button', class: 'oneri', onclick: () => { tr.value = yz.dogru_anlam; uyari.replaceChildren(); onaylanan = null; } }, yz.dogru_anlam)) : null,
+        h('div', { class: 'kucuk soluk', style: 'margin-top:8px' }, 'Yapay zekâ da yanılabilir. Doğru olduğundan eminsen tekrar "Ekle"ye bas.')));
+      return;
+    }
     onaylanan = kelime.toLowerCase();
     uyari.replaceChildren(h('div', { class: 'kilit-uyari' },
       h('b', {}, `"${kelime}" sözlükte bulunamadı.`), ' Yazımı doğru mu?',
@@ -1946,6 +2003,9 @@ document.getElementById('degistir').addEventListener('click', async () => {
 
 (async function basla() {
   ekrana(h('p', { class: 'bos' }, 'Yükleniyor…'));
+  // Yapay zekâ açık mı (sunucuda Gemini anahtarı var mı)? Kapalıysa düğmeler hiç görünmez.
+  if (navigator.onLine !== false) fetch(`${SUPABASE_URL}/functions/v1/ing-yapay-zeka`, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SUPABASE_KEY }, body: '{"tur":"durum"}' })
+    .then(r => r.json()).then(j => { yzAcik = !!j.acik; }).catch(() => {});
   try { await profilleriYukle(); } catch (err) {
     return ekrana(h('div', { class: 'kart' }, h('h2', {}, 'Bağlanılamadı'),
       h('p', {}, agHatasi(err) ? 'İnternet yok. Siteyi bu cihazda bir kez internetle açman gerekiyor, sonra internetsiz de çalışır.' : String(err.message || err)),
