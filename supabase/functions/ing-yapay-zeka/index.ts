@@ -100,12 +100,99 @@ async function gemini(metin: string, sema: unknown) {
   return { hata: son || "model_yok" };
 }
 
+// ---------- seslendirme (Gemini TTS) ----------
+// Her metin bir kez üretilir, herkese açık "ing-sesler" kovasında saklanır; sonraki istekler oradan gelir.
+const KOVA = "ing-sesler";
+async function ozet(metin: string) {
+  const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(metin));
+  return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
+}
+function wav(pcm: Uint8Array, hz = 24000) {
+  const b = new ArrayBuffer(44 + pcm.length), v = new DataView(b);
+  const yaz = (o: number, t: string) => [...t].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  yaz(0, "RIFF"); v.setUint32(4, 36 + pcm.length, true); yaz(8, "WAVE"); yaz(12, "fmt ");
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, hz, true);
+  v.setUint32(28, hz * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); yaz(36, "data"); v.setUint32(40, pcm.length, true);
+  new Uint8Array(b, 44).set(pcm);
+  return new Uint8Array(b);
+}
+const b64 = (s: string) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+const hzBul = (mime: string) => Number(/rate=(\d+)/.exec(mime || "")?.[1]) || 24000;
+const wavMi = (u: Uint8Array) => u.length > 12 && String.fromCharCode(...u.slice(0, 4)) === "RIFF";
+
+async function sesUret(metin: string): Promise<Uint8Array | null> {
+  const anahtar = Deno.env.get("GEMINI_API_KEY")!;
+  const ses = Deno.env.get("GEMINI_TTS_VOICE") || "Kore";
+  const basliklar = { "Content-Type": "application/json", "x-goog-api-key": anahtar };
+  // 1) Interactions API (güncel TTS modelleri)
+  for (const model of [Deno.env.get("GEMINI_TTS_MODEL"), "gemini-3.8-flash-lite-tts", "gemini-3.8-flash-tts"].filter(Boolean) as string[]) {
+    const y = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
+      method: "POST", headers: basliklar,
+      body: JSON.stringify({
+        model,
+        input: [{ type: "user_input", content: [{ type: "text", text: metin,
+          annotations: [{ type: "speech_metadata", style: "clear, natural American English, calm teacher, moderate pace" }] }] }],
+        response_format: { type: "audio" },
+        generation_config: { speech_config: [{ voice: ses }] },
+      }),
+    });
+    if (!y.ok) { console.error("interactions", model, y.status, (await y.text()).slice(0, 200)); continue; }
+    const j = await y.json();
+    const parca = (j.steps || []).flatMap((s: { content?: unknown[] }) => s.content || [])
+      .find((c: { type?: string }) => c?.type === "audio") as { data?: string; mime_type?: string; mimeType?: string } | undefined;
+    const veri = parca?.data || j.output_audio?.data;
+    if (!veri) { console.error("interactions: ses yok", JSON.stringify(j).slice(0, 200)); continue; }
+    const u = b64(veri);
+    return wavMi(u) ? u : wav(u, hzBul(parca?.mime_type || parca?.mimeType || ""));
+  }
+  // 2) Eski yol: generateContent + AUDIO (önizleme TTS modelleri, ham PCM döner)
+  for (const model of ["gemini-2.5-flash-preview-tts"]) {
+    const y = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+      method: "POST", headers: basliklar,
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: `Say clearly in natural American English: ${metin}` }] }],
+        generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: ses } } } },
+      }),
+    });
+    if (!y.ok) { console.error("generateContent", model, y.status, (await y.text()).slice(0, 200)); continue; }
+    const j = await y.json();
+    const p = j?.candidates?.[0]?.content?.parts?.find((x: { inlineData?: unknown }) => x.inlineData)?.inlineData;
+    if (!p?.data) continue;
+    const u = b64(p.data);
+    return wavMi(u) ? u : wav(u, hzBul(p.mimeType));
+  }
+  return null;
+}
+
+async function sesIstegi(req: Request, g: Record<string, unknown>) {
+  const metin = kisalt(g.metin, 200).replace(/\s+/g, " ");
+  const profil = kisalt(g.profil, 60);
+  if (!metin || !profil || !/[a-z]/i.test(metin)) return cevap({ hata: "istek" }, 400);
+  const url = Deno.env.get("SUPABASE_URL")!, servis = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+  const ad = `${await ozet(metin.toLowerCase())}.wav`;
+  const sesCevap = (u: Uint8Array) => new Response(u, { headers: { ...CORS, "Content-Type": "audio/wav", "Cache-Control": "public, max-age=604800" } });
+  const hazir = await fetch(`${url}/storage/v1/object/public/${KOVA}/${ad}`);
+  if (hazir.ok) return sesCevap(new Uint8Array(await hazir.arrayBuffer()));
+  if (!Deno.env.get("GEMINI_API_KEY")) return cevap({ hata: "anahtar_yok" }, 503);
+  const n = await izin(profil, req.headers.get("x-ing-anahtar") || "");
+  if (n === -1) return cevap({ hata: "izin" }, 403);
+  if (n === -2) return cevap({ hata: "sinir" }, 429);
+  const u = await sesUret(metin);
+  if (!u) return cevap({ hata: "ses_uretilemedi" }, 502);
+  const yukle = await fetch(`${url}/storage/v1/object/${KOVA}/${ad}`, {
+    method: "POST", headers: { apikey: servis, Authorization: `Bearer ${servis}`, "Content-Type": "audio/wav", "x-upsert": "true" }, body: u,
+  });
+  if (!yukle.ok) console.error("depolama", yukle.status, (await yukle.text()).slice(0, 200));
+  return sesCevap(u);
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   if (req.method !== "POST") return cevap({ hata: "yontem" }, 405);
   let g: Record<string, unknown>;
   try { g = await req.json(); } catch { return cevap({ hata: "istek" }, 400); }
   if (g.tur === "durum") return cevap({ acik: !!Deno.env.get("GEMINI_API_KEY") });
+  if (g.tur === "ses") return sesIstegi(req, g);
   const profil = kisalt(g.profil, 60);
   const i = istem(g);
   if (!profil || !i) return cevap({ hata: "istek" }, 400);

@@ -2,12 +2,12 @@
 // telefonda saklıyor, böylece site internetsiz de açılıyor.
 const { createClient } = window.supabase;
 import { SUPABASE_URL, SUPABASE_KEY } from './config.js';
-import { KONULAR, SEVIYELER, TUM_SORULAR, SORU } from './sorular.js?v=5';
+import { KONULAR, SEVIYELER, TUM_SORULAR, SORU } from './sorular.js?v=6';
 import { SBS_SORULAR, BECERILER } from './sbs_sorular.js?v=2';
 import { ceviriNormal } from './ceviri.js?v=1';
 import { OKUMALAR, OKUMA } from './okuma.js?v=4';
 import { DESTELER, DESTE } from './desteler.js?v=2';
-import { MESLEKI_ALANLAR, MESLEKI_SORULAR, MESLEKI_DESTELER } from './mesleki.js?v=2';
+import { MESLEKI_ALANLAR, MESLEKI_SORULAR, MESLEKI_DESTELER } from './mesleki.js?v=3';
 // Mesleki sorular ve desteler arama tablolarına girer (tekrar kutusu ve deste sayfası için)
 // ama genel havuza ve konu listesine girmez: yalnız Mesleki dil sayfasından çalışılır.
 for (const q of MESLEKI_SORULAR) SORU[q.id] = q;
@@ -95,9 +95,9 @@ function h(etiket, ozellik = {}, ...cocuklar) {
   return el;
 }
 const ekrana = (...dugumler) => { ana.replaceChildren(...dugumler); window.scrollTo(0, 0); };
-function toast(metin) {
+function toast(metin, sure = 2600) {
   const t = h('div', { class: 'toast', role: 'status' }, metin);
-  document.body.append(t); setTimeout(() => t.remove(), 2600);
+  document.body.append(t); setTimeout(() => t.remove(), sure);
 }
 function tarihStr(d) { const z = new Date(d.getTime() - d.getTimezoneOffset() * 60000); return z.toISOString().slice(0, 10); }
 const bugun = () => tarihStr(new Date());
@@ -153,21 +153,89 @@ function ipucuAlani(cevap, kullan) {
   return { dugme, yazi };
 }
 
-// Sesli okuma (tarayıcının kendi İngilizce sesi)
-const sesVar = 'speechSynthesis' in window;
+// Sesli okuma. Sıra: (1) tek kelimede sözlükteki gerçek insan kaydı (dictionaryapi.dev),
+// (2) cihazda İngilizce ses varsa tarayıcının sesi, (3) yoksa Gemini ile üretilen ses (sunucuda önbelleğe alınır),
+// (4) hiçbiri yoksa cihazın sesi + bir kez uyarı. Cihazda İngilizce ses yokken tarayıcı Türkçe okur, sorun buydu.
+const sesVar = true;
+const tarayiciSesi = 'speechSynthesis' in window;
 let ingSes = null;
 function sesSec() {
   const v = speechSynthesis.getVoices();
   ingSes = v.find(x => /^en[-_](US|GB)/i.test(x.lang) && /Google|Natural|Online|Samantha|Daniel|Aria|Jenny/i.test(x.name))
     || v.find(x => /^en[-_](US|GB)/i.test(x.lang)) || v.find(x => /^en/i.test(x.lang)) || null;
 }
-if (sesVar) { sesSec(); speechSynthesis.addEventListener?.('voiceschanged', sesSec); }
-function seslendir(metin, hiz = 0.92) {
-  if (!sesVar) return;
+if (tarayiciSesi) { sesSec(); speechSynthesis.addEventListener?.('voiceschanged', sesSec); }
+// Tek bir oynatıcı: telefonlar sesi yalnız dokunuşla başlatır; ilk dokunuşta sessizce "açılır".
+const oynatici = new Audio();
+const SESSIZ = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
+let oynaticiAcik = false;
+function oynaticiyiAc() {
+  if (oynaticiAcik) return; oynaticiAcik = true;
+  oynatici.src = SESSIZ; oynatici.play().catch(() => {});
+}
+const SES_ONBELLEK = 'ingDefter.sesler';
+const sozlukSesleri = (() => { try { return JSON.parse(localStorage.getItem(SES_ONBELLEK) || '{}'); } catch { return {}; } })();
+async function sozlukSesi(kelime) {
+  const k = kelime.toLowerCase();
+  if (k in sozlukSesleri) return sozlukSesleri[k];
+  try {
+    const y = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(k)}`);
+    let url = null;
+    if (y.ok) {
+      const sesler = (await y.json()).flatMap(e => e.phonetics || []).map(p => p.audio).filter(Boolean);
+      url = sesler.find(u => /-us\.mp3$/.test(u)) || sesler.find(u => /-uk\.mp3$/.test(u)) || sesler[0] || null;
+    } else if (y.status !== 404) return null; // geçici hata: önbelleğe yazma
+    sozlukSesleri[k] = url;
+    try { localStorage.setItem(SES_ONBELLEK, JSON.stringify(sozlukSesleri)); } catch { /* yok say */ }
+    return url;
+  } catch { return null; }
+}
+const geminiSesleri = new Map(); // metin → blob URL (bu oturumda)
+async function geminiSesi(metin) {
+  if (geminiSesleri.has(metin)) return geminiSesleri.get(metin);
+  if (yzAcik === false || cevrimdisi || !S.profil) return null;
+  try {
+    const kes = new AbortController(); const zaman = setTimeout(() => kes.abort(), 20000);
+    const y = await hizliFetch(`${SUPABASE_URL}/functions/v1/ing-yapay-zeka`, {
+      method: 'POST', signal: kes.signal,
+      headers: { 'Content-Type': 'application/json', apikey: SUPABASE_KEY },
+      body: JSON.stringify({ tur: 'ses', metin, profil: S.profil.id }),
+    });
+    clearTimeout(zaman);
+    if (!y.ok || !(y.headers.get('content-type') || '').startsWith('audio/')) return null;
+    const url = URL.createObjectURL(await y.blob());
+    geminiSesleri.set(metin, url);
+    return url;
+  } catch { return null; }
+}
+let sesUyarildi = false;
+function cihazSesi(metin, hiz) {
+  if (!tarayiciSesi) return;
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(metin);
   u.lang = ingSes?.lang || 'en-US'; if (ingSes) u.voice = ingSes; u.rate = hiz;
   speechSynthesis.speak(u);
+}
+let sesSirasi = 0;
+async function seslendir(metin, hiz = 0.92) {
+  metin = String(metin || '').trim(); if (!metin) return;
+  oynaticiyiAc();
+  const bu = ++sesSirasi; // art arda basılırsa yalnız sonuncusu çalsın
+  oynatici.pause(); if (tarayiciSesi) speechSynthesis.cancel();
+  const cal = url => { if (bu !== sesSirasi) return true; oynatici.src = url; oynatici.playbackRate = hiz < 0.8 ? 0.75 : 1; oynatici.play().catch(() => {}); return true; };
+  if (/^[a-z]+(['-][a-z]+)*$/i.test(metin) && navigator.onLine !== false) {
+    const url = await sozlukSesi(metin);
+    if (url) return cal(url);
+  }
+  if (ingSes) return bu === sesSirasi && cihazSesi(metin, hiz);
+  const url = await geminiSesi(metin);
+  if (url) return cal(url);
+  if (bu !== sesSirasi) return;
+  cihazSesi(metin, hiz);
+  if (!sesUyarildi) {
+    sesUyarildi = true;
+    toast('Telefonunda İngilizce ses yüklü değil, okuma Türkçe aksanlı olabilir. Ayarlar → Metin okuma (TTS) bölümünden İngilizce sesi indirebilirsin.', 7000);
+  }
 }
 const sesDugmesi = (metin, etiket = '🔊 Dinle', hiz) => sesVar
   ? h('button', { class: 'btn ikincil ses', type: 'button', 'aria-label': 'Sesli oku', onclick: () => seslendir(typeof metin === 'function' ? metin() : metin, hiz) }, etiket) : null;
@@ -1385,7 +1453,7 @@ function sayfaKonus() {
     }
     function dinle() {
       if (dinliyor) { tanima?.stop(); return; }
-      speechSynthesis?.cancel?.();
+      window.speechSynthesis?.cancel?.(); oynatici.pause();
       tanima = new TanimaSinifi();
       tanima.lang = 'en-US'; tanima.interimResults = false; tanima.maxAlternatives = 3;
       tanima.onresult = e => {

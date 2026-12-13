@@ -20,7 +20,7 @@ export const EK3 = [
   Y('c1_in9', 'inversion', 'No sooner ___ we sat down than the phone rang. (have, geçmiş)', ['had'], 'No sooner had + özne + V3 … than …'),
 
   // ---------- collocations ----------
-  M('c1_cl1', 'collocations', 'The study ___ light on the causes of the disease.', ['threw', 'made', 'gave', 'put'], 0, 'throw/shed light on = aydınlatmak, açıklığa kavuşturmak.'),
+  M('c1_cl1', 'collocations', 'The study ___ light on the causes of the disease.', ['shed', 'made', 'gave', 'put'], 0, 'shed/throw light on = aydınlatmak, açıklığa kavuşturmak.'),
   M('c1_cl2', 'collocations', 'The results are ___ significant, so we can trust them.', ['statistically', 'statistic', 'statistical', 'statistics'], 0, 'statistically significant = istatistiksel olarak anlamlı (zarf + sıfat).'),
   M('c1_cl3', 'collocations', 'There is a ___ chance that it will rain tomorrow.', ['strong', 'powerful', 'heavy', 'hard'], 0, 'a strong chance / possibility (powerful chance denmez).'),
   M('c1_cl4', 'collocations', 'The company has ___ a new policy on remote work.', ['adopted', 'adapted', 'admitted', 'adjusted'], 0, 'adopt a policy = bir politikayı benimsemek (adapt: uyarlamak).'),
@@ -34,8 +34,8 @@ export const EK3 = [
   M('c1_iy1', 'ileri_yapilar', '___ by the noise, the baby started to cry.', ['Frightening', 'Frightened', 'Having frightened', 'To frighten'], 1, 'Bebek korkutuldu (edilgen): Frightened by …'),
   M('c1_iy2', 'ileri_yapilar', '___ no money left, we had to walk home.', ['Having', 'Had', 'To have', 'Have'], 0, 'Sebep bildiren participle: Having no money = parası olmadığı için.'),
   M('c1_iy3', 'ileri_yapilar', 'I\'d rather you ___ smoke in the house.', ['don\'t', 'didn\'t', 'won\'t', 'not'], 1, 'would rather + başka özne + past: I\'d rather you didn\'t …'),
-  M('c1_iy4', 'ileri_yapilar', 'He talks as if he ___ the boss.', ['is', 'were', 'be', 'has been'], 1, 'Gerçek olmayan durum: as if + were.'),
-  M('c1_iy5', 'ileri_yapilar', 'It is vital that the patient ___ informed.', ['is', 'be', 'was', 'will be'], 1, 'vital/essential that + yalın fiil (subjunctive): be informed.'),
+  M('c1_iy4', 'ileri_yapilar', 'He talks as if he ___ the boss.', ['being', 'were', 'be', 'has been'], 1, 'Gerçek olmayan durum: as if + were.'),
+  M('c1_iy5', 'ileri_yapilar', 'It is vital that the patient ___ informed.', ['being', 'be', 'was', 'will be'], 1, 'vital/essential that + yalın fiil (subjunctive): be informed. (İngiliz İngilizcesinde is / should be da kullanılır.)'),
   M('c1_iy6', 'ileri_yapilar', '___ the work, they went out for dinner.', ['Having completed', 'Completing', 'Completed', 'To complete'], 0, 'Önce biten iş: Having + V3.'),
   M('c1_iy7', 'ileri_yapilar', D, ['Walking down the street, a car nearly hit me.', 'Walking down the street, I was nearly hit by a car.', 'Walked down the street, I was nearly hit by a car.', 'Having walking down the street, a car hit me.'], 1, 'Participle cümlesinin öznesi ana cümlenin öznesiyle aynı olmalı: yürüyen "ben".'),
   M('c1_iy8', 'ileri_yapilar', 'Suppose you ___ the lottery, what would you do?', ['win', 'won', 'will win', 'had win'], 1, 'Suppose / Supposing + past (hayali durum).'),
@@ -44,7 +44,7 @@ export const EK3 = [
   // ---------- cleft (vurgu cümleleri) ----------
   M('c1_cf1', 'cleft', 'It was my brother ___ broke the window.', ['who', 'which', 'what', 'whom'], 0, 'It was + kişi + who …: vurgulanan kişi.'),
   M('c1_cf2', 'cleft', '___ I need is a long holiday.', ['That', 'What', 'Which', 'It'], 1, 'What I need is … = İhtiyacım olan şey …'),
-  M('c1_cf3', 'cleft', 'It was in 2019 ___ we first met.', ['when', 'that', 'which', 'what'], 1, 'Zaman vurgusunda da en yaygın bağlaç that: It was in 2019 that …'),
+  M('c1_cf3', 'cleft', 'It was in 2019 ___ we first met.', ['who', 'that', 'which', 'what'], 1, 'Zaman/yer vurgusunda da bağlaç that: It was in 2019 that we first met.'),
   M('c1_cf4', 'cleft', 'What surprised me ___ his calm reaction.', ['were', 'was', 'is being', 'had'], 1, 'What … kısmı tekil sayılır: What surprised me was …'),
   M('c1_cf5', 'cleft', 'All I want ___ a cup of tea.', ['are', 'is', 'be', 'were'], 1, 'All I want is … (tek istediğim).'),
   M('c1_cf6', 'cleft', 'The reason ___ I called is to apologise.', ['why', 'what', 'which', 'because'], 0, 'The reason why … is …'),
@@ -64,7 +64,7 @@ export const EK3 = [
   M('c1_rp6', 'reporting_passive', 'The minister is reported ___ resigned.', ['to have', 'that he has', 'having', 'to'], 0, 'Özne başta: is reported to have V3.'),
   M('c1_rp7', 'reporting_passive', 'Turkish coffee is known ___ a long history.', ['to have', 'having', 'that it has', 'to having'], 0, 'be known to + yalın fiil.'),
   M('c1_rp8', 'reporting_passive', D, ['It is expected the prices to rise.', 'Prices are expected to rise.', 'Prices are expected rising.', 'It expects that prices rise.'], 1, 'Özne + are expected + to + fiil; ya da It is expected that prices will rise.'),
-  M('c1_rp9', 'reporting_passive', 'The ship is said ___ sinking when the storm hit.', ['to be', 'to have been', 'to', 'that it was'], 1, 'Geçmişte süren olay: be said to have been + -ing.'),
+  M('c1_rp9', 'reporting_passive', 'The ship is said ___ sailing near the coast when the storm hit.', ['to be', 'to have been', 'to', 'that it was'], 1, 'Geçmişte süren olay: be said to have been + -ing.'),
   M('c1_rp10', 'reporting_passive', 'There ___ to be over a thousand people at the concert.', ['are said', 'say', 'said', 'is saying'], 0, 'There is/are said to be … = … olduğu söyleniyor.'),
   Y('c1_rp11', 'reporting_passive', 'It is ___ that he is the richest man in town. (believe, edilgen)', ['believed'], 'It is believed that …'),
   Y('c1_rp12', 'reporting_passive', 'She is said ___ speak five languages. (1 kelime)', ['to'], 'be said to + yalın fiil.'),
@@ -79,7 +79,7 @@ export const EK3 = [
   M('c1_wf7', 'word_formation', 'The ___ of the two systems surprised the engineers. (similar)', ['similar', 'similarly', 'similarity', 'similarness'], 2, 'İsim: similarity.'),
   M('c1_wf8', 'word_formation', 'I strongly ___ with your opinion. (agree → olumsuz)', ['disagree', 'unagree', 'misagree', 'inagree'], 0, 'agree → disagree.'),
   M('c1_wf9', 'word_formation', 'The company is looking for ___ staff. (rely)', ['reliable', 'reliant', 'reliance', 'reliably'], 0, 'İsimden önce sıfat: reliable (güvenilir).'),
-  M('c1_wf10', 'word_formation', 'There was a ___ in the data. (consist → olumsuz isim)', ['inconsistency', 'unconsistency', 'consistency', 'disconsistency'], 0, 'consistent → inconsistent → inconsistency.'),
+  M('c1_wf10', 'word_formation', 'There was a ___ in the data. (consistent → olumsuz isim)', ['inconsistency', 'unconsistency', 'consistency', 'disconsistency'], 0, 'consistent → inconsistent → inconsistency.'),
   Y('c1_wf11', 'word_formation', 'The ___ of the project depends on teamwork. (succeed, isim)', ['success'], 'succeed (fiil) → success (isim) → successful (sıfat).'),
   Y('c1_wf12', 'word_formation', 'His ___ to help surprised everyone. (refuse, isim)', ['refusal'], 'refuse → refusal (-al ile isim).'),
 ];
