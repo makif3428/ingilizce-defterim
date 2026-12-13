@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>İngilizce Defterim</title>
+  <meta name="description" content="Her gün biraz İngilizce: konu pratiği, seviye belirleme sınavı, yanlışların tekrarı.">
+  <meta name="theme-color" content="#f6f1ea">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css?v=11">
+</head>
+<body>
+  <header class="ust" id="ust" hidden>
+    <a href="#/" class="logo"><span class="logo-isaret">Aa</span> İngilizce Defterim</a>
+    <span class="kim-alan"><span id="kim"></span> · <button class="cikis" id="degistir" type="button">Değiştir</button></span>
+  </header>
+  <div id="durum" class="durum" role="status" hidden></div>
+  <main id="ana" aria-live="polite"></main>
+  <nav class="alt" id="alt" hidden>
+    <a href="#/" data-r="">Bugün</a>
+    <a href="#/konular" data-r="konular">Konular</a>
+    <a href="#/kelimeler" data-r="kelimeler">Kelimeler</a>
+    <a href="#/sbs" data-r="sbs">SBS</a>
+    <a href="#/ilerleme" data-r="ilerleme">İlerleme</a>
+  </nav>
+  <noscript>Bu site için JavaScript gerekli.</noscript>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" crossorigin="anonymous"></script>
+  <script type="module" src="app.js?v=18"></script>
+</body>
+</html>
