@@ -8,12 +8,12 @@
      app.js'teki kuyrukta bekler.
    Dosya listesi değişirse SURUM'ü artır; eski önbellek silinir. */
 
-const SURUM = 'defter-v1';
+const SURUM = 'defter-v3';
 const KUTUPHANE = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js';
 
 const DOSYALAR = [
   './', './index.html', './style.css', './app.js', './config.js',
-  './sorular.js', './sbs_sorular.js', './pratik_ek.js', './ceviri.js', './okuma.js', './desteler.js',
+  './sorular.js', './sbs_sorular.js', './pratik_ek.js', './pratik_ek2.js', './ceviri.js', './okuma.js', './desteler.js', './mesleki.js',
   './icon.svg', './manifest.webmanifest',
 ];
 

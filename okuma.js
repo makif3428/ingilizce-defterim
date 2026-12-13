@@ -3,6 +3,36 @@
 // a: doğru şıkkın sırası (0'dan başlar).
 export const OKUMALAR = [
   {
+    id: 'a1_1', sev: 'A1', baslik: 'My family',
+    metin: 'My name is Elif. I am thirty years old and I live in Istanbul. I have a small family. My husband\'s name is Murat. He is a teacher. We have one son, Can. He is six years old and he [goes to school] every morning. On Sundays we [have breakfast] together. My mother lives near us. She [visits us] on Saturdays. I [love my family].',
+    kaliplar: { 'goes to school': 'okula gider', 'have breakfast': 'kahvaltı yapmak', 'visits us': 'bizi ziyaret eder', 'love my family': 'ailemi seviyorum' },
+    sorular: [
+      { s: 'Where does Elif live?', c: ['In Istanbul', 'In Ankara', 'In Izmir'], a: 0 },
+      { s: 'What is Murat\'s job?', c: ['He is a doctor', 'He is a teacher', 'He is a driver'], a: 1 },
+      { s: 'When does Elif\'s mother visit them?', c: ['On Sundays', 'On Saturdays', 'Every day'], a: 1 },
+    ],
+  },
+  {
+    id: 'a1_2', sev: 'A1', baslik: 'At the market',
+    metin: 'Today is Saturday. Ali [goes shopping] with his grandmother. They go to the market near their house. There are a lot of fruits and vegetables. His grandmother buys tomatoes, apples and bread. Ali wants some oranges. "[How much] are the oranges?" he asks. "Twenty lira [a kilo]," the man says. Ali buys two kilos. Then they [go home] and make lunch together.',
+    kaliplar: { 'goes shopping': 'alışverişe gider', 'How much': 'ne kadar (fiyat)', 'a kilo': 'kilosu', 'go home': 'eve gitmek' },
+    sorular: [
+      { s: 'Who goes to the market with Ali?', c: ['His mother', 'His grandmother', 'His friend'], a: 1 },
+      { s: 'What does Ali want?', c: ['Apples', 'Bread', 'Oranges'], a: 2 },
+      { s: 'How many kilos does Ali buy?', c: ['One', 'Two', 'Three'], a: 1 },
+    ],
+  },
+  {
+    id: 'a1_3', sev: 'A1', baslik: 'My day',
+    metin: 'I [get up] at seven o\'clock. I have a shower and I drink [a cup of] tea. I don\'t eat a big breakfast. I go to work [by bus]. My office is in the city centre. I work from nine to five. In the evening I cook dinner and I [watch TV]. My favourite programme is a cooking show. I [go to bed] at eleven.',
+    kaliplar: { 'get up': 'kalkmak (yataktan)', 'a cup of': 'bir fincan', 'by bus': 'otobüsle', 'watch TV': 'televizyon izlemek', 'go to bed': 'yatmak' },
+    sorular: [
+      { s: 'What time does the writer get up?', c: ['At six', 'At seven', 'At eight'], a: 1 },
+      { s: 'How does the writer go to work?', c: ['By car', 'On foot', 'By bus'], a: 2 },
+      { s: 'What is the writer\'s favourite programme?', c: ['The news', 'A cooking show', 'A football match'], a: 1 },
+    ],
+  },
+  {
     id: 'a2_1', sev: 'A2', baslik: 'A new neighbour',
     metin: 'Last month a new family moved into the flat next to ours. On the first day, the mother knocked on our door and asked for some sugar. My mum [was happy to] help, and they talked for an hour. Now we [get on well] with them. Their son, Deniz, is my age, so we often [hang out] after school. Yesterday he [showed me around] his room. He has a huge collection of old coins! I think we will [become good friends].',
     kaliplar: { 'was happy to': '…mekten memnun oldu, seve seve yaptı', 'get on well': 'iyi anlaşmak', 'hang out': 'takılmak, vakit geçirmek', 'showed me around': 'bana (bir yeri) gezdirdi', 'become good friends': 'iyi arkadaş olmak' },

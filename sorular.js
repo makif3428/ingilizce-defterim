@@ -1,5 +1,6 @@
 import { EK } from './pratik_ek.js?v=1';
 import { CEVIRI } from './ceviri.js?v=1';
+import { EK2 } from './pratik_ek2.js?v=1';
 // Soru bankası.
 // t: 'mc' (şıklı) ya da 'yaz' (cevabı yaz). a: mc'de doğru şıkkın sırası (0'dan), yaz'da kabul edilen cevaplar.
 // ac: cevaptan sonra gösterilen kısa Türkçe açıklama.
@@ -247,5 +248,5 @@ export const PRATIK = [
   { id: 'iy4', konu: 'ileri_yapilar', t: 'mc', s: '___ from the hill, the town looks beautiful.', c: ['Seeing', 'Seen', 'Having seen', 'To see'], a: 1, ac: 'Kasaba "görülüyor": edilgen, Seen.' },
 ];
 
-export const TUM_SORULAR = [...SEVIYE_TESTI, ...PRATIK, ...EK, ...CEVIRI];
+export const TUM_SORULAR = [...SEVIYE_TESTI, ...PRATIK, ...EK, ...EK2, ...CEVIRI];
 export const SORU = Object.fromEntries(TUM_SORULAR.map(q => [q.id, q]));

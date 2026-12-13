@@ -215,3 +215,34 @@ select.hedef-sec { width: auto; min-height: 36px; padding: 6px 10px; }
 .agac-nokta.yeni { border-color: var(--sari); }
 .agac-nokta.kilitli { background: #eee9e2; border-color: var(--cizgi); }
 .kilit-uyari { background: var(--sari-acik); border-radius: 10px; padding: 10px 12px; margin: 12px 0 0; font-size: .9rem; }
+.soru-ust-sag { display: flex; align-items: center; gap: 10px; }
+.oturum-kapat { border: 1px solid var(--cizgi, #ddd); background: none; color: var(--soluk); width: 30px; height: 30px; border-radius: 50%; font-size: .9rem; line-height: 1; cursor: pointer; padding: 0; }
+.oturum-kapat:hover { color: inherit; }
+.tekrar-not { margin: 10px 0 -6px; font-size: .9rem; color: var(--soluk); }
+.oneri { border: 1px solid var(--yesil); background: var(--kart); color: var(--yesil); border-radius: 999px; padding: 3px 10px; margin: 4px 4px 0 0; font: inherit; font-size: .9rem; cursor: pointer; }
+
+/* PIN girişi */
+.buyuk-harf { margin: 0 auto; }
+.pin-noktalar { display: flex; justify-content: center; gap: 16px; margin: 18px 0 6px; }
+.pin-nokta { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--yesil); }
+.pin-nokta.dolu { background: var(--yesil); }
+.pin-tuslar { display: grid; grid-template-columns: repeat(3, 76px); gap: 12px; justify-content: center; margin-top: 8px; }
+.pin-tus { height: 64px; border-radius: 50%; border: 1px solid var(--cizgi); background: var(--kart); box-shadow: var(--golge); font: inherit; font-size: 1.5rem; color: var(--murekkep); cursor: pointer; touch-action: manipulation; }
+.pin-tus:active { background: var(--yesil-acik); }
+.profil-kart:nth-child(3) .profil-harf { background: var(--kirmizi); }
+.profil-kart:nth-child(4) .profil-harf { background: #4a6a8a; }
+.kilit-ikon { font-size: .85em; }
+
+/* Seviye seçimi */
+.seviye-liste { display: grid; gap: 10px; margin: 14px 0; }
+.seviye-sec { display: flex; align-items: center; gap: 14px; text-align: left; padding: 14px 16px; border-radius: var(--r); border: 1.5px solid var(--cizgi); background: var(--kart); box-shadow: var(--golge); font: inherit; color: var(--murekkep); cursor: pointer; }
+.seviye-sec:hover { border-color: var(--yesil); }
+.seviye-sec b { display: grid; place-items: center; min-width: 46px; height: 46px; border-radius: 12px; background: var(--yesil); color: var(--kagit); font-size: 1.05rem; }
+.kart.vurgu-sari { background: var(--sari-acik); border-color: var(--sari); }
+
+/* Mesleki dil */
+.mesleki-giris { display: flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; margin-top: 12px; }
+.mesleki-giris:hover { border-color: var(--yesil); }
+.mesleki-ikon { font-size: 1.8rem; }
+.onay-satir { display: flex; align-items: center; gap: 8px; margin-top: 12px; cursor: pointer; }
+.onay-satir input { width: auto; }
