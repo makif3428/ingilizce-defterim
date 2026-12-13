@@ -175,16 +175,38 @@ function oynaticiyiAc() {
 }
 const SES_ONBELLEK = 'ingDefter.sesler';
 const sozlukSesleri = (() => { try { return JSON.parse(localStorage.getItem(SES_ONBELLEK) || '{}'); } catch { return {}; } })();
+// Wikimedia Commons'taki serbest lisanslı telaffuz kayıtları (Wiktionary ve Lingua Libre gönüllüleri).
+async function commonsSesi(k) {
+  const adlar = [`En-us-${k}.ogg`, `En-uk-${k}.ogg`, `LL-Q1860 (eng)-Vealhurl-${k}.wav`, `LL-Q1860 (eng)-Wodencafe-${k}.wav`, `En-au-${k}.ogg`];
+  const y = await fetch('https://commons.wikimedia.org/w/api.php?action=query&prop=imageinfo&iiprop=url&format=json&origin=*&titles='
+    + encodeURIComponent(adlar.map(a => 'File:' + a).join('|')));
+  if (!y.ok) throw new Error('commons');
+  const sayfalar = Object.values((await y.json()).query?.pages || {}).filter(p => p.imageinfo?.[0]?.url);
+  for (const a of adlar) {
+    const s = sayfalar.find(p => p.title === 'File:' + a); if (!s) continue;
+    const url = s.imageinfo[0].url.split('?')[0];
+    // iPhone .ogg çalamaz: Commons'un aynı kaydın mp3 kopyasını kullan
+    if (/[.]ogg$/i.test(url) && !oynatici.canPlayType('audio/ogg; codecs="vorbis"')) {
+      const m = /^(https:[/][/]upload[.]wikimedia[.]org[/]wikipedia[/]commons[/])(.+[/])([^/]+)$/.exec(url);
+      if (m) return `${m[1]}transcoded/${m[2]}${m[3]}/${m[3]}.mp3`;
+    }
+    return url;
+  }
+  return null;
+}
 async function sozlukSesi(kelime) {
   const k = kelime.toLowerCase();
   if (k in sozlukSesleri) return sozlukSesleri[k];
   try {
-    const y = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(k)}`);
     let url = null;
-    if (y.ok) {
-      const sesler = (await y.json()).flatMap(e => e.phonetics || []).map(p => p.audio).filter(Boolean);
-      url = sesler.find(u => /-us\.mp3$/.test(u)) || sesler.find(u => /-uk\.mp3$/.test(u)) || sesler[0] || null;
-    } else if (y.status !== 404) return null; // geçici hata: önbelleğe yazma
+    if (!k.includes(' ')) {
+      const y = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(k)}`);
+      if (y.ok) {
+        const sesler = (await y.json()).flatMap(e => e.phonetics || []).map(p => p.audio).filter(Boolean);
+        url = sesler.find(u => /-us[.]mp3$/.test(u)) || sesler.find(u => /-uk[.]mp3$/.test(u)) || sesler[0] || null;
+      } else if (y.status !== 404) return null; // geçici hata: önbelleğe yazma
+    }
+    if (!url) url = await commonsSesi(k);
     sozlukSesleri[k] = url;
     try { localStorage.setItem(SES_ONBELLEK, JSON.stringify(sozlukSesleri)); } catch { /* yok say */ }
     return url;
@@ -223,7 +245,7 @@ async function seslendir(metin, hiz = 0.92) {
   const bu = ++sesSirasi; // art arda basılırsa yalnız sonuncusu çalsın
   oynatici.pause(); if (tarayiciSesi) speechSynthesis.cancel();
   const cal = url => { if (bu !== sesSirasi) return true; oynatici.src = url; oynatici.playbackRate = hiz < 0.8 ? 0.75 : 1; oynatici.play().catch(() => {}); return true; };
-  if (/^[a-z]+(['-][a-z]+)*$/i.test(metin) && navigator.onLine !== false) {
+  if (/^[a-z]+([ '-][a-z]+){0,3}$/i.test(metin) && navigator.onLine !== false) {
     const url = await sozlukSesi(metin);
     if (url) return cal(url);
   }
@@ -231,11 +253,10 @@ async function seslendir(metin, hiz = 0.92) {
   const url = await geminiSesi(metin);
   if (url) return cal(url);
   if (bu !== sesSirasi) return;
-  cihazSesi(metin, hiz);
-  if (!sesUyarildi) {
-    sesUyarildi = true;
-    toast('Telefonunda İngilizce ses yüklü değil, okuma Türkçe aksanlı olabilir. Ayarlar → Metin okuma (TTS) bölümünden İngilizce sesi indirebilirsin.', 7000);
-  }
+  // İngilizce ses yokken cihazın Türkçe sesiyle okumak yanlış telaffuz öğretir: okumuyoruz, nedenini söylüyoruz.
+  toast(sesUyarildi ? 'Bunun İngilizce sesi bulunamadı.'
+    : 'Bunun İngilizce sesi bulunamadı ve cihazında İngilizce ses yüklü değil. Telefonda Ayarlar → Metin okuma (TTS) bölümünden İngilizce sesi indirirsen cümleler de okunur.', sesUyarildi ? 2600 : 7000);
+  sesUyarildi = true;
 }
 const sesDugmesi = (metin, etiket = '🔊 Dinle', hiz) => sesVar
   ? h('button', { class: 'btn ikincil ses', type: 'button', 'aria-label': 'Sesli oku', onclick: () => seslendir(typeof metin === 'function' ? metin() : metin, hiz) }, etiket) : null;
