@@ -1,8 +1,8 @@
 import { EK } from './pratik_ek.js?v=1';
-import { CEVIRI } from './ceviri.js?v=1';
-import { EK2 } from './pratik_ek2.js?v=1';
-import { EK3 } from './pratik_ek3.js?v=2';
-import { EK4 } from './pratik_ek4.js?v=1';
+import { CEVIRI } from './ceviri.js?v=2';
+import { EK2 } from './pratik_ek2.js?v=2';
+import { EK3 } from './pratik_ek3.js?v=4';
+import { EK4 } from './pratik_ek4.js?v=2';
 // Soru bankası.
 // t: 'mc' (şıklı) ya da 'yaz' (cevabı yaz). a: mc'de doğru şıkkın sırası (0'dan), yaz'da kabul edilen cevaplar.
 // ac: cevaptan sonra gösterilen kısa Türkçe açıklama.
@@ -120,7 +120,7 @@ export const PRATIK = [
   { id: 'tp1', konu: 'there_plural', t: 'yaz', s: 'There are three ___ (child) in the garden.', a: ['children'], ac: 'child → children (düzensiz çoğul).' },
   { id: 'tp2', konu: 'there_plural', t: 'mc', s: 'There ___ some milk in the fridge.', c: ['is', 'are', 'be', 'have'], a: 0, ac: 'milk sayılamaz, tekil gibi: There is.' },
   { id: 'tp3', konu: 'there_plural', t: 'yaz', s: 'I need two ___ (box).', a: ['boxes'], ac: '-x ile biten: -es (boxes).' },
-  { id: 'tp4', konu: 'there_plural', t: 'mc', s: 'How many ___ are there in your class?', c: ['person', 'peoples', 'people', 'persons'], a: 2, ac: 'person → people.' },
+  { id: 'tp4', konu: 'there_plural', t: 'mc', s: 'How many ___ are there in your class?', c: ['person', 'peoples', 'people', 'a people'], a: 2, ac: 'person → people.' },
   // possessive
   { id: 'po1', konu: 'possessive', t: 'mc', s: 'The dog is eating ___ food.', c: ['it\'s', 'its', 'it', 'his'], a: 1, ac: 'its = onun (sahiplik). it\'s = it is.' },
   { id: 'po2', konu: 'possessive', t: 'mc', s: 'We love ___ new house.', c: ['us', 'our', 'we', 'ours'], a: 1, ac: 'we → our + isim.' },
@@ -203,9 +203,9 @@ export const PRATIK = [
   { id: 'ci4', konu: 'conditionals_ileri', t: 'mc', s: '___ I known, I would have helped. (resmî)', c: ['Had', 'If', 'Have', 'Should'], a: 0, ac: 'Had I known = If I had known (devrik).' },
   // reported
   { id: 'rp1', konu: 'reported', t: 'mc', s: '"I will call you." → He said he ___ call me.', c: ['will', 'would', 'can', 'shall'], a: 1, ac: 'will → would.' },
-  { id: 'rp2', konu: 'reported', t: 'mc', s: '"Where do you live?" → She asked me where ___.', c: ['do I live', 'I lived', 'did I live', 'I live'], a: 1, ac: 'Soru düz sıraya döner, zaman geri kayar: I lived.' },
+  { id: 'rp2', konu: 'reported', t: 'mc', s: '"Where do you live?" → She asked me where ___.', c: ['do I live', 'I lived', 'did I live', 'lived I'], a: 1, ac: 'Soru düz sıraya döner, zaman geri kayar: I lived.' },
   { id: 'rp3', konu: 'reported', t: 'mc', s: 'He ___ me that he was busy.', c: ['said', 'told', 'spoke', 'talked'], a: 1, ac: 'Kişi varsa: told me.' },
-  { id: 'rp4', konu: 'reported', t: 'mc', s: '"I saw the film." → She said she ___ the film.', c: ['saw', 'has seen', 'had seen', 'sees'], a: 2, ac: 'Past simple → past perfect: had seen.' },
+  { id: 'rp4', konu: 'reported', t: 'mc', s: '"I saw the film." → She said she ___ the film.', c: ['had see', 'has seen', 'had seen', 'sees'], a: 2, ac: 'Past simple → past perfect: had seen.' },
   // modals past
   { id: 'mp1', konu: 'modals_past', t: 'mc', s: 'She ___ been at home. I saw her at the cinema.', c: ['must have', 'can\'t have', 'should have', 'might have'], a: 1, ac: 'İmkânsız: can\'t have.' },
   { id: 'mp2', konu: 'modals_past', t: 'mc', s: 'I don\'t know where my phone is. I ___ left it in the taxi.', c: ['might have', 'should have', 'can\'t have', 'must'], a: 0, ac: 'Olasılık: might have.' },

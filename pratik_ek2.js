@@ -28,7 +28,7 @@ export const EK2 = [
   M('k_ps8', 'present_simple', 'We usually ___ dinner at seven.', ['have', 'has', 'having', 'to have'], 0, 'We ile fiil yalın: have.'),
   Y('k_ps9', 'present_simple', 'The baby ___ (cry) at night.', ['cries'], 'Sessiz harf + y → -ies: cry → cries.'),
   // articles
-  M('k_ar1', 'articles', 'She is ___ engineer.', ['a', 'an', 'the', '-'], 1, 'engineer sesli harf sesiyle başlar → an.'),
+  Y('y_ar1', 'articles', '___ capital of France is Paris. (a / an / the)', ['The', 'the'], 'Tek ve belirli bir yerden (Fransa\'nın başkenti) söz edildiği için \'the\' kullanılır.'), // k_ar1 sorular.js'teki bir soruyla aynıydı, 2026-12-14 değiştirildi
   M('k_ar2', 'articles', 'I saw ___ dog in the park. ___ dog was very big.', ['a / The', 'the / A', 'an / The', 'a / A'], 0, 'İlk kez geçen: a. Tekrar geçince bilinen: the.'),
   M('k_ar3', 'articles', 'He wants to be ___ university student.', ['a', 'an', 'the', '-'], 0, 'university "yu" sesiyle başlar, yani sessiz harf sesi → a.'),
   M('k_ar4', 'articles', 'Can you close ___ door, please?', ['a', 'an', 'the', '-'], 2, 'İki kişinin de bildiği kapı → the.'),
@@ -52,10 +52,10 @@ export const EK2 = [
   // possessive
   M('k_po1', 'possessive', 'This is my sister. ___ name is Elif.', ['His', 'Her', 'Its', 'Their'], 1, 'Kadın için her.'),
   M('k_po2', 'possessive', 'We love ___ teacher.', ['our', 'us', 'we', 'ours'], 0, 'we → our.'),
-  M('k_po3', 'possessive', 'The dog is eating ___ food.', ['it\'s', 'its', 'his', 'their'], 1, 'Hayvan/cansız için sahiplik: its. (it\'s = it is)'),
+  Y('y_po3', 'possessive', 'I always drink tea from ___ (I) favourite mug.', ['my'], '\'I\' öznesinin bir ismin önünde kullanılan iyelik sıfatı \'my\' (benim) olur.'), // k_po3 sorular.js'teki bir soruyla aynıydı, 2026-12-14 değiştirildi
   Y('k_po4', 'possessive', 'the car of my father → my ___ car', ['father\'s'], 'Sahiplik: father\'s.'),
   M('k_po5', 'possessive', 'They live with ___ grandparents.', ['their', 'there', 'they\'re', 'them'], 0, 'their = onların. there = orada, they\'re = they are.'),
-  M('k_po6', 'possessive', 'Is this ___ bag, Ali?', ['you', 'your', 'you\'re', 'yours'], 1, 'İsimden önce your.'),
+  Y('y_po6', 'possessive', 'We are staying at ___ (Zeynep) flat this weekend.', ['Zeynep\'s'], 'Bir kişiye ait olma durumunu belirtmek için ismin sonuna kesme işaretiyle \'-s\' (Zeynep\'s) eklenir.'), // k_po6 sorular.js'teki bir soruyla aynıydı, 2026-12-14 değiştirildi
   M('k_po7', 'possessive', D, ['It\'s a nice house. It\'s garden is big.', 'It\'s a nice house. Its garden is big.', 'Its a nice house. Its garden is big.', 'It is a nice house. It is garden is big.'], 1, 'İlki it is → It\'s, ikincisi sahiplik → Its.'),
   Y('k_po8', 'possessive', 'I have a brother. ___ name is Emre. (onun)', ['His'], 'Erkek için his.'),
   M('k_po9', 'possessive', 'My parents bought a house. ___ house is near the sea.', ['Their', 'His', 'Her', 'Our'], 0, 'parents çoğul → their.'),
@@ -65,20 +65,20 @@ export const EK2 = [
   M('k_pr2', 'prepositions', 'My birthday is ___ October.', ['in', 'on', 'at', 'to'], 0, 'Ay → in.'),
   M('k_pr3', 'prepositions', 'We have English class ___ Tuesday.', ['in', 'on', 'at', 'to'], 1, 'Gün → on.'),
   Y('k_pr4', 'prepositions', 'I was born ___ 2002. (in / on / at)', ['in'], 'Yıl → in.'),
-  M('k_pr5', 'prepositions', 'The keys are ___ the table.', ['in', 'on', 'at', 'to'], 1, 'Yüzeyin üstünde → on.'),
+  Y('y_pr5', 'prepositions', 'The library is ___ the second floor. (in / on / at)', ['on'], 'Bina katlarını belirtirken \'on\' edatı kullanılır (on the second floor).'), // k_pr5 sorular.js'teki bir soruyla aynıydı, 2026-12-14 değiştirildi
   M('k_pr6', 'prepositions', 'She lives ___ Istanbul.', ['in', 'on', 'at', 'to'], 0, 'Şehir → in.'),
   M('k_pr7', 'prepositions', 'I\'ll meet you ___ the bus stop.', ['in', 'on', 'at', 'into'], 2, 'Belli bir nokta → at.'),
   Y('k_pr8', 'prepositions', 'We go skiing ___ winter. (in / on / at)', ['in'], 'Mevsim → in.'),
   M('k_pr9', 'prepositions', 'I sleep ___ night and work ___ the morning.', ['at / in', 'in / at', 'on / in', 'at / on'], 0, 'Kalıplar: at night, in the morning.'),
   M('k_pr10', 'prepositions', 'The milk is ___ the fridge.', ['on', 'in', 'at', 'to'], 1, 'İçinde → in.'),
   // sorular
-  M('k_so1', 'sorular', '"___ do you live?" "In Ankara."', ['What', 'Where', 'When', 'Who'], 1, 'Yer → Where.'),
+  Y('y_so1', 'sorular', '"___ is the nearest pharmacy?" "Next to the post office."', ['Where', 'where'], 'Cevap bir yer belirttiği için \'nerede\' anlamına gelen \'Where\' soru kelimesi kullanılır.'), // k_so1 sorular.js'teki bir soruyla aynıydı, 2026-12-14 değiştirildi
   M('k_so2', 'sorular', '"___ is your birthday?" "In May."', ['Where', 'When', 'Who', 'How'], 1, 'Zaman → When.'),
-  M('k_so3', 'sorular', '"___ is that man?" "He\'s my uncle."', ['What', 'Who', 'Which', 'Whose'], 1, 'Kişi → Who.'),
-  M('k_so4', 'sorular', '"___ brothers do you have?" "Two."', ['How much', 'How many', 'How old', 'How long'], 1, 'Sayılabilir → How many.'),
+  Y('y_so3', 'sorular', '"___ do you walk to school?" "Because it is very close to my house."', ['Why', 'why'], 'Cevap \'because\' ile bir neden açıkladığı için \'neden\' anlamına gelen \'Why\' kullanılır.'), // k_so3 sorular.js'teki bir soruyla aynıydı, 2026-12-14 değiştirildi
+  Y('y_so4', 'sorular', '"___ do you usually have for dinner?" "Soup and salad."', ['What', 'what'], 'Akşam yemeğinde ne yenildiğini sormak için \'ne\' anlamına gelen \'What\' kullanılır.'), // k_so4 sorular.js'teki bir soruyla aynıydı, 2026-12-14 değiştirildi
   M('k_so5', 'sorular', '"___ is this jacket?" "It\'s 500 lira."', ['How many', 'How much', 'How old', 'What'], 1, 'Fiyat → How much.'),
   Y('k_so6', 'sorular', '"___ are you?" "I\'m 20." (yaş sorusu)', ['How old'], 'Yaş → How old.'),
-  M('k_so7', 'sorular', '"___ are you late?" "Because I missed the bus."', ['What', 'Why', 'When', 'How'], 1, 'Because ile cevap → Why.'),
+  Y('y_so7', 'sorular', '"___ chairs are there in the dining room?" "Six."', ['How many', 'how many'], 'Sayılabilir çoğul isimlerin (chairs) adedini sormak için \'How many\' kullanılır.'), // k_so7 sorular.js'teki bir soruyla aynıydı, 2026-12-14 değiştirildi
   M('k_so8', 'sorular', '"___ are you?" "I\'m fine, thanks."', ['What', 'How', 'Who', 'Where'], 1, 'Hal hatır → How are you?'),
   Y('k_so9', 'sorular', '"___ is your favourite colour?" "Blue."', ['What'], 'Ne → What.'),
   M('k_so10', 'sorular', '"___ water do you drink a day?" "Two litres."', ['How many', 'How much', 'How long', 'How often'], 1, 'water sayılamaz → How much.'),
@@ -87,14 +87,14 @@ export const EK2 = [
   // conditionals_ileri
   M('k_ci1', 'conditionals_ileri', 'If I had known, I ___ you.', ['will help', 'would help', 'would have helped', 'had helped'], 2, '3. tip sonuç: would have V3.'),
   M('k_ci2', 'conditionals_ileri', 'If she ___ the bus, she wouldn\'t have been late.', ['didn\'t miss', 'hadn\'t missed', 'wouldn\'t miss', 'doesn\'t miss'], 1, 'If kısmında had V3.'),
-  Y('k_ci3', 'conditionals_ileri', 'If we had left earlier, we ___ (catch) the train.', ['would have caught'], '3. tip: would have + V3 (catch → caught).'),
-  M('k_ci4', 'conditionals_ileri', 'If I had studied medicine, I ___ a doctor now.', ['would be', 'would have been', 'will be', 'had been'], 0, 'Karışık: geçmiş koşul → şimdiki sonuç (now): would be.'),
+  Y('y_ci3', 'conditionals_ileri', 'If the factory had switched to renewable energy earlier, production ___ (cost) far less today. (would)', ['would cost'], 'Geçmişteki bir koşulun bugünkü (today) sonucunu anlatan karışık if cümlesinde temel cümle \'would + fiil\' ile kurulur.'), // k_ci3 sorular.js'teki bir soruyla aynıydı, 2026-12-14 değiştirildi
+  Y('y_ci4', 'conditionals_ileri', 'The bridge would have collapsed if the engineers ___ (not / reinforce) the pillars in time.', ['hadn\'t reinforced', 'had not reinforced'], 'Geçmişe dair 3. tip koşul cümlesinin \'if\' kısmında Past Perfect (hadn\'t reinforced) kullanılır.'), // k_ci4 sorular.js'teki bir soruyla aynıydı, 2026-12-14 değiştirildi
   M('k_ci5', 'conditionals_ileri', D, ['If I would have seen him, I would have told him.', 'If I had seen him, I would have told him.', 'If I saw him, I would have told him.', 'If I had seen him, I would told him.'], 1, 'If kısmında would kullanılmaz.'),
   M('k_ci6', 'conditionals_ileri', 'We ___ lost if we hadn\'t used the GPS.', ['would get', 'would have got', 'had got', 'will have got'], 1, '3. tip sonuç: would have got.'),
   M('k_ci7', 'conditionals_ileri', 'If he weren\'t so lazy, he ___ the job last year.', ['would get', 'would have got', 'will get', 'gets'], 1, 'Karışık: şimdiki özellik → geçmiş sonuç (last year): would have got.'),
   // reported
-  M('k_rp1', 'reported', '"I am tired," she said. → She said that she ___ tired.', ['is', 'was', 'has been', 'will be'], 1, 'am → was.'),
-  M('k_rp2', 'reported', '"I will call you," he said. → He said he ___ call me.', ['will', 'would', 'can', 'shall'], 1, 'will → would.'),
+  Y('y_rp1', 'reported', '"We are renovating the kitchen," the couple explained. → The couple explained that they ___ (renovate) the kitchen.', ['were renovating'], 'Dolaylı anlatımda Present Continuous (are renovating) bir zaman geri kayarak Past Continuous (were renovating) olur.'), // k_rp1 sorular.js'teki bir soruyla aynıydı, 2026-12-14 değiştirildi
+  Y('y_rp2', 'reported', '"I have to renew my visa," Deniz remarked. → Deniz remarked that she ___ (have to) renew her visa.', ['had to'], 'Dolaylı anlatımda \'have to\' yapısı geçmişe kayarak \'had to\' biçimine dönüşür.'), // k_rp2 sorular.js'teki bir soruyla aynıydı, 2026-12-14 değiştirildi
   Y('k_rp3', 'reported', '"Where do you live?" he asked. → He asked me where I ___.', ['lived'], 'Soru düz cümle sırasına döner, zaman geri kayar: lived.'),
   M('k_rp4', 'reported', 'She ___ me that she was leaving.', ['said', 'told', 'spoke', 'talked'], 1, 'Kişi varsa tell: told me.'),
   M('k_rp5', 'reported', '"I can swim," Ali said. → Ali said he ___ swim.', ['can', 'could', 'could have', 'was able'], 1, 'can → could.'),
@@ -102,7 +102,7 @@ export const EK2 = [
   M('k_rp7', 'reported', '"Don\'t touch it," the teacher said. → The teacher told us ___ it.', ['don\'t touch', 'not touch', 'not to touch', 'to not touching'], 2, 'Olumsuz emir: told + kişi + not to.'),
   Y('k_rp8', 'reported', '"I have finished," he said. → He said he ___ finished.', ['had'], 'have finished → had finished.'),
   // modals_past
-  M('k_mp1', 'modals_past', 'The ground is wet. It ___ rained last night.', ['must have', 'can\'t have', 'should have', 'mustn\'t have'], 0, 'Kanıttan güçlü tahmin: must have V3.'),
+  Y('y_mp1', 'modals_past', 'All the lights in the stadium are off and the car park is empty. The match ___ (finish) hours ago. (must)', ['must have finished', 'must\'ve finished'], 'Geçmişe dair kanıta dayalı güçlü bir çıkarım yapmak için \'must have + V3\' (must have finished) kullanılır.'), // k_mp1 sorular.js'teki bir soruyla aynıydı, 2026-12-14 değiştirildi
   M('k_mp2', 'modals_past', 'He ___ the exam. He didn\'t study at all.', ['must have passed', 'can\'t have passed', 'should have passed', 'must pass'], 1, 'İmkânsız: can\'t have V3.'),
   M('k_mp3', 'modals_past', 'You ___ me. I would have helped you.', ['should have told', 'must have told', 'can\'t have told', 'should tell'], 0, 'Yapılmayan şeye sitem: should have V3.'),
   Y('k_mp4', 'modals_past', 'I\'m not sure where my keys are. I ___ have left them at work. (might / must)', ['might'], 'Emin değilsen: might have V3.'),
@@ -110,17 +110,17 @@ export const EK2 = [
   M('k_mp6', 'modals_past', D, ['You should have came earlier.', 'You should have come earlier.', 'You should came earlier.', 'You should had come earlier.'], 1, 'should have + V3: come.'),
   M('k_mp7', 'modals_past', 'We ___ taken a taxi. The bus was very slow.', ['should have', 'must have', 'can\'t have', 'mustn\'t have'], 0, 'Pişmanlık: should have V3.'),
   // used_to
-  M('k_ut1', 'used_to', 'I ___ play football every day when I was a child.', ['use to', 'used to', 'am used to', 'was used to'], 1, 'Eskiden yapılan alışkanlık: used to + fiil.'),
+  Y('y_ut1', 'used_to', 'Since switching to a standing desk, I am still trying to get used to ___ (type) without sitting down.', ['typing'], '\'Get used to\' yapısından sonra gelen fiil \'-ing\' (typing) eki alır.'), // k_ut1 sorular.js'teki bir soruyla aynıydı, 2026-12-14 değiştirildi
   M('k_ut2', 'used_to', 'She ___ to living alone now.', ['used', 'is used', 'use', 'uses'], 1, 'Alışkın olmak: be used to + -ing.'),
   Y('k_ut3', 'used_to', 'Did you ___ to live in Ankara? (use / used)', ['use'], 'Soruda did\'den sonra -d düşer: Did you use to …?'),
   M('k_ut4', 'used_to', 'It took me a long time to get used to ___ on the left.', ['drive', 'driving', 'drove', 'be driving'], 1, 'get used to + -ing.'),
   M('k_ut5', 'used_to', D, ['I\'m used to get up early.', 'I used to getting up early.', 'I\'m used to getting up early.', 'I use to getting up early.'], 2, 'be used to + -ing.'),
-  M('k_ut6', 'used_to', 'There ___ be a cinema here, but now it\'s a bank.', ['use to', 'used to', 'is used to', 'was used'], 1, 'Eskiden var olan durum: used to.'),
+  Y('y_ut6', 'used_to', 'Mert has been a lifeguard for eight summers, so he ___ (be / used to) swimming in rough waves.', ['is used to', '\'s used to'], 'Bir şeye alışkın olmayı anlatmak için \'be used to + -ing\' kullanılır; \'he\' öznesiyle \'is used to\' gelir.'), // k_ut6 sorular.js'teki bir soruyla aynıydı, 2026-12-14 değiştirildi
   Y('k_ut7', 'used_to', 'He ___ (not / use) to like vegetables, but now he loves them.', ['didn\'t use', 'did not use'], 'Olumsuz: didn\'t use to.'),
   M('k_ut8', 'used_to', 'You will soon ___ used to the noise.', ['be', 'get', 'have', 'do'], 1, 'Alışmak (süreç): get used to.'),
   // linking
   M('k_li1', 'linking', '___ it was raining, we went out.', ['Despite', 'Although', 'However', 'In spite of'], 1, 'Tam cümle (it was raining) → Although.'),
-  M('k_li2', 'linking', '___ the rain, we went out.', ['Although', 'Even though', 'Despite', 'However'], 2, 'İsim (the rain) → Despite.'),
+  Y('y_li2', 'linking', 'The hikers reached the summit safely ___ the sudden fog. (although / despite)', ['despite'], 'Boşluktan sonra tam cümle değil bir isim tamlaması (the sudden fog) geldiği için \'despite\' kullanılır.'), // k_li2 sorular.js'teki bir soruyla aynıydı, 2026-12-14 değiştirildi
   M('k_li3', 'linking', 'The hotel was cheap. ___, it was very clean.', ['Although', 'Despite', 'However', 'Even though'], 2, 'İki ayrı cümle arasında zıtlık: However,'),
   M('k_li4', 'linking', 'She passed the exam ___ not studying much.', ['although', 'despite', 'however', 'but'], 1, '-ing yapısı → despite.'),
   Y('k_li5', 'linking', 'In spite ___ the traffic, we arrived on time.', ['of'], 'in spite of + isim.'),
@@ -128,12 +128,12 @@ export const EK2 = [
   M('k_li7', 'linking', 'I like my job. ___, the salary is low.', ['Although', 'However', 'Despite', 'Even though'], 1, 'Noktadan sonra zıtlık: However,'),
   M('k_li8', 'linking', '___ though he is rich, he is not happy.', ['Even', 'Despite', 'However', 'In spite'], 0, 'even though + tam cümle.'),
   // phrasal
-  M('k_ph1', 'phrasal', 'Could you ___ my cat while I\'m on holiday?', ['look for', 'look after', 'look up', 'look out'], 1, 'look after = bakmak, ilgilenmek.'),
+  Y('y_ph1', 'phrasal', 'She called the embassy to ___ (find) whether her passport was ready for collection.', ['find out'], 'Bir bilgiyi araştırıp öğrenmek anlamında \'find out\' öbek fiili kullanılır.'), // k_ph1 sorular.js'teki bir soruyla aynıydı, 2026-12-14 değiştirildi
   M('k_ph2', 'phrasal', 'I\'m ___ my glasses. Have you seen them?', ['looking after', 'looking for', 'giving up', 'finding out'], 1, 'look for = aramak.'),
   M('k_ph3', 'phrasal', 'He decided to ___ smoking.', ['give up', 'put off', 'turn down', 'run out'], 0, 'give up = bırakmak.'),
-  M('k_ph4', 'phrasal', 'We\'ve ___ milk. Can you buy some?', ['run out of', 'got on with', 'put off', 'given up'], 0, 'run out of = tükenmek.'),
+  Y('y_ph4', 'phrasal', 'Could you help me ___ (look) my charging cable? I must have dropped it somewhere in the living room.', ['look for'], 'Kaybolan bir şeyi aramak anlamında \'look for\' öbek fiili kullanılır.'), // k_ph4 sorular.js'teki bir soruyla aynıydı, 2026-12-14 değiştirildi
   M('k_ph5', 'phrasal', 'Don\'t ___ until tomorrow what you can do today.', ['put off', 'turn down', 'find out', 'look after'], 0, 'put off = ertelemek.'),
-  M('k_ph6', 'phrasal', 'She ___ the job offer because the salary was low.', ['turned down', 'gave up', 'looked after', 'got on'], 0, 'turn down = reddetmek.'),
+  Y('y_ph6', 'phrasal', 'Even though the two neighbours have very different hobbies, they ___ (get) each other remarkably well.', ['get on with', 'get along with'], 'Biriyle iyi geçinmek anlamında \'get on with\' (veya \'get along with\') öbek fiili kullanılır.'), // k_ph6 sorular.js'teki bir soruyla aynıydı, 2026-12-14 değiştirildi
   Y('k_ph7', 'phrasal', 'I need to find ___ what time the train leaves.', ['out'], 'find out = öğrenmek.'),
   M('k_ph8', 'phrasal', 'Do you ___ well with your colleagues?', ['get on', 'get up', 'get off', 'get over'], 0, 'get on (with) = iyi geçinmek.'),
   // causative
@@ -149,7 +149,7 @@ export const EK2 = [
   M('k_wi1', 'wish', 'I wish I ___ taller.', ['am', 'were', 'will be', 'have been'], 1, 'Şimdiki dilek: wish + past (were).'),
   M('k_wi2', 'wish', 'I wish I ___ to the party last night. It was great.', ['went', 'had gone', 'would go', 'go'], 1, 'Geçmişe pişmanlık: wish + had V3.'),
   Y('k_wi3', 'wish', 'I wish I ___ (have) a car. I have to take the bus every day.', ['had'], 'Şimdiki dilek: wish + past (had).'),
-  M('k_wi4', 'wish', 'I wish you ___ making that noise!', ['stop', 'stopped', 'would stop', 'had stopped'], 2, 'Başkasından şikâyet: wish + would.'),
+  Y('y_wi4', 'wish', 'The glass teapot cracked during the move; I wish I ___ (wrap) it more carefully before packing.', ['had wrapped', '\'d wrapped'], 'Geçmişte yapılan veya yapılmayan bir şeyden duyulan pişmanlık için \'wish + had + V3\' (had wrapped) kullanılır.'), // k_wi4 sorular.js'teki bir soruyla aynıydı, 2026-12-14 değiştirildi
   M('k_wi5', 'wish', 'If only I ___ more time!', ['have', 'had', 'will have', 'am having'], 1, 'If only + past = wish + past.'),
   M('k_wi6', 'wish', D, ['I wish I can speak French.', 'I wish I could speak French.', 'I wish I will speak French.', 'I wish I could spoke French.'], 1, 'wish ile can → could.'),
   Y('k_wi7', 'wish', 'She wishes she ___ (not / say) that yesterday.', ['hadn\'t said', 'had not said'], 'Geçmişe pişmanlık: hadn\'t said.'),

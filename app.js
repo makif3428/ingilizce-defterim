@@ -2,11 +2,11 @@
 // telefonda saklıyor, böylece site internetsiz de açılıyor.
 const { createClient } = window.supabase;
 import { SUPABASE_URL, SUPABASE_KEY } from './config.js';
-import { KONULAR, SEVIYELER, TUM_SORULAR, SORU } from './sorular.js?v=7';
+import { KONULAR, SEVIYELER, TUM_SORULAR, SORU } from './sorular.js?v=9';
 import { SBS_SORULAR, BECERILER } from './sbs_sorular.js?v=2';
-import { ceviriNormal } from './ceviri.js?v=1';
+import { ceviriNormal } from './ceviri.js?v=2';
 import { OKUMALAR, OKUMA } from './okuma.js?v=4';
-import { DESTELER, DESTE } from './desteler.js?v=2';
+import { DESTELER, DESTE } from './desteler.js?v=3';
 import { MESLEKI_ALANLAR, MESLEKI_SORULAR, MESLEKI_DESTELER } from './mesleki.js?v=3';
 // Mesleki sorular ve desteler arama tablolarına girer (tekrar kutusu ve deste sayfası için)
 // ama genel havuza ve konu listesine girmez: yalnız Mesleki dil sayfasından çalışılır.
@@ -157,14 +157,6 @@ function ipucuAlani(cevap, kullan) {
 // (2) cihazda İngilizce ses varsa tarayıcının sesi, (3) yoksa Gemini ile üretilen ses (sunucuda önbelleğe alınır),
 // (4) hiçbiri yoksa cihazın sesi + bir kez uyarı. Cihazda İngilizce ses yokken tarayıcı Türkçe okur, sorun buydu.
 const sesVar = true;
-const tarayiciSesi = 'speechSynthesis' in window;
-let ingSes = null;
-function sesSec() {
-  const v = speechSynthesis.getVoices();
-  ingSes = v.find(x => /^en[-_](US|GB)/i.test(x.lang) && /Google|Natural|Online|Samantha|Daniel|Aria|Jenny/i.test(x.name))
-    || v.find(x => /^en[-_](US|GB)/i.test(x.lang)) || v.find(x => /^en/i.test(x.lang)) || null;
-}
-if (tarayiciSesi) { sesSec(); speechSynthesis.addEventListener?.('voiceschanged', sesSec); }
 // Tek bir oynatıcı: telefonlar sesi yalnız dokunuşla başlatır; ilk dokunuşta sessizce "açılır".
 const oynatici = new Audio();
 const SESSIZ = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
@@ -173,45 +165,7 @@ function oynaticiyiAc() {
   if (oynaticiAcik) return; oynaticiAcik = true;
   oynatici.src = SESSIZ; oynatici.play().catch(() => {});
 }
-const SES_ONBELLEK = 'ingDefter.sesler';
-const sozlukSesleri = (() => { try { return JSON.parse(localStorage.getItem(SES_ONBELLEK) || '{}'); } catch { return {}; } })();
-// Wikimedia Commons'taki serbest lisanslı telaffuz kayıtları (Wiktionary ve Lingua Libre gönüllüleri).
-async function commonsSesi(k) {
-  const adlar = [`En-us-${k}.ogg`, `En-uk-${k}.ogg`, `LL-Q1860 (eng)-Vealhurl-${k}.wav`, `LL-Q1860 (eng)-Wodencafe-${k}.wav`, `En-au-${k}.ogg`];
-  const y = await fetch('https://commons.wikimedia.org/w/api.php?action=query&prop=imageinfo&iiprop=url&format=json&origin=*&titles='
-    + encodeURIComponent(adlar.map(a => 'File:' + a).join('|')));
-  if (!y.ok) throw new Error('commons');
-  const sayfalar = Object.values((await y.json()).query?.pages || {}).filter(p => p.imageinfo?.[0]?.url);
-  for (const a of adlar) {
-    const s = sayfalar.find(p => p.title === 'File:' + a); if (!s) continue;
-    const url = s.imageinfo[0].url.split('?')[0];
-    // iPhone .ogg çalamaz: Commons'un aynı kaydın mp3 kopyasını kullan
-    if (/[.]ogg$/i.test(url) && !oynatici.canPlayType('audio/ogg; codecs="vorbis"')) {
-      const m = /^(https:[/][/]upload[.]wikimedia[.]org[/]wikipedia[/]commons[/])(.+[/])([^/]+)$/.exec(url);
-      if (m) return `${m[1]}transcoded/${m[2]}${m[3]}/${m[3]}.mp3`;
-    }
-    return url;
-  }
-  return null;
-}
-async function sozlukSesi(kelime) {
-  const k = kelime.toLowerCase();
-  if (k in sozlukSesleri) return sozlukSesleri[k];
-  try {
-    let url = null;
-    if (!k.includes(' ')) {
-      const y = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(k)}`);
-      if (y.ok) {
-        const sesler = (await y.json()).flatMap(e => e.phonetics || []).map(p => p.audio).filter(Boolean);
-        url = sesler.find(u => /-us[.]mp3$/.test(u)) || sesler.find(u => /-uk[.]mp3$/.test(u)) || sesler[0] || null;
-      } else if (y.status !== 404) return null; // geçici hata: önbelleğe yazma
-    }
-    if (!url) url = await commonsSesi(k);
-    sozlukSesleri[k] = url;
-    try { localStorage.setItem(SES_ONBELLEK, JSON.stringify(sozlukSesleri)); } catch { /* yok say */ }
-    return url;
-  } catch { return null; }
-}
+try { localStorage.removeItem('ingDefter.sesler'); } catch { /* eski sözlük sesi önbelleği */ }
 // Hazır içeriğin sesleri (2026-12-14): Gemini ile önceden üretilip ing-sesler kovasına <sha256(küçük harf metin)>.mp3 olarak kondu.
 // fetch ile alınır ki service worker bir kez çalınanı telefonda saklasın (internetsiz de çalar).
 const HAZIR_SES = `${SUPABASE_URL}/storage/v1/object/public/ing-sesler/`;
@@ -231,69 +185,43 @@ async function hazirSes(metin) {
     return url;
   } catch { return null; }
 }
-const geminiSesleri = new Map(); // metin → blob URL (bu oturumda)
-async function geminiSesi(metin) {
-  if (geminiSesleri.has(metin)) return geminiSesleri.get(metin);
-  if (yzAcik === false || cevrimdisi || !S.profil) return null;
-  try {
-    const kes = new AbortController(); const zaman = setTimeout(() => kes.abort(), 20000);
-    const y = await hizliFetch(`${SUPABASE_URL}/functions/v1/ing-yapay-zeka`, {
-      method: 'POST', signal: kes.signal,
-      headers: { 'Content-Type': 'application/json', apikey: SUPABASE_KEY },
-      body: JSON.stringify({ tur: 'ses', metin, profil: S.profil.id }),
-    });
-    clearTimeout(zaman);
-    if (!y.ok || !(y.headers.get('content-type') || '').startsWith('audio/')) return null;
-    const url = URL.createObjectURL(await y.blob());
-    geminiSesleri.set(metin, url);
-    return url;
-  } catch { return null; }
-}
-let sesUyarildi = false;
-function cihazSesi(metin, hiz) {
-  if (!tarayiciSesi) return;
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(metin);
-  u.lang = ingSes?.lang || 'en-US'; if (ingSes) u.voice = ingSes; u.rate = hiz;
-  speechSynthesis.speak(u);
-}
+// 2026-12-14 Akif: yalnız Kokoro sesi çalar. Kovada sesi olmayan metin hiç okunmaz
+// (yanlış ya da robotik telaffuz öğretmesin); eksik ses Claude ile üretilip kovaya eklenir.
 let sesSirasi = 0;
 async function seslendir(metin, hiz = 0.92) {
   metin = String(metin || '').trim(); if (!metin) return;
   oynaticiyiAc();
   const bu = ++sesSirasi; // art arda basılırsa yalnız sonuncusu çalsın
-  oynatici.pause(); if (tarayiciSesi) speechSynthesis.cancel();
-  if (tarayiciSesi && !ingSes) sesSec(); // bazı telefonlarda ses listesi geç gelir: okurken bir daha bak
-  const cal = url => { if (bu !== sesSirasi) return true; oynatici.src = url; oynatici.playbackRate = hiz < 0.8 ? 0.75 : 1; oynatici.play().catch(() => {}); return true; };
-  // Önce hazır ses (hepsi aynı ses, aynı kalite). Sözlük kayıtları (farklı kişiler, kimi İngiliz aksanı)
-  // yalnız kovada sesi olmayan kısa ifadeler için, ör. kişinin sonradan eklediği kelimeler.
-  const hazir = await hazirSes(metin);
-  if (hazir) return cal(hazir);
+  oynatici.pause();
+  const url = await hazirSes(metin);
   if (bu !== sesSirasi) return;
-  if (/^[a-z]+([ '-][a-z]+){0,3}$/i.test(metin) && navigator.onLine !== false) {
-    const url = await sozlukSesi(metin);
-    if (url) return cal(url);
-  }
-  if (bu !== sesSirasi) return;
-  if (ingSes) return cihazSesi(metin, hiz);
-  const url = await geminiSesi(metin);
-  if (url) return cal(url);
-  if (bu !== sesSirasi) return;
-  // İngilizce ses yokken cihazın Türkçe sesiyle okumak yanlış telaffuz öğretir: okumuyoruz, nedenini söylüyoruz.
-  toast(sesUyarildi ? 'Bunun İngilizce sesi bulunamadı.'
-    : 'Bunun İngilizce sesi bulunamadı ve cihazında İngilizce ses yüklü değil. Telefonda Ayarlar → Metin okuma (TTS) bölümünden İngilizce sesi indirirsen cümleler de okunur.', sesUyarildi ? 2600 : 7000);
-  sesUyarildi = true;
+  if (!url) return toast(navigator.onLine === false ? 'Bu sesi çalmak için internet gerekiyor (bir kez dinlenince internetsiz de çalar).' : 'Bunun sesi henüz hazır değil.', 2600);
+  oynatici.src = url; oynatici.playbackRate = hiz < 0.8 ? 0.75 : 1; oynatici.play().catch(() => {});
 }
-const sesDugmesi = (metin, etiket = '🔊 Dinle', hiz) => sesVar
+const sesDugmesi = (metin, etiket = '🔊 Dinle', hiz) => sesVar && metin
   ? h('button', { class: 'btn ikincil ses', type: 'button', 'aria-label': 'Sesli oku', onclick: () => seslendir(typeof metin === 'function' ? metin() : metin, hiz) }, etiket) : null;
 // Sorunun doğru cevapla doldurulmuş tam cümlesi
 function tamCumle(q) {
   if (q.t === 'cevir') return /[.!?]$/.test(q.a[0]) ? q.a[0] : q.a[0] + (q.s.trim().endsWith('?') ? '?' : '.');
   const c = dogruCevap(q);
   if (q.s.startsWith('Doğru')) return c;
+  if (!q.s.includes('___')) {
+    // Ör. mesleki "\"Sorry, I didn't catch that.\" ne demek?": tırnaktaki İngilizce okunur; yoksa İngilizce cevap; o da yoksa ses yok
+    const tirnak = /"([^"]*[A-Za-z][^"]*)"/.exec(q.s)?.[1];
+    const tr = /[çğıöşüÇĞİÖŞÜâîû]/;
+    if (/İngilizcesi/.test(q.s)) return tr.test(c) ? null : c; // "Topraklama" İngilizcesi: cevap okunur
+    if (tirnak && !tr.test(tirnak)) return tirnak;
+    return tr.test(c) ? null : c.replace(/\s*…$/, '');
+  }
   const parcalar = q.t === 'mc' && q.s.split('___').length > 2 ? c.split(' / ') : [c];
   let i = 0;
-  return q.s.replace(/___\s*\([^)]*\)/g, '___').replace(/___/g, () => parcalar[i++] ?? parcalar[0]).replace(/\s+/g, ' ').trim();
+  // Parantezler (ipucu ya da Türkçe not: "(a / an / the)", "(would)", "(1 kelime)") okunmaz;
+  // boşluğa gelen kısaltma kendinden önceki kelimeye yapışır: "I 'll" → "I'll".
+  const r = q.s.replace(/___\s*\([^)]*\)/g, '___').replace(/___/g, () => parcalar[i++] ?? parcalar[0])
+    .replace(/\s*\([^)]*\)/g, '').replace(/\s+'(ll|s|re|ve|d|m)\b/g, "'$1").replace(/\s+([.,!?;:])/g, '$1').replace(/\s+/g, ' ').trim();
+  // "Mülakatta: \"What are your main strengths?\"" gibi Türkçe etiketli sorularda yalnız tırnaktaki İngilizce okunur
+  const etiketli = /^[^"]*[çğıöşüÇĞİÖŞÜ][^"]*:\s*"([^"]+)"\s*$/.exec(r);
+  return etiketli ? etiketli[1] : r;
 }
 const konuEtiket = id => KONULAR[id]?.ad || MESLEKI_ALANLAR[id]?.ad || { okuma: 'Okuma', dinleme: 'Dinle ve yaz', konusma: 'Konuşma' }[id] || id;
 const gunlukHedef = () => S.profil?.gunluk_hedef || 15;
@@ -310,6 +238,7 @@ function soruMetni(s) {
 // İnternet yoksa kuyrukta bekler; bağlantı gelince sırayla gider.
 // Cevaplar ve kelimeler istemci_id taşır: aynı satır iki kez gönderilse de bir kez yazılır.
 const KUYRUK_ANAHTAR = 'ingDefter.kuyruk';
+const REDDEDILEN_ANAHTAR = 'ingDefter.reddedilen';
 const PROFILLER_ANAHTAR = 'ingDefter.profiller';
 const yedekAnahtar = id => 'ingDefter.yedek.' + id;
 const kuyruk = (() => { try { return JSON.parse(localStorage.getItem(KUYRUK_ANAHTAR) || '[]'); } catch { return []; } })();
@@ -353,15 +282,34 @@ function islemCalistir(i) {
   return Promise.resolve({ error: null });
 }
 
+// Sunucunun reddettiği kayıtlar silinmez, cihazda ayrı bir listede saklanır (en çok 200).
+function reddedileniSakla(islem, error) {
+  console.warn('Kuyruktaki kayıt sunucuda reddedildi, ayrı listeye alındı:', islem, error);
+  try {
+    const liste = JSON.parse(localStorage.getItem(REDDEDILEN_ANAHTAR) || '[]');
+    liste.push({ islem, hata: error?.message || String(error), zaman: new Date().toISOString() });
+    localStorage.setItem(REDDEDILEN_ANAHTAR, JSON.stringify(liste.slice(-200)));
+  } catch { /* depolama dolu */ }
+}
+
 function kuyruguGonder() {
   gonderim ||= (async () => {
-    while (kuyruk.length) {
+    // PIN'i bu cihazda geçersiz olan profillerin kayıtları atlanır, sırası gelince (profil açılınca) gider.
+    const bekleyenProfil = new Set();
+    let i = 0;
+    while (i < kuyruk.length) {
+      const islem = kuyruk[i];
+      const profil = kuyrukProfili(islem);
+      if (bekleyenProfil.has(profil)) { i++; continue; }
       let error;
-      try { ({ error } = await islemCalistir(kuyruk[0])); } catch (e) { error = { message: String(e) }; }
+      try { ({ error } = await islemCalistir(islem)); } catch (e) { error = { message: String(e) }; }
       if (agHatasi(error)) { cevrimdisiOl(true); return; }
-      if (error?.code === '42501') { pinGerekti(kuyrukProfili(kuyruk[0])); return; }
-      if (error) console.warn('Kuyruktaki kayıt sunucuda reddedildi, atlandı:', kuyruk[0], error);
-      kuyruk.shift(); kuyrukKaydet(); durumGuncelle();
+      if (error?.code === '42501') {
+        if (profil === S.profil?.id) { pinGerekti(profil); return; }
+        bekleyenProfil.add(profil); i++; continue;
+      }
+      if (error) reddedileniSakla(islem, error);
+      kuyruk.splice(i, 1); kuyrukKaydet(); durumGuncelle();
     }
     cevrimdisiOl(false);
   })().finally(() => { gonderim = null; });
@@ -417,7 +365,7 @@ function yedektenYukle(profilId) {
 async function veriYukle(profilId) {
   // Önce bekleyen kayıtlar gitsin ki sunucudan gelen veri onları da içersin.
   await kuyruguGonder();
-  if (kuyruk.length) return yedektenYukle(profilId);
+  if (kuyruk.some(i => kuyrukProfili(i) === profilId)) return yedektenYukle(profilId);
   const [ce, ku, ke] = await Promise.all([
     sb.from('ing_cevaplar').select('soru_id,konu,dogru,kaynak,zaman').eq('profil', profilId).order('zaman', { ascending: false }).limit(1000),
     sb.from('ing_kutular').select('*').eq('profil', profilId),
@@ -470,6 +418,10 @@ async function cevapKaydet(q, dogru, verilen, kaynak, { kutusuz = false, ipucu =
   } else if (!dogru) {
     // İlk kez yanlış yapılan soru tekrar kutusuna girer
     yeni = { profil, soru_id: q.id, konu: q.konu, kutu: 1, sonraki: gunEkle(1), yanlis_sayisi: 1, dogru_sayisi: 0, guncelleme: new Date().toISOString() };
+  } else {
+    // İlk seferde doğru bilinen soru da 2. kutuya girer: 3 gün sonra bir kez daha sorulur,
+    // böylece şıkta şansla bilinen yapı da yeniden sınanır (hakem raporu 2026-12-14)
+    yeni = { profil, soru_id: q.id, konu: q.konu, kutu: 2, sonraki: gunEkle(ARALIK[2]), yanlis_sayisi: 0, dogru_sayisi: 1, guncelleme: new Date().toISOString() };
   }
   if (yeni) {
     S.kutular.set(q.id, yeni);
@@ -479,6 +431,9 @@ async function cevapKaydet(q, dogru, verilen, kaynak, { kutusuz = false, ipucu =
 }
 
 // ---------- analiz ----------
+// Oturum sonundaki tekrar cevapları (kaynak 'tekrar') doğrusu az önce gösterilmiş soruya verilir:
+// istatistiğe, yıldızlara, günlük hedefe ve yarışa sayılmaz.
+const asilCevaplar = () => S.cevaplar.filter(c => c.kaynak !== 'tekrar');
 function konuIstat(cevaplar) {
   const m = {};
   for (const c of cevaplar) {
@@ -550,7 +505,7 @@ function konuYildiz(id, ist) {
 }
 
 // Her konu için: yildiz, durum ('tamam' ★★+, 'acik', 'kilitli'), eksik ön koşullar.
-function agacDurumu(cevaplar = S.cevaplar) {
+function agacDurumu(cevaplar = asilCevaplar()) {
   const ist = konuIstat(cevaplar);
   const sev = sevSira(S.profil.seviye);
   const d = {};
@@ -571,14 +526,14 @@ function seri(cevaplar) {
   return n;
 }
 const vadesiGelen = kutular => [...kutular.values()].filter(k => k.sonraki <= bugun() && SORU[k.soru_id]);
-const bugunCozulen = () => S.cevaplar.filter(c => tarihStr(new Date(c.zaman)) === bugun()).length;
+const bugunCozulen = () => asilCevaplar().filter(c => tarihStr(new Date(c.zaman)) === bugun()).length;
 
 function yeniSorular(adet) {
   const seviye = sevSira(S.profil.seviye);
   const sonDogru = new Map();
-  for (const c of S.cevaplar) if (!sonDogru.has(c.soru_id)) sonDogru.set(c.soru_id, c.dogru);
+  for (const c of asilCevaplar()) if (!sonDogru.has(c.soru_id)) sonDogru.set(c.soru_id, c.dogru);
   const aday = HAVUZ.filter(q => !S.kutular.has(q.id) && sonDogru.get(q.id) !== true);
-  const zayif = new Set(zayifKonular(S.cevaplar).map(z => z.id));
+  const zayif = new Set(zayifKonular(asilCevaplar()).map(z => z.id));
   const agac = agacDurumu();
   const puan = q => {
     const fark = sevSira(konuSev(q)) - seviye;
@@ -622,7 +577,7 @@ function oturum({ baslik, sorular, kaynak, donus = { href: '#/', ad: 'Ana sayfay
       if (cevaplandi) return; cevaplandi = true;
       if (!tekrar) { bitenler++; if (dogru) dogruSay++; else yanlislar.push(q); }
       // Oturum sonundaki tekrar kutuyu ilerletmez: yanlış yapılan soru yine yarın gelir
-      cevapKaydet(q, dogru, verilen, kaynak, { ipucu, kutusuz: tekrar || kutusuz });
+      cevapKaydet(q, dogru, verilen, tekrar ? 'tekrar' : kaynak, { ipucu, kutusuz: tekrar || kutusuz });
       if (!dogru) {
         yanlisKonu[q.konu] = (yanlisKonu[q.konu] || 0) + 1;
         if (!tekrar) kuyruk.push({ q, tekrar: true }); // oturum sonunda bir kez daha
@@ -893,7 +848,7 @@ function altSeviyeKarti() {
   if (!p?.kendi_seviye || !p.seviye || p.seviye === 'A1') return null;
   const son = Number(localStorage.getItem(ALT_SORULDU(p.id)) || 0);
   if (Date.now() - son < 7 * 864e5) return null;
-  const ilgili = S.cevaplar.filter(c => { const q = SORU[c.soru_id]; return q && !c.konu?.startsWith('mes_') && konuSev(q) === p.seviye; }).slice(0, 20);
+  const ilgili = asilCevaplar().filter(c => { const q = SORU[c.soru_id]; return q && !c.konu?.startsWith('mes_') && konuSev(q) === p.seviye; }).slice(0, 20);
   if (ilgili.length < 15) return null;
   const oran = ilgili.filter(c => c.dogru).length / ilgili.length;
   if (oran >= 0.4) return null;
@@ -924,7 +879,7 @@ function setKabuk(acik) {
 function hedefKarti() {
   const hedef = gunlukHedef(); const cozulen = bugunCozulen();
   const gunSay = {};
-  for (const c of S.cevaplar) { const g = tarihStr(new Date(c.zaman)); gunSay[g] = (gunSay[g] || 0) + 1; }
+  for (const c of asilCevaplar()) { const g = tarihStr(new Date(c.zaman)); gunSay[g] = (gunSay[g] || 0) + 1; }
   const gunAd = ['Pz', 'Pt', 'Sa', 'Ça', 'Pe', 'Cu', 'Ct'];
   const son7 = Array.from({ length: 7 }, (_, i) => gunEkle(i - 6)).map(g => {
     const n = gunSay[g] || 0;
@@ -958,7 +913,7 @@ function gununOkumasi() {
 
 function sayfaBugun() {
   const vade = vadesiGelen(S.kutular);
-  const zayif = zayifKonular(S.cevaplar).slice(0, 3);
+  const zayif = zayifKonular(asilCevaplar()).slice(0, 3);
   const cozulen = bugunCozulen();
   const kelimeVade = S.kelimeler.filter(k => k.sonraki <= bugun()).length;
   const { metin: okuma, okunan } = gununOkumasi();
@@ -996,7 +951,7 @@ function sayfaBugun() {
 // Zayıf konulardan tur: önce yanlış yapılan ve tekrar kutusunda bekleyen sorular, sonra hiç sorulmamışlar.
 function zayifPratik(idler) {
   const sonDogru = new Map();
-  for (const c of S.cevaplar) if (!sonDogru.has(c.soru_id)) sonDogru.set(c.soru_id, c.dogru);
+  for (const c of asilCevaplar()) if (!sonDogru.has(c.soru_id)) sonDogru.set(c.soru_id, c.dogru);
   const puan = q => Math.random() + (sonDogru.get(q.id) === false ? 2 : 0) + (S.kutular.has(q.id) ? 1 : 0) + (!sonDogru.has(q.id) ? 0.5 : 0);
   const sorular = [];
   for (const id of idler) {
@@ -1086,7 +1041,7 @@ function sayfaKonular() {
         h('span', {}, h('i', { class: 'agac-nokta yeni' }), 'yeni açıldı'), h('span', {}, h('i', { class: 'agac-nokta kilitli' }), 'kilitli')),
       agacGorunumu()));
   }
-  const ist = konuIstat(S.cevaplar);
+  const ist = konuIstat(asilCevaplar());
   ekrana(h('section', {},
     h('h1', {}, 'Konular'), secici, meslekiKarti(),
     h('p', { class: 'soluk' }, 'Bir konuya dokun, kuralı oku ve o konudan pratik yap.'),
@@ -1108,7 +1063,7 @@ function konuPratik(id) {
 function sayfaKonu(id) {
   const k = KONULAR[id];
   if (!k) { location.hash = '#/konular'; return; }
-  const s = konuIstat(S.cevaplar)[id];
+  const s = konuIstat(asilCevaplar())[id];
   const sayi = HAVUZ.filter(q => q.konu === id).length;
   const kutuda = [...S.kutular.values()].filter(x => x.konu === id).length;
   const ag = agacDurumu()[id];
@@ -1142,7 +1097,7 @@ function meslekiKarti() {
 function meslekiPratik(alan) {
   const a = MESLEKI_ALANLAR[alan];
   const sonDogru = new Map();
-  for (const c of S.cevaplar) if (!sonDogru.has(c.soru_id)) sonDogru.set(c.soru_id, c.dogru);
+  for (const c of asilCevaplar()) if (!sonDogru.has(c.soru_id)) sonDogru.set(c.soru_id, c.dogru);
   // Önce hiç görülmemiş ya da son cevabı yanlış olanlar
   const havuz = karistir(MESLEKI_SORULAR.filter(q => q.konu === alan))
     .sort((x, y) => (sonDogru.get(x.id) === true) - (sonDogru.get(y.id) === true));
@@ -1151,7 +1106,7 @@ function meslekiPratik(alan) {
 }
 function sayfaMesleki() {
   if (!meslekiAcik()) { location.hash = '#/konular'; return; }
-  const ist = konuIstat(S.cevaplar);
+  const ist = konuIstat(asilCevaplar());
   const ekli = ekliKelimeler();
   ekrana(h('section', {},
     h('a', { href: '#/konular', class: 'kucuk' }, '← Konular'),
@@ -1407,13 +1362,12 @@ function dinlemeHavuzu({ onEk = 'dn_', kaynak = 'dinle', konu = 'dinleme', enUzu
     const fark = sevSira(konuSev(q)) - sev;
     if (fark > 1 || fark < -2) continue;
     const c = tamCumle(q);
-    if (!/^[A-Za-z0-9 ,.'’?!"-]+$/.test(c) || c.length < 18 || c.length > enUzun || c.split(' ').length < 4 || c.includes('___') || gorulen.has(c)) continue;
+    if (!c || !/^[A-Za-z0-9 ,.'’?!"-]+$/.test(c) || c.length < 18 || c.length > enUzun || c.split(' ').length < 4 || c.includes('___') || gorulen.has(c)) continue;
     gorulen.add(c);
     const id = onEk + q.id;
     aday.push({ id, konu, cumle: c, oncelik: (dogruYazilan.has(id) ? 0 : 2) + (fark === 0 ? 1 : 0) + Math.random() * 1.5 });
   }
-  for (const k of S.kelimeler) if (k.ornek && /^[A-Za-z0-9 ,.'’?!"-]+$/.test(k.ornek) && k.ornek.split(' ').length >= 3)
-    aday.push({ id: onEk + 'k' + String(k.id).slice(0, 15), konu, cumle: k.ornek, oncelik: 2.5 + Math.random() });
+  // Kişinin eklediği kelimelerin örnek cümleleri havuza girmez: Kokoro sesleri yok (2026-12-14).
   return aday.sort((x, y) => y.oncelik - x.oncelik).slice(0, 10);
 }
 

@@ -26,7 +26,7 @@ export const EK3 = [
   M('c1_cl4', 'collocations', 'The company has ___ a new policy on remote work.', ['adopted', 'adapted', 'admitted', 'adjusted'], 0, 'adopt a policy = bir politikayı benimsemek (adapt: uyarlamak).'),
   M('c1_cl5', 'collocations', 'She ___ a valid point in the meeting.', ['did', 'raised', 'rose', 'got'], 1, 'raise a point / an issue = bir konuyu gündeme getirmek.'),
   M('c1_cl6', 'collocations', 'We must ___ steps to reduce energy costs.', ['make', 'do', 'take', 'give'], 2, 'take steps / measures / action = önlem almak.'),
-  M('c1_cl7', 'collocations', 'His explanation was ___ inadequate.', ['highly', 'wholly', 'heavily', 'strongly'], 1, 'wholly / entirely inadequate = tamamen yetersiz.'),
+  M('c1_cl7', 'collocations', 'His explanation was ___ inadequate.', ['widely', 'wholly', 'heavily', 'strongly'], 1, 'wholly / entirely inadequate = tamamen yetersiz.'),
   M('c1_cl8', 'collocations', 'The new evidence ___ doubt on his story.', ['casts', 'throws out', 'makes', 'puts up'], 0, 'cast doubt on = şüphe uyandırmak.'),
   Y('c1_cl9', 'collocations', 'The project played a key ___ in the company\'s success. (rol)', ['role', 'part'], 'play a key role / part in = kilit rol oynamak.'),
 
@@ -79,7 +79,7 @@ export const EK3 = [
   M('c1_wf7', 'word_formation', 'The ___ of the two systems surprised the engineers. (similar)', ['similar', 'similarly', 'similarity', 'similarness'], 2, 'İsim: similarity.'),
   M('c1_wf8', 'word_formation', 'I strongly ___ with your opinion. (agree → olumsuz)', ['disagree', 'unagree', 'misagree', 'inagree'], 0, 'agree → disagree.'),
   M('c1_wf9', 'word_formation', 'The company is looking for ___ staff. (rely)', ['reliable', 'reliant', 'reliance', 'reliably'], 0, 'İsimden önce sıfat: reliable (güvenilir).'),
-  M('c1_wf10', 'word_formation', 'There was a ___ in the data. (consistent → olumsuz isim)', ['inconsistency', 'unconsistency', 'consistency', 'disconsistency'], 0, 'consistent → inconsistent → inconsistency.'),
+  M('c1_wf10', 'word_formation', 'There was a serious ___ in the data. (consistent → olumsuz isim)', ['inconsistency', 'unconsistency', 'consistency', 'disconsistency'], 0, 'consistent → inconsistent → inconsistency.'),
   Y('c1_wf11', 'word_formation', 'The ___ of the project depends on teamwork. (succeed, isim)', ['success'], 'succeed (fiil) → success (isim) → successful (sıfat).'),
   Y('c1_wf12', 'word_formation', 'His ___ to help surprised everyone. (refuse, isim)', ['refusal'], 'refuse → refusal (-al ile isim).'),
 ];

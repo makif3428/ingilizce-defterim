@@ -26,12 +26,12 @@ export const CEVIRI = [
   C('cv16', 'countable', 'Birkaç sorum var.', ['I have a few questions', 'I have got a few questions', 'I have some questions'], 'Sayılabilir: a few.'),
   // future
   C('cv17', 'future', 'Yarın seni arayacağım.', ['I will call you tomorrow', 'I will phone you tomorrow', 'Tomorrow I will call you', 'I am going to call you tomorrow'], 'will + yalın fiil (söz/karar).'),
-  C('cv18', 'future', 'Gelecek yıl evleneceğiz. (planlandı)', ['We are going to get married next year', 'We are getting married next year', 'We will get married next year', 'Next year we are going to get married'], 'Plan: be going to (ya da şimdiki zaman).'),
+  C('cv18', 'future', 'Gelecek yıl evleneceğiz. (planlandı)', ['We are going to get married next year', 'We are getting married next year', 'Next year we are going to get married'], 'Plan: be going to (ya da şimdiki zaman).'),
   C('cv19', 'future', 'Bu akşam ne yapacaksın?', ['What are you going to do tonight', 'What are you doing tonight', 'What are you going to do this evening', 'What are you doing this evening', 'What will you do tonight', 'What will you do this evening'], 'Plan sorusu: What are you going to do…'),
   C('cv20', 'future', 'Merak etme, kimseye söylemeyeceğim.', ['Do not worry I will not tell anyone', 'Do not worry I will not tell anybody'], 'Söz: won\'t + yalın fiil.'),
   // modals
   C('cv21', 'modals', 'İngilizce konuşabiliyor musun?', ['Can you speak English'], 'Yetenek: Can you + yalın fiil.'),
-  C('cv22', 'modals', 'Burada sigara içmemelisin. (yasak)', ['You must not smoke here', 'You cannot smoke here', 'You should not smoke here'], 'Yasak: mustn\'t / can\'t.'),
+  C('cv22', 'modals', 'Burada sigara içmemelisin. (yasak)', ['You must not smoke here', 'You cannot smoke here', 'You mustn\'t smoke here', 'You can\'t smoke here'], 'Yasak: mustn\'t / can\'t.'),
   C('cv23', 'modals', 'Yarın erken kalkmak zorunda değilim.', ['I do not have to get up early tomorrow', 'I do not have to wake up early tomorrow', 'Tomorrow I do not have to get up early'], 'Gerek yok: don\'t have to.'),
   C('cv24', 'modals', 'Doktora gitmelisin.', ['You should go to the doctor', 'You should see a doctor', 'You should go to a doctor', 'You should go to the doctor\'s'], 'Tavsiye: should.'),
   // present_perfect

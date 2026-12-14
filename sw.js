@@ -8,7 +8,7 @@
      app.js'teki kuyrukta bekler.
    Dosya listesi değişirse SURUM'ü artır; eski önbellek silinir. */
 
-const SURUM = 'defter-v9';
+const SURUM = 'defter-v11';
 // Hazır sesler (Supabase kovası, mp3): önce telefondaki kopya. Sürüm değişse de silinmez; dosya adı içeriğin özetidir.
 const SES_ONBELLEK = 'defter-sesler';
 const SES_YOLU = '/storage/v1/object/public/ing-sesler/';
@@ -62,7 +62,7 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  if (url.pathname.startsWith(SES_YOLU) && url.pathname.endsWith('.mp3') && !istek.headers.has('range')) {
+  if (url.pathname.startsWith(SES_YOLU) && /\.(mp3|wav)$/.test(url.pathname) && !istek.headers.has('range')) {
     event.respondWith(caches.open(SES_ONBELLEK).then(o => o.match(istek.url).then(kayit => kayit || fetch(istek).then(yanit => {
       if (yanit.ok) o.put(istek.url, yanit.clone()).catch(() => {});
       return yanit;

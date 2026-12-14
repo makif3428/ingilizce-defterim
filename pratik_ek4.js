@@ -71,7 +71,7 @@ export const EK4 = [
   Y('g_countable4', 'countable', 'How ___ (much / many) luggage can we take on the plane?', ['much'], '\'luggage\' İngilizcede sayılamayan bir isim olduğu için \'How much\' ile sorulur.'),
   Y('g_countable5', 'countable', 'We bought ___ (a few / a little) postcards for our neighbours at the museum.', ['a few'], '\'postcards\' sayılabilir çoğul bir isim olduğu için \'birkaç\' anlamında \'a few\' kullanılır.'),
   // future (A2)
-  M('g_future1', 'future', '"These boxes are really heavy." "Wait, I ___ carry one for you."', ['am going to', '\'ll', 'going to', 'am'], 1, 'Konuşma anında yapılan yardım tekliflerinde ve ani kararlarda \'will\' (\'ll) kullanılır.'),
+  M('g_future1', 'future', '"These boxes are really heavy." "Wait, I ___ carry one for you."', ['will to', '\'ll', 'going to', 'am'], 1, 'Konuşma anında yapılan yardım tekliflerinde ve ani kararlarda \'will\' (\'ll) kullanılır.'),
   M('g_future2', 'future', 'Mehmet has already saved enough money. He ___ buy a bicycle next month.', ['is going', 'going to', 'is going to', 'buys'], 2, 'Önceden planlanmış ve hazırlığı yapılmış (saved enough money) bir niyet için \'is going to\' kullanılır; \'to\' olmadan \'is going\' ya da \'is\' olmadan \'going to\' yanlıştır.'),
   M('g_future3', 'future', 'I think Ayşe ___ pass her driving test easily tomorrow.', ['will', 'is going', 'are going to', 'passing'], 0, '\'I think\' ile yapılan kişisel ve genel tahminlerde gelecek zaman için \'will\' kullanılır.'),
   Y('g_future4', 'future', 'Look at the waiter\'s tray! He ___ (drop) those plates. (be going to)', ['is going to drop', '\'s going to drop'], 'Görülen bir kanıta dayalı yakın tahminlerde \'be going to + fiil\' yapısı kullanılır: \'is going to drop\'.'),
