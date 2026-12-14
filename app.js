@@ -2,11 +2,11 @@
 // telefonda saklıyor, böylece site internetsiz de açılıyor.
 const { createClient } = window.supabase;
 import { SUPABASE_URL, SUPABASE_KEY } from './config.js';
-import { KONULAR, SEVIYELER, TUM_SORULAR, SORU } from './sorular.js?v=9';
+import { KONULAR, SEVIYELER, TUM_SORULAR, SORU } from './sorular.js?v=10';
 import { SBS_SORULAR, BECERILER } from './sbs_sorular.js?v=2';
-import { ceviriNormal } from './ceviri.js?v=2';
+import { ceviriNormal } from './ceviri.js?v=3';
 import { OKUMALAR, OKUMA } from './okuma.js?v=5';
-import { DESTELER, DESTE } from './desteler.js?v=3';
+import { DESTELER, DESTE } from './desteler.js?v=4';
 import { MESLEKI_ALANLAR, MESLEKI_SORULAR, MESLEKI_DESTELER } from './mesleki.js?v=3';
 // Mesleki sorular ve desteler arama tablolarına girer (tekrar kutusu ve deste sayfası için)
 // ama genel havuza ve konu listesine girmez: yalnız Mesleki dil sayfasından çalışılır.
