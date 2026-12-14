@@ -531,10 +531,10 @@ function soruGoster(g, t) {
       else if (i === cevap) b.classList.add('yanlis');
     });
     geri.className = `geri-bildirim ${dogru ? 'dogru' : 'yanlis'}`;
-    geri.replaceChildren(
+    geri.replaceChildren(...[
       h('b', {}, dogru ? 'Doğru' : 'Yanlış'),
       !dogru ? h('div', {}, 'Doğrusu: ', h('b', {}, dogruMetin(q))) : null,
-      q.ac ? h('div', { class: 'kucuk' }, q.ac) : null);
+      q.ac ? h('div', { class: 'kucuk' }, q.ac) : null].filter(Boolean));
     ileri.hidden = false;
     ileri.focus();
   }
