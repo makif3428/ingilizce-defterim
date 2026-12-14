@@ -487,6 +487,10 @@ function ayrintiCiz() {
   else icerik = [];
   ayrinti.replaceChildren(...icerik.flat().filter(Boolean));
   ayrinti.scrollTop = 0;
+  // Görev ve aile seçiliyken panel yok: ders ve test pencerede, buradaki soru listesi cevapları önceden gösteriyordu
+  const gizle = secim.tur === 'gorev' || secim.tur === 'bolum';
+  ayrinti.classList.toggle('gizli', gizle);
+  ayrinti.parentElement.classList.toggle('ayrintisiz', gizle);
 }
 
 function hepsiniCiz() {

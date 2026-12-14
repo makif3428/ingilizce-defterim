@@ -393,3 +393,6 @@ mark.vurgu { background: color-mix(in srgb, var(--renk) 18%, #fff); color: color
   .ders-satir .en { grid-column: 1 / -1; }
 }
 .ders-hata p.kucuk { font-size: .98rem; color: #4a423a; }
+.kitap.ayrintisiz { grid-template-columns: 240px minmax(0, 1fr); }
+@media (max-width: 1150px) { .kitap.ayrintisiz { grid-template-columns: 220px minmax(0, 1fr); } }
+@media (max-width: 720px) { .kitap.ayrintisiz { grid-template-columns: 1fr; } }
