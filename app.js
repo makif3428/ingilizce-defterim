@@ -2,7 +2,7 @@
 // telefonda saklıyor, böylece site internetsiz de açılıyor.
 const { createClient } = window.supabase;
 import { SUPABASE_URL, SUPABASE_KEY } from './config.js';
-import { KONULAR, SEVIYELER, TUM_SORULAR, SORU } from './sorular.js?v=6';
+import { KONULAR, SEVIYELER, TUM_SORULAR, SORU } from './sorular.js?v=7';
 import { SBS_SORULAR, BECERILER } from './sbs_sorular.js?v=2';
 import { ceviriNormal } from './ceviri.js?v=1';
 import { OKUMALAR, OKUMA } from './okuma.js?v=4';
@@ -968,6 +968,13 @@ function sayfaBugun() {
       h('p', {}, cozulen ? `Bugün ${cozulen} soru çözdün. ` + (vade.length ? `${vade.length} tekrar sorusu bekliyor.` : 'Tekrarların bitti!') :
         vade.length ? `Bugün ${vade.length} tekrar sorun var, yanında yeni sorular da gelecek.` : 'Bugün tekrar sorun yok, yeni sorularla devam.'),
       h('button', { class: 'btn acik', onclick: gunlukBaslat }, cozulen ? 'Bir tur daha' : 'Bugünkü çalışmayı başlat')),
+    zayif.length ? h('div', { class: 'kart zayif-kart' },
+      h('h3', {}, '🎯 Bugün şuna çalış'),
+      h('p', { class: 'soluk kucuk' }, 'En çok zorlandığın konular (son cevaplarından kaçı doğru):'),
+      h('ul', { class: 'liste' }, zayif.map(z => satirCubuk(KONULAR[z.id]?.ad || z.id, z.oran,
+        `${z.son.filter(Boolean).length}/${z.son.length}`, `#/konu/${z.id}`))),
+      h('button', { class: 'btn ikincil', onclick: () => zayifPratik(zayif.map(z => z.id)) },
+        zayif.length > 1 ? 'Bu konulardan karışık çöz' : 'Bu konuyu çöz')) : null,
     hedefKarti(),
     h('div', { class: 'ikili' },
       h('a', { class: 'kart mini-kart', href: `#/okuma/${okuma.id}` },
@@ -979,14 +986,25 @@ function sayfaBugun() {
       h('a', { class: 'kart mini-kart', href: '#/konus' },
         h('span', { class: 'rozet kirmizi' }, 'Konuş'), h('b', {}, '🎤 10 cümle'),
         h('span', { class: 'soluk kucuk' }, 'Sesli söyle'))),
-    zayif.length ? h('div', { class: 'kart' },
-      h('h3', {}, 'Üzerine gitmen gereken konular'),
-      h('ul', { class: 'liste' }, zayif.map(z => satirCubuk(KONULAR[z.id]?.ad || z.id, z.oran, `%${Math.round(z.oran * 100)}`, `#/konu/${z.id}`)))) : null,
     kelimeVade ? h('div', { class: 'kart' }, h('h3', {}, 'Kelime tekrarı'),
       h('p', { class: 'soluk' }, `${kelimeVade} kelimenin tekrar zamanı geldi.`),
       h('a', { class: 'btn ikincil', href: '#/kelime-tekrar' }, 'Kelimeleri tekrar et')) : null,
     yarisKarti(),
   ));
+}
+
+// Zayıf konulardan tur: önce yanlış yapılan ve tekrar kutusunda bekleyen sorular, sonra hiç sorulmamışlar.
+function zayifPratik(idler) {
+  const sonDogru = new Map();
+  for (const c of S.cevaplar) if (!sonDogru.has(c.soru_id)) sonDogru.set(c.soru_id, c.dogru);
+  const puan = q => Math.random() + (sonDogru.get(q.id) === false ? 2 : 0) + (S.kutular.has(q.id) ? 1 : 0) + (!sonDogru.has(q.id) ? 0.5 : 0);
+  const sorular = [];
+  for (const id of idler) {
+    const adet = Math.ceil(10 / idler.length);
+    sorular.push(...HAVUZ.filter(q => q.konu === id).map(q => [puan(q), q]).sort((a, b) => b[0] - a[0]).slice(0, adet).map(x => x[1]));
+  }
+  if (!sorular.length) return toast('Bu konularda soru bulunamadı.');
+  oturum({ baslik: 'Zayıf konular', sorular: karistir(sorular).slice(0, 10), kaynak: 'pratik', yeniden: () => zayifPratik(idler) });
 }
 
 function gunlukBaslat() {
