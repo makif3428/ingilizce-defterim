@@ -1066,6 +1066,21 @@ function agacGorunumu() {
   return kap;
 }
 
+// Konular sekmesi: görev kitabı (agac.html) üst çubukla alt menünün arasını doldurur.
+function sayfaGorevKitabi() {
+  const cerceve = h('iframe', { class: 'kitap-cerceve', src: 'agac.html?v=1', title: 'Görev kitabı' });
+  const yerlestir = () => {
+    const ust = document.getElementById('ust').getBoundingClientRect().bottom;
+    const alt = document.getElementById('alt').getBoundingClientRect().height;
+    cerceve.style.top = Math.max(0, ust) + 'px';
+    cerceve.style.height = Math.max(200, window.innerHeight - Math.max(0, ust) - alt) + 'px';
+  };
+  ekrana(h('section', {}, cerceve));
+  requestAnimationFrame(yerlestir);
+  window.addEventListener('resize', yerlestir);
+  window.addEventListener('hashchange', () => window.removeEventListener('resize', yerlestir), { once: true });
+}
+
 const KONU_GORUNUM = 'ingDefter.konuGorunum';
 function sayfaKonular() {
   const gorunum = localStorage.getItem(KONU_GORUNUM) || 'agac';
@@ -2257,7 +2272,7 @@ function yonlendir() {
   setKabuk(true);
   document.querySelectorAll('.alt a').forEach(a => a.classList.toggle('aktif',
     a.dataset.r === (r || '') || ((r === 'konu' || r === 'mesleki') && a.dataset.r === 'konular') || (r === 'kelime-tekrar' && a.dataset.r === 'kelimeler') || ((r === 'okuma' || r === 'dinle' || r === 'konus') && a.dataset.r === '') || (r === 'deste' && a.dataset.r === 'kelimeler')));
-  if (r === 'konular') return sayfaKonular();
+  if (r === 'konular') return sayfaGorevKitabi();
   if (r === 'konu') return sayfaKonu(p);
   if (r === 'mesleki') return sayfaMesleki();
   if (r === 'kelimeler') return sayfaKelimeler();

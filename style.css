@@ -260,3 +260,6 @@ select.hedef-sec { width: auto; min-height: 36px; padding: 6px 10px; }
 .liste li.duzenleniyor { display: block; }
 .kelime-duzen input { width: 100%; }
 .kelime-duzen .btnler { flex-wrap: wrap; }
+
+/* Konular sekmesi: görev kitabı çerçevesi */
+.kitap-cerceve { position: fixed; left: 0; right: 0; top: 60px; width: 100%; height: calc(100vh - 124px); border: 0; background: var(--kagit); z-index: 4; }
