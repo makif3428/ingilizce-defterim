@@ -275,6 +275,10 @@ function islemCalistir(i) {
   if (i.tip === 'cevap') return sb.from('ing_cevaplar').upsert(i.satir, { onConflict: 'istemci_id', ignoreDuplicates: true });
   if (i.tip === 'kutu') return sb.from('ing_kutular').upsert(i.satir);
   if (i.tip === 'kelime') return sb.from('ing_kelimeler').upsert(i.satirlar, { onConflict: 'istemci_id', ignoreDuplicates: true });
+  if (i.tip === 'kelime-duzenle' || i.tip === 'kelime-sil') {
+    const q = i.tip === 'kelime-sil' ? sb.from('ing_kelimeler').delete() : sb.from('ing_kelimeler').update(i.degisen);
+    return i.id ? q.eq('id', i.id) : q.eq('istemci_id', i.istemci_id);
+  }
   if (i.tip === 'kelime-tekrar') {
     const q = sb.from('ing_kelimeler').update({ kutu: i.kutu, sonraki: i.sonraki });
     return i.id ? q.eq('id', i.id) : q.eq('istemci_id', i.istemci_id);
@@ -317,7 +321,7 @@ function kuyruguGonder() {
 }
 
 // Kuyruktaki kaydın hangi profile ait olduğu
-const kuyrukProfili = i => i.satir?.profil || i.satirlar?.[0]?.profil || S.profil?.id;
+const kuyrukProfili = i => i.satir?.profil || i.satirlar?.[0]?.profil || i.profil || S.profil?.id;
 // Sunucu kaydı PIN yüzünden reddetti (PIN değişmiş ya da anahtar süresi dolmuş): kayıtlar bekler, PIN sorulur
 function pinGerekti(profilId) {
   anahtarSil(profilId);
@@ -1188,7 +1192,14 @@ function sayfaKelimeler() {
     // Aynı kelime iki kez eklenmesin (büyük/küçük harf fark etmez)
     if (ekliKelimeler().has(kelime.toLowerCase())) {
       const var_ = S.kelimeler.find(k => k.en.trim().toLowerCase() === kelime.toLowerCase());
-      uyari.replaceChildren(h('p', { class: 'kilit-uyari' }, `"${var_.en}" zaten kelimelerinde var (${var_.tr}).`));
+      const yeniAnlam = tr.value.trim();
+      const zatenVar = var_.tr.toLocaleLowerCase('tr').split(/\s*[,;]\s*/).includes(yeniAnlam.toLocaleLowerCase('tr'));
+      uyari.replaceChildren(h('div', { class: 'kilit-uyari' }, `"${var_.en}" zaten kelimelerinde var (${var_.tr}).`,
+        yeniAnlam && !zatenVar ? h('div', { style: 'margin-top:8px' },
+          h('button', { type: 'button', class: 'oneri', onclick: () => {
+            kelimeGuncelle(var_, { tr: `${var_.tr}, ${yeniAnlam}` });
+            toast(`"${yeniAnlam}" anlamı eklendi`); sayfaKelimeler();
+          } }, `"${yeniAnlam}" anlamını da ekle`)) : null));
       return;
     }
     if (onaylanan === kelime.toLowerCase()) return ekle(kelime);
@@ -1233,11 +1244,54 @@ function sayfaKelimeler() {
     desteKarti(),
     form,
     h('div', { class: 'kart' }, h('h3', {}, `Tüm kelimeler (${S.kelimeler.length})`),
-      S.kelimeler.length ? h('ul', { class: 'liste' }, S.kelimeler.map(k => h('li', {},
-        h('span', {}, h('b', {}, k.en), ' — ', k.tr),
-        sesVar ? h('button', { class: 'ses-kucuk', type: 'button', 'aria-label': `${k.en} sesli oku`, onclick: () => seslendir(k.en) }, '🔊') : null,
-        h('span', { class: 'rozet' + (k.kutu <= 1 ? ' kirmizi' : k.kutu >= 4 ? '' : ' sari') }, `kutu ${k.kutu}`))))
+      S.kelimeler.length ? h('ul', { class: 'liste' }, S.kelimeler.map(k => {
+        const li = h('li', {},
+          h('span', {}, h('b', {}, k.en), ' — ', k.tr),
+          sesVar ? h('button', { class: 'ses-kucuk', type: 'button', 'aria-label': `${k.en} sesli oku`, onclick: () => seslendir(k.en) }, '🔊') : null,
+          h('button', { class: 'ses-kucuk', type: 'button', 'aria-label': `${k.en} düzenle`, title: 'Düzenle', onclick: () => kelimeDuzenle(k, li) }, '✎'),
+          h('span', { class: 'rozet' + (k.kutu <= 1 ? ' kirmizi' : k.kutu >= 4 ? '' : ' sari') }, `kutu ${k.kutu}`));
+        return li;
+      }))
         : h('p', { class: 'bos' }, 'Henüz kelime yok.'))));
+}
+
+// Kelimeyi hemen cihazda değiştirir, Supabase'e kuyrukla gönderir (gönderilmemiş kelimede istemci_id ile)
+function kelimeGuncelle(k, degisen) {
+  Object.assign(k, degisen);
+  return yaz({ tip: 'kelime-duzenle', id: k.id, istemci_id: k.istemci_id, profil: S.profil.id, degisen });
+}
+
+// Listedeki satırı düzenleme formuna çevirir: İngilizcesi, anlamları (virgülle), örnek cümle; silme de burada
+function kelimeDuzenle(k, li) {
+  const en = h('input', { type: 'text', value: k.en, maxlength: 200, required: true, autocapitalize: 'off', 'aria-label': 'İngilizcesi' });
+  const tr = h('input', { type: 'text', value: k.tr, maxlength: 200, required: true, 'aria-label': 'Türkçesi' });
+  const ornek = h('input', { type: 'text', value: k.ornek || '', maxlength: 300, placeholder: 'İstersen örnek cümle', 'aria-label': 'Örnek cümle' });
+  const mesaj = h('p', { class: 'hata kucuk', role: 'alert' });
+  const form = h('form', { class: 'kelime-duzen', onsubmit: e => {
+    e.preventDefault();
+    const yeniEn = en.value.trim().replace(/\s+/g, ' '), yeniTr = tr.value.trim().replace(/\s+/g, ' ');
+    if (!yeniEn || !yeniTr) return (mesaj.textContent = 'İngilizcesi ve Türkçesi boş olamaz.');
+    if (yeniEn.toLowerCase() !== k.en.trim().toLowerCase() && ekliKelimeler().has(yeniEn.toLowerCase()))
+      return (mesaj.textContent = `"${yeniEn}" zaten kelimelerinde var.`);
+    const degisen = { en: yeniEn, tr: yeniTr, ornek: ornek.value.trim() || null };
+    if (degisen.en === k.en && degisen.tr === k.tr && degisen.ornek === (k.ornek || null)) return sayfaKelimeler();
+    kelimeGuncelle(k, degisen);
+    toast('Kelime güncellendi'); sayfaKelimeler();
+  } },
+    h('label', {}, 'İngilizcesi'), en,
+    h('label', {}, 'Türkçesi'), tr,
+    h('p', { class: 'soluk kucuk', style: 'margin:4px 0 0' }, 'Birden çok anlamı varsa virgülle ayır: özlemek, kaçırmak'),
+    h('label', {}, 'Örnek cümle'), ornek, mesaj,
+    h('div', { class: 'btnler' },
+      h('button', { class: 'btn', type: 'submit' }, 'Kaydet'),
+      h('button', { class: 'btn ikincil', type: 'button', onclick: () => sayfaKelimeler() }, 'Vazgeç'),
+      h('button', { class: 'btn tehlike', type: 'button', onclick: () => {
+        if (!confirm(`"${k.en}" kelimelerinden silinsin mi? Bu kelimenin tekrar geçmişi de silinir.`)) return;
+        S.kelimeler = S.kelimeler.filter(x => x !== k);
+        yaz({ tip: 'kelime-sil', id: k.id, istemci_id: k.istemci_id, profil: S.profil.id });
+        toast('Kelime silindi'); sayfaKelimeler();
+      } }, 'Sil')));
+  li.replaceChildren(form); li.classList.add('duzenleniyor'); en.focus();
 }
 
 // ---------- hazır desteler ----------
@@ -1813,8 +1867,31 @@ function kaldirKarti() {
   return h('div', { class: 'kart' }, h('h2', {}, 'Profili kaldır'), ac, onayAlani, mesaj);
 }
 
+// Kişinin kendi verisini cihazına indirmesi: JSON (tüm kayıtlar) ve CSV (kelimeler, Excel/Anki için)
+function verimKarti() {
+  const indir = (ad, icerik, tur) => {
+    const a = h('a', { href: URL.createObjectURL(new Blob([icerik], { type: tur })), download: ad });
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  };
+  const temizle = ({ id, profil, istemci_id, ...r }) => r;
+  const ad = () => `${(S.profil.ad || 'profil').toLocaleLowerCase('tr').replace(/[^a-z0-9çğıöşü]+/g, '-')}-${bugun()}`;
+  const json = () => indir(`ingilizce-defterim-${ad()}.json`, JSON.stringify({
+    uygulama: 'İngilizce Defterim', surum: 1, indirme: new Date().toISOString(),
+    profil: { ad: S.profil.ad, seviye: S.profil.seviye, gunluk_hedef: S.profil.gunluk_hedef },
+    kelimeler: S.kelimeler.map(temizle), cevaplar: S.cevaplar.map(temizle), kutular: [...S.kutular.values()].map(temizle),
+  }, null, 2), 'application/json');
+  const hucre = x => '"' + String(x ?? '').replace(/"/g, '""') + '"';
+  const csv = () => indir(`kelimelerim-${ad()}.csv`, '\ufeff' + [['English', 'Türkçe', 'Örnek cümle'], ...S.kelimeler.map(k => [k.en, k.tr, k.ornek])]
+    .map(r => r.map(hucre).join(',')).join('\r\n'), 'text/csv;charset=utf-8');
+  return h('div', { class: 'kart' }, h('h3', {}, 'Verilerim'),
+    h('p', { class: 'soluk kucuk' }, 'Kendi verini cihazına indir. JSON tüm kayıtlarını (kelimeler, cevaplar, tekrar kutuları) içerir; CSV kelimelerini Excel ya da Anki ile açmanı sağlar.'),
+    h('div', { class: 'btnler' },
+      h('button', { class: 'btn ikincil', type: 'button', onclick: json }, 'Tüm verimi indir (JSON)'),
+      h('button', { class: 'btn ikincil', type: 'button', onclick: csv, disabled: !S.kelimeler.length }, 'Kelimelerimi indir (CSV)')));
+}
+
 function sayfaIlerleme() {
-  ekrana(h('section', {}, h('h1', {}, 'İlerleme'), yarisKarti(), ...ilerlemeGorunumu(S), pinKarti(), kaldirKarti(),
+  ekrana(h('section', {}, h('h1', {}, 'İlerleme'), yarisKarti(), ...ilerlemeGorunumu(S), verimKarti(), pinKarti(), kaldirKarti(),
     h('div', { class: 'ortala' }, h('a', { href: '#/yonetici', class: 'kucuk' }, 'Yönetici'))));
 }
 
