@@ -16,7 +16,7 @@ Repo: https://github.com/makif3428/ingilizce-defterim · Roadmap: GitHub Project
 - `sw.js`: `SURUM` (şu an `defter-v11`) önbellek adıdır; dosya listesi (`./...` dizisi) değişirse artırılır, eski önbellek silinir. Sesler ayrı `defter-sesler` önbelleğinde tutulur, SURUM artınca silinmez. Supabase kütüphanesi CDN'den gelir.
 
 ## Supabase (proje `zecbxpebhtccnchtvygo`)
-- Tablolar `ing_` önekli: `ing_profiller`, `ing_cevaplar`, `ing_kutular`, `ing_kelimeler` (+ `ing_toplu_anahtar`, `ing_haftalik_yaris` rpc). RLS, istekle gelen `x-ing-anahtar` cihaz anahtarına dayanır; profiller PIN'lidir. Silme yumuşaktır (`silindi` alanı), satır gerçekten silinmez.
+- Tablolar `ing_` önekli: `ing_profiller`, `ing_cevaplar`, `ing_kutular`, `ing_kelimeler` (+ `ing_toplu_anahtar`, `ing_haftalik_yaris` rpc). RLS, istekle gelen `x-ing-anahtar` cihaz anahtarına dayanır; profiller PIN'lidir. Profil kaldırma yumuşaktır (`ing_profiller.silindi`); diğer tablolarda `silindi` sütunu yok.
 - Edge function `supabase/functions/ing-yapay-zeka/index.ts` (Gemini): `tur: 'ceviri'` çeviri kontrolü, `tur: 'kelime'` kelime anlamı kontrolü, `durum`, toplu ses modu (`toplu_uret`/`toplu_yukle`, yalnız `x-ing-toplu` anahtarıyla). Gemini anahtarı yalnız Supabase sırlarındadır.
 - Migration, edge function dağıtımı ve Supabase erişimi yalnız repo sahibinde (Akif). Diğer taraf bu tür bir ihtiyaç için issue açar.
 - Leitner: `ARALIK = {1:1,2:3,3:7,4:14,5:30,6:60}` gün. İlk doğru cevap soruyu kutu 2'ye koyar; yanlış kutuyu düşürür, ertesi güne bırakır. Oturum sonunda yanlışlar bir kez tekrar sorulur; bu cevaplar `kaynak: 'tekrar'` ile kaydedilir ve istatistiğe girmez (hep `asilCevaplar()` kullan).
@@ -32,7 +32,7 @@ Repo: https://github.com/makif3428/ingilizce-defterim · Roadmap: GitHub Project
 - Testler yalnız kalıcı deneme profiliyle yapılır: `deneme-54ad` (PIN'siz, C1, haftalık yarışa girmez). Bu profil silinmez; diğer profillere test verisi yazılmaz.
 - API anahtarları ve yönetici şifresi ajanlarda bulunmaz; koda ya da repoya yazılmaz (`config.js`'e yalnız publishable anahtar, asla service_role/secret).
 - Telifli soru bankaları birebir kopyalanmaz.
-- Yeni içerik dil açısından ayrıca denetlenir: iki doğru şık olmamalı, `yaz` sorularında kabul listesi eksik kalmamalı, kelime örnek cümlesinde kelime aynen geçmeli.
+- Yeni içerik dil açısından ayrıca denetlenir: iki doğru şık olmamalı, `yaz` sorularında kabul listesi eksik kalmamalı. Kelime örnek cümlesinde kelime ya da çekimli hâli geçmeli (kelime tekrarı onu boşluk yapar, `cumledeKelime`); düzensiz fiil gerekiyorsa `DUZENSIZ_FIIL`'e eklenir.
 
 ## Çalışma akışı
 - Bir görev = bir GitHub issue = bir dal = bir PR. `main`'e doğrudan push yok. Dal adı: `issue-<no>-kisa-ad`.

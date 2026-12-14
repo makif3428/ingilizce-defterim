@@ -1315,6 +1315,45 @@ function sayfaDeste(id) {
     })))));
 }
 
+// ---------- kelime tekrarı (yazmalı, 2026-12-14 hakem raporu #1) ----------
+// Kelime örnek cümlede boşluk olarak sorulur; cümlede çekimli geçiyorsa (eggs, caught, got on) o biçim yazılır.
+// Cümlede bulunamazsa (araya kelime giren ifadeler: "pick you up") Türkçesinden İngilizcesi yazılır.
+const DUZENSIZ_FIIL = {
+  be: 'am is are was were been being', have: 'has had having', do: 'does did done doing', go: 'goes went gone going',
+  get: 'gets got gotten getting', catch: 'caught', leave: 'left', spend: 'spent', make: 'made', take: 'took taken',
+  come: 'came', see: 'saw seen', buy: 'bought', bring: 'brought', think: 'thought', teach: 'taught', find: 'found',
+  give: 'gave given', keep: 'kept', feel: 'felt', meet: 'met', pay: 'paid', say: 'said', sell: 'sold', tell: 'told',
+  send: 'sent', lose: 'lost', win: 'won', break: 'broke broken', choose: 'chose chosen', drive: 'drove driven',
+  eat: 'ate eaten', fall: 'fell fallen', forget: 'forgot forgotten', grow: 'grew grown', know: 'knew known',
+  ride: 'rode ridden', run: 'ran', sing: 'sang sung', sit: 'sat', sleep: 'slept', speak: 'spoke spoken', stand: 'stood',
+  swim: 'swam swum', wear: 'wore worn', write: 'wrote written', begin: 'began begun', build: 'built', hold: 'held',
+  lend: 'lent', mean: 'meant', understand: 'understood', misunderstand: 'misunderstood', throw: 'threw thrown',
+  fly: 'flew flown', draw: 'drew drawn', steal: 'stole stolen', hide: 'hid hidden', shake: 'shook shaken',
+  wake: 'woke woken', rise: 'rose risen', feed: 'fed', fight: 'fought', lead: 'led', shoot: 'shot', deal: 'dealt',
+  withdraw: 'withdrew withdrawn', hang: 'hung', light: 'lit', bear: 'bore borne', forgive: 'forgave forgiven',
+};
+function kelimeBicimleri(w) {
+  const v = w.toLowerCase(); const kok = v.endsWith('e') ? v.slice(0, -1) : v;
+  const f = new Set([v, v + 's', v + 'es', v + 'd', v + 'ed', kok + 'ed', v + 'ing', kok + 'ing']);
+  if (/[^aeiou]y$/.test(v)) { f.add(v.slice(0, -1) + 'ies'); f.add(v.slice(0, -1) + 'ied'); }
+  if (/[^aeiou][aeiou][bdgklmnprt]$/.test(v)) { f.add(v + v.slice(-1) + 'ed'); f.add(v + v.slice(-1) + 'ing'); }
+  if (/(f|fe)$/.test(v)) f.add(v.replace(/fe?$/, 'ves'));
+  for (const x of (DUZENSIZ_FIIL[v] || '').split(' ')) if (x) f.add(x);
+  return [...f];
+}
+const reKacis = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+// Örnek cümlede kelimenin geçtiği biçim ve yeri: { bas, son, bicim } ya da null
+function cumledeKelime(en, cumle) {
+  if (!en || !cumle) return null;
+  const k = en.trim().split(/\s+/);
+  const ilk = kelimeBicimleri(k[0]).map(reKacis).join('|');
+  const orta = k.slice(1, -1).map(reKacis);
+  const son = k.length > 1 ? kelimeBicimleri(k[k.length - 1]).map(reKacis).join('|') : null;
+  const desen = '(' + ilk + ')' + orta.map(x => '\\s+' + x).join('') + (son ? '\\s+(?:' + son + ')' : '');
+  const m = new RegExp('(^|[^A-Za-z\'’-])(' + desen + ')(?=[^A-Za-z\'’-]|$)', 'i').exec(cumle);
+  return m ? { bas: m.index + m[1].length, son: m.index + m[1].length + m[2].length, bicim: m[2] } : null;
+}
+
 function kelimeTekrar() {
   const liste = karistir(S.kelimeler.filter(k => k.sonraki <= bugun())).slice(0, 20);
   let i = 0, bildi = 0;
@@ -1325,27 +1364,55 @@ function kelimeTekrar() {
         h('div', { class: 'btnler' }, h('a', { class: 'btn tam', href: '#/' }, 'Ana sayfa'))));
     }
     const k = liste[i];
-    const arka = h('div', { hidden: true },
-      h('p', { style: 'font-family:Georgia,serif;font-size:1.6rem;margin:16px 0 4px' }, k.en),
-      k.ornek ? h('p', { class: 'soluk' }, k.ornek) : null,
-      sesVar ? h('div', { class: 'btnler', style: 'justify-content:center' }, sesDugmesi(k.en), k.ornek ? sesDugmesi(k.ornek, '🔊 Örnek cümle') : null) : null,
-      h('div', { class: 'btnler' },
-        h('button', { class: 'btn ikincil', style: 'flex:1', onclick: () => isaretle(false) }, 'Bilemedim'),
-        h('button', { class: 'btn', style: 'flex:1', onclick: () => isaretle(true) }, 'Bildim')));
-    const cevirDugme = h('button', { class: 'btn tam', onclick: () => { arka.hidden = false; cevirDugme.hidden = true; seslendir(k.en); } }, 'Cevabı göster');
-    async function isaretle(b) {
-      if (b) bildi++;
-      const kutu = b ? Math.min(k.kutu + 1, 6) : 1;
-      const sonraki = gunEkle(b ? ARALIK[kutu] : 1);
+    const yer = cumledeKelime(k.en, k.ornek);
+    const beklenen = yer ? yer.bicim : k.en.trim();
+    // Cümledeki biçim kelimenin kendisinden farklıysa (caught ↔ catch) kök ipucu olarak verilir
+    const kokIpucu = yer && normal(yer.bicim) !== normal(k.en) ? k.en : null;
+    let ipucu = 0, bitti = false;
+    const girdi = h('input', { type: 'text', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', placeholder: 'İngilizcesini yaz', 'aria-label': 'Cevap' });
+    const ip = ipucuAlani(beklenen, n => { ipucu = n; });
+    const kontrol = h('button', { class: 'btn', type: 'submit', style: 'flex:1' }, 'Kontrol et');
+    const bilmiyorum = h('button', { class: 'btn ikincil', type: 'button', onclick: () => sonuclandir(false, '') }, 'Bilmiyorum');
+    const geri = h('div');
+    const devam = h('button', { class: 'btn tam', hidden: true, onclick: () => { i++; goster(); } }, 'Devam');
+    function sonuclandir(dogru, verilen, yakin) {
+      if (bitti) return; bitti = true;
+      girdi.disabled = true; kontrol.hidden = true; bilmiyorum.hidden = true; ip.dugme.hidden = true;
+      if (dogru) bildi++;
+      // Doğru: bir üst kutu. İpucuyla doğru: kutu aynı kalır. Yanlış: 1. kutu, yarın.
+      const kutu = dogru ? (ipucu ? Math.max(k.kutu || 1, 1) : Math.min((k.kutu || 1) + 1, 6)) : 1;
+      const sonraki = gunEkle(dogru ? ARALIK[kutu] : 1);
       Object.assign(k, { kutu, sonraki });
-      i++; goster();
       yaz({ tip: 'kelime-tekrar', id: k.id, istemci_id: k.istemci_id, kutu, sonraki });
+      geri.replaceChildren(h('div', { class: 'geri-bildirim ' + (dogru ? 'dogru' : 'yanlis') },
+        h('b', {}, dogru ? (yakin ? `Neredeyse tam! Doğru yazımı: ${beklenen}` : ipucu ? 'İpucuyla doğru!' : 'Doğru!')
+          : verilen ? `Doğrusu: ${beklenen}` : `Cevap: ${beklenen}`),
+        h('p', { style: 'font-family:Georgia,serif;font-size:1.3rem;margin:8px 0 2px' }, k.en, ' ', h('span', { class: 'soluk kucuk' }, '— ' + k.tr)),
+        k.ornek ? h('p', { class: 'soluk', style: 'margin:0' }, k.ornek) : null,
+        sesVar ? h('div', { class: 'btnler', style: 'margin-top:8px' }, sesDugmesi(k.en), k.ornek ? sesDugmesi(k.ornek, '🔊 Örnek cümle') : null) : null));
+      devam.hidden = false; devam.focus();
+      seslendir(k.en);
     }
+    const form = h('form', { onsubmit: e => {
+      e.preventDefault(); if (bitti || !girdi.value.trim()) return;
+      const tam = normal(girdi.value) === normal(beklenen) || (!kokIpucu && normal(girdi.value) === normal(k.en));
+      const yakin = !tam && yakinCevap(girdi.value, [beklenen], normal, false);
+      sonuclandir(tam || !!yakin, girdi.value, !!yakin);
+    } }, girdi, ip.yazi, h('div', { class: 'btnler' }, bilmiyorum, kontrol, ip.dugme));
+    const soru = yer
+      ? h('div', {},
+          h('p', { class: 'soluk kucuk' }, 'Boşluğa gelen kelimeyi yaz:'),
+          h('p', { style: 'font-family:Georgia,serif;font-size:1.25rem;line-height:1.5;margin:8px 0' },
+            k.ornek.slice(0, yer.bas), h('span', { class: 'bosluk' }, '_____'), k.ornek.slice(yer.son)),
+          h('p', { class: 'kucuk', style: 'margin:0' }, h('b', {}, k.tr), kokIpucu ? h('span', { class: 'soluk' }, ` · kelime: ${kokIpucu}`) : null))
+      : h('div', {}, h('p', { class: 'soluk kucuk' }, 'İngilizcesi ne?'), h('div', { class: 'buyuk' }, k.tr));
     ekrana(h('section', {},
       h('div', { class: 'soru-ust' }, h('span', {}, 'Kelime tekrarı'), h('span', {}, `${i + 1} / ${liste.length}`)),
       h('div', { class: 'ilerleme-cubuk' }, h('i', { style: `width:${(i / liste.length) * 100}%` })),
-      h('div', { class: 'kart kelime-kart' }, h('p', { class: 'soluk kucuk' }, 'İngilizcesi ne?'), h('div', { class: 'buyuk' }, k.tr), arka),
-      cevirDugme));
+      h('div', { class: 'kart kelime-kart' }, soru),
+      form, geri, h('div', { class: 'btnler' }, devam),
+      h('button', { class: 'btn hayalet tam', onclick: () => { i = liste.length; goster(); } }, 'Bitir')));
+    setTimeout(() => girdi.focus(), 150);
   }
   if (!liste.length) return ekrana(h('p', { class: 'bos' }, 'Şu an tekrar edilecek kelime yok.'), h('a', { class: 'btn tam', href: '#/kelimeler' }, 'Kelimelere dön'));
   goster();
