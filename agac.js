@@ -329,6 +329,71 @@ function kelimeTablosu(kelimeler) {
     h('tbody', {}, kelimeler.map(([en, tr, ornek]) => h('tr', {}, h('td', {}, h('b', {}, en)), h('td', {}, tr), h('td', { class: 'soluk' }, ornek || '')))));
 }
 
+// ---------- kural kutusu ----------
+// Tek satırlık kural metnini okunur parçalara ayırır: her cümle bir satır,
+// "Olumsuz:" gibi başlıklar etiket, "I → am, he → is" gibi eşleşmeler kutucuk, parantez içi örnekler soluk italik.
+function kuralSatiri(metin) {
+  const parca = [];
+  const re = /\(([^()]*)\)/g;
+  let son = 0, m;
+  while ((m = re.exec(metin))) {
+    if (m.index > son) parca.push(metin.slice(son, m.index));
+    parca.push(h('span', { class: 'kural-ornek' }, m[1]));
+    son = re.lastIndex;
+  }
+  if (son < metin.length) parca.push(metin.slice(son));
+  return parca;
+}
+function kuralKutusu(metin, baslik) {
+  const ETIKET = /^([^:()"]{1,28}):\s+(.+)$/;
+  const VIRGUL = /,\s+(?![^()]*\))/; // parantez içindeki virgülde bölme
+  // Cümlelere böl: noktadan sonra büyük harf ya da "kelime:" ile başlayan yeni madde
+  const cumleler = String(metin)
+    .split(/(?<=\.)\s+(?=[A-ZÇĞİÖŞÜ0-9"]|[\w'’/ +-]{1,20}:\s)/)
+    // "who: insan, which: nesne" gibi virgülle dizili etiketleri de ayrı maddeye al
+    .flatMap(c => c.split(/,\s+(?=[\w'’/ +-]{1,20}:\s)(?![^()]*\))/))
+    .map(c => c.trim()).filter(Boolean);
+  const satirlar = cumleler.map(c => {
+    const temiz = c.replace(/\.$/, '');
+    const etiket = c.match(ETIKET);
+    const ok = etiket ? etiket[2].replace(/\.$/, '') : temiz;
+    const esler = ok.split(VIRGUL);
+    if (esler.length > 1 && esler.every(e => e.includes('→') && e.length < 40)) {
+      const kutular = esler.map(e => {
+        const [sol, ...sag] = e.split(/\s*→\s*/);
+        return h('span', { class: 'es' }, sol, sag.flatMap(x => [h('i', {}, '→'), h('b', {}, x)]));
+      });
+      if (etiket) return h('li', {}, h('span', { class: 'kural-etiket' }, etiket[1]), h('div', { class: 'kural-esler alt' }, kutular));
+      return h('li', { class: 'kural-esler' }, esler.map(e => {
+        const [sol, ...sag] = e.split(/\s*→\s*/);
+        return h('span', { class: 'es' }, sol, sag.flatMap(x => [h('i', {}, '→'), h('b', {}, x)]));
+      }));
+    }
+    // "What (ne), Where (nerede), …" ya da "look after (bakmak), …" listesi → kutucuklar
+    if (esler.length >= 3 && esler.every(e => /^[A-Za-z'’ ]{1,25} \([^()]+\)$/.test(e))) {
+      return h('li', { class: 'kural-esler' }, esler.map(e => {
+        const [, en, tr] = e.match(/^(.+?) \((.+)\)$/);
+        return h('span', { class: 'es' }, h('b', {}, en), h('i', {}, tr));
+      }));
+    }
+    // Uzun giriş + iki nokta: ardından " / " ile örnekler ya da virgüllü kalıp listesi gelir
+    const giris = !etiket && temiz.match(/^(.{10,120}?):\s+(.+)$/);
+    if (giris) {
+      const ornekler = giris[2].split(/\s+\/\s+/);
+      if (ornekler.length >= 2) {
+        return h('li', {}, giris[1], ':', h('ul', { class: 'kural-alt' }, ornekler.map(o => h('li', {}, h('span', { class: 'kural-ornek yalin' }, o)))));
+      }
+      const kaliplar = giris[2].split(VIRGUL);
+      if (kaliplar.length >= 4 && kaliplar.every(k => k.length < 30 && !k.includes(':'))) {
+        return h('li', {}, giris[1], ':', h('div', { class: 'kural-esler alt' }, kaliplar.map(k => h('span', { class: 'es' }, k))));
+      }
+    }
+    if (etiket) return h('li', {}, h('span', { class: 'kural-etiket' }, etiket[1]), ' ', kuralSatiri(etiket[2]));
+    return h('li', {}, kuralSatiri(c));
+  });
+  return h('div', { class: 'kural' }, baslik ? h('div', { class: 'kural-baslik' }, baslik) : null, h('ul', {}, satirlar));
+}
+
 // ---------- ayrıntı ----------
 function ayrintiGorev(g) {
   const sorular = gorevSorulari[g.id];
@@ -341,7 +406,7 @@ function ayrintiGorev(g) {
     h('h2', {}, g.ad),
     h('p', {}, g.ogretir),
     h('p', { class: 'ornek' }, g.ornek),
-    kural ? h('div', { class: 'kural' }, h('b', {}, 'Kural (sitedeki): '), kural) : null,
+    kural ? kuralKutusu(kural, 'Kural') : null,
     h('p', { class: 'kaynak-satir' }, g.k),
     g.on.length ? h('div', { class: 'linkler' }, h('span', { class: 'etiket-k' }, 'Önce'), g.on.map(([o, t]) => gorevLink(o, t))) : null,
     acar[g.id].length ? h('div', { class: 'linkler' }, h('span', { class: 'etiket-k' }, 'Açar'), acar[g.id].map(([o, t]) => gorevLink(o, t))) : null,
@@ -385,7 +450,7 @@ function ayrintiDiger(id) {
         const sorular = MESLEKI_SORULAR.filter(q => q.konu === aid);
         return h('details', { class: 'alan-blok' },
           h('summary', {}, h('b', {}, a.ikon, ' ', a.ad), h('small', { class: 'soluk' }, ` · ${sorular.length} soru`)),
-          a.kural ? h('div', { class: 'kural' }, a.kural) : null,
+          a.kural ? kuralKutusu(a.kural) : null,
           h('div', { class: 'sorular' }, sorular.map(soruKarti)));
       }),
       h('h3', {}, `Mesleki desteler (${MESLEKI_DESTELER.length})`),
@@ -487,7 +552,7 @@ function pencereAc(id) {
   pencere.replaceChildren(pencereKutu(g,
     h('p', { class: 'pencere-ogretir' }, g.ogretir),
     h('p', { class: 'ornek' }, g.ornek),
-    kural ? h('div', { class: 'kural' }, kural) : null,
+    kural ? kuralKutusu(kural, 'Kural') : null,
     kayit ? h('p', { class: `durum-satir ${d}` }, d === 'tamam' ? `✓ Bitti · en iyi ${kayit.enIyi}/${kayit.toplam}` : `Son deneme: ${kayit.son}/${kayit.toplam}`) : null,
     eksik.length ? h('div', { class: 'eksik' },
       h('b', {}, sertEksik.length ? '🔒 Önce bunları bitir:' : 'Önerilen: önce bunları bitir'),
