@@ -6,6 +6,7 @@ import { ESLEME } from './agac-esleme.js';
 import { YENI_SORULAR } from './agac-sorular.js';
 import { KONULAR, SEVIYELER, TUM_SORULAR } from './sorular.js';
 import { SBS_SORULAR, BECERILER } from './sbs_sorular.js';
+import { ceviriNormal } from './ceviri.js';
 import { OKUMALAR } from './okuma.js';
 import { DESTELER } from './desteler.js';
 import { MESLEKI_ALANLAR, MESLEKI_SORULAR, MESLEKI_DESTELER } from './mesleki.js';
@@ -54,6 +55,22 @@ for (const q of YENI_SORULAR) {
 const acar = Object.fromEntries(GOREVLER.map(g => [g.id, []]));
 for (const g of GOREVLER) {
   for (const [o, tur] of g.on) acar[o].push([g.id, tur]);
+}
+
+// ---------- ilerleme (taslak: yalnız bu tarayıcıda) ----------
+// ilerleme[gorevId] = { tamam, enIyi, son, toplam, tarih }
+const ILERLEME_ANAHTAR = 'agacTaslak.ilerleme';
+const GECME_ORANI = 0.8;
+let ilerleme = JSON.parse(localStorage.getItem(ILERLEME_ANAHTAR) || '{}');
+let yeniAcilan = new Set();
+const tamamMi = id => !!ilerleme[id]?.tamam;
+// tamam: bitti · acik: bütün ön koşulları bitti · kilitli: bitmemiş ön koşulu var
+function durum(id) {
+  if (tamamMi(id)) return 'tamam';
+  return GOREV[id].on.every(([o]) => tamamMi(o)) ? 'acik' : 'kilitli';
+}
+function ilerlemeKaydet() {
+  localStorage.setItem(ILERLEME_ANAHTAR, JSON.stringify(ilerleme));
 }
 
 // ---------- seçim ----------
@@ -121,7 +138,8 @@ function yanCiz() {
     for (const b of BOLUMLER) {
       const n = seviyeGorevleri(sev, b.id).length;
       if (!n) continue;
-      blok.append(yanOge(v.bolum === b.id, b.ikon, b.ad, `${n}`, b.renk, () => sec({ tur: 'bolum', sev, id: b.id })));
+      const biten = seviyeGorevleri(sev, b.id).filter(g => tamamMi(g.id)).length;
+      blok.append(yanOge(v.bolum === b.id, b.ikon, b.ad, `${biten}/${n}`, b.renk, () => sec({ tur: 'bolum', sev, id: b.id })));
     }
     const ok = OKUMALAR.filter(o => o.sev === sev).length;
     const de = DESTELER.filter(d => d.sev === sev).length;
@@ -132,7 +150,8 @@ function yanCiz() {
   yan.replaceChildren(
     ...bloklar,
     h('div', { class: 'ayrac' }, 'Seviyesiz'),
-    ...DIGER.map(d => yanOge(secim.tur === 'diger' && secim.id === d.id, d.ikon, d.ad, null, null, () => sec({ tur: 'diger', id: d.id }))));
+    ...DIGER.map(d => yanOge(secim.tur === 'diger' && secim.id === d.id, d.ikon, d.ad, null, null, () => sec({ tur: 'diger', id: d.id }))),
+    h('button', { type: 'button', class: 'sifirla', onclick: () => ilerlemeSifirla() }, 'İlerlemeyi sıfırla'));
 }
 
 // ---------- aile ağacı ----------
@@ -210,8 +229,9 @@ function agacCiz(sev, bolumId) {
       const yol = document.createElementNS(NS, 'path');
       yol.setAttribute('d', `M${p.x},${p.y} C${orta},${p.y} ${orta},${c.y} ${c.x},${c.y}`);
       const ilgili = secim.tur === 'gorev' && (secim.id === g.id || secim.id === o);
-      const soluk = g.sev !== sev;
-      yol.setAttribute('class', `${tur === 's' ? 'sert' : 'yumusak'}${soluk ? ' soluk' : ''}${ilgili ? ' ilgili' : ''}`);
+      const soluk = durum(g.id) === 'kilitli' && !tamamMi(o);
+      const hazir = tamamMi(o);
+      yol.setAttribute('class', `${tur === 's' ? 'sert' : 'yumusak'}${soluk ? ' soluk' : ''}${hazir ? ' hazir' : ''}${ilgili ? ' ilgili' : ''}`);
       svg.append(yol);
     }
   }
@@ -223,18 +243,23 @@ function agacCiz(sev, bolumId) {
   for (const g of tum) {
     const m = merkez(g.id);
     const n = gorevSorulari[g.id].length;
-    const soluk = g.sev !== sev;
+    const d = durum(g.id);
+    const soluk = d === 'kilitli';
+    const kayit = ilerleme[g.id];
     const dis = g.on.filter(([o]) => !(o in yer));
     alan.append(h('button', {
       type: 'button',
-      class: `gorev${soluk ? ' siradaki' : ''}${secim.tur === 'gorev' && secim.id === g.id ? ' secili' : ''}`,
+      class: `gorev ${d}${soluk ? ' siradaki' : ''}${g.sev !== sev ? ' baska-seviye' : ''}${yeniAcilan.has(g.id) ? ' parla' : ''}${secim.tur === 'gorev' && secim.id === g.id ? ' secili' : ''}`,
       style: `left:${m.x}px;top:${m.y}px`,
-      title: soluk ? `${g.sev}: ${g.ad}` : g.ogretir,
-      onclick: () => sec({ tur: 'gorev', id: g.id }),
+      title: g.ogretir,
+      onclick: () => {
+        sec({ tur: 'gorev', id: g.id });
+        pencereAc(g.id);
+      },
     },
-      h('span', { class: 'sekil' }, h('span', { class: 'ic' }, soluk ? '🔒' : g.sev)),
+      h('span', { class: 'sekil' }, h('span', { class: 'ic' }, d === 'tamam' ? '✓' : soluk ? '🔒' : g.sev)),
       h('span', { class: 'ad' }, g.ad),
-      h('span', { class: 'alt' }, soluk ? g.sev : `${n} soru`),
+      h('span', { class: 'alt' }, d === 'tamam' ? `bitti · ${kayit.enIyi}/${kayit.toplam}` : soluk ? `${g.sev} · kilitli` : kayit ? `son: ${kayit.son}/${kayit.toplam}` : `${n} soru`),
       !soluk && dis.length ? h('span', { class: 'dis', title: dis.map(([o]) => `${GOREV[o].ad} (${GOREV[o].sev})`).join(', ') }, `↩${dis.length}`) : null));
   }
   kaydir.replaceChildren(alan);
@@ -403,6 +428,201 @@ function hepsiniCiz() {
   yanCiz();
   sahneCiz();
   ayrintiCiz();
+}
+
+// ---------- görev penceresi ve test ----------
+const TUR_BOYU = 10;
+const pencere = h('div', { class: 'perde', hidden: '' });
+document.body.append(pencere);
+pencere.addEventListener('click', e => {
+  if (e.target === pencere) pencereKapat();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !pencere.hidden) pencereKapat();
+});
+
+function karistir(dizi) {
+  const a = dizi.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+// Yazmalı cevap karşılaştırması: harf büyüklüğü, kesme işareti ve sondaki noktalama yok sayılır
+const yazNormal = s => String(s).toLowerCase().replace(/[’‘`´]/g, "'").replace(/[.!?]+$/, '').replace(/\s+/g, ' ').trim();
+function dogruMu(q, cevap) {
+  if (q.t === 'mc') return cevap === q.a;
+  if (q.t === 'cevir') return q.a.some(k => ceviriNormal(k) === ceviriNormal(cevap));
+  return q.a.some(k => yazNormal(k) === yazNormal(cevap));
+}
+const dogruMetin = q => (q.t === 'mc' ? q.c[q.a] : q.a[0]);
+
+function pencereKapat() {
+  pencere.hidden = true;
+  pencere.replaceChildren();
+  hepsiniCiz();
+}
+
+function pencereKutu(g, ...icerik) {
+  const b = BOLUM[g.b];
+  return h('div', { class: 'pencere', style: `--renk:${b.renk}`, role: 'dialog', 'aria-modal': 'true', 'aria-label': g.ad },
+    h('div', { class: 'pencere-ust' },
+      h('span', { class: 'pencere-ikon' }, b.ikon),
+      h('div', {}, h('b', {}, g.ad), h('div', { class: 'kucuk soluk' }, `${b.ad} · ${g.sev}`)),
+      h('button', { type: 'button', class: 'kapat', 'aria-label': 'Kapat', onclick: pencereKapat }, '✕')),
+    h('div', { class: 'pencere-govde' }, ...icerik));
+}
+
+// 1. Giriş: kural, örnek, Başla
+function pencereAc(id) {
+  const g = GOREV[id];
+  const d = durum(id);
+  const eksik = g.on.filter(([o]) => !tamamMi(o));
+  const sertEksik = eksik.filter(([, t]) => t === 's');
+  const kural = g.eski ? KONULAR[g.eski]?.kural : null;
+  const kayit = ilerleme[id];
+  const sorular = gorevSorulari[id];
+  const basla = () => testBaslat(id);
+  pencere.replaceChildren(pencereKutu(g,
+    h('p', { class: 'pencere-ogretir' }, g.ogretir),
+    h('p', { class: 'ornek' }, g.ornek),
+    kural ? h('div', { class: 'kural' }, kural) : null,
+    kayit ? h('p', { class: `durum-satir ${d}` }, d === 'tamam' ? `✓ Bitti · en iyi ${kayit.enIyi}/${kayit.toplam}` : `Son deneme: ${kayit.son}/${kayit.toplam}`) : null,
+    eksik.length ? h('div', { class: 'eksik' },
+      h('b', {}, sertEksik.length ? '🔒 Önce bunları bitir:' : 'Önerilen: önce bunları bitir'),
+      h('div', { class: 'linkler' }, eksik.map(([o, t]) => h('button', { type: 'button', class: `link${t === 's' ? ' sert' : ''}`, onclick: () => { sec({ tur: 'gorev', id: o }); pencereAc(o); } }, GOREV[o].ad, h('small', {}, ` ${GOREV[o].sev}`))))) : null,
+    h('div', { class: 'pencere-alt' },
+      h('span', { class: 'kucuk soluk' }, `${Math.min(TUR_BOYU, sorular.length)} soru · geçmek için %${GECME_ORANI * 100}`),
+      sertEksik.length
+        ? h('button', { type: 'button', class: 'btn', disabled: '' }, 'Kilitli')
+        : h('button', { type: 'button', class: 'btn', onclick: basla }, d === 'tamam' ? 'Tekrar çöz' : eksik.length ? 'Yine de başla' : 'Başla'))));
+  pencere.hidden = false;
+  pencere.querySelector('.btn:not([disabled])')?.focus();
+}
+
+// 2. Test: sorular tek tek, yanlışlar sonda bir kez daha
+function testBaslat(id) {
+  const g = GOREV[id];
+  const tur = karistir(gorevSorulari[id]).slice(0, TUR_BOYU);
+  const durumT = { sira: tur.slice(), i: 0, ilkDogru: 0, toplam: tur.length, yanlislar: [], tekrar: false };
+  soruGoster(g, durumT);
+}
+
+function soruGoster(g, t) {
+  const q = t.sira[t.i];
+  const kalan = t.sira.length;
+  let cevaplandi = false;
+  const geri = h('div', { class: 'geri-bildirim' });
+  const ileri = h('button', { type: 'button', class: 'btn', hidden: '', onclick: () => sonraki() }, 'Devam');
+
+  function bitir(cevap, girdi) {
+    if (cevaplandi) return;
+    cevaplandi = true;
+    const dogru = dogruMu(q, cevap);
+    if (!t.tekrar) {
+      if (dogru) t.ilkDogru++;
+      else t.yanlislar.push(q);
+    }
+    if (girdi) girdi.disabled = true;
+    govde.querySelectorAll('.sik').forEach((b, i) => {
+      b.disabled = true;
+      if (i === q.a) b.classList.add('dogru');
+      else if (i === cevap) b.classList.add('yanlis');
+    });
+    geri.className = `geri-bildirim ${dogru ? 'dogru' : 'yanlis'}`;
+    geri.replaceChildren(
+      h('b', {}, dogru ? 'Doğru' : 'Yanlış'),
+      !dogru ? h('div', {}, 'Doğrusu: ', h('b', {}, dogruMetin(q))) : null,
+      q.ac ? h('div', { class: 'kucuk' }, q.ac) : null);
+    ileri.hidden = false;
+    ileri.focus();
+  }
+
+  function sonraki() {
+    t.i++;
+    if (t.i >= t.sira.length) {
+      // İlk tur bitti: yanlışlar bir kez daha (puanı değiştirmez)
+      if (!t.tekrar && t.yanlislar.length) {
+        t.tekrar = true;
+        t.sira = karistir(t.yanlislar);
+        t.i = 0;
+        soruGoster(g, t);
+        return;
+      }
+      sonucGoster(g, t);
+      return;
+    }
+    soruGoster(g, t);
+  }
+
+  let cevapAlani;
+  if (q.t === 'mc') {
+    cevapAlani = h('div', { class: 'siklar-btn' }, q.c.map((c, i) => h('button', { type: 'button', class: 'sik', onclick: () => bitir(i) }, c)));
+  } else {
+    const girdi = h('input', { type: 'text', class: 'girdi', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', placeholder: q.t === 'cevir' ? 'İngilizcesini yaz' : 'Boşluğa geleni yaz' });
+    const gonder = () => {
+      if (!girdi.value.trim()) return;
+      bitir(girdi.value, girdi);
+    };
+    girdi.addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        if (cevaplandi) sonraki();
+        else gonder();
+      }
+    });
+    cevapAlani = h('div', { class: 'yaz-alani' }, girdi, h('button', { type: 'button', class: 'btn ikincil', onclick: gonder }, 'Kontrol et'));
+    setTimeout(() => girdi.focus(), 0);
+  }
+  const ilerlemeCubugu = t.tekrar
+    ? h('div', { class: 'test-ust' }, h('span', { class: 'rozet koyu' }, 'Tekrar'), h('span', { class: 'kucuk soluk' }, `Yanlış yaptıkların · ${t.i + 1}/${kalan}`))
+    : h('div', { class: 'test-ust' }, h('span', { class: 'kucuk soluk' }, `Soru ${t.i + 1}/${t.toplam}`), h('div', { class: 'cubuk' }, h('i', { style: `width:${(t.i / t.toplam) * 100}%` })));
+  const tipAd = { mc: 'Doğru şıkkı seç', yaz: 'Boşluğu doldur', cevir: 'İngilizceye çevir' }[q.t] || '';
+  const govde = h('div', { class: 'test' },
+    ilerlemeCubugu,
+    h('div', { class: 'kucuk soluk' }, tipAd),
+    h('p', { class: 'soru-metin' }, q.s),
+    cevapAlani,
+    geri,
+    h('div', { class: 'pencere-alt sag' }, ileri));
+  pencere.replaceChildren(pencereKutu(g, govde));
+  pencere.hidden = false;
+}
+
+// 3. Sonuç: geçtiyse görev biter, açılan görevler parlar
+function sonucGoster(g, t) {
+  const onceAcik = new Set(GOREVLER.filter(x => durum(x.id) !== 'kilitli').map(x => x.id));
+  const gecti = t.ilkDogru >= Math.ceil(t.toplam * GECME_ORANI);
+  const eski = ilerleme[g.id] || {};
+  ilerleme[g.id] = {
+    tamam: eski.tamam || gecti,
+    enIyi: Math.max(eski.enIyi || 0, t.ilkDogru),
+    son: t.ilkDogru,
+    toplam: t.toplam,
+    tarih: new Date().toISOString(),
+  };
+  ilerlemeKaydet();
+  const acilanlar = GOREVLER.filter(x => !onceAcik.has(x.id) && durum(x.id) !== 'kilitli');
+  yeniAcilan = new Set(acilanlar.map(x => x.id));
+  pencere.replaceChildren(pencereKutu(g,
+    h('div', { class: `sonuc ${gecti ? 'gecti' : 'kaldi'}` },
+      h('div', { class: 'sonuc-sayi' }, `${t.ilkDogru}/${t.toplam}`),
+      h('b', {}, gecti ? 'Görev tamamlandı' : 'Geçmek için en az ' + Math.ceil(t.toplam * GECME_ORANI) + ' doğru gerekiyor'),
+      acilanlar.length ? h('div', { class: 'acilanlar' },
+        h('div', { class: 'kucuk soluk' }, 'Yeni açılan görevler'),
+        h('div', { class: 'linkler' }, acilanlar.map(x => h('button', { type: 'button', class: 'link acilan', onclick: () => { sec({ tur: 'gorev', id: x.id }); pencereAc(x.id); } }, x.ad, h('small', {}, ` ${x.sev}`))))) : null),
+    h('div', { class: 'pencere-alt' },
+      h('button', { type: 'button', class: 'btn ikincil', onclick: () => testBaslat(g.id) }, 'Tekrar çöz'),
+      h('button', { type: 'button', class: 'btn', onclick: pencereKapat }, gecti ? 'Ağaca dön' : 'Kapat'))));
+  setTimeout(() => { yeniAcilan = new Set(); }, 6000);
+}
+
+function ilerlemeSifirla() {
+  if (!confirm('Bu tarayıcıdaki görev ilerlemesi silinsin mi?')) return;
+  ilerleme = {};
+  ilerlemeKaydet();
+  hepsiniCiz();
 }
 
 hepsiniCiz();
