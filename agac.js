@@ -1,5 +1,5 @@
 // Görev kitabı taslak sayfası (#15). Sitenin geri kalanından bağımsız.
-// Sol panel: seviyeler (A1–C1) ve altında o seviyenin görevleri, okumaları, desteleri;
+// Sol panel: seviyeler (A1–C1) ve altında konu aileleri, okuma ve kelime;
 // seviyeye girmeyenler (mesleki dil, seviye sınavı, kaynaklar) kendi listelerinde.
 import { KAYNAKLAR, BOLUMLER, GOREVLER } from './agac-veri.js';
 import { ESLEME } from './agac-esleme.js';
@@ -56,14 +56,16 @@ for (const g of GOREVLER) {
   for (const [o, tur] of g.on) acar[o].push([g.id, tur]);
 }
 
-// ---------- sol panel öğeleri ----------
-// Her öğe: { tur, id, ad, alt } ; seçilince sağda ayrıntısı açılır.
+// ---------- seçim ----------
+// secim.tur:
+//   'bolum'    : { sev, id }  — seviyenin bir konu ailesi (ağaç açılır)
+//   'gorev'    : { id }       — tek görev; seviyesi ve ailesi görevden gelir
+//   'okumalar' : { sev }      — seviyenin okuma metinleri; 'okuma' : { id }
+//   'desteler' : { sev }      — seviyenin kelime desteleri; 'deste' : { id }
+//   'diger'    : { id }       — seviyesiz listeler
 const SEVIYE_LISTESI = SEVIYELER.filter(s => GOREVLER.some(g => g.sev === s));
-const seviyeIcerik = sev => ({
-  gorevler: GOREVLER.filter(g => g.sev === sev).sort((a, b) => (a.gse ?? 99) - (b.gse ?? 99)),
-  okumalar: OKUMALAR.filter(o => o.sev === sev),
-  desteler: DESTELER.filter(d => d.sev === sev),
-});
+const sonrakiSeviye = sev => SEVIYE_LISTESI[SEVIYE_LISTESI.indexOf(sev) + 1] || null;
+const seviyeGorevleri = (sev, bolumId) => GOREVLER.filter(g => g.sev === sev && (!bolumId || g.b === bolumId));
 const DIGER = [
   { id: 'mesleki', ad: 'Mesleki dil', ikon: '💼' },
   { id: 'sbs_k', ad: 'Seviye sınavı: kelime', ikon: '🔤' },
@@ -71,9 +73,8 @@ const DIGER = [
   { id: 'kaynak', ad: 'Kaynaklar', ikon: '📚' },
 ];
 
-// ---------- durum ----------
-const ANAHTAR = 'agacTaslak.secim';
-let secim = JSON.parse(localStorage.getItem(ANAHTAR) || 'null') || { tur: 'seviye', id: 'A1' };
+const ANAHTAR = 'agacTaslak.secim2';
+let secim = JSON.parse(localStorage.getItem(ANAHTAR) || 'null') || { tur: 'bolum', sev: 'A1', id: 'temel' };
 const kaydet = () => localStorage.setItem(ANAHTAR, JSON.stringify(secim));
 
 const yan = document.getElementById('yan');
@@ -86,153 +87,183 @@ function sec(yeni) {
   kaydet();
   hepsiniCiz();
 }
-// Seçili seviye: görev seçiliyse onun seviyesi
-function aktifSeviye() {
-  if (secim.tur === 'seviye') return secim.id;
-  if (secim.tur === 'gorev') return GOREV[secim.id].sev;
-  if (secim.tur === 'okuma') return OKUMALAR.find(o => o.id === secim.id)?.sev;
-  if (secim.tur === 'deste') return DESTELER.find(d => d.id === secim.id)?.sev;
-  return null;
+// Şu an hangi seviye ve hangi aile açık
+function gorunum() {
+  if (secim.tur === 'gorev') {
+    const g = GOREV[secim.id];
+    return { sev: g.sev, bolum: g.b };
+  }
+  if (secim.tur === 'okuma') return { sev: OKUMALAR.find(o => o.id === secim.id)?.sev, liste: 'okumalar' };
+  if (secim.tur === 'deste') return { sev: DESTELER.find(d => d.id === secim.id)?.sev, liste: 'desteler' };
+  if (secim.tur === 'okumalar' || secim.tur === 'desteler') return { sev: secim.sev, liste: secim.tur };
+  if (secim.tur === 'bolum') return { sev: secim.sev, bolum: secim.id };
+  return {};
 }
 
 // ---------- sol panel ----------
-function yanOge(tur, id, ad, alt, ek = {}) {
-  const aktif = secim.tur === tur && secim.id === id;
-  return h('button', { type: 'button', class: `oge${aktif ? ' aktif' : ''}${ek.sinif ? ' ' + ek.sinif : ''}`, style: ek.renk ? `--renk:${ek.renk}` : null, onclick: () => sec({ tur, id }) },
-    ek.ikon ? h('span', { class: 'oge-ikon' }, ek.ikon) : null,
+function yanOge(aktif, ikon, ad, alt, renk, onclick) {
+  return h('button', { type: 'button', class: `oge${aktif ? ' aktif' : ''}`, style: renk ? `--renk:${renk}` : null, onclick },
+    h('span', { class: 'oge-ikon' }, ikon),
     h('span', { class: 'oge-ad' }, ad),
     alt ? h('span', { class: 'oge-alt' }, alt) : null);
 }
 
 function yanCiz() {
-  const aktif = aktifSeviye();
-  const seviyeler = SEVIYE_LISTESI.map(sev => {
-    const ic = seviyeIcerik(sev);
-    const acik = sev === aktif;
+  const v = gorunum();
+  const bloklar = SEVIYE_LISTESI.map(sev => {
+    const acik = sev === v.sev;
     const blok = h('div', { class: `seviye${acik ? ' acik' : ''}` },
-      h('button', { type: 'button', class: `seviye-baslik${secim.tur === 'seviye' && secim.id === sev ? ' aktif' : ''}`, onclick: () => sec({ tur: 'seviye', id: sev }) },
+      h('button', { type: 'button', class: 'seviye-baslik', onclick: () => sec({ tur: 'bolum', sev, id: BOLUMLER.find(b => seviyeGorevleri(sev, b.id).length).id }) },
         h('b', {}, sev),
-        h('span', {}, `${ic.gorevler.length} görev`),
+        h('span', {}, `${seviyeGorevleri(sev).length} görev`),
         h('span', { class: 'ok' }, acik ? '▾' : '▸')));
-    if (acik) {
-      blok.append(
-        h('div', { class: 'grup-ad' }, 'Gramer'),
-        ...ic.gorevler.map(g => {
-          const n = gorevSorulari[g.id].length;
-          return yanOge('gorev', g.id, g.ad, n ? `${n}` : 'yeni', { renk: BOLUM[g.b].renk, sinif: n ? '' : 'yeni' });
-        }));
-      if (ic.okumalar.length) {
-        blok.append(h('div', { class: 'grup-ad' }, 'Okuma'), ...ic.okumalar.map(o => yanOge('okuma', o.id, o.baslik, `${o.sorular?.length || 0}`)));
-      }
-      if (ic.desteler.length) {
-        blok.append(h('div', { class: 'grup-ad' }, 'Kelime'), ...ic.desteler.map(d => yanOge('deste', d.id, d.ad, `${d.kelimeler.length}`)));
-      }
+    if (!acik) return blok;
+    for (const b of BOLUMLER) {
+      const n = seviyeGorevleri(sev, b.id).length;
+      if (!n) continue;
+      blok.append(yanOge(v.bolum === b.id, b.ikon, b.ad, `${n}`, b.renk, () => sec({ tur: 'bolum', sev, id: b.id })));
     }
+    const ok = OKUMALAR.filter(o => o.sev === sev).length;
+    const de = DESTELER.filter(d => d.sev === sev).length;
+    if (ok) blok.append(yanOge(v.liste === 'okumalar', '📖', 'Okuma', `${ok}`, '#8b7a62', () => sec({ tur: 'okumalar', sev })));
+    if (de) blok.append(yanOge(v.liste === 'desteler', '🃏', 'Kelime', `${de}`, '#8b7a62', () => sec({ tur: 'desteler', sev })));
     return blok;
   });
   yan.replaceChildren(
-    ...seviyeler,
+    ...bloklar,
     h('div', { class: 'ayrac' }, 'Seviyesiz'),
-    ...DIGER.map(d => yanOge('diger', d.id, d.ad, null, { ikon: d.ikon })));
-  yan.querySelector('.oge.aktif')?.scrollIntoView({ block: 'nearest' });
+    ...DIGER.map(d => yanOge(secim.tur === 'diger' && secim.id === d.id, d.ikon, d.ad, null, null, () => sec({ tur: 'diger', id: d.id }))));
 }
 
-// ---------- seviye ağacı ----------
-// Satırlar bölüm (konu ailesi), sütunlar o satırın içindeki ön koşul derinliği.
-// Çizgi yalnız aynı satırdaki görevler arasında; başka satırdan gelen ön koşul ↩ rozetiyle gösterilir.
-function yerlesim(sev) {
-  const gorevler = GOREVLER.filter(g => g.sev === sev);
+// ---------- aile ağacı ----------
+// Seçili seviyenin bu ailedeki görevleri tam renk; bir sonraki seviyede sıradaki görevler soluk.
+// Soluk göreve tıklayınca o seviyenin aynı ailesi açılır.
+function agacGorevleri(sev, bolumId) {
+  const simdi = seviyeGorevleri(sev, bolumId);
+  const sonraki = sonrakiSeviye(sev);
+  if (!sonraki) return { simdi, siradaki: [] };
+  const ids = new Set(simdi.map(g => g.id));
+  const adaylar = seviyeGorevleri(sonraki, bolumId);
+  // Önce bu seviyedeki görevlere bağlı olanlar; yoksa ailenin bir sonraki seviyedeki ilk görevi
+  let siradaki = adaylar.filter(g => g.on.some(([o]) => ids.has(o)));
+  if (!siradaki.length && adaylar.length) {
+    siradaki = [adaylar.slice().sort((a, b) => (a.gse ?? 99) - (b.gse ?? 99))[0]];
+  }
+  return { simdi, siradaki };
+}
+
+function yerlesim(liste) {
+  const ic = new Set(liste.map(g => g.id));
   const derinlik = {};
   const bul = id => {
     if (id in derinlik) return derinlik[id];
     derinlik[id] = 0;
-    const g = GOREV[id];
-    const onler = g.on.map(([o]) => o).filter(o => GOREV[o].sev === sev && GOREV[o].b === g.b);
+    const onler = GOREV[id].on.map(([o]) => o).filter(o => ic.has(o));
     derinlik[id] = onler.length ? Math.max(...onler.map(bul)) + 1 : 0;
     return derinlik[id];
   };
-  gorevler.forEach(g => bul(g.id));
-  const satirlar = [];
-  let y = 0;
+  liste.forEach(g => bul(g.id));
+  // Sıradaki seviyenin görevleri her zaman bu seviyenin en sağından sonra gelsin
+  const sutunlar = [];
+  for (const g of liste) (sutunlar[derinlik[g.id]] ||= []).push(g.id);
+  for (const s of sutunlar) if (s) s.sort((a, b) => (GOREV[a].gse ?? 99) - (GOREV[b].gse ?? 99));
+  const enUzun = Math.max(...sutunlar.filter(Boolean).map(s => s.length));
   const yer = {};
-  for (const b of BOLUMLER) {
-    const bg = gorevler.filter(g => g.b === b.id).sort((a, c) => derinlik[a.id] - derinlik[c.id] || (a.gse ?? 99) - (c.gse ?? 99));
-    if (!bg.length) continue;
-    // Aynı sütuna düşenler alt alta
-    const yigin = {};
-    for (const g of bg) {
-      const x = derinlik[g.id];
-      yigin[x] = (yigin[x] || 0) + 1;
-      yer[g.id] = { x, y: y + yigin[x] - 1 };
-    }
-    const yukseklik = Math.max(...Object.values(yigin));
-    satirlar.push({ bolum: b, y, yukseklik });
-    y += yukseklik;
-  }
-  const genislik = Math.max(...gorevler.map(g => derinlik[g.id])) + 1;
-  return { gorevler, yer, satirlar, genislik, yukseklik: y };
+  sutunlar.forEach((s, x) => (s || []).forEach((id, i) => { yer[id] = { x, y: i + (enUzun - s.length) / 2 }; }));
+  return { yer, genislik: sutunlar.length, yukseklik: enUzun };
 }
 
-function sahneCiz() {
-  const sev = aktifSeviye();
-  if (!sev) {
-    baslik.replaceChildren();
-    kaydir.replaceChildren();
-    kaydir.parentElement.classList.add('gizli');
-    return;
-  }
-  kaydir.parentElement.classList.remove('gizli');
-  const { gorevler, yer, satirlar, genislik, yukseklik } = yerlesim(sev);
-  const soru = gorevler.reduce((t, g) => t + gorevSorulari[g.id].length, 0);
-  baslik.replaceChildren(h('b', {}, sev), h('span', { class: 'soluk' }, ` · ${gorevler.length} görev · ${soru} soru`));
+function agacCiz(sev, bolumId) {
+  const b = BOLUM[bolumId];
+  const { simdi, siradaki } = agacGorevleri(sev, bolumId);
+  const sonraki = sonrakiSeviye(sev);
+  // Sıradaki görevler: bu seviyenin derinliğinin bir sağına zorla
+  const tum = [...simdi, ...siradaki];
+  const { yer, genislik, yukseklik } = yerlesim(simdi);
+  const sagSutun = genislik;
+  siradaki.forEach((g, i) => { yer[g.id] = { x: sagSutun, y: i + (yukseklik - siradaki.length) / 2 }; });
+  const toplamGenislik = genislik + (siradaki.length ? 1 : 0);
+  const toplamYukseklik = Math.max(yukseklik, siradaki.length);
 
-  const SOL = 54;
-  const AX = 160;
-  const AY = 112;
-  const W = SOL + genislik * AX + 20;
-  const H = yukseklik * AY + 20;
-  const merkez = id => ({ x: SOL + yer[id].x * AX + AX / 2, y: yer[id].y * AY + AY / 2 });
+  const soru = simdi.reduce((t, g) => t + gorevSorulari[g.id].length, 0);
+  baslik.style.setProperty('--renk', b.renk);
+  baslik.replaceChildren(h('span', { class: 'baslik-ikon' }, b.ikon), h('b', {}, b.ad), h('span', { class: 'soluk' }, ` · ${sev} · ${simdi.length} görev · ${soru} soru`));
+
+  const AX = 170;
+  const AY = 120;
+  const PAY = 60;
+  const W = toplamGenislik * AX + PAY;
+  const H = toplamYukseklik * AY + PAY;
+  const merkez = id => ({ x: yer[id].x * AX + AX / 2 + PAY / 2, y: yer[id].y * AY + AY / 2 + PAY / 2 });
 
   const NS = 'http://www.w3.org/2000/svg';
   const svg = document.createElementNS(NS, 'svg');
   svg.setAttribute('class', 'cizgiler');
   svg.setAttribute('width', W);
   svg.setAttribute('height', H);
-  for (const g of gorevler) {
+  for (const g of tum) {
     for (const [o, tur] of g.on) {
-      if (!(o in yer) || GOREV[o].b !== g.b) continue;
+      if (!(o in yer)) continue;
       const p = merkez(o);
       const c = merkez(g.id);
       const orta = (p.x + c.x) / 2;
       const yol = document.createElementNS(NS, 'path');
       yol.setAttribute('d', `M${p.x},${p.y} C${orta},${p.y} ${orta},${c.y} ${c.x},${c.y}`);
       const ilgili = secim.tur === 'gorev' && (secim.id === g.id || secim.id === o);
-      yol.setAttribute('class', `${tur === 's' ? 'sert' : 'yumusak'}${ilgili ? ' ilgili' : ''}`);
+      const soluk = g.sev !== sev;
+      yol.setAttribute('class', `${tur === 's' ? 'sert' : 'yumusak'}${soluk ? ' soluk' : ''}${ilgili ? ' ilgili' : ''}`);
       svg.append(yol);
     }
   }
-  const alan = h('div', { class: 'alan', style: `width:${W}px;height:${H}px` });
-  for (const s of satirlar) {
-    alan.append(h('div', { class: 'serit', style: `top:${s.y * AY}px;height:${s.yukseklik * AY}px;--renk:${s.bolum.renk}` },
-      h('span', { class: 'serit-ikon', title: s.bolum.ad }, s.bolum.ikon)));
+  const alan = h('div', { class: 'alan', style: `width:${W}px;height:${H}px;--renk:${b.renk}` });
+  if (siradaki.length) {
+    alan.append(h('div', { class: 'sonraki-serit', style: `left:${sagSutun * AX + PAY / 2}px;width:${AX}px` }, h('span', {}, `${sonraki} →`)));
   }
   alan.append(svg);
-  for (const g of gorevler) {
+  for (const g of tum) {
     const m = merkez(g.id);
     const n = gorevSorulari[g.id].length;
-    const dis = g.on.filter(([o]) => !(o in yer) || GOREV[o].b !== g.b);
+    const soluk = g.sev !== sev;
+    const dis = g.on.filter(([o]) => !(o in yer));
     alan.append(h('button', {
       type: 'button',
-      class: `gorev${n ? '' : ' yeni'}${secim.tur === 'gorev' && secim.id === g.id ? ' secili' : ''}`,
-      style: `left:${m.x}px;top:${m.y}px;--renk:${BOLUM[g.b].renk}`,
+      class: `gorev${soluk ? ' siradaki' : ''}${secim.tur === 'gorev' && secim.id === g.id ? ' secili' : ''}`,
+      style: `left:${m.x}px;top:${m.y}px`,
+      title: soluk ? `${g.sev}: ${g.ad}` : g.ogretir,
       onclick: () => sec({ tur: 'gorev', id: g.id }),
     },
-      h('span', { class: 'sekil' }, h('span', { class: 'ic' }, BOLUM[g.b].ikon)),
+      h('span', { class: 'sekil' }, h('span', { class: 'ic' }, soluk ? '🔒' : g.sev)),
       h('span', { class: 'ad' }, g.ad),
-      h('span', { class: 'alt' }, n ? `${n} soru` : 'yeni'),
-      dis.length ? h('span', { class: 'dis', title: dis.map(([o]) => `${GOREV[o].ad} (${GOREV[o].sev})`).join(', ') }, `↩${dis.length}`) : null));
+      h('span', { class: 'alt' }, soluk ? g.sev : `${n} soru`),
+      !soluk && dis.length ? h('span', { class: 'dis', title: dis.map(([o]) => `${GOREV[o].ad} (${GOREV[o].sev})`).join(', ') }, `↩${dis.length}`) : null));
   }
   kaydir.replaceChildren(alan);
+}
+
+// ---------- okuma / kelime kartları ----------
+function kartlarCiz(sev, liste) {
+  const ogeler = liste === 'okumalar' ? OKUMALAR.filter(o => o.sev === sev) : DESTELER.filter(d => d.sev === sev);
+  baslik.style.removeProperty('--renk');
+  baslik.replaceChildren(h('span', { class: 'baslik-ikon' }, liste === 'okumalar' ? '📖' : '🃏'), h('b', {}, liste === 'okumalar' ? 'Okuma' : 'Kelime'), h('span', { class: 'soluk' }, ` · ${sev} · ${ogeler.length}`));
+  kaydir.replaceChildren(h('div', { class: 'kartlar' }, ogeler.map(o => {
+    const tur = liste === 'okumalar' ? 'okuma' : 'deste';
+    const aktif = secim.tur === tur && secim.id === o.id;
+    return h('button', { type: 'button', class: `kart${aktif ? ' aktif' : ''}`, onclick: () => sec({ tur, id: o.id }) },
+      h('b', {}, o.baslik || o.ad),
+      h('span', { class: 'soluk kucuk' }, liste === 'okumalar' ? `${o.sorular?.length || 0} soru · ${Object.keys(o.kaliplar || {}).length} kalıp` : `${o.kelimeler.length} kelime`));
+  })));
+}
+
+function sahneCiz() {
+  const v = gorunum();
+  const sag = kaydir.parentElement;
+  if (!v.sev) {
+    sag.classList.add('gizli');
+    return;
+  }
+  sag.classList.remove('gizli');
+  if (v.liste) kartlarCiz(v.sev, v.liste);
+  else agacCiz(v.sev, v.bolum);
 }
 
 // ---------- ayrıntı parçaları ----------
@@ -311,17 +342,13 @@ function ayrintiDeste(d, ek = '🃏 Kelime') {
   ];
 }
 
-function ayrintiSeviye(sev) {
-  const ic = seviyeIcerik(sev);
-  const soru = ic.gorevler.reduce((t, g) => t + gorevSorulari[g.id].length, 0);
-  const yeni = ic.gorevler.filter(g => !gorevSorulari[g.id].length);
+function ayrintiBolum(sev, bolumId) {
+  const b = BOLUM[bolumId];
+  const { simdi, siradaki } = agacGorevleri(sev, bolumId);
   return [
-    h('h2', {}, sev),
-    h('ul', { class: 'sayilar' },
-      h('li', {}, h('b', {}, ic.gorevler.length), ' gramer görevi, ', h('b', {}, soru), ' soru'),
-      h('li', {}, h('b', {}, ic.okumalar.length), ' okuma metni'),
-      h('li', {}, h('b', {}, ic.desteler.length), ' kelime destesi, ', h('b', {}, ic.desteler.reduce((t, d) => t + d.kelimeler.length, 0)), ' kelime')),
-    yeni.length ? h('div', { class: 'linkler' }, h('span', { class: 'etiket-k' }, 'Sorusuz'), yeni.map(g => gorevLink(g.id))) : null,
+    h('h2', {}, b.ikon, ' ', b.ad, h('small', { class: 'soluk' }, ` · ${sev}`)),
+    h('div', { class: 'gorev-listesi' }, simdi.map(g => gorevLink(g.id))),
+    siradaki.length ? h('div', { class: 'linkler' }, h('span', { class: 'etiket-k' }, `Sıradaki (${sonrakiSeviye(sev)})`), siradaki.map(g => gorevLink(g.id))) : null,
   ];
 }
 
@@ -364,13 +391,15 @@ function ayrintiCiz() {
   else if (secim.tur === 'okuma') icerik = ayrintiOkuma(OKUMALAR.find(o => o.id === secim.id));
   else if (secim.tur === 'deste') icerik = ayrintiDeste(DESTELER.find(d => d.id === secim.id));
   else if (secim.tur === 'diger') icerik = ayrintiDiger(secim.id);
-  else icerik = ayrintiSeviye(secim.id);
+  else if (secim.tur === 'bolum') icerik = ayrintiBolum(secim.sev, secim.id);
+  else if (secim.tur === 'okumalar' || secim.tur === 'desteler') icerik = [h('p', { class: 'soluk' }, 'Soldan bir metin ya da deste seç.')];
+  else icerik = [];
   ayrinti.replaceChildren(...icerik.flat().filter(Boolean));
   ayrinti.scrollTop = 0;
 }
 
 function hepsiniCiz() {
-  if (secim.tur === 'gorev' && !GOREV[secim.id]) secim = { tur: 'seviye', id: 'A1' };
+  if (secim.tur === 'gorev' && !GOREV[secim.id]) secim = { tur: 'bolum', sev: 'A1', id: 'temel' };
   yanCiz();
   sahneCiz();
   ayrintiCiz();
