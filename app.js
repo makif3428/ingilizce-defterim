@@ -244,6 +244,7 @@ async function seslendir(metin, hiz = 0.92) {
   oynaticiyiAc();
   const bu = ++sesSirasi; // art arda basılırsa yalnız sonuncusu çalsın
   oynatici.pause(); if (tarayiciSesi) speechSynthesis.cancel();
+  if (tarayiciSesi && !ingSes) sesSec(); // bazı telefonlarda ses listesi geç gelir: okurken bir daha bak
   const cal = url => { if (bu !== sesSirasi) return true; oynatici.src = url; oynatici.playbackRate = hiz < 0.8 ? 0.75 : 1; oynatici.play().catch(() => {}); return true; };
   if (/^[a-z]+([ '-][a-z]+){0,3}$/i.test(metin) && navigator.onLine !== false) {
     const url = await sozlukSesi(metin);
