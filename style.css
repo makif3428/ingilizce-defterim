@@ -255,3 +255,8 @@ select.hedef-sec { width: auto; min-height: 36px; padding: 6px 10px; }
 .btn.tehlike { background: var(--kirmizi); color: #fff; }
 .yz-kutu { margin-top: 8px; }
 .yz-cevap { background: var(--kagit); border-radius: 10px; padding: 10px 12px; margin-top: 6px; }
+
+/* kelime düzenleme (#5) */
+.liste li.duzenleniyor { display: block; }
+.kelime-duzen input { width: 100%; }
+.kelime-duzen .btnler { flex-wrap: wrap; }
