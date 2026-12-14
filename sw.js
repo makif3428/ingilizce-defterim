@@ -8,7 +8,10 @@
      app.js'teki kuyrukta bekler.
    Dosya listesi değişirse SURUM'ü artır; eski önbellek silinir. */
 
-const SURUM = 'defter-v7';
+const SURUM = 'defter-v8';
+// Hazır sesler (Supabase kovası, mp3): önce telefondaki kopya. Sürüm değişse de silinmez; dosya adı içeriğin özetidir.
+const SES_ONBELLEK = 'defter-sesler';
+const SES_YOLU = '/storage/v1/object/public/ing-sesler/';
 const KUTUPHANE = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js';
 
 const DOSYALAR = [
@@ -41,7 +44,7 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     const adlar = await caches.keys();
-    await Promise.all(adlar.filter(ad => ad !== SURUM).map(ad => caches.delete(ad)));
+    await Promise.all(adlar.filter(ad => ad !== SURUM && ad !== SES_ONBELLEK).map(ad => caches.delete(ad)));
     await self.clients.claim();
   })());
 });
@@ -56,6 +59,14 @@ self.addEventListener('fetch', event => {
       if (yanit.ok) { const kopya = yanit.clone(); caches.open(SURUM).then(o => o.put(KUTUPHANE, kopya)); }
       return yanit;
     })));
+    return;
+  }
+
+  if (url.pathname.startsWith(SES_YOLU) && url.pathname.endsWith('.mp3') && !istek.headers.has('range')) {
+    event.respondWith(caches.open(SES_ONBELLEK).then(o => o.match(istek.url).then(kayit => kayit || fetch(istek).then(yanit => {
+      if (yanit.ok) o.put(istek.url, yanit.clone()).catch(() => {});
+      return yanit;
+    }))));
     return;
   }
 

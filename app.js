@@ -212,6 +212,25 @@ async function sozlukSesi(kelime) {
     return url;
   } catch { return null; }
 }
+// Hazır içeriğin sesleri (2026-12-14): Gemini ile önceden üretilip ing-sesler kovasına <sha256(küçük harf metin)>.mp3 olarak kondu.
+// fetch ile alınır ki service worker bir kez çalınanı telefonda saklasın (internetsiz de çalar).
+const HAZIR_SES = `${SUPABASE_URL}/storage/v1/object/public/ing-sesler/`;
+const hazirSesler = new Map(); // metin → blob URL ya da null (kovada yok)
+async function hazirSes(metin) {
+  const k = metin.replace(/\s+/g, ' ').toLowerCase();
+  if (hazirSesler.has(k)) return hazirSesler.get(k);
+  if (!crypto.subtle) return null;
+  try {
+    const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(k));
+    const ad = [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+    const kes = new AbortController(); const zaman = setTimeout(() => kes.abort(), 8000);
+    const y = await fetch(HAZIR_SES + ad + '.mp3', { signal: kes.signal });
+    clearTimeout(zaman);
+    const url = y.ok ? URL.createObjectURL(await y.blob()) : null;
+    if (y.ok || y.status === 400 || y.status === 404) hazirSesler.set(k, url);
+    return url;
+  } catch { return null; }
+}
 const geminiSesleri = new Map(); // metin → blob URL (bu oturumda)
 async function geminiSesi(metin) {
   if (geminiSesleri.has(metin)) return geminiSesleri.get(metin);
@@ -250,7 +269,10 @@ async function seslendir(metin, hiz = 0.92) {
     const url = await sozlukSesi(metin);
     if (url) return cal(url);
   }
-  if (ingSes) return bu === sesSirasi && cihazSesi(metin, hiz);
+  const hazir = await hazirSes(metin);
+  if (hazir) return cal(hazir);
+  if (bu !== sesSirasi) return;
+  if (ingSes) return cihazSesi(metin, hiz);
   const url = await geminiSesi(metin);
   if (url) return cal(url);
   if (bu !== sesSirasi) return;
@@ -410,7 +432,8 @@ async function veriYukle(profilId) {
 async function haftalikYaris() {
   const { data, error } = await sb.rpc('ing_haftalik_yaris', { p_bas: haftaBasi().toISOString() });
   if (error) return null;
-  const sonuc = Object.fromEntries(S.profiller.map(p => [p.id, { cozulen: 0, dogru: 0 }]));
+  // yarista=false olan profil (ör. deneme profili) yarışta görünmez
+  const sonuc = Object.fromEntries(S.profiller.filter(p => p.yarista !== false).map(p => [p.id, { cozulen: 0, dogru: 0 }]));
   for (const r of data || []) if (sonuc[r.profil]) sonuc[r.profil] = { cozulen: r.cozulen, dogru: r.dogru };
   return sonuc;
 }
@@ -730,7 +753,7 @@ function yarisKarti() {
     const enCok = Math.max(1, ...Object.values(sonuc).map(s => s.cozulen));
     const lider = Object.entries(sonuc).sort((a, b) => b[1].cozulen - a[1].cozulen)[0];
     kart.replaceChildren(h('h3', {}, 'Bu haftanın yarışı'),
-      h('ul', { class: 'liste' }, S.profiller.map(p => {
+      h('ul', { class: 'liste' }, S.profiller.filter(p => sonuc[p.id]).map(p => {
         const s = sonuc[p.id];
         return h('li', {}, h('span', {}, p.ad, lider && lider[1].cozulen > 0 && lider[0] === p.id ? ' 👑' : ''),
           h('div', { class: 'cubuk' }, h('i', { style: `width:${Math.round(s.cozulen / enCok * 100)}%` })),

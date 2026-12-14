@@ -170,7 +170,10 @@ async function sesIstegi(req: Request, g: Record<string, unknown>) {
   if (!metin || !profil || !/[a-z]/i.test(metin)) return cevap({ hata: "istek" }, 400);
   const url = Deno.env.get("SUPABASE_URL")!, servis = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
   const ad = `${await ozet(metin.toLowerCase())}.wav`;
-  const sesCevap = (u: Uint8Array) => new Response(u, { headers: { ...CORS, "Content-Type": "audio/wav", "Cache-Control": "public, max-age=604800" } });
+  const sesCevap = (u: Uint8Array, tip = "audio/wav") => new Response(u, { headers: { ...CORS, "Content-Type": tip, "Cache-Control": "public, max-age=604800" } });
+  // Toplu üretilmiş küçük mp3 varsa önce o
+  const mp3 = await fetch(`${url}/storage/v1/object/public/${KOVA}/${ad.replace(/[.]wav$/, ".mp3")}`);
+  if (mp3.ok) return sesCevap(new Uint8Array(await mp3.arrayBuffer()), "audio/mpeg");
   const hazir = await fetch(`${url}/storage/v1/object/public/${KOVA}/${ad}`);
   if (hazir.ok) return sesCevap(new Uint8Array(await hazir.arrayBuffer()));
   if (!Deno.env.get("GEMINI_API_KEY")) return cevap({ hata: "anahtar_yok" }, 503);
@@ -186,11 +189,44 @@ async function sesIstegi(req: Request, g: Record<string, unknown>) {
   return sesCevap(u);
 }
 
+// ---------- toplu ses (hazır içerik) ----------
+// Yalnız ing_toplu_anahtar tablosunda özeti olan anahtarla çalışır; günlük sınırı saymaz.
+// toplu_uret: metni seslendirip WAV döndürür (kovaya yazmaz). toplu_yukle: verilen mp3'ü <özet>.mp3 olarak koyar.
+async function topluIzin(req: Request) {
+  const anahtar = req.headers.get("x-ing-toplu") || "";
+  if (anahtar.length < 20) return false;
+  const url = Deno.env.get("SUPABASE_URL")!, servis = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+  const y = await fetch(`${url}/rest/v1/ing_toplu_anahtar?select=ozet&ozet=eq.${await ozet(anahtar)}`,
+    { headers: { apikey: servis, Authorization: `Bearer ${servis}` } });
+  return y.ok && (await y.json()).length === 1;
+}
+async function topluIstek(req: Request, g: Record<string, unknown>) {
+  if (!(await topluIzin(req))) return cevap({ hata: "izin" }, 403);
+  const metin = kisalt(g.metin, 1500).replace(/\s+/g, " ");
+  if (!metin) return cevap({ hata: "istek" }, 400);
+  const ad = await ozet(metin.toLowerCase());
+  if (g.tur === "toplu_uret") {
+    if (!Deno.env.get("GEMINI_API_KEY")) return cevap({ hata: "anahtar_yok" }, 503);
+    const u = await sesUret(kisalt(g.soyle, 1500) || metin);
+    if (!u) return cevap({ hata: "ses_uretilemedi" }, 502);
+    return new Response(u, { headers: { ...CORS, "Content-Type": "audio/wav", "x-ozet": ad } });
+  }
+  const veri = b64(String(g.mp3 || ""));
+  if (veri.length < 500 || veri.length > 3_000_000) return cevap({ hata: "istek" }, 400);
+  const url = Deno.env.get("SUPABASE_URL")!, servis = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+  const y = await fetch(`${url}/storage/v1/object/${KOVA}/${ad}.mp3`, {
+    method: "POST", headers: { apikey: servis, Authorization: `Bearer ${servis}`, "Content-Type": "audio/mpeg", "x-upsert": "true", "cache-control": "max-age=31536000" }, body: veri,
+  });
+  if (!y.ok) return cevap({ hata: "depolama_" + y.status }, 502);
+  return cevap({ tamam: true, ad: ad + ".mp3" });
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   if (req.method !== "POST") return cevap({ hata: "yontem" }, 405);
   let g: Record<string, unknown>;
   try { g = await req.json(); } catch { return cevap({ hata: "istek" }, 400); }
+  if (g.tur === "toplu_uret" || g.tur === "toplu_yukle") return topluIstek(req, g);
   if (g.tur === "durum") return cevap({ acik: !!Deno.env.get("GEMINI_API_KEY") });
   if (g.tur === "ses") return sesIstegi(req, g);
   const profil = kisalt(g.profil, 60);
