@@ -4,6 +4,7 @@
 import { KAYNAKLAR, BOLUMLER, GOREVLER } from './agac-veri.js';
 import { ESLEME } from './agac-esleme.js';
 import { YENI_SORULAR } from './agac-sorular.js';
+import { DERSLER } from './agac-dersler.js';
 import { KONULAR, SEVIYELER, TUM_SORULAR } from './sorular.js';
 import { SBS_SORULAR, BECERILER } from './sbs_sorular.js';
 import { ceviriNormal } from './ceviri.js';
@@ -561,9 +562,78 @@ function pencereAc(id) {
       h('span', { class: 'kucuk soluk' }, `${Math.min(TUR_BOYU, sorular.length)} soru · geçmek için %${GECME_ORANI * 100}`),
       sertEksik.length
         ? h('button', { type: 'button', class: 'btn', disabled: '' }, 'Kilitli')
-        : h('button', { type: 'button', class: 'btn', onclick: basla }, d === 'tamam' ? 'Tekrar çöz' : eksik.length ? 'Yine de başla' : 'Başla'))));
+        : h('div', { class: 'dugmeler' },
+          DERSLER[id] && d !== 'tamam' ? h('button', { type: 'button', class: 'btn ikincil', onclick: basla }, 'Teste geç') : null,
+          DERSLER[id] && d === 'tamam' ? h('button', { type: 'button', class: 'btn ikincil', onclick: () => dersGoster(g, 0) }, 'Dersi gör') : null,
+          DERSLER[id] && d !== 'tamam'
+            ? h('button', { type: 'button', class: 'btn', onclick: () => dersGoster(g, 0) }, 'Derse başla')
+            : h('button', { type: 'button', class: 'btn', onclick: basla }, d === 'tamam' ? 'Tekrar çöz' : eksik.length ? 'Yine de başla' : 'Başla')))));
   pencere.hidden = false;
   pencere.querySelector('.btn:not([disabled])')?.focus();
+}
+
+// 1b. Ders: testten önce kart kart anlatım (agac-dersler.js)
+// [[...]] içini renkli vurgular
+function vurgula(metin) {
+  return String(metin).split(/\[\[(.+?)\]\]/).map((p, i) => (i % 2 ? h('mark', { class: 'vurgu' }, p) : p));
+}
+function dersGoster(g, i) {
+  const ders = DERSLER[g.id];
+  const kart = ders[i];
+  const son = i === ders.length - 1;
+  const ileri = h('button', { type: 'button', class: 'btn', onclick: () => (son ? testBaslat(g.id) : dersGoster(g, i + 1)) }, son ? 'Teste başla' : 'Devam');
+  let deneKalan = kart.dene ? kart.dene.length : 0;
+  if (deneKalan) ileri.disabled = true;
+  const deneSorusu = q => {
+    const ipucu = h('div', { class: 'geri-bildirim' });
+    const siklar = h('div', { class: 'siklar-btn yan' }, q.c.map((c, j) => h('button', {
+      type: 'button',
+      class: 'sik',
+      onclick: e => {
+        const dogru = j === q.a;
+        e.currentTarget.classList.add(dogru ? 'dogru' : 'yanlis');
+        if (dogru) {
+          siklar.querySelectorAll('.sik').forEach(b => { b.disabled = true; });
+          ipucu.className = 'geri-bildirim dogru';
+          ipucu.replaceChildren(h('b', {}, 'Doğru. '), q.ipucu);
+          if (--deneKalan === 0) { ileri.disabled = false; ileri.focus(); }
+        } else {
+          e.currentTarget.disabled = true;
+          ipucu.className = 'geri-bildirim yanlis';
+          ipucu.replaceChildren(h('b', {}, 'Bir daha dene. '), q.ipucu);
+        }
+      },
+    }, c)));
+    return h('div', { class: 'dene' }, h('p', { class: 'soru-metin' }, q.s), siklar, ipucu);
+  };
+  const govde = h('div', { class: 'ders' },
+    h('div', { class: 'ders-ust' },
+      h('div', { class: 'ders-noktalar' }, ders.map((_, j) => h('span', { class: j < i ? 'gecti' : j === i ? 'aktif' : '' }))),
+      h('span', { class: 'kucuk soluk' }, `Ders · ${i + 1}/${ders.length}`)),
+    h('h3', { class: 'ders-baslik' }, kart.baslik),
+    kart.metin ? h('p', { class: 'ders-metin' }, vurgula(kart.metin)) : null,
+    kart.ornekler ? h('div', { class: 'ders-ornekler' }, kart.ornekler.map(o => h('div', { class: 'ders-ornek' },
+      h('span', { class: 'tr' }, vurgula(o.tr)), h('span', { class: 'ok' }, '→'), h('span', { class: 'en' }, vurgula(o.en))))) : null,
+    kart.tablo ? h('div', { class: 'ders-tablo' }, kart.tablo.map(r => h('div', { class: 'ders-satir' },
+      h('div', { class: 'ozne' }, h('b', {}, r.ozne), h('small', {}, r.tr)),
+      h('div', { class: 'fiil' }, r.fiil),
+      h('div', { class: 'en' }, vurgula(r.ornek))))) : null,
+    kart.not ? h('p', { class: 'ders-not' }, '💡 ', vurgula(kart.not)) : null,
+    kart.hatalar ? h('div', { class: 'ders-hatalar' }, kart.hatalar.map(x => h('div', { class: 'ders-hata' },
+      h('div', { class: 'yanlis-cumle' }, h('span', { class: 'isaret' }, '✕'), h('span', {}, x.yanlis)),
+      h('div', { class: 'dogru-cumle' }, h('span', { class: 'isaret' }, '✓'), h('span', {}, vurgula(x.dogru))),
+      h('p', { class: 'kucuk' }, vurgula(x.neden))))) : null,
+    kart.dene ? kart.dene.map(deneSorusu) : null,
+    h('div', { class: 'pencere-alt' },
+      i > 0
+        ? h('button', { type: 'button', class: 'btn ikincil', onclick: () => dersGoster(g, i - 1) }, 'Geri')
+        : h('button', { type: 'button', class: 'btn ikincil', onclick: () => pencereAc(g.id) }, 'Geri'),
+      h('div', { class: 'dugmeler' },
+        !son ? h('button', { type: 'button', class: 'link', onclick: () => testBaslat(g.id) }, 'Dersi atla') : null,
+        ileri)));
+  pencere.replaceChildren(pencereKutu(g, govde));
+  pencere.hidden = false;
+  if (!ileri.disabled) ileri.focus();
 }
 
 // 2. Test: sorular tek tek, yanlışlar sonda bir kez daha
