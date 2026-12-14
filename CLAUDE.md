@@ -1,0 +1,42 @@
+# İngilizce Defterim
+
+Türkçe konuşanlar için İngilizce çalışma sitesi (PWA). Canlı: https://makif3428.github.io/ingilizce-defterim/ (GitHub Pages, `main` dalından yayınlanır; birleşen her şey canlıya gider).
+Repo: https://github.com/makif3428/ingilizce-defterim · Roadmap: GitHub Projects panosu "İngilizce Defterim Roadmap" (makif3428 hesabında).
+
+## Mimari
+- Derlemesiz statik site: `index.html` + ES modülleri. Derleme, paket yöneticisi, test çatısı yok.
+- `app.js` ana uygulama (~2100 satır: arayüz, oturumlar, Leitner, kuyruk, ses, Supabase). `style.css` stiller. `config.js` Supabase URL ve publishable anahtar (gizli değil). `sw.js` service worker. `manifest.webmanifest`, `icon.svg`.
+- İçerik dosyaları (veri; mantık yok):
+  - `sorular.js`: KONULAR (A1-C1 konu ve kural metinleri), SEVIYE_TESTI, PRATIK; `TUM_SORULAR` hepsini birleştirir (+ `pratik_ek.js` EK, `pratik_ek2.js` EK2, `pratik_ek3.js` EK3, `pratik_ek4.js` EK4, `ceviri.js` CEVIRI).
+  - Soru biçimi: `t: 'mc'` (şıklı, `a` doğru şık sırası 0'dan) ya da `t: 'yaz'` (`a` kabul edilen cevaplar listesi); `ac` Türkçe kısa açıklama.
+  - `ceviri.js`: çeviri soruları + `ceviriNormal()` (cevap karşılaştırma normalleştirmesi).
+  - `sbs_sorular.js`: gramer/kelime/cümle kurma becerileri (`BECERILER`); `SBS_SORULAR` şu an boş.
+  - `okuma.js`: okuma metinleri (OKUMALAR). `desteler.js`: kelime desteleri (DESTELER). `mesleki.js`: mesleki alanlar, sorular ve desteler.
+- Sürüm ekleri: modüller `import ... from './x.js?v=N'` ile alınır (tarayıcı/SW önbelleğini kırmak için). Bir içerik dosyası değişince onu import eden yerdeki `?v=N` artırılır (app.js ya da sorular.js), app.js değişince `index.html` içindeki `app.js?v=N` artırılır. Zincir: pratik_ek*/ceviri -> sorular.js?v -> app.js?v -> index.html.
+- `sw.js`: `SURUM` (şu an `defter-v11`) önbellek adıdır; dosya listesi (`./...` dizisi) değişirse artırılır, eski önbellek silinir. Sesler ayrı `defter-sesler` önbelleğinde tutulur, SURUM artınca silinmez. Supabase kütüphanesi CDN'den gelir.
+
+## Supabase (proje `zecbxpebhtccnchtvygo`)
+- Tablolar `ing_` önekli: `ing_profiller`, `ing_cevaplar`, `ing_kutular`, `ing_kelimeler` (+ `ing_toplu_anahtar`, `ing_haftalik_yaris` rpc). RLS, istekle gelen `x-ing-anahtar` cihaz anahtarına dayanır; profiller PIN'lidir. Silme yumuşaktır (`silindi` alanı), satır gerçekten silinmez.
+- Edge function `supabase/functions/ing-yapay-zeka/index.ts` (Gemini): `tur: 'ceviri'` çeviri kontrolü, `tur: 'kelime'` kelime anlamı kontrolü, `durum`, toplu ses modu (`toplu_uret`/`toplu_yukle`, yalnız `x-ing-toplu` anahtarıyla). Gemini anahtarı yalnız Supabase sırlarındadır.
+- Migration, edge function dağıtımı ve Supabase erişimi yalnız repo sahibinde (Akif). Diğer taraf bu tür bir ihtiyaç için issue açar.
+- Leitner: `ARALIK = {1:1,2:3,3:7,4:14,5:30,6:60}` gün. İlk doğru cevap soruyu kutu 2'ye koyar; yanlış kutuyu düşürür, ertesi güne bırakır. Oturum sonunda yanlışlar bir kez tekrar sorulur; bu cevaplar `kaynak: 'tekrar'` ile kaydedilir ve istatistiğe girmez (hep `asilCevaplar()` kullan).
+- Çevrimdışı yazma kuyruğu (`kuyruk`, localStorage): cevap/kelime yazmaları `istemci_id` ile idempotent upsert edilir; yeni yazma türü eklerken aynı kalıbı koru.
+
+## Ses
+- Sitede yalnız Kokoro sesi çalar (Akif kararı). Sesi olmayan metin seslendirilmez ("Bunun sesi henüz hazır değil."); tarayıcı/Gemini sesine geri düşülmez.
+- Sesler Supabase `ing-sesler` kovasında `<sha256(küçük harfli, boşlukları teklenmiş metin)>.mp3` adıyla durur (`app.js` HAZIR_SES). Okunan soru metni `tamCumle()` ile üretilir (parantezler ve Türkçe okunmaz); metin değişirse özet de değişir, ses yeniden gerekir.
+- Yeni ya da değişen içerik için Kokoro sesi üretilmelidir. Bu Akif'in bilgisayarında yapılır (`C:\Users\makif\kokoro-ses\uret_kokoro.py`, ses `af_heart`, hız 0.95; geçici toplu anahtarın özeti `ing_toplu_anahtar` tablosuna konur, iş bitince silinir). `s` + ünsüzle başlayan tek kelimeler "Street!" biçiminde üretilir. İçerik PR'ında "ses gerekli" diye belirtilsin.
+
+## Kurallar
+- Profil verisine ya da ayarına dokunan her değişiklikten önce Akif'e sorulur.
+- Testler yalnız kalıcı deneme profiliyle yapılır: `deneme-54ad` (PIN'siz, C1, haftalık yarışa girmez). Bu profil silinmez; diğer profillere test verisi yazılmaz.
+- API anahtarları ve yönetici şifresi ajanlarda bulunmaz; koda ya da repoya yazılmaz (`config.js`'e yalnız publishable anahtar, asla service_role/secret).
+- Telifli soru bankaları birebir kopyalanmaz.
+- Yeni içerik dil açısından ayrıca denetlenir: iki doğru şık olmamalı, `yaz` sorularında kabul listesi eksik kalmamalı, kelime örnek cümlesinde kelime aynen geçmeli.
+
+## Çalışma akışı
+- Bir görev = bir GitHub issue = bir dal = bir PR. `main`'e doğrudan push yok. Dal adı: `issue-<no>-kisa-ad`.
+- İşe başlamadan `git pull`. `app.js`'ye aynı anda iki büyük iş açılmaz (çakışır); içerik dosyaları paralel çalışılabilir (ör. desteler bölünerek).
+- PR'ı öteki kişinin Claude'u gözden geçirir. Birleşen her şey canlıya gider; bu yüzden birleştirmeden önce `?v=N` ve `SURUM` artışlarını kontrol et.
+- Yerelde önizleme: `py -3 -m http.server 5181` (Windows), sonra http://localhost:5181. Modüller `file://` ile çalışmaz.
+- Sözdizimi kontrolü: `node --check app.js` (node varsa), içerik dosyaları için tarayıcı konsolunda hata olmamalı.
