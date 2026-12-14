@@ -5,7 +5,7 @@ import { SUPABASE_URL, SUPABASE_KEY } from './config.js';
 import { KONULAR, SEVIYELER, TUM_SORULAR, SORU } from './sorular.js?v=9';
 import { SBS_SORULAR, BECERILER } from './sbs_sorular.js?v=2';
 import { ceviriNormal } from './ceviri.js?v=2';
-import { OKUMALAR, OKUMA } from './okuma.js?v=4';
+import { OKUMALAR, OKUMA } from './okuma.js?v=5';
 import { DESTELER, DESTE } from './desteler.js?v=3';
 import { MESLEKI_ALANLAR, MESLEKI_SORULAR, MESLEKI_DESTELER } from './mesleki.js?v=3';
 // Mesleki sorular ve desteler arama tablolarına girer (tekrar kutusu ve deste sayfası için)
@@ -1695,26 +1695,36 @@ function sayfaDinle() {
 
 // ---------- konuşma ----------
 const TanimaSinifi = window.SpeechRecognition || window.webkitSpeechRecognition;
-// Hedef cümlenin kelimelerinden kaçı söylenmiş? (kısaltmalar açılarak, sırası gözetmeden)
+// Hedef cümlenin kelimelerinden kaçı doğru sırayla söylenmiş? (kısaltmalar açılarak)
 // "p.m." → "pm" gibi noktalı kısaltmaları birleştirir
 const noktaBirlestir = s => String(s).replace(/\b((?:[a-z]\.){2,})/gi, m => m.replace(/\./g, ''));
+// Hedef kelimeler ile duyulan kelimeler arasında en uzun ortak sıra (LCS) bulunur; araya giren
+// fazla kelimeler ceza almaz ama yeri değişen kelime eksik sayılır (ters sıralı cümle düşük puan alır).
 function konusmaPuani(hedef, duyulan) {
   const duy = ceviriNormal(noktaBirlestir(duyulan)).split(' ').filter(Boolean);
-  const kalan = new Map(); duy.forEach(w => kalan.set(w, (kalan.get(w) || 0) + 1));
-  const tuket = parcalar => {
-    const gecici = new Map(kalan);
-    for (const p of parcalar) { const n = gecici.get(p) || 0; if (!n) return false; gecici.set(p, n - 1); }
-    for (const [k, v] of gecici) kalan.set(k, v);
-    return true;
-  };
   const kelimeler = hedef.split(' ').map(w => {
     const parcalar = ceviriNormal(noktaBirlestir(w)).split(' ').filter(Boolean);
-    if (!parcalar.length) return { w, tamam: true };
     // "it's" hem "it is" hem "its" olarak duyulabilir
     const yapisik = w.toLowerCase().replace(/[^a-z0-9]/g, '');
-    return { w, tamam: tuket(parcalar) || (yapisik && tuket([yapisik])) };
+    const secenek = parcalar.length ? [parcalar] : [];
+    if (yapisik && parcalar.join('') !== yapisik) secenek.push([yapisik]);
+    return { w, secenek, tamam: !parcalar.length };
   });
-  const sayilan = kelimeler.filter(k => ceviriNormal(k.w));
+  const K = kelimeler.length, D = duy.length;
+  const uyar = (k, j) => kelimeler[k].secenek.filter(s => s.length <= j && s.every((t, x) => duy[j - s.length + x] === t)).map(s => s.length);
+  // e[k][j]: ilk k hedef kelimeyle ilk j duyulan kelime arasında en çok sırayla eşleşen kelime
+  const e = Array.from({ length: K + 1 }, () => new Array(D + 1).fill(0));
+  for (let k = 1; k <= K; k++) for (let j = 1; j <= D; j++) {
+    let en = Math.max(e[k - 1][j], e[k][j - 1]);
+    for (const n of uyar(k - 1, j)) en = Math.max(en, e[k - 1][j - n] + 1);
+    e[k][j] = en;
+  }
+  for (let k = K, j = D; k > 0 && j > 0;) {
+    const n = uyar(k - 1, j).find(n => e[k][j] === e[k - 1][j - n] + 1);
+    if (n !== undefined) { kelimeler[k - 1].tamam = true; k--; j -= n; }
+    else if (e[k][j] === e[k - 1][j]) k--; else j--;
+  }
+  const sayilan = kelimeler.filter(k => k.secenek.length);
   return { kelimeler, oran: sayilan.length ? sayilan.filter(k => k.tamam).length / sayilan.length : 0 };
 }
 
