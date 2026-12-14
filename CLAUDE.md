@@ -29,7 +29,7 @@ Repo: https://github.com/makif3428/ingilizce-defterim · Roadmap: GitHub Project
 
 ## Kurallar
 - Profil verisine ya da ayarına dokunan her değişiklikten önce Akif'e sorulur.
-- Testler yalnız kalıcı deneme profiliyle yapılır: `deneme-54ad` (PIN'siz, C1, haftalık yarışa girmez). Bu profil silinmez; diğer profillere test verisi yazılmaz.
+- Testler yalnız kişinin kendi deneme profiliyle yapılır: Akif tarafı `denememak-04d2` ("Deneme-MAK"), Karpuz tarafı `denemesk-f742` ("Deneme-SK"). İkisi de PIN'siz ve haftalık yarışa girmez. Bu profiller silinmez; öteki tarafın deneme profiline ve gerçek profillere test verisi yazılmaz.
 - API anahtarları ve yönetici şifresi ajanlarda bulunmaz; koda ya da repoya yazılmaz (`config.js`'e yalnız publishable anahtar, asla service_role/secret).
 - Telifli soru bankaları birebir kopyalanmaz.
 - Yeni içerik dil açısından ayrıca denetlenir: iki doğru şık olmamalı, `yaz` sorularında kabul listesi eksik kalmamalı. Kelime örnek cümlesinde kelime ya da çekimli hâli geçmeli (kelime tekrarı onu boşluk yapar, `cumledeKelime`); düzensiz fiil gerekiyorsa `DUZENSIZ_FIIL`'e eklenir.
