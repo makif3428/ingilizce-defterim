@@ -265,12 +265,15 @@ async function seslendir(metin, hiz = 0.92) {
   oynatici.pause(); if (tarayiciSesi) speechSynthesis.cancel();
   if (tarayiciSesi && !ingSes) sesSec(); // bazı telefonlarda ses listesi geç gelir: okurken bir daha bak
   const cal = url => { if (bu !== sesSirasi) return true; oynatici.src = url; oynatici.playbackRate = hiz < 0.8 ? 0.75 : 1; oynatici.play().catch(() => {}); return true; };
+  // Önce hazır ses (hepsi aynı ses, aynı kalite). Sözlük kayıtları (farklı kişiler, kimi İngiliz aksanı)
+  // yalnız kovada sesi olmayan kısa ifadeler için, ör. kişinin sonradan eklediği kelimeler.
+  const hazir = await hazirSes(metin);
+  if (hazir) return cal(hazir);
+  if (bu !== sesSirasi) return;
   if (/^[a-z]+([ '-][a-z]+){0,3}$/i.test(metin) && navigator.onLine !== false) {
     const url = await sozlukSesi(metin);
     if (url) return cal(url);
   }
-  const hazir = await hazirSes(metin);
-  if (hazir) return cal(hazir);
   if (bu !== sesSirasi) return;
   if (ingSes) return cihazSesi(metin, hiz);
   const url = await geminiSesi(metin);
@@ -1311,6 +1314,8 @@ function kelimeEkleYerel(liste) {
 function sayfaDeste(id) {
   const d = DESTE[id];
   if (!d) { location.hash = '#/kelimeler'; return; }
+  // Destenin kelime seslerini arka planda önceden indir: 🔊'ye basınca beklemeden çalsın
+  if (sesVar) d.kelimeler.forEach(k => hazirSes(k[0]));
   const ekli = ekliKelimeler();
   const kalan = d.kelimeler.filter(k => !ekli.has(k[0].toLowerCase()));
   const ekle = async (liste, dugme) => {
