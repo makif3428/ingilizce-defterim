@@ -1,8 +1,9 @@
 import { EK } from './pratik_ek.js?v=1';
-import { CEVIRI } from './ceviri.js?v=2';
+import { CEVIRI } from './ceviri.js?v=3';
 import { EK2 } from './pratik_ek2.js?v=2';
 import { EK3 } from './pratik_ek3.js?v=4';
 import { EK4 } from './pratik_ek4.js?v=2';
+import { YAZMALI } from './pratik_ek5.js?v=1';
 // Soru bankası.
 // t: 'mc' (şıklı) ya da 'yaz' (cevabı yaz). a: mc'de doğru şıkkın sırası (0'dan), yaz'da kabul edilen cevaplar.
 // ac: cevaptan sonra gösterilen kısa Türkçe açıklama.
@@ -253,5 +254,12 @@ export const PRATIK = [
   { id: 'iy4', konu: 'ileri_yapilar', t: 'mc', s: '___ from the hill, the town looks beautiful.', c: ['Seeing', 'Seen', 'Having seen', 'To see'], a: 1, ac: 'Kasaba "görülüyor": edilgen, Seen.' },
 ];
 
-export const TUM_SORULAR = [...SEVIYE_TESTI, ...PRATIK, ...EK, ...EK2, ...EK3, ...EK4, ...CEVIRI];
+// #3: YAZMALI'daki şıklı sorular yazmalıya çevrilir (kimlik aynı kalır)
+const yazmaliyaCevir = q => {
+  const y = q.t === 'mc' && YAZMALI[q.id];
+  if (!y) return q;
+  const { c, ...kalan } = q;
+  return { ...kalan, t: 'yaz', s: y.s, a: y.a };
+};
+export const TUM_SORULAR = [...SEVIYE_TESTI, ...PRATIK, ...EK, ...EK2, ...EK3, ...EK4, ...CEVIRI].map(yazmaliyaCevir);
 export const SORU = Object.fromEntries(TUM_SORULAR.map(q => [q.id, q]));
