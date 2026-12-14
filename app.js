@@ -1062,23 +1062,187 @@ function agacGorunumu() {
   return kap;
 }
 
+// ---------- görev kitabı (quest book) ----------
+// Minecraft mod paketlerindeki görev kitabı düzeni: solda bölümler, sağda seçili bölümün ağacı.
+// GEÇİCİ TASLAK (#15): bölümler ve sıralar araştırma bitince yeniden kurulacak.
+const BOLUMLER = [
+  { id: 'temel', ad: 'Temeller', ikon: '⚓', renk: '#2f8f5b', konular: ['tobe', 'articles', 'prepositions', 'possessive', 'there_plural', 'countable'] },
+  { id: 'simdi', ad: 'Şimdiki zamanlar', ikon: '⏱', renk: '#2f6fbf', konular: ['present_simple', 'present_continuous', 'sorular'] },
+  { id: 'gecmis', ad: 'Geçmişi anlatmak', ikon: '📜', renk: '#a8622a', konular: ['past_simple', 'past_continuous', 'used_to', 'present_perfect'] },
+  { id: 'gelecek', ad: 'Gelecek ve koşul', ikon: '🔮', renk: '#7b4fc0', konular: ['future', 'conditionals', 'conditionals_ileri', 'wish'] },
+  { id: 'modal', ad: 'Modallar', ikon: '🗝', renk: '#c0832a', konular: ['modals', 'gerund_inf', 'modals_past'] },
+  { id: 'cumle', ad: 'Cümle kurma', ikon: '🧱', renk: '#c04a5a', konular: ['comparatives', 'relative', 'linking', 'cleft', 'inversion'] },
+  { id: 'edilgen', ad: 'Edilgen ve aktarım', ikon: '🔁', renk: '#2a8f9a', konular: ['passive', 'causative', 'reported', 'reporting_passive'] },
+  { id: 'kelime', ad: 'Kelime ustalığı', ikon: '💎', renk: '#5a6fd0', konular: ['phrasal', 'collocations', 'word_formation', 'ileri_yapilar'] },
+];
+const KITAP_BOLUM = 'ingDefter.konuBolum';
+const bolumBul = id => BOLUMLER.find(b => b.konular.includes(id));
+
+// Bölüm içi yerleşim: her konunun sütunu, bölüm içindeki en uzun ön koşul zincirinin boyu.
+function bolumYerlesim(bolum) {
+  const ic = new Set(bolum.konular);
+  const derinlik = {};
+  const bul = id => {
+    if (id in derinlik) return derinlik[id];
+    const onler = AGAC[id].on.filter(o => ic.has(o));
+    derinlik[id] = onler.length ? Math.max(...onler.map(bul)) + 1 : 0;
+    return derinlik[id];
+  };
+  bolum.konular.forEach(bul);
+  const sutunlar = [];
+  for (const id of bolum.konular) {
+    const s = derinlik[id];
+    (sutunlar[s] ||= []).push(id);
+  }
+  const yer = {};
+  const enUzun = Math.max(...sutunlar.map(s => s.length));
+  sutunlar.forEach((liste, x) => {
+    liste.forEach((id, i) => {
+      // Sütundakileri dikeyde ortala
+      yer[id] = { x, y: i + (enUzun - liste.length) / 2 };
+    });
+  });
+  return { yer, genislik: sutunlar.length, yukseklik: enUzun };
+}
+
+function bolumIlerleme(bolum, d) {
+  const biten = bolum.konular.filter(id => d[id].durum === 'tamam').length;
+  return { biten, toplam: bolum.konular.length };
+}
+
+function questKitabi() {
+  const d = agacDurumu();
+  let secili = localStorage.getItem(KITAP_BOLUM);
+  if (!BOLUMLER.some(b => b.id === secili)) secili = BOLUMLER[0].id;
+  let seciliKonu = null;
+
+  const kitap = h('div', { class: 'kitap' });
+  const yan = h('nav', { class: 'kitap-yan', 'aria-label': 'Bölümler' });
+  const sahne = h('div', { class: 'kitap-sahne' });
+  const ayrinti = h('div', { class: 'kitap-ayrinti' });
+  kitap.append(yan, h('div', { class: 'kitap-sag' }, sahne, ayrinti));
+
+  function yanCiz() {
+    yan.replaceChildren(...BOLUMLER.map(b => {
+      const p = bolumIlerleme(b, d);
+      const acik = b.konular.some(id => d[id].durum !== 'kilitli');
+      return h('button', {
+        type: 'button',
+        class: `kitap-bolum${b.id === secili ? ' aktif' : ''}${acik ? '' : ' kapali'}`,
+        style: `--renk:${b.renk}`,
+        onclick: () => { secili = b.id; seciliKonu = null; localStorage.setItem(KITAP_BOLUM, b.id); yanCiz(); sahneCiz(); ayrintiCiz(); },
+      },
+        h('span', { class: 'kitap-bolum-ikon' }, b.ikon),
+        h('span', { class: 'kitap-bolum-ad' }, b.ad),
+        h('span', { class: 'kitap-bolum-sayi' }, `${p.biten}/${p.toplam}`),
+        h('span', { class: 'kitap-bolum-cubuk' }, h('i', { style: `width:${p.toplam ? (p.biten / p.toplam) * 100 : 0}%` })));
+    }));
+  }
+
+  function sahneCiz() {
+    const b = BOLUMLER.find(x => x.id === secili);
+    const { yer, genislik, yukseklik } = bolumYerlesim(b);
+    const AX = 150;
+    const AY = 118;
+    const PAY = 70;
+    const W = Math.max(genislik, 1) * AX + PAY;
+    const H = Math.max(yukseklik, 1) * AY + PAY;
+    const merkez = id => ({ x: yer[id].x * AX + AX / 2 + PAY / 2, y: yer[id].y * AY + AY / 2 + PAY / 4 });
+
+    const NS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('class', 'kitap-cizgi');
+    svg.setAttribute('width', W);
+    svg.setAttribute('height', H);
+    for (const id of b.konular) {
+      for (const o of AGAC[id].on) {
+        if (!(o in yer)) continue;
+        const p = merkez(o);
+        const c = merkez(id);
+        const yol = document.createElementNS(NS, 'path');
+        const orta = (p.x + c.x) / 2;
+        yol.setAttribute('d', `M${p.x},${p.y} C${orta},${p.y} ${orta},${c.y} ${c.x},${c.y}`);
+        yol.setAttribute('class', d[o].yildiz >= 2 ? 'hazir' : '');
+        svg.append(yol);
+      }
+    }
+
+    const alan = h('div', { class: 'kitap-alan', style: `width:${W}px;height:${H}px;--renk:${b.renk}` }, svg);
+    for (const id of b.konular) {
+      const x = d[id];
+      const m = merkez(id);
+      const yeni = x.durum === 'acik' && !x.cevap && AGAC[id].on.some(o => d[o].yildiz >= 2);
+      // Bölümün en sağ sütunundaki görev altıgen: bölümün "boss"u
+      const sonMu = genislik > 1 && yer[id].x === genislik - 1;
+      const ic = x.durum === 'kilitli' ? '🔒' : x.durum === 'tamam' ? '✓' : yeni ? '!' : '';
+      const dugum = h('button', {
+        type: 'button',
+        class: `gorev ${x.durum}${yeni ? ' yeni' : ''}${sonMu ? ' son' : ''}${seciliKonu === id ? ' secili' : ''}`,
+        style: `left:${m.x}px;top:${m.y}px`,
+        'aria-label': `${KONULAR[id].ad}: ${x.durum === 'tamam' ? 'bitti' : x.durum === 'kilitli' ? 'kilitli' : 'açık'}, ${x.yildiz} yıldız`,
+        onclick: () => { seciliKonu = id; sahneCiz(); ayrintiCiz(); },
+      },
+        h('span', { class: 'gorev-sekil' }, h('span', { class: 'gorev-ic' }, ic || KONULAR[id].sev)),
+        h('span', { class: 'gorev-ad' }, AGAC[id].kisa),
+        h('span', { class: 'gorev-yildiz' }, h('b', {}, '★'.repeat(x.yildiz)), '★'.repeat(3 - x.yildiz)));
+      // Başka bölümden gelen ön koşul: küçük etiket
+      const dis = AGAC[id].on.filter(o => !(o in yer));
+      if (dis.length) dugum.append(h('span', { class: 'gorev-dis', title: dis.map(o => KONULAR[o].ad).join(', ') }, '↩ ' + dis.length));
+      alan.append(dugum);
+    }
+    const b2 = BOLUMLER.find(x => x.id === secili);
+    const p = bolumIlerleme(b2, d);
+    sahne.replaceChildren(
+      h('div', { class: 'kitap-sahne-baslik', style: `--renk:${b.renk}` },
+        h('span', { class: 'kitap-sahne-ikon' }, b.ikon),
+        h('div', {}, h('b', {}, b.ad), h('div', { class: 'kucuk soluk' }, `${p.biten}/${p.toplam} görev bitti`))),
+      h('div', { class: 'kitap-kaydir' }, alan));
+  }
+
+  function ayrintiCiz() {
+    if (!seciliKonu) {
+      ayrinti.replaceChildren(h('p', { class: 'kucuk soluk' }, 'Bir göreve dokun: ne istediğini ve neyi açtığını gör.'));
+      return;
+    }
+    const id = seciliKonu;
+    const x = d[id];
+    const acacak = Object.keys(AGAC).filter(k => AGAC[k].on.includes(id));
+    const ad = k => h('a', { href: `#/konu/${k}` }, KONULAR[k].ad, bolumBul(k)?.id !== secili ? ` (${bolumBul(k)?.ad})` : '');
+    ayrinti.replaceChildren(h('div', { class: 'gorev-kart' },
+      h('div', { class: 'gorev-kart-ust' },
+        h('b', {}, KONULAR[id].ad),
+        h('span', { class: 'rozet' }, KONULAR[id].sev),
+        h('span', { class: 'agac-yildiz buyuk' }, h('b', {}, '★'.repeat(x.yildiz)), '★'.repeat(3 - x.yildiz))),
+      x.durum === 'kilitli'
+        ? h('p', { class: 'kucuk' }, '🔒 Önce bitir: ', ...x.eksik.flatMap((k, i) => [i ? ', ' : '', ad(k)]))
+        : h('p', { class: 'kucuk soluk' }, x.durum === 'tamam' ? 'Görev bitti. ★★★ için son 10 cevapta %90.' : 'Görev: bu konuda ★★ al (en az 8 cevap, %75 doğru).'),
+      acacak.length ? h('p', { class: 'kucuk' }, 'Açtıkları: ', ...acacak.flatMap((k, i) => [i ? ', ' : '', ad(k)])) : null,
+      h('a', { class: 'btn', style: 'min-height:40px;padding:9px 18px', href: `#/konu/${id}` }, x.durum === 'kilitli' ? 'Yine de bak' : 'Göreve git')));
+  }
+
+  yanCiz();
+  sahneCiz();
+  ayrintiCiz();
+  return kitap;
+}
+
 const KONU_GORUNUM = 'ingDefter.konuGorunum';
 function sayfaKonular() {
   const gorunum = localStorage.getItem(KONU_GORUNUM) || 'agac';
   const sec = g => { localStorage.setItem(KONU_GORUNUM, g); sayfaKonular(); };
   const secici = h('div', { class: 'gorunum-sec', role: 'tablist' },
-    h('button', { type: 'button', role: 'tab', 'aria-selected': String(gorunum === 'agac'), class: gorunum === 'agac' ? 'aktif' : '', onclick: () => sec('agac') }, '🌳 Ağaç'),
+    h('button', { type: 'button', role: 'tab', 'aria-selected': String(gorunum === 'agac'), class: gorunum === 'agac' ? 'aktif' : '', onclick: () => sec('agac') }, '📖 Görev kitabı'),
     h('button', { type: 'button', role: 'tab', 'aria-selected': String(gorunum === 'liste'), class: gorunum === 'liste' ? 'aktif' : '', onclick: () => sec('liste') }, '☰ Liste'));
   if (gorunum === 'agac') {
     const d = agacDurumu();
     const biten = Object.values(d).filter(x => x.durum === 'tamam').length;
     return ekrana(h('section', {},
       h('h1', {}, 'Konular'), secici, meslekiKarti(),
-      h('p', { class: 'soluk kucuk' }, `${biten}/${Object.keys(AGAC).length} konu bitti. Bir konuda ★★ alınca ona bağlı konular açılır. Kilitli konuya da girebilirsin.`),
+      h('p', { class: 'soluk kucuk' }, `${biten}/${Object.keys(AGAC).length} görev bitti. Bir görevde ★★ alınca ona bağlı görevler açılır.`),
       h('div', { class: 'agac-acikla kucuk soluk' },
         h('span', {}, h('i', { class: 'agac-nokta tamam' }), 'bitti'), h('span', {}, h('i', { class: 'agac-nokta acik' }), 'açık'),
         h('span', {}, h('i', { class: 'agac-nokta yeni' }), 'yeni açıldı'), h('span', {}, h('i', { class: 'agac-nokta kilitli' }), 'kilitli')),
-      agacGorunumu()));
+      questKitabi()));
   }
   const ist = konuIstat(asilCevaplar());
   ekrana(h('section', {},
