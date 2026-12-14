@@ -732,7 +732,9 @@ function sayfaSecim() {
       h('p', { class: 'soluk' }, 'Kim çalışıyor?')),
     h('div', { class: 'profil-secim' }, S.profiller.map(p => h('button', { class: 'profil-kart', type: 'button', onclick: () => profilSec(p.id) },
       h('span', { class: 'profil-harf' }, p.ad[0]), h('b', {}, p.ad, p.pinli ? h('span', { class: 'kilit-ikon', 'aria-label': 'PIN ile korunuyor' }, ' 🔒') : null),
-      h('span', { class: 'rozet' }, p.seviye || 'yeni')))),
+      h('span', { class: 'rozet' }, p.seviye || 'yeni'))),
+      h('button', { class: 'profil-kart profil-yeni', type: 'button', onclick: profilOlusturEkrani },
+        h('span', { class: 'profil-harf' }, '+'), h('b', {}, 'Yeni profil'), h('span', { class: 'rozet' }, 'kendin aç'))),
     h('p', { class: 'soluk kucuk ortala', style: 'margin-top:18px' }, 'Bu cihaz seçimini hatırlar.'),
     h('div', { class: 'ortala' }, h('a', { href: '#/yonetici', class: 'kucuk' }, 'Yönetici girişi'))));
 }
@@ -756,6 +758,43 @@ async function profilSec(id) {
   }
   if (!S.profil.seviye) return seviyeSecEkrani();
   if (location.hash.startsWith('#/secim')) location.hash = '#/'; else yonlendir();
+}
+
+// ---------- kendine profil açma (yönetici şifresi gerekmez, PIN zorunlu) ----------
+function profilOlusturEkrani() {
+  setKabuk(false);
+  const ad = h('input', { type: 'text', maxlength: 30, required: true, placeholder: 'Adın', autocomplete: 'off' });
+  const pin = h('input', { type: 'password', inputmode: 'numeric', pattern: '[0-9]{4}', maxlength: 4, placeholder: '4 rakam (isteğe bağlı)', autocomplete: 'new-password' });
+  const pin2 = h('input', { type: 'password', inputmode: 'numeric', pattern: '[0-9]{4}', maxlength: 4, placeholder: 'PIN koyduysan tekrar yaz', autocomplete: 'new-password' });
+  const mesaj = h('p', { class: 'hata', role: 'alert' });
+  const btn = h('button', { class: 'btn tam', type: 'submit' }, 'Profilimi aç');
+  const form = h('form', { class: 'kart', onsubmit: async e => {
+    e.preventDefault(); mesaj.textContent = '';
+    const a = ad.value.trim();
+    if (!a) return (mesaj.textContent = 'Adını yaz.');
+    if (pin.value && !/^[0-9]{4}$/.test(pin.value)) return (mesaj.textContent = 'PIN 4 rakam olmalı.');
+    if (pin.value !== pin2.value) return (mesaj.textContent = 'İki PIN aynı değil.');
+    if (S.profiller.some(p => p.ad.toLocaleLowerCase('tr') === a.toLocaleLowerCase('tr'))) return (mesaj.textContent = 'Bu adla bir profil zaten var, başka bir ad seç.');
+    if (navigator.onLine === false) return (mesaj.textContent = 'Profil açmak için internet gerekli.');
+    btn.disabled = true; btn.textContent = 'Açılıyor…';
+    const { data, error } = await sb.rpc('ing_profil_olustur', { p_ad: a, p_pin: pin.value || null });
+    btn.disabled = false; btn.textContent = 'Profilimi aç';
+    if (error) return (mesaj.textContent = agHatasi(error) ? 'Profil açmak için internet gerekli.' : error.message);
+    if (data.anahtar) localStorage.setItem(ANAHTAR_ON + data.id, JSON.stringify({ anahtar: data.anahtar, bitis: data.bitis }));
+    await profilleriYukle();
+    toast(`Hoş geldin ${a}!`);
+    profilSec(data.id);
+  } },
+    h('label', {}, 'Adın'), ad,
+    h('label', {}, 'PIN (isteğe bağlı)'), pin, h('label', {}, 'PIN tekrar'), pin2,
+    h('p', { class: 'soluk kucuk' }, 'PIN koyarsan profiline yalnız bu PIN ile girilir; unutursan yöneticiye sor. Boş bırakırsan profil PIN\'siz açılır.'),
+    mesaj, h('div', { class: 'btnler' }, btn));
+  ekrana(h('section', { style: 'padding-top:6vh' },
+    h('a', { href: '#/secim', class: 'kucuk', onclick: e => { e.preventDefault(); sayfaSecim(); } }, '← Profiller'),
+    h('h1', { style: 'margin:14px 0 6px' }, 'Yeni profil'),
+    h('p', { class: 'soluk' }, 'Kendine bir profil aç. Seviyeni bir sonraki adımda sen seçeceksin.'),
+    form));
+  ad.focus();
 }
 
 // ---------- PIN ile giriş ----------
