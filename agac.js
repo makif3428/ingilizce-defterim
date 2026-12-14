@@ -3,6 +3,7 @@
 // seviyeye girmeyenler (mesleki dil, seviye sınavı, kaynaklar) kendi listelerinde.
 import { KAYNAKLAR, BOLUMLER, GOREVLER } from './agac-veri.js';
 import { ESLEME } from './agac-esleme.js';
+import { YENI_SORULAR } from './agac-sorular.js';
 import { KONULAR, SEVIYELER, TUM_SORULAR } from './sorular.js';
 import { SBS_SORULAR, BECERILER } from './sbs_sorular.js';
 import { OKUMALAR } from './okuma.js';
@@ -45,6 +46,10 @@ const gorevSorulari = Object.fromEntries(GOREVLER.map(g => [g.id, []]));
 for (const q of gramerSorulari) {
   const hedef = GOREV[ESLEME[q.id]] ? ESLEME[q.id] : GOREVLER.find(g => g.eski === q.konu)?.id;
   if (hedef) gorevSorulari[hedef].push(q);
+}
+// Sitede olmayan görevler için yazılan sorular (agac-sorular.js, her biri kendi görevini taşır)
+for (const q of YENI_SORULAR) {
+  if (gorevSorulari[q.gorev]) gorevSorulari[q.gorev].push({ ...q, kay: 'yeni' });
 }
 const acar = Object.fromEntries(GOREVLER.map(g => [g.id, []]));
 for (const g of GOREVLER) {
@@ -247,6 +252,7 @@ function soruKarti(q) {
     h('summary', {},
       h('span', { class: `tip ${q.t}` }, tip),
       q.kay === 'sbs' ? h('span', { class: 'tip sbs' }, 'sınav') : null,
+      q.kay === 'yeni' ? h('span', { class: 'tip yeni' }, 'yeni') : null,
       h('span', {}, q.s || (q.kelimeler ? q.kelimeler.join(' · ') : ''))),
     q.c ? h('ol', { class: 'siklar', type: 'a' }, q.c.map((c, i) => h('li', { class: i === q.a ? 'dogru' : '' }, c))) : null,
     cevap ? h('p', { class: 'kucuk' }, 'Cevap: ', h('b', {}, String(cevap))) : null,

@@ -193,3 +193,4 @@ p { margin: 0 0 .6rem; line-height: 1.5; }
   .kitap-yan { max-height: 40dvh; }
   .kitap-sag { height: 60dvh; }
 }
+.tip.yeni { background: #f6e2dc; color: #b2452f; }
