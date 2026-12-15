@@ -238,7 +238,7 @@ function yedekle() {
   if (!S.profil) return;
   try {
     localStorage.setItem(yedekAnahtar(S.profil.id), JSON.stringify({
-      profil: S.profil, cevaplar: S.cevaplar.slice(0, 1000), kutular: [...S.kutular.values()], kelimeler: S.kelimeler }));
+      profil: S.profil, cevaplar: S.cevaplar, eski: S.eski, kutular: [...S.kutular.values()], kelimeler: S.kelimeler }));
   } catch { /* depolama dolu: yedek eski kalır */ }
 }
 
@@ -332,28 +332,49 @@ function yedektenYukle(profilId) {
   cevrimdisiOl(true);
   return {
     profil: S.profiller.find(p => p.id === profilId) || y.profil,
-    cevaplar: y.cevaplar || [], kelimeler: y.kelimeler || [],
+    cevaplar: y.cevaplar || [], eski: y.eski || null, kelimeler: y.kelimeler || [],
     kutular: new Map((y.kutular || []).map(k => [k.soru_id, k])),
   };
+}
+
+// PostgREST bir istekte en çok 1000 satır döner: sorguyu sayfa sayfa çek. fabrika her sayfada yeni sorgu üretir
+// (supabase sorguları tek kullanımlıktır) ve kararlı bir order içermelidir. Dönüş supabase gibi { data, error }.
+async function hepsiniCek(fabrika) {
+  const data = [];
+  for (let bas = 0; ; bas += 1000) {
+    const { data: sayfa, error } = await fabrika().range(bas, bas + 999);
+    if (error) return { data: null, error };
+    data.push(...sayfa);
+    if (sayfa.length < 1000) return { data, error: null };
+  }
 }
 
 async function veriYukle(profilId) {
   // Önce bekleyen kayıtlar gitsin ki sunucudan gelen veri onları da içersin.
   await kuyruguGonder();
   if (kuyruk.some(i => kuyrukProfili(i) === profilId)) return yedektenYukle(profilId);
-  const [ce, ku, ke, gs] = await Promise.all([
-    sb.from('ing_cevaplar').select('soru_id,konu,dogru,kaynak,zaman').eq('profil', profilId).neq('kaynak', GOREV_SONUC).order('zaman', { ascending: false }).limit(1000),
-    sb.from('ing_kutular').select('*').eq('profil', profilId),
-    sb.from('ing_kelimeler').select('*').eq('profil', profilId).order('olusturma', { ascending: false }),
+  const [rp, ku, ke, gs] = await Promise.all([
+    // Son 1000 cevap ham, daha eskisi sunucuda tek özete katlanır (#36)
+    sb.rpc('ing_cevap_gecmisi', { p_profil: profilId, p_tz: Intl.DateTimeFormat().resolvedOptions().timeZone }),
+    hepsiniCek(() => sb.from('ing_kutular').select('*').eq('profil', profilId).order('soru_id')),
+    hepsiniCek(() => sb.from('ing_kelimeler').select('*').eq('profil', profilId).order('olusturma', { ascending: false }).order('id', { ascending: false })),
     // Görev sonuçları ayrı çekilir: son 1000 cevabın dışına düşse de biten görev bitmiş kalsın
-    sb.from('ing_cevaplar').select('soru_id,konu,dogru,kaynak,zaman,verilen').eq('profil', profilId).eq('kaynak', GOREV_SONUC).order('zaman', { ascending: false }),
+    hepsiniCek(() => sb.from('ing_cevaplar').select('soru_id,konu,dogru,kaynak,zaman,verilen').eq('profil', profilId).eq('kaynak', GOREV_SONUC).order('zaman', { ascending: false }).order('id', { ascending: false })),
   ]);
-  const hata = [ce, ku, ke, gs].find(r => r.error);
+  const hata = [ku, ke, gs].find(r => r.error) || (agHatasi(rp.error) ? rp : null);
   if (hata) { if (agHatasi(hata.error)) return yedektenYukle(profilId); throw hata.error; }
+  let ham, eski = null;
+  if (rp.error) {
+    // Fonksiyon henüz yok ya da zaman dilimi geçersiz: eski yol, yalnız son 1000 cevap
+    console.warn('ing_cevap_gecmisi kullanılamadı, son 1000 cevapla devam:', rp.error);
+    const ce = await sb.from('ing_cevaplar').select('soru_id,konu,dogru,kaynak,zaman').eq('profil', profilId).neq('kaynak', GOREV_SONUC).order('zaman', { ascending: false }).limit(1000);
+    if (ce.error) { if (agHatasi(ce.error)) return yedektenYukle(profilId); throw ce.error; }
+    ham = ce.data || [];
+  } else { ham = rp.data?.son || []; eski = rp.data?.eski || null; }
   return {
     profil: S.profiller.find(p => p.id === profilId),
-    cevaplar: [...(ce.data || []), ...(gs.data || [])].sort((a, b) => (a.zaman < b.zaman ? 1 : -1)), kelimeler: ke.data || [],
-    kutular: new Map((ku.data || []).map(k => [k.soru_id, k])),
+    cevaplar: [...ham, ...gs.data].sort((a, b) => (a.zaman < b.zaman ? 1 : -1)), eski, kelimeler: ke.data,
+    kutular: new Map(ku.data.map(k => [k.soru_id, k])),
   };
 }
 
@@ -409,18 +430,38 @@ async function cevapKaydet(q, dogru, verilen, kaynak, { kutusuz = false, ipucu =
 // Görev sonucu kaydı (kaynak 'gorev-sonuc', soru_id 'gorev:<id>') soru cevabı değildir, hiçbir sayıya girmez.
 const GOREV_SONUC = 'gorev-sonuc';
 const asilCevaplar = () => S.cevaplar.filter(c => c.kaynak !== 'tekrar' && c.kaynak !== GOREV_SONUC);
-function konuIstat(cevaplar) {
+// S.eski: son 1000 cevaptan eski her şeyin sunucu özeti (ing_cevap_gecmisi); yoksa (eski yol) null.
+// eskiKonular: eski.konular; ham cevapların üstüne eklenir, son 10 cevap eksikse eski özetten tamamlanır.
+function konuIstat(cevaplar, eskiKonular) {
   const m = {};
   for (const c of cevaplar) {
     const k = (m[c.konu] ||= { son: [], toplam: 0, dogru: 0 });
     k.toplam++; if (c.dogru) k.dogru++;
     if (k.son.length < 10) k.son.push(c.dogru);
   }
+  for (const [id, e] of Object.entries(eskiKonular || {})) {
+    const k = (m[id] ||= { son: [], toplam: 0, dogru: 0 });
+    k.toplam += e.toplam; k.dogru += e.dogru;
+    for (const d of e.son) if (k.son.length < 10) k.son.push(d);
+  }
   for (const k of Object.values(m)) k.oran = k.son.filter(Boolean).length / k.son.length;
   return m;
 }
-function zayifKonular(cevaplar) {
-  return Object.entries(konuIstat(cevaplar)).filter(([id, k]) => KONULAR[id] && k.son.length >= 3 && k.oran < 0.6)
+// Her sorunun son asıl cevabı (soru_id -> dogru): önce ham, ham pencerede olmayanlar eski özetten
+function sonDogruHaritasi() {
+  const m = new Map();
+  for (const c of asilCevaplar()) if (!m.has(c.soru_id)) m.set(c.soru_id, c.dogru);
+  for (const [id, [d]] of Object.entries(S.eski?.sorular || {})) if (d !== null && !m.has(id)) m.set(id, d);
+  return m;
+}
+// gün -> çözülen asıl soru sayısı (ham + eski özet)
+function gunSayilari(cevaplar, eski) {
+  const m = { ...(eski?.gunler || {}) };
+  for (const c of cevaplar) { const g = tarihStr(new Date(c.zaman)); m[g] = (m[g] || 0) + 1; }
+  return m;
+}
+function zayifKonular(cevaplar, eskiKonular) {
+  return Object.entries(konuIstat(cevaplar, eskiKonular)).filter(([id, k]) => KONULAR[id] && k.son.length >= 3 && k.oran < 0.6)
     .sort((a, b) => a[1].oran - b[1].oran).map(([id, k]) => ({ id, ...k }));
 }
 // Konudaki soru sayısı (yıldız eşikleri küçük konularda küçülür)
@@ -440,8 +481,8 @@ function konuYildiz(id, ist) {
   return 0;
 }
 
-function seri(cevaplar) {
-  const gunler = new Set(cevaplar.map(c => tarihStr(new Date(c.zaman))));
+function seri(cevaplar, eski) {
+  const gunler = new Set([...cevaplar.map(c => tarihStr(new Date(c.zaman))), ...Object.keys(eski?.gunler || {})]);
   let n = 0; const d = new Date();
   if (!gunler.has(tarihStr(d))) d.setDate(d.getDate() - 1);
   while (gunler.has(tarihStr(d))) { n++; d.setDate(d.getDate() - 1); }
@@ -452,10 +493,9 @@ const bugunCozulen = () => asilCevaplar().filter(c => tarihStr(new Date(c.zaman)
 
 function yeniSorular(adet) {
   const seviye = sevSira(S.profil.seviye);
-  const sonDogru = new Map();
-  for (const c of asilCevaplar()) if (!sonDogru.has(c.soru_id)) sonDogru.set(c.soru_id, c.dogru);
+  const sonDogru = sonDogruHaritasi();
   const aday = HAVUZ.filter(q => !S.kutular.has(q.id) && sonDogru.get(q.id) !== true);
-  const zayif = new Set(zayifKonular(asilCevaplar()).map(z => z.id));
+  const zayif = new Set(zayifKonular(asilCevaplar(), S.eski?.konular).map(z => z.id));
   const gorev = gorevDurumu();
   const puan = q => {
     const fark = sevSira(konuSev(q)) - seviye;
@@ -839,8 +879,7 @@ function setKabuk(acik) {
 // ---------- sayfalar ----------
 function hedefKarti() {
   const hedef = gunlukHedef(); const cozulen = bugunCozulen();
-  const gunSay = {};
-  for (const c of asilCevaplar()) { const g = tarihStr(new Date(c.zaman)); gunSay[g] = (gunSay[g] || 0) + 1; }
+  const gunSay = gunSayilari(asilCevaplar(), S.eski);
   const gunAd = ['Pz', 'Pt', 'Sa', 'Ça', 'Pe', 'Cu', 'Ct'];
   const son7 = Array.from({ length: 7 }, (_, i) => gunEkle(i - 6)).map(g => {
     const n = gunSay[g] || 0;
@@ -853,7 +892,7 @@ function hedefKarti() {
     if (error) { e.target.value = String(hedef); return toast(agHatasi(error) ? 'Hedefi değiştirmek için internet gerekli' : 'Hedef kaydedilemedi'); }
     S.profil.gunluk_hedef = yeni; toast(`Günlük hedef: ${yeni} soru`); sayfaBugun();
   } }, [5, 10, 15, 20, 30, 50].map(n => h('option', { value: n, selected: n === hedef }, `${n} soru`)));
-  const sr = seri(S.cevaplar);
+  const sr = seri(S.cevaplar, S.eski);
   return h('div', { class: 'kart' },
     h('div', { class: 'hedef-ust' },
       h('div', {}, h('h3', { style: 'margin:0' }, cozulen >= hedef ? 'Bugünkü hedef tamam 🎯' : 'Günlük hedef'),
@@ -865,7 +904,8 @@ function hedefKarti() {
 }
 
 function gununOkumasi() {
-  const okunan = new Set(S.cevaplar.filter(c => c.soru_id.startsWith('ok_')).map(c => c.soru_id.split('_').slice(1, 3).join('_')));
+  const okunan = new Set([...S.cevaplar.map(c => c.soru_id), ...Object.keys(S.eski?.sorular || {})]
+    .filter(id => id.startsWith('ok_')).map(id => id.split('_').slice(1, 3).join('_')));
   const sev = sevSira(S.profil.seviye);
   const okunmamis = OKUMALAR.filter(o => !okunan.has(o.id));
   const sira = o => Math.abs(sevSira(o.sev) - sev) * 2 + (sevSira(o.sev) > sev ? 1 : 0);
@@ -874,7 +914,7 @@ function gununOkumasi() {
 
 function sayfaBugun() {
   const vade = vadesiGelen(S.kutular);
-  const zayif = zayifKonular(asilCevaplar()).slice(0, 3);
+  const zayif = zayifKonular(asilCevaplar(), S.eski?.konular).slice(0, 3);
   const cozulen = bugunCozulen();
   const kelimeVade = S.kelimeler.filter(k => k.sonraki <= bugun()).length;
   const { metin: okuma, okunan } = gununOkumasi();
@@ -911,8 +951,7 @@ function sayfaBugun() {
 
 // Zayıf konulardan tur: önce yanlış yapılan ve tekrar kutusunda bekleyen sorular, sonra hiç sorulmamışlar.
 function zayifPratik(idler) {
-  const sonDogru = new Map();
-  for (const c of asilCevaplar()) if (!sonDogru.has(c.soru_id)) sonDogru.set(c.soru_id, c.dogru);
+  const sonDogru = sonDogruHaritasi();
   const puan = q => Math.random() + (sonDogru.get(q.id) === false ? 2 : 0) + (S.kutular.has(q.id) ? 1 : 0) + (!sonDogru.has(q.id) ? 0.5 : 0);
   const sorular = [];
   for (const id of idler) {
@@ -997,10 +1036,10 @@ function konuPratik(id) {
 function sayfaKonu(id) {
   const k = KONULAR[id];
   if (!k) { location.hash = '#/konular'; return; }
-  const s = konuIstat(asilCevaplar())[id];
+  const s = konuIstat(asilCevaplar(), S.eski?.konular)[id];
   const sayi = HAVUZ.filter(q => q.konu === id).length;
   const kutuda = [...S.kutular.values()].filter(x => x.konu === id).length;
-  const yildiz = konuYildiz(id, konuIstat(asilCevaplar()));
+  const yildiz = konuYildiz(id, konuIstat(asilCevaplar(), S.eski?.konular));
   ekrana(h('section', {},
     h('a', { href: '#/konular', class: 'kucuk' }, '← Konular'),
     h('h1', { style: 'margin-top:10px' }, k.ad),
@@ -1019,8 +1058,7 @@ function sayfaKonu(id) {
 const meslekiAcik = () => S.profil?.mesleki !== false;
 function meslekiPratik(alan) {
   const a = MESLEKI_ALANLAR[alan];
-  const sonDogru = new Map();
-  for (const c of asilCevaplar()) if (!sonDogru.has(c.soru_id)) sonDogru.set(c.soru_id, c.dogru);
+  const sonDogru = sonDogruHaritasi();
   // Önce hiç görülmemiş ya da son cevabı yanlış olanlar
   const havuz = karistir(MESLEKI_SORULAR.filter(q => q.konu === alan))
     .sort((x, y) => (sonDogru.get(x.id) === true) - (sonDogru.get(y.id) === true));
@@ -1029,7 +1067,7 @@ function meslekiPratik(alan) {
 }
 function sayfaMesleki() {
   if (!meslekiAcik()) { location.hash = '#/konular'; return; }
-  const ist = konuIstat(asilCevaplar());
+  const ist = konuIstat(asilCevaplar(), S.eski?.konular);
   const ekli = ekliKelimeler();
   ekrana(h('section', {},
     h('a', { href: '#/konular', class: 'kucuk' }, '← Konular'),
@@ -1397,7 +1435,8 @@ function kelimeTekrar() {
 // Soru havuzundaki cümleler doğru cevabıyla tamamlanıp okunur; kişi duyduğunu yazar.
 function dinlemeHavuzu({ onEk = 'dn_', kaynak = 'dinle', konu = 'dinleme', enUzun = 80 } = {}) {
   const sev = sevSira(S.profil.seviye);
-  const dogruYazilan = new Set(S.cevaplar.filter(c => c.kaynak === kaynak && c.dogru).map(c => c.soru_id));
+  const dogruYazilan = new Set([...S.cevaplar.filter(c => c.kaynak === kaynak && c.dogru).map(c => c.soru_id),
+    ...Object.entries(S.eski?.sorular || {}).filter(([, v]) => v[1].includes(kaynak)).map(([id]) => id)]);
   const gorulen = new Set();
   const aday = [];
   for (const q of HAVUZ) {
@@ -1647,10 +1686,10 @@ function sayfaOkuma(id) {
 // İlerleme görünümü: hem kişinin kendi sayfası hem yönetici için
 function ilerlemeGorunumu(V) {
   V = { ...V, cevaplar: V.cevaplar.filter(c => c.kaynak !== 'tekrar' && c.kaynak !== GOREV_SONUC) };
-  const ist = konuIstat(V.cevaplar);
-  const oran = V.cevaplar.length ? Math.round(V.cevaplar.filter(c => c.dogru).length / V.cevaplar.length * 100) : 0;
-  const gunSay = {};
-  for (const c of V.cevaplar) { const g = tarihStr(new Date(c.zaman)); gunSay[g] = (gunSay[g] || 0) + 1; }
+  const ist = konuIstat(V.cevaplar, V.eski?.konular);
+  const cozulen = V.cevaplar.length + (V.eski?.toplam || 0);
+  const oran = cozulen ? Math.round((V.cevaplar.filter(c => c.dogru).length + (V.eski?.dogru || 0)) / cozulen * 100) : 0;
+  const gunSay = gunSayilari(V.cevaplar, V.eski);
   const gunler = Array.from({ length: 28 }, (_, i) => gunEkle(i - 27)).map(g => {
     const n = gunSay[g] || 0;
     return h('span', { class: n >= 30 ? 'd3' : n >= 10 ? 'd2' : n > 0 ? 'd1' : '', title: `${g}: ${n} soru` });
@@ -1659,10 +1698,10 @@ function ilerlemeGorunumu(V) {
   return [
     h('div', { class: 'istatlar' },
       h('div', { class: 'istat' }, h('b', {}, V.profil?.seviye || '–'), h('span', {}, 'seviye')),
-      h('div', { class: 'istat' }, h('b', {}, V.cevaplar.length), h('span', {}, 'çözülen soru')),
+      h('div', { class: 'istat' }, h('b', {}, cozulen), h('span', {}, 'çözülen soru')),
       h('div', { class: 'istat' }, h('b', {}, `%${oran}`), h('span', {}, 'doğru oranı'))),
     h('div', { class: 'istatlar' },
-      h('div', { class: 'istat' }, h('b', {}, seri(V.cevaplar)), h('span', {}, 'gün seri')),
+      h('div', { class: 'istat' }, h('b', {}, seri(V.cevaplar, V.eski)), h('span', {}, 'gün seri')),
       h('div', { class: 'istat' }, h('b', {}, vadesiGelen(V.kutular).length), h('span', {}, 'bekleyen tekrar')),
       h('div', { class: 'istat' }, h('b', {}, V.kelimeler.length), h('span', {}, 'kelime'))),
     h('div', { class: 'kart' }, h('h3', {}, 'Son 4 hafta'), h('div', { class: 'gunler' }, gunler)),
@@ -1758,11 +1797,18 @@ function verimKarti() {
   };
   const temizle = ({ id, profil, istemci_id, ...r }) => r;
   const ad = () => `${(S.profil.ad || 'profil').toLocaleLowerCase('tr').replace(/[^a-z0-9çğıöşü]+/g, '-')}-${bugun()}`;
-  const json = () => indir(`ingilizce-defterim-${ad()}.json`, JSON.stringify({
-    uygulama: 'İngilizce Defterim', surum: 1, indirme: new Date().toISOString(),
-    profil: { ad: S.profil.ad, seviye: S.profil.seviye, gunluk_hedef: S.profil.gunluk_hedef },
-    kelimeler: S.kelimeler.map(temizle), cevaplar: S.cevaplar.map(temizle), kutular: [...S.kutular.values()].map(temizle),
-  }, null, 2), 'application/json');
+  const json = async () => {
+    // Bellekteki liste yalnız son 1000 cevabı tutar: tümünü sunucudan sayfalayarak çek
+    await kuyruguGonder();
+    const { data, error } = await hepsiniCek(() => sb.from('ing_cevaplar').select('soru_id,konu,dogru,verilen,kaynak,zaman')
+      .eq('profil', S.profil.id).order('zaman', { ascending: false }).order('id', { ascending: false }));
+    if (error) return toast(agHatasi(error) ? 'Tüm cevapları indirmek için internet gerekli' : 'Cevaplar alınamadı');
+    indir(`ingilizce-defterim-${ad()}.json`, JSON.stringify({
+      uygulama: 'İngilizce Defterim', surum: 1, indirme: new Date().toISOString(),
+      profil: { ad: S.profil.ad, seviye: S.profil.seviye, gunluk_hedef: S.profil.gunluk_hedef },
+      kelimeler: S.kelimeler.map(temizle), cevaplar: data, kutular: [...S.kutular.values()].map(temizle),
+    }, null, 2), 'application/json');
+  };
   const hucre = x => '"' + String(x ?? '').replace(/"/g, '""') + '"';
   const csv = () => indir(`kelimelerim-${ad()}.csv`, '\ufeff' + [['English', 'Türkçe', 'Örnek cümle'], ...S.kelimeler.map(k => [k.en, k.tr, k.ornek])]
     .map(r => r.map(hucre).join(',')).join('\r\n'), 'text/csv;charset=utf-8');
