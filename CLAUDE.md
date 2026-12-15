@@ -2,22 +2,26 @@
 
 Türkçe konuşanlar için İngilizce çalışma sitesi (PWA). Canlı: https://makif3428.github.io/ingilizce-defterim/ (GitHub Pages, `main` dalından yayınlanır; birleşen her şey canlıya gider).
 Repo: https://github.com/makif3428/ingilizce-defterim · Roadmap: GitHub Projects panosu "İngilizce Defterim Roadmap" (makif3428 hesabında).
+**Güncel durum, son yapılanlar ve yapılacaklar: `docs/DURUM.md`** (işe başlamadan oku).
 
 ## Mimari
 - Derlemesiz statik site: `index.html` + ES modülleri. Derleme, paket yöneticisi, test çatısı yok.
-- `app.js` ana uygulama (~2100 satır: arayüz, oturumlar, Leitner, kuyruk, ses, Supabase). `style.css` stiller. `config.js` Supabase URL ve publishable anahtar (gizli değil). `sw.js` service worker. `manifest.webmanifest`, `icon.svg`.
+- `app.js` ana uygulama (~2400 satır: arayüz, oturumlar, günlük akış, Leitner, kuyruk, ses, Supabase). `style.css` stiller. `config.js` Supabase URL ve publishable anahtar (gizli değil). `sw.js` service worker. `manifest.webmanifest`, `icon.svg`.
 - İçerik dosyaları (veri; mantık yok):
   - `sorular.js`: KONULAR (A1-C1 konu ve kural metinleri), SEVIYE_TESTI, PRATIK; `TUM_SORULAR` hepsini birleştirir (+ `pratik_ek.js` EK, `pratik_ek2.js` EK2, `pratik_ek3.js` EK3, `pratik_ek4.js` EK4, `ceviri.js` CEVIRI).
   - Soru biçimi: `t: 'mc'` (şıklı, `a` doğru şık sırası 0'dan) ya da `t: 'yaz'` (`a` kabul edilen cevaplar listesi); `ac` Türkçe kısa açıklama.
   - `ceviri.js`: çeviri soruları + cevap karşılaştırması (`ceviriEsit()`, `yazNormal()`, `yakinCevap()`; app.js ve agac.js ortak kullanır).
   - `sbs_sorular.js`: gramer/kelime/cümle kurma becerileri (`BECERILER`); `SBS_SORULAR` şu an boş.
   - `okuma.js`: okuma metinleri (OKUMALAR). `desteler.js`: kelime desteleri (DESTELER). `mesleki.js`: mesleki alanlar, sorular ve desteler.
-- Sürüm ekleri: modüller `import ... from './x.js?v=N'` ile alınır (tarayıcı/SW önbelleğini kırmak için). Bir içerik dosyası değişince onu import eden yerdeki `?v=N` artırılır (app.js ya da sorular.js), app.js değişince `index.html` içindeki `app.js?v=N` artırılır. Zincir: pratik_ek*/ceviri -> sorular.js?v -> app.js?v -> index.html.
-- `sw.js`: `SURUM` (şu an `defter-v11`) önbellek adıdır; dosya listesi (`./...` dizisi) değişirse artırılır, eski önbellek silinir. Sesler ayrı `defter-sesler` önbelleğinde tutulur, SURUM artınca silinmez. Supabase kütüphanesi CDN'den gelir.
+- Görev kitabı (Görevler sekmesi, adres `#/konular`): `agac.js` (çizim + kendi test motoru) `kitapAc(kapsayici, kopru)` dışa verir; app.js `sayfaGorevKitabi()` onu dinamik içe alıp gölge kökte (shadow DOM) çizer, stiller `agac.css`'ten gelir ve siteye karışmaz. Site ile bağ `window.ingKopru` (cevap, gorevSonuc, gorevIlerleme, profilSeviye, meslekiAcik, git). `agac.html` aynı kitabı tek başına açar (yerel ilerleme). Veri: `agac-veri.js` (GOREVLER, BOLUMLER), `agac-sorular.js` (YENI_SORULAR), `agac-dersler.js`, `agac-detayli.js` (Detaylı ders, şimdilik boş), `agac-esleme.js` (eski soru → görev).
+- `yol.js`: yol haritası (`#/yol`), Tekrar bölümü (`#/tekrar`) ve görev yoklaması; hiçbir şey içe almaz, `yolKur(ctx)` ile app.js'ten alır.
+- Sürüm ekleri: modüller `import ... from './x.js?v=N'` ile alınır (tarayıcı/SW önbelleğini kırmak için). Bir içerik dosyası değişince onu import eden yerdeki `?v=N` artırılır (app.js ya da sorular.js), app.js değişince `index.html` içindeki `app.js?v=N` artırılır. Zincir: pratik_ek*/ceviri -> sorular.js?v -> app.js?v -> index.html. Görev kitabı: `agac.js?v` ve `agac.css?v` app.js'te (`sayfaGorevKitabi`) ve agac.html'de, agac.js'in kendi içe aktarmaları agac.js'te.
+- `sw.js`: `SURUM` (şu an `defter-v23`) önbellek adıdır; dosya listesi (`./...` dizisi) değişirse artırılır, eski önbellek silinir. Sesler ayrı `defter-sesler` önbelleğinde tutulur, SURUM artınca silinmez. Supabase kütüphanesi CDN'den gelir.
 
 ## Supabase (proje `zecbxpebhtccnchtvygo`)
-- Tablolar `ing_` önekli: `ing_profiller`, `ing_cevaplar`, `ing_kutular`, `ing_kelimeler` (+ `ing_toplu_anahtar`, `ing_haftalik_yaris` rpc). RLS, istekle gelen `x-ing-anahtar` cihaz anahtarına dayanır; profiller PIN'lidir. Profil kaldırma yumuşaktır (`ing_profiller.silindi`); diğer tablolarda `silindi` sütunu yok.
-- Edge function `supabase/functions/ing-yapay-zeka/index.ts` (Gemini): `tur: 'ceviri'` çeviri kontrolü, `tur: 'kelime'` kelime anlamı kontrolü, `durum`, toplu ses modu (`toplu_uret`/`toplu_yukle`, yalnız `x-ing-toplu` anahtarıyla). Gemini anahtarı yalnız Supabase sırlarındadır.
+- Tablolar `ing_` önekli: `ing_profiller`, `ing_cevaplar`, `ing_kutular`, `ing_kelimeler` (+ `ing_toplu_anahtar`, `ing_haftalik_yaris` rpc, `ing_cevap_gecmisi` rpc: son 1000 cevap ham + daha eskisinin özeti, istemcide `S.eski`).
+- `ing_cevaplar.kaynak` değerleri kısıtlıdır (yeni değer migration ister): 'pratik', 'bugun', 'okuma', 'dinle', 'konus', 'mesleki', 'tekrar' (istatistiğe girmez), 'kelime' (kelime tekrarı), 'gorev' (görev testi cevabı), 'gorev-sonuc' (görev geçti/kaldı kaydı; `asilCevaplar()` ve yarış dışında). RLS, istekle gelen `x-ing-anahtar` cihaz anahtarına dayanır; profiller PIN'lidir. Profil kaldırma yumuşaktır (`ing_profiller.silindi`); diğer tablolarda `silindi` sütunu yok.
+- Edge function `supabase/functions/ing-yapay-zeka/index.ts` (Gemini; site artık çağırmıyor, #34, `yapayZeka` boş döner): `tur: 'ceviri'` çeviri kontrolü, `tur: 'kelime'` kelime anlamı kontrolü, `durum`, toplu ses modu (`toplu_uret`/`toplu_yukle`, yalnız `x-ing-toplu` anahtarıyla). Gemini anahtarı yalnız Supabase sırlarındadır.
 - Migration, edge function dağıtımı ve Supabase erişimi yalnız repo sahibinde (Akif). Diğer taraf bu tür bir ihtiyaç için issue açar.
 - Leitner: `ARALIK = {1:1,2:3,3:7,4:14,5:30,6:60}` gün. İlk doğru cevap soruyu kutu 2'ye koyar; yanlış kutuyu düşürür, ertesi güne bırakır. Oturum sonunda yanlışlar bir kez tekrar sorulur; bu cevaplar `kaynak: 'tekrar'` ile kaydedilir ve istatistiğe girmez (hep `asilCevaplar()` kullan).
 - Çevrimdışı yazma kuyruğu (`kuyruk`, localStorage): cevap/kelime yazmaları `istemci_id` ile idempotent upsert edilir; yeni yazma türü eklerken aynı kalıbı koru.
