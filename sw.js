@@ -8,7 +8,7 @@
      app.js'teki kuyrukta bekler.
    Dosya listesi değişirse SURUM'ü artır; eski önbellek silinir. */
 
-const SURUM = 'defter-v22';
+const SURUM = 'defter-v23';
 // Hazır sesler (Supabase kovası, mp3): önce telefondaki kopya. Sürüm değişse de silinmez; dosya adı içeriğin özetidir.
 const SES_ONBELLEK = 'defter-sesler';
 const SES_YOLU = '/storage/v1/object/public/ing-sesler/';

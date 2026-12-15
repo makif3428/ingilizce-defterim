@@ -61,19 +61,19 @@ for (const g of GOREVLER) {
 
 // ---------- ilerleme ----------
 // ilerleme[gorevId] = { tamam, enIyi, son, toplam, tarih }
-// Sitenin Konular sekmesinde (iframe) açıldıysa ilerleme profile bağlıdır: cevaplar ve görev sonuçları
+// Sitenin Görevler sekmesinde açıldıysa (kitapAc, app.js) ilerleme profile bağlıdır: cevaplar ve görev sonuçları
 // sitenin kendi kaydına (ing_cevaplar, çevrimdışı kuyruk) gider, app.js'teki window.ingKopru üzerinden.
 // Tek başına açılırsa (agac.html) eski taslak davranışı: yalnız bu tarayıcıda.
-const kopru = (() => { try { return window.parent !== window ? window.parent.ingKopru || null : null; } catch { return null; } })();
+let kopru = null;
 const ILERLEME_ANAHTAR = 'agacTaslak.ilerleme';
 const GECME_ORANI = 0.8;
-let ilerleme = kopru ? kopru.gorevIlerleme() : JSON.parse(localStorage.getItem(ILERLEME_ANAHTAR) || '{}');
+let ilerleme = {};
 let yeniAcilan = new Set();
 const tamamMi = id => !!ilerleme[id]?.tamam;
 // tamam: bitti · acik: bütün ön koşulları bitti · kilitli: bitmemiş ön koşulu var
 // Sitede açıldıysa kişinin seviyesinin altındaki görevler baştan açıktır ve ön koşul olarak geçilmiş sayılır
 // (bitti sayılmaz; isteyen çözer). Örn. B1 profil A1-A2'yi kilitsiz görür, B1'e doğrudan girer.
-const profilSeviye = kopru?.profilSeviye?.() || null;
+let profilSeviye = null;
 const altta = id => !!profilSeviye && SEVIYELER.indexOf(GOREV[id].sev) < SEVIYELER.indexOf(profilSeviye);
 function durum(id) {
   if (tamamMi(id)) return 'tamam';
@@ -105,12 +105,9 @@ const DIGER = [
 const ANAHTAR = 'agacTaslak.secim2';
 let secim = JSON.parse(localStorage.getItem(ANAHTAR) || 'null') || { tur: 'bolum', sev: 'A1', id: 'temel' };
 const kaydet = () => localStorage.setItem(ANAHTAR, JSON.stringify(secim));
-if (secim.tur === 'diger' && secim.id === 'mesleki' && kopru?.meslekiAcik && !kopru.meslekiAcik()) secim = { tur: 'bolum', sev: 'A1', id: 'temel' };
 
-const yan = document.getElementById('yan');
-const baslik = document.getElementById('baslik');
-const kaydir = document.getElementById('kaydir');
-const ayrinti = document.getElementById('ayrinti');
+// Kitabın düğümleri kitapAc'ta kurulur (sitede her açılışta yeniden)
+let yan, baslik, kaydir, ayrinti, pencere;
 
 // Sitenin içindeyken okuma, deste, mesleki dil ve seviye sınavı sitenin kendi sayfalarında açılır
 // (burada cevaplı liste olarak gösterilmez; seviye sınavının cevapları da görünmez).
@@ -139,8 +136,13 @@ function gorunum() {
 }
 
 // ---------- sol panel ----------
+// Dar ekranda menü ağacın üstünde durur: menüden seçim yapınca ağaca kaydırılır
 function yanOge(aktif, ikon, ad, alt, renk, onclick) {
-  return h('button', { type: 'button', class: `oge${aktif ? ' aktif' : ''}`, style: renk ? `--renk:${renk}` : null, onclick },
+  const tikla = () => {
+    onclick();
+    if (baslik?.isConnected && window.matchMedia('(max-width: 1150px)').matches) baslik.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  return h('button', { type: 'button', class: `oge${aktif ? ' aktif' : ''}`, style: renk ? `--renk:${renk}` : null, onclick: tikla },
     h('span', { class: 'oge-ikon' }, ikon),
     h('span', { class: 'oge-ad' }, ad),
     alt ? h('span', { class: 'oge-alt' }, alt) : null);
@@ -560,13 +562,8 @@ function hepsiniCiz() {
 
 // ---------- görev penceresi ve test ----------
 const TUR_BOYU = 10;
-const pencere = h('div', { class: 'perde', hidden: '' });
-document.body.append(pencere);
-pencere.addEventListener('click', e => {
-  if (e.target === pencere) pencereKapat();
-});
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && !pencere.hidden) pencereKapat();
+  if (e.key === 'Escape' && pencere?.isConnected && !pencere.hidden) pencereKapat();
 });
 
 function karistir(dizi) {
@@ -851,4 +848,28 @@ function ilerlemeSifirla() {
   hepsiniCiz();
 }
 
-hepsiniCiz();
+// Kitabı bir kapsayıcının içine kurar. Stiller gölge kökte (shadow DOM) kalır, sitenin stillerine karışmaz.
+// kopruNesnesi: sitedeyse window.ingKopru, tek başına (agac.html) null.
+export function kitapAc(kapsayici, kopruNesnesi = null) {
+  kopru = kopruNesnesi;
+  ilerleme = kopru ? kopru.gorevIlerleme() : JSON.parse(localStorage.getItem(ILERLEME_ANAHTAR) || '{}');
+  profilSeviye = kopru?.profilSeviye?.() || null;
+  if (secim.tur === 'diger' && secim.id === 'mesleki' && kopru?.meslekiAcik && !kopru.meslekiAcik()) secim = { tur: 'bolum', sev: 'A1', id: 'temel' };
+  const kok = kapsayici.shadowRoot || kapsayici.attachShadow({ mode: 'open' });
+  yan = h('nav', { class: 'kitap-yan', 'aria-label': 'Seviyeler ve listeler' });
+  baslik = h('div', { class: 'kitap-baslik' });
+  kaydir = h('div', { class: 'kitap-kaydir' });
+  ayrinti = h('aside', { class: 'ayrinti' });
+  pencere = h('div', { class: 'perde', hidden: '' });
+  pencere.addEventListener('click', e => {
+    if (e.target === pencere) pencereKapat();
+  });
+  kok.replaceChildren(
+    h('link', { rel: 'stylesheet', href: 'agac.css?v=13' }),
+    h('div', { class: 'kitap' + (kopru ? ' gomulu' : '') }, yan, h('section', { class: 'kitap-sag' }, baslik, kaydir), ayrinti),
+    pencere);
+  hepsiniCiz();
+}
+
+const tekBasina = document.getElementById('kitap-tek');
+if (tekBasina) kitapAc(tekBasina);

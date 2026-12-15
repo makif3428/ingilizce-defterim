@@ -234,7 +234,8 @@ select.hedef-sec { width: auto; min-height: 36px; padding: 6px 10px; }
 .kelime-duzen .btnler { flex-wrap: wrap; }
 
 /* Konular sekmesi: görev kitabı çerçevesi */
-.kitap-cerceve { position: fixed; left: 0; right: 0; top: 60px; width: 100%; height: calc(100vh - 124px); border: 0; background: var(--kagit); z-index: 4; }
+/* Görevler sekmesi: görev kitabı sitenin 640px'lik sütunundan taşar, ekran genişliğini kullanır */
+.kitap-gomulu { width: min(100vw - 16px, 1600px); margin-left: calc(50% - min(50vw - 8px, 800px)); }
 
 /* Yol haritası ve Tekrar (#38) */
 .rozet.gri { background: var(--cizgi); color: var(--soluk, #6b6b6b); }
