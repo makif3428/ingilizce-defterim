@@ -8,10 +8,18 @@ import { ceviriNormal } from './ceviri.js?v=3';
 import { OKUMALAR, OKUMA } from './okuma.js?v=5';
 import { DESTELER, DESTE } from './desteler.js?v=4';
 import { MESLEKI_ALANLAR, MESLEKI_SORULAR, MESLEKI_DESTELER } from './mesleki.js?v=3';
+import { GOREVLER } from './agac-veri.js?v=1';
+import { YENI_SORULAR } from './agac-sorular.js?v=1';
 // Mesleki sorular ve desteler arama tablolarına girer (tekrar kutusu ve deste sayfası için)
 // ama genel havuza ve konu listesine girmez: yalnız Mesleki dil sayfasından çalışılır.
 for (const q of MESLEKI_SORULAR) SORU[q.id] = q;
 for (const d of MESLEKI_DESTELER) DESTE[d.id] = d;
+// Görev kitabının kendi soruları (agac-sorular.js) da arama tablosuna girer: görevde yanlış yapılınca
+// tekrar kutusundan yeniden sorulabilsin. Konusu görevin eski konusu, yoksa 'gorev_<id>'.
+const GOREV_AD = {};
+for (const g of GOREVLER) GOREV_AD['gorev_' + g.id] = g.ad;
+const GOREV_KONU = Object.fromEntries(GOREVLER.map(g => [g.id, g.eski || 'gorev_' + g.id]));
+for (const q of YENI_SORULAR) SORU[q.id] = { ...q, konu: GOREV_KONU[q.gorev] };
 // SBS'nin kendi soru havuzu var; pratik havuzu (160 soru) SBS'de çıkmaz.
 const HAVUZ = TUM_SORULAR;
 
@@ -223,7 +231,7 @@ function tamCumle(q) {
   const etiketli = /^[^"]*[çğıöşüÇĞİÖŞÜ][^"]*:\s*"([^"]+)"\s*$/.exec(r);
   return etiketli ? etiketli[1] : r;
 }
-const konuEtiket = id => KONULAR[id]?.ad || MESLEKI_ALANLAR[id]?.ad || { okuma: 'Okuma', dinleme: 'Dinle ve yaz', konusma: 'Konuşma' }[id] || id;
+const konuEtiket = id => KONULAR[id]?.ad || MESLEKI_ALANLAR[id]?.ad || GOREV_AD[id] || { okuma: 'Okuma', dinleme: 'Dinle ve yaz', konusma: 'Konuşma' }[id] || id;
 const gunlukHedef = () => S.profil?.gunluk_hedef || 15;
 
 function soruMetni(s) {
@@ -370,16 +378,18 @@ async function veriYukle(profilId) {
   // Önce bekleyen kayıtlar gitsin ki sunucudan gelen veri onları da içersin.
   await kuyruguGonder();
   if (kuyruk.some(i => kuyrukProfili(i) === profilId)) return yedektenYukle(profilId);
-  const [ce, ku, ke] = await Promise.all([
-    sb.from('ing_cevaplar').select('soru_id,konu,dogru,kaynak,zaman').eq('profil', profilId).order('zaman', { ascending: false }).limit(1000),
+  const [ce, ku, ke, gs] = await Promise.all([
+    sb.from('ing_cevaplar').select('soru_id,konu,dogru,kaynak,zaman').eq('profil', profilId).neq('kaynak', GOREV_SONUC).order('zaman', { ascending: false }).limit(1000),
     sb.from('ing_kutular').select('*').eq('profil', profilId),
     sb.from('ing_kelimeler').select('*').eq('profil', profilId).order('olusturma', { ascending: false }),
+    // Görev sonuçları ayrı çekilir: son 1000 cevabın dışına düşse de biten görev bitmiş kalsın
+    sb.from('ing_cevaplar').select('soru_id,konu,dogru,kaynak,zaman,verilen').eq('profil', profilId).eq('kaynak', GOREV_SONUC).order('zaman', { ascending: false }),
   ]);
-  const hata = [ce, ku, ke].find(r => r.error);
+  const hata = [ce, ku, ke, gs].find(r => r.error);
   if (hata) { if (agHatasi(hata.error)) return yedektenYukle(profilId); throw hata.error; }
   return {
     profil: S.profiller.find(p => p.id === profilId),
-    cevaplar: ce.data || [], kelimeler: ke.data || [],
+    cevaplar: [...(ce.data || []), ...(gs.data || [])].sort((a, b) => (a.zaman < b.zaman ? 1 : -1)), kelimeler: ke.data || [],
     kutular: new Map((ku.data || []).map(k => [k.soru_id, k])),
   };
 }
@@ -398,7 +408,7 @@ async function cevapKaydet(q, dogru, verilen, kaynak, { kutusuz = false, ipucu =
   // Zaman cihazda alınır: internetsiz çözülen soru da çözüldüğü güne sayılır.
   const zaman = new Date().toISOString();
   const agacOnce = AGAC[q.konu] ? agacDurumu() : null;
-  S.cevaplar.unshift({ soru_id: q.id, konu: q.konu, dogru, kaynak, zaman });
+  S.cevaplar.unshift({ soru_id: q.id, konu: q.konu, dogru, kaynak, zaman, verilen: String(verilen ?? '').slice(0, 200) });
   if (agacOnce) {
     const sonra = agacDurumu();
     const acilan = Object.keys(AGAC).filter(id => agacOnce[id].durum === 'kilitli' && sonra[id].durum !== 'kilitli');
@@ -437,7 +447,9 @@ async function cevapKaydet(q, dogru, verilen, kaynak, { kutusuz = false, ipucu =
 // ---------- analiz ----------
 // Oturum sonundaki tekrar cevapları (kaynak 'tekrar') doğrusu az önce gösterilmiş soruya verilir:
 // istatistiğe, yıldızlara, günlük hedefe ve yarışa sayılmaz.
-const asilCevaplar = () => S.cevaplar.filter(c => c.kaynak !== 'tekrar');
+// Görev sonucu kaydı (kaynak 'gorev-sonuc', soru_id 'gorev:<id>') soru cevabı değildir, hiçbir sayıya girmez.
+const GOREV_SONUC = 'gorev-sonuc';
+const asilCevaplar = () => S.cevaplar.filter(c => c.kaynak !== 'tekrar' && c.kaynak !== GOREV_SONUC);
 function konuIstat(cevaplar) {
   const m = {};
   for (const c of cevaplar) {
@@ -1067,8 +1079,35 @@ function agacGorunumu() {
 }
 
 // Konular sekmesi: görev kitabı (agac.html) üst çubukla alt menünün arasını doldurur.
+// Görev kitabı (iframe) ile site arasındaki köprü: görevdeki cevaplar profilin cevaplarına,
+// görev sonuçları da 'gorev-sonuc' kaydı olarak yazılır (çevrimdışı kuyruktan gider).
+window.ingKopru = {
+  cevap(q, dogru, verilen, { tekrar, gorev }) {
+    if (!S.profil) return;
+    const kayitli = SORU[q.id];
+    // SBS gibi arama tablosunda olmayan sorular kaydedilir ama tekrar kutusuna girmez
+    const soru = kayitli || { ...q, konu: q.konu || GOREV_KONU[gorev] };
+    cevapKaydet(soru, dogru, verilen, tekrar ? 'tekrar' : 'gorev', { kutusuz: tekrar || !kayitli });
+  },
+  gorevSonuc(id, gecti, dogruSayisi, toplam) {
+    if (!S.profil) return;
+    cevapKaydet({ id: 'gorev:' + id, konu: 'gorev' }, gecti, `${dogruSayisi}/${toplam}`, GOREV_SONUC, { kutusuz: true });
+  },
+  gorevIlerleme() {
+    const m = {};
+    for (const c of [...S.cevaplar].reverse()) {
+      if (c.kaynak !== GOREV_SONUC || !c.soru_id?.startsWith('gorev:')) continue;
+      const id = c.soru_id.slice(6);
+      const [d, t] = String(c.verilen || '0/0').split('/').map(Number);
+      const e = m[id] || {};
+      m[id] = { tamam: !!(e.tamam || c.dogru), enIyi: Math.max(e.enIyi || 0, d || 0), son: d || 0, toplam: t || 0, tarih: c.zaman };
+    }
+    return m;
+  },
+};
+
 function sayfaGorevKitabi() {
-  const cerceve = h('iframe', { class: 'kitap-cerceve', src: 'agac.html?v=1', title: 'Görev kitabı' });
+  const cerceve = h('iframe', { class: 'kitap-cerceve', src: 'agac.html?v=2', title: 'Görev kitabı' });
   const yerlestir = () => {
     const ust = document.getElementById('ust').getBoundingClientRect().bottom;
     const alt = document.getElementById('alt').getBoundingClientRect().height;
@@ -1779,6 +1818,7 @@ function sayfaOkuma(id) {
 
 // İlerleme görünümü: hem kişinin kendi sayfası hem yönetici için
 function ilerlemeGorunumu(V) {
+  V = { ...V, cevaplar: V.cevaplar.filter(c => c.kaynak !== GOREV_SONUC) };
   const ist = konuIstat(V.cevaplar);
   const oran = V.cevaplar.length ? Math.round(V.cevaplar.filter(c => c.dogru).length / V.cevaplar.length * 100) : 0;
   const gunSay = {};
