@@ -1,13 +1,13 @@
 // Görev kitabı taslak sayfası (#15). Sitenin geri kalanından bağımsız.
 // Sol panel: seviyeler (A1–C1) ve altında konu aileleri, okuma ve kelime;
 // seviyeye girmeyenler (mesleki dil, seviye sınavı, kaynaklar) kendi listelerinde.
-import { KAYNAKLAR, BOLUMLER, GOREVLER } from './agac-veri.js';
-import { ESLEME } from './agac-esleme.js';
-import { YENI_SORULAR } from './agac-sorular.js?v=3';
-import { DERSLER } from './agac-dersler.js?v=2';
-import { KONULAR, SEVIYELER, TUM_SORULAR } from './sorular.js?v=11';
+import { KAYNAKLAR, BOLUMLER, GOREVLER } from './agac-veri.js?v=1';
+import { ESLEME } from './agac-esleme.js?v=2';
+import { YENI_SORULAR } from './agac-sorular.js?v=5';
+import { DERSLER } from './agac-dersler.js?v=3';
+import { KONULAR, SEVIYELER, TUM_SORULAR } from './sorular.js?v=13';
 import { SBS_SORULAR, BECERILER } from './sbs_sorular.js?v=2';
-import { ceviriNormal } from './ceviri.js?v=3';
+import { ceviriNormal, ceviriEsit, yazNormal, yakinCevap } from './ceviri.js?v=5';
 import { OKUMALAR } from './okuma.js?v=5';
 import { DESTELER } from './desteler.js?v=4';
 import { MESLEKI_ALANLAR, MESLEKI_SORULAR, MESLEKI_DESTELER } from './mesleki.js?v=3';
@@ -42,8 +42,8 @@ const TIP_AD = { mc: 'şıklı', yaz: 'yazmalı', cevir: 'çeviri', sira: 'sıra
 // ---------- soruları görevlere dağıt ----------
 const gramerSorulari = [
   ...TUM_SORULAR.map(q => ({ ...q, kay: 'pratik' })),
-  ...SBS_SORULAR.filter(q => q.kat === 'g' && KONULAR[q.konu]).map(q => ({ ...q, kay: 'sbs' })),
 ];
+// Seviye sınavının (SBS) soruları görevlere girmez: sınavda sorulan soru önceden görülmüş olmasın.
 const gorevSorulari = Object.fromEntries(GOREVLER.map(g => [g.id, []]));
 for (const q of gramerSorulari) {
   const hedef = GOREV[ESLEME[q.id]] ? ESLEME[q.id] : GOREVLER.find(g => g.eski === q.konu)?.id;
@@ -541,11 +541,24 @@ function karistir(dizi) {
   }
   return a;
 }
-// Yazmalı cevap karşılaştırması: harf büyüklüğü, kesme işareti ve sondaki noktalama yok sayılır
-const yazNormal = s => String(s).toLowerCase().replace(/[’‘`´]/g, "'").replace(/[.!?]+$/, '').replace(/\s+/g, ' ').trim();
+// Sitenin İngilizce cevaplarında geçen kelimeler. Çeviride "beatiful" yazım hatasıdır, ama "like" yerine
+// "likes" gerçek bir kelimedir, yani dilbilgisi hatasıdır: ikincisi hoş görülmez.
+const BILINEN = new Set([...TUM_SORULAR, ...YENI_SORULAR]
+  .flatMap(q => (q.t === 'mc' ? q.c : q.a)).flatMap(c => ceviriNormal(c).split(' ')));
+// Çeviride küçük yazım hatası varsa doğru yazımı döndürür, yoksa null
+function yazimHatasi(q, cevap) {
+  if (q.t !== 'cevir') return null;
+  const verilen = ceviriNormal(cevap).split(' ');
+  for (const k of q.a) {
+    if (!yakinCevap(cevap, [k], ceviriNormal, true)) continue;
+    const dogru = ceviriNormal(k).split(' ');
+    if (verilen.every((v, i) => v === dogru[i] || !BILINEN.has(v))) return k;
+  }
+  return null;
+}
 function dogruMu(q, cevap) {
   if (q.t === 'mc') return cevap === q.a;
-  if (q.t === 'cevir') return q.a.some(k => ceviriNormal(k) === ceviriNormal(cevap));
+  if (q.t === 'cevir') return q.a.some(k => ceviriEsit(k, cevap)) || !!yazimHatasi(q, cevap);
   return q.a.some(k => yazNormal(k) === yazNormal(cevap));
 }
 const dogruMetin = q => (q.t === 'mc' ? q.c[q.a] : q.a[0]);
@@ -570,7 +583,8 @@ function pencereKutu(g, ...icerik) {
 function pencereAc(id) {
   const g = GOREV[id];
   const d = durum(id);
-  const eksik = g.on.filter(([o]) => !tamamMi(o));
+  // durum() ile aynı kural: kişinin seviyesinin altındaki ön koşul geçilmiş sayılır
+  const eksik = g.on.filter(([o]) => !tamamMi(o) && !altta(o));
   const sertEksik = eksik.filter(([, t]) => t === 's');
   const kural = g.eski ? KONULAR[g.eski]?.kural : null;
   const kayit = ilerleme[id];
@@ -612,7 +626,7 @@ function dersGoster(g, i) {
   if (deneKalan) ileri.disabled = true;
   const deneSorusu = q => {
     const ipucu = h('div', { class: 'geri-bildirim' });
-    const siklar = h('div', { class: 'siklar-btn yan' }, q.c.map((c, j) => h('button', {
+    const siklar = h('div', { class: 'siklar-btn yan' }, karistir(q.c.map((_, j) => j)).map(j => h('button', {
       type: 'button',
       class: 'sik',
       onclick: e => {
@@ -629,7 +643,7 @@ function dersGoster(g, i) {
           ipucu.replaceChildren(h('b', {}, 'Bir daha dene. '), q.ipucu);
         }
       },
-    }, c)));
+    }, q.c[j])));
     return h('div', { class: 'dene' }, h('p', { class: 'soru-metin' }, q.s), siklar, ipucu);
   };
   const govde = h('div', { class: 'ders' },
@@ -681,13 +695,16 @@ function soruGoster(g, t) {
     if (cevaplandi) return;
     cevaplandi = true;
     const dogru = dogruMu(q, cevap);
+    const yazim = dogru && q.t === 'cevir' && !q.a.some(k => ceviriEsit(k, cevap)) ? yazimHatasi(q, cevap) : null;
+    const azKaldi = !dogru && q.t === 'yaz' && yakinCevap(cevap, q.a, yazNormal, false);
     if (kopru) kopru.cevap(q, dogru, q.t === 'mc' ? q.c[cevap] : cevap, { tekrar: t.tekrar, gorev: g.id });
     if (!t.tekrar) {
       if (dogru) t.ilkDogru++;
       else t.yanlislar.push(q);
     }
     if (girdi) girdi.disabled = true;
-    govde.querySelectorAll('.sik').forEach((b, i) => {
+    govde.querySelectorAll('.sik').forEach((b, yer) => {
+      const i = sira[yer];
       b.disabled = true;
       if (i === q.a) b.classList.add('dogru');
       else if (i === cevap) b.classList.add('yanlis');
@@ -696,6 +713,8 @@ function soruGoster(g, t) {
     geri.replaceChildren(...[
       h('b', {}, dogru ? 'Doğru' : 'Yanlış'),
       !dogru ? h('div', {}, 'Doğrusu: ', h('b', {}, dogruMetin(q))) : null,
+      yazim ? h('div', { class: 'kucuk' }, 'Küçük bir yazım farkı var. Doğru yazımı: ', h('b', {}, yazim)) : null,
+      azKaldi ? h('div', { class: 'kucuk' }, 'Çok yaklaştın! Ama burada tek harf bile kuralın kendisi olabiliyor (began / begun gibi), o yüzden yanlış sayıldı.') : null,
       q.ac ? h('div', { class: 'kucuk' }, q.ac) : null].filter(Boolean));
     ileri.hidden = false;
     ileri.focus();
@@ -719,8 +738,10 @@ function soruGoster(g, t) {
   }
 
   let cevapAlani;
+  // Şıklar her gösterimde karışır; sira[ekrandaki yer] = sorudaki asıl şık
+  const sira = q.t === 'mc' ? karistir(q.c.map((_, i) => i)) : [];
   if (q.t === 'mc') {
-    cevapAlani = h('div', { class: 'siklar-btn' }, q.c.map((c, i) => h('button', { type: 'button', class: 'sik', onclick: () => bitir(i) }, c)));
+    cevapAlani = h('div', { class: 'siklar-btn' }, sira.map(i => h('button', { type: 'button', class: 'sik', onclick: () => bitir(i) }, q.c[i])));
   } else {
     const girdi = h('input', { type: 'text', class: 'girdi', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', placeholder: q.t === 'cevir' ? 'İngilizcesini yaz' : 'Boşluğa geleni yaz' });
     const gonder = () => {

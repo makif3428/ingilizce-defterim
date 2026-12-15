@@ -9,7 +9,7 @@ Repo: https://github.com/makif3428/ingilizce-defterim · Roadmap: GitHub Project
 - İçerik dosyaları (veri; mantık yok):
   - `sorular.js`: KONULAR (A1-C1 konu ve kural metinleri), SEVIYE_TESTI, PRATIK; `TUM_SORULAR` hepsini birleştirir (+ `pratik_ek.js` EK, `pratik_ek2.js` EK2, `pratik_ek3.js` EK3, `pratik_ek4.js` EK4, `ceviri.js` CEVIRI).
   - Soru biçimi: `t: 'mc'` (şıklı, `a` doğru şık sırası 0'dan) ya da `t: 'yaz'` (`a` kabul edilen cevaplar listesi); `ac` Türkçe kısa açıklama.
-  - `ceviri.js`: çeviri soruları + `ceviriNormal()` (cevap karşılaştırma normalleştirmesi).
+  - `ceviri.js`: çeviri soruları + cevap karşılaştırması (`ceviriEsit()`, `yazNormal()`, `yakinCevap()`; app.js ve agac.js ortak kullanır).
   - `sbs_sorular.js`: gramer/kelime/cümle kurma becerileri (`BECERILER`); `SBS_SORULAR` şu an boş.
   - `okuma.js`: okuma metinleri (OKUMALAR). `desteler.js`: kelime desteleri (DESTELER). `mesleki.js`: mesleki alanlar, sorular ve desteler.
 - Sürüm ekleri: modüller `import ... from './x.js?v=N'` ile alınır (tarayıcı/SW önbelleğini kırmak için). Bir içerik dosyası değişince onu import eden yerdeki `?v=N` artırılır (app.js ya da sorular.js), app.js değişince `index.html` içindeki `app.js?v=N` artırılır. Zincir: pratik_ek*/ceviri -> sorular.js?v -> app.js?v -> index.html.
@@ -26,6 +26,7 @@ Repo: https://github.com/makif3428/ingilizce-defterim · Roadmap: GitHub Project
 - Sitede yalnız Kokoro sesi çalar (Akif kararı). Sesi olmayan metin seslendirilmez ("Bunun sesi henüz hazır değil."); tarayıcı/Gemini sesine geri düşülmez.
 - Sesler Supabase `ing-sesler` kovasında `<sha256(küçük harfli, boşlukları teklenmiş metin)>.mp3` adıyla durur (`app.js` HAZIR_SES). Okunan soru metni `tamCumle()` ile üretilir (parantezler ve Türkçe okunmaz); metin değişirse özet de değişir, ses yeniden gerekir.
 - Yeni ya da değişen içerik için Kokoro sesi üretilmelidir. Bu Akif'in bilgisayarında yapılır (`C:\Users\makif\kokoro-ses\uret_kokoro.py`, ses `af_heart`, hız 0.95; geçici toplu anahtarın özeti `ing_toplu_anahtar` tablosuna konur, iş bitince silinir). `s` + ünsüzle başlayan tek kelimeler "Street!" biçiminde üretilir. İçerik PR'ında "ses gerekli" diye belirtilsin.
+- Seslendirilmeyi bekleyen cümleler `docs/ses-bekleyen.json` dosyasında durur (metin + kovadaki dosya adı). İçerik ekleyen buraya yazar, sesleri yükleyen listeyi boşaltır.
 
 ## Kurallar
 - Profil verisine ya da ayarına dokunan her değişiklikten önce Akif'e sorulur.

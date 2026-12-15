@@ -57,7 +57,7 @@ export const EK3 = [
 
   // ---------- It is said that / He is said to ----------
   M('c1_rp1', 'reporting_passive', 'It ___ that the company will close next year.', ['says', 'is said', 'said', 'is saying'], 1, 'Genel söylenti: It is said that …'),
-  M('c1_rp2', 'reporting_passive', 'He is believed ___ the country last week.', ['to leave', 'to have left', 'leaving', 'that he left'], 1, 'Geçmişte olan iş: be believed to have V3.'),
+  M('c1_rp2', 'reporting_passive', 'The thieves are believed ___ through a back window last night.', ['to get in', 'to have got in', 'getting in', 'that they got in'], 1, 'Geçmişte olan iş: be believed to have V3.'),
   M('c1_rp3', 'reporting_passive', 'The suspect is thought ___ in Ankara now.', ['to be', 'to have been', 'being', 'be'], 0, 'Şu anki durum: be thought to be.'),
   M('c1_rp4', 'reporting_passive', 'The painting ___ to be worth millions.', ['estimates', 'is estimated', 'has estimated', 'estimated'], 1, 'Özne + is estimated + to …'),
   M('c1_rp5', 'reporting_passive', 'It is reported that the minister ___ resigned.', ['has', 'is', 'to have', 'having'], 0, 'It is reported that + tam cümle: the minister has resigned.'),
