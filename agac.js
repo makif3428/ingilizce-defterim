@@ -5,12 +5,12 @@ import { KAYNAKLAR, BOLUMLER, GOREVLER } from './agac-veri.js';
 import { ESLEME } from './agac-esleme.js';
 import { YENI_SORULAR } from './agac-sorular.js';
 import { DERSLER } from './agac-dersler.js';
-import { KONULAR, SEVIYELER, TUM_SORULAR } from './sorular.js';
-import { SBS_SORULAR, BECERILER } from './sbs_sorular.js';
-import { ceviriNormal } from './ceviri.js';
-import { OKUMALAR } from './okuma.js';
-import { DESTELER } from './desteler.js';
-import { MESLEKI_ALANLAR, MESLEKI_SORULAR, MESLEKI_DESTELER } from './mesleki.js';
+import { KONULAR, SEVIYELER, TUM_SORULAR } from './sorular.js?v=11';
+import { SBS_SORULAR, BECERILER } from './sbs_sorular.js?v=2';
+import { ceviriNormal } from './ceviri.js?v=3';
+import { OKUMALAR } from './okuma.js?v=5';
+import { DESTELER } from './desteler.js?v=4';
+import { MESLEKI_ALANLAR, MESLEKI_SORULAR, MESLEKI_DESTELER } from './mesleki.js?v=3';
 
 // ---------- yardımcılar ----------
 function h(etiket, ozellik = {}, ...cocuklar) {
@@ -58,19 +58,29 @@ for (const g of GOREVLER) {
   for (const [o, tur] of g.on) acar[o].push([g.id, tur]);
 }
 
-// ---------- ilerleme (taslak: yalnız bu tarayıcıda) ----------
+// ---------- ilerleme ----------
 // ilerleme[gorevId] = { tamam, enIyi, son, toplam, tarih }
+// Sitenin Konular sekmesinde (iframe) açıldıysa ilerleme profile bağlıdır: cevaplar ve görev sonuçları
+// sitenin kendi kaydına (ing_cevaplar, çevrimdışı kuyruk) gider, app.js'teki window.ingKopru üzerinden.
+// Tek başına açılırsa (agac.html) eski taslak davranışı: yalnız bu tarayıcıda.
+const kopru = (() => { try { return window.parent !== window ? window.parent.ingKopru || null : null; } catch { return null; } })();
 const ILERLEME_ANAHTAR = 'agacTaslak.ilerleme';
 const GECME_ORANI = 0.8;
-let ilerleme = JSON.parse(localStorage.getItem(ILERLEME_ANAHTAR) || '{}');
+let ilerleme = kopru ? kopru.gorevIlerleme() : JSON.parse(localStorage.getItem(ILERLEME_ANAHTAR) || '{}');
 let yeniAcilan = new Set();
 const tamamMi = id => !!ilerleme[id]?.tamam;
 // tamam: bitti · acik: bütün ön koşulları bitti · kilitli: bitmemiş ön koşulu var
+// Sitede açıldıysa kişinin seviyesinin altındaki görevler baştan açıktır ve ön koşul olarak geçilmiş sayılır
+// (bitti sayılmaz; isteyen çözer). Örn. B1 profil A1-A2'yi kilitsiz görür, B1'e doğrudan girer.
+const profilSeviye = kopru?.profilSeviye?.() || null;
+const altta = id => !!profilSeviye && SEVIYELER.indexOf(GOREV[id].sev) < SEVIYELER.indexOf(profilSeviye);
 function durum(id) {
   if (tamamMi(id)) return 'tamam';
-  return GOREV[id].on.every(([o]) => tamamMi(o)) ? 'acik' : 'kilitli';
+  if (altta(id)) return 'acik';
+  return GOREV[id].on.every(([o]) => tamamMi(o) || altta(o)) ? 'acik' : 'kilitli';
 }
 function ilerlemeKaydet() {
+  if (kopru) return;
   localStorage.setItem(ILERLEME_ANAHTAR, JSON.stringify(ilerleme));
 }
 
@@ -100,7 +110,15 @@ const baslik = document.getElementById('baslik');
 const kaydir = document.getElementById('kaydir');
 const ayrinti = document.getElementById('ayrinti');
 
+// Sitenin içindeyken okuma, deste, mesleki dil ve seviye sınavı sitenin kendi sayfalarında açılır
+// (burada cevaplı liste olarak gösterilmez; seviye sınavının cevapları da görünmez).
+const SITE_SAYFASI = { mesleki: '#/mesleki', sbs_k: '#/sbs', sbs_c: '#/sbs' };
 function sec(yeni) {
+  if (kopru) {
+    const hedef = yeni.tur === 'okuma' ? `#/okuma/${yeni.id}` : yeni.tur === 'deste' ? `#/deste/${yeni.id}`
+      : yeni.tur === 'diger' ? SITE_SAYFASI[yeni.id] : null;
+    if (hedef) return kopru.git(hedef);
+  }
   secim = yeni;
   kaydet();
   hepsiniCiz();
@@ -129,9 +147,13 @@ function yanOge(aktif, ikon, ad, alt, renk, onclick) {
 function yanCiz() {
   const v = gorunum();
   const bloklar = SEVIYE_LISTESI.map(sev => {
-    const acik = sev === v.sev;
+    // Açık seviyenin başlığına yeniden basınca seviye kapanır (seçim ve sağdaki ağaç yerinde kalır)
+    const acik = sev === v.sev && !secim.kapali;
+    const tikla = () => sev === v.sev
+      ? sec({ ...secim, kapali: !secim.kapali })
+      : sec({ tur: 'bolum', sev, id: BOLUMLER.find(b => seviyeGorevleri(sev, b.id).length).id });
     const blok = h('div', { class: `seviye${acik ? ' acik' : ''}` },
-      h('button', { type: 'button', class: 'seviye-baslik', onclick: () => sec({ tur: 'bolum', sev, id: BOLUMLER.find(b => seviyeGorevleri(sev, b.id).length).id }) },
+      h('button', { type: 'button', class: 'seviye-baslik', 'aria-expanded': acik ? 'true' : 'false', onclick: tikla },
         h('b', {}, sev),
         h('span', {}, `${seviyeGorevleri(sev).length} görev`),
         h('span', { class: 'ok' }, acik ? '▾' : '▸')));
@@ -152,7 +174,7 @@ function yanCiz() {
     ...bloklar,
     h('div', { class: 'ayrac' }, 'Seviyesiz'),
     ...DIGER.map(d => yanOge(secim.tur === 'diger' && secim.id === d.id, d.ikon, d.ad, null, null, () => sec({ tur: 'diger', id: d.id }))),
-    h('button', { type: 'button', class: 'sifirla', onclick: () => ilerlemeSifirla() }, 'İlerlemeyi sıfırla'));
+    kopru ? null : h('button', { type: 'button', class: 'sifirla', onclick: () => ilerlemeSifirla() }, 'İlerlemeyi sıfırla'));
 }
 
 // ---------- aile ağacı ----------
@@ -659,6 +681,7 @@ function soruGoster(g, t) {
     if (cevaplandi) return;
     cevaplandi = true;
     const dogru = dogruMu(q, cevap);
+    if (kopru) kopru.cevap(q, dogru, q.t === 'mc' ? q.c[cevap] : cevap, { tekrar: t.tekrar, gorev: g.id });
     if (!t.tekrar) {
       if (dogru) t.ilkDogru++;
       else t.yanlislar.push(q);
@@ -734,6 +757,7 @@ function sonucGoster(g, t) {
   const onceAcik = new Set(GOREVLER.filter(x => durum(x.id) !== 'kilitli').map(x => x.id));
   const gecti = t.ilkDogru >= Math.ceil(t.toplam * GECME_ORANI);
   const eski = ilerleme[g.id] || {};
+  if (kopru) kopru.gorevSonuc(g.id, gecti, t.ilkDogru, t.toplam);
   ilerleme[g.id] = {
     tamam: eski.tamam || gecti,
     enIyi: Math.max(eski.enIyi || 0, t.ilkDogru),

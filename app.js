@@ -8,10 +8,19 @@ import { ceviriNormal } from './ceviri.js?v=3';
 import { OKUMALAR, OKUMA } from './okuma.js?v=5';
 import { DESTELER, DESTE } from './desteler.js?v=4';
 import { MESLEKI_ALANLAR, MESLEKI_SORULAR, MESLEKI_DESTELER } from './mesleki.js?v=3';
+import { GOREVLER } from './agac-veri.js?v=1';
+import { YENI_SORULAR } from './agac-sorular.js?v=1';
+import { ESLEME } from './agac-esleme.js?v=1';
 // Mesleki sorular ve desteler arama tablolarına girer (tekrar kutusu ve deste sayfası için)
 // ama genel havuza ve konu listesine girmez: yalnız Mesleki dil sayfasından çalışılır.
 for (const q of MESLEKI_SORULAR) SORU[q.id] = q;
 for (const d of MESLEKI_DESTELER) DESTE[d.id] = d;
+// Görev kitabının kendi soruları (agac-sorular.js) da arama tablosuna girer: görevde yanlış yapılınca
+// tekrar kutusundan yeniden sorulabilsin. Konusu görevin eski konusu, yoksa 'gorev_<id>'.
+const GOREV_AD = {};
+for (const g of GOREVLER) GOREV_AD['gorev_' + g.id] = g.ad;
+const GOREV_KONU = Object.fromEntries(GOREVLER.map(g => [g.id, g.eski || 'gorev_' + g.id]));
+for (const q of YENI_SORULAR) SORU[q.id] = { ...q, konu: GOREV_KONU[q.gorev] };
 // SBS'nin kendi soru havuzu var; pratik havuzu (160 soru) SBS'de çıkmaz.
 const HAVUZ = TUM_SORULAR;
 
@@ -223,7 +232,7 @@ function tamCumle(q) {
   const etiketli = /^[^"]*[çğıöşüÇĞİÖŞÜ][^"]*:\s*"([^"]+)"\s*$/.exec(r);
   return etiketli ? etiketli[1] : r;
 }
-const konuEtiket = id => KONULAR[id]?.ad || MESLEKI_ALANLAR[id]?.ad || { okuma: 'Okuma', dinleme: 'Dinle ve yaz', konusma: 'Konuşma' }[id] || id;
+const konuEtiket = id => KONULAR[id]?.ad || MESLEKI_ALANLAR[id]?.ad || GOREV_AD[id] || { okuma: 'Okuma', dinleme: 'Dinle ve yaz', konusma: 'Konuşma' }[id] || id;
 const gunlukHedef = () => S.profil?.gunluk_hedef || 15;
 
 function soruMetni(s) {
@@ -370,16 +379,18 @@ async function veriYukle(profilId) {
   // Önce bekleyen kayıtlar gitsin ki sunucudan gelen veri onları da içersin.
   await kuyruguGonder();
   if (kuyruk.some(i => kuyrukProfili(i) === profilId)) return yedektenYukle(profilId);
-  const [ce, ku, ke] = await Promise.all([
-    sb.from('ing_cevaplar').select('soru_id,konu,dogru,kaynak,zaman').eq('profil', profilId).order('zaman', { ascending: false }).limit(1000),
+  const [ce, ku, ke, gs] = await Promise.all([
+    sb.from('ing_cevaplar').select('soru_id,konu,dogru,kaynak,zaman').eq('profil', profilId).neq('kaynak', GOREV_SONUC).order('zaman', { ascending: false }).limit(1000),
     sb.from('ing_kutular').select('*').eq('profil', profilId),
     sb.from('ing_kelimeler').select('*').eq('profil', profilId).order('olusturma', { ascending: false }),
+    // Görev sonuçları ayrı çekilir: son 1000 cevabın dışına düşse de biten görev bitmiş kalsın
+    sb.from('ing_cevaplar').select('soru_id,konu,dogru,kaynak,zaman,verilen').eq('profil', profilId).eq('kaynak', GOREV_SONUC).order('zaman', { ascending: false }),
   ]);
-  const hata = [ce, ku, ke].find(r => r.error);
+  const hata = [ce, ku, ke, gs].find(r => r.error);
   if (hata) { if (agHatasi(hata.error)) return yedektenYukle(profilId); throw hata.error; }
   return {
     profil: S.profiller.find(p => p.id === profilId),
-    cevaplar: ce.data || [], kelimeler: ke.data || [],
+    cevaplar: [...(ce.data || []), ...(gs.data || [])].sort((a, b) => (a.zaman < b.zaman ? 1 : -1)), kelimeler: ke.data || [],
     kutular: new Map((ku.data || []).map(k => [k.soru_id, k])),
   };
 }
@@ -397,13 +408,6 @@ async function cevapKaydet(q, dogru, verilen, kaynak, { kutusuz = false, ipucu =
   const profil = S.profil.id;
   // Zaman cihazda alınır: internetsiz çözülen soru da çözüldüğü güne sayılır.
   const zaman = new Date().toISOString();
-  const agacOnce = AGAC[q.konu] ? agacDurumu() : null;
-  S.cevaplar.unshift({ soru_id: q.id, konu: q.konu, dogru, kaynak, zaman });
-  if (agacOnce) {
-    const sonra = agacDurumu();
-    const acilan = Object.keys(AGAC).filter(id => agacOnce[id].durum === 'kilitli' && sonra[id].durum !== 'kilitli');
-    if (acilan.length) setTimeout(() => toast(`🌱 Yeni konu açıldı: ${acilan.map(id => KONULAR[id].ad).join(', ')}`), 700);
-  }
   if (bugunCozulen() === gunlukHedef()) setTimeout(() => toast(`🎯 Günlük hedefine ulaştın: ${gunlukHedef()} soru!`), 400);
   const yazmalar = [{ tip: 'cevap', satir: { istemci_id: yeniKimlik(), profil, soru_id: q.id, konu: q.konu, dogru, verilen: String(verilen ?? '').slice(0, 200), kaynak, zaman } }];
 
@@ -437,7 +441,9 @@ async function cevapKaydet(q, dogru, verilen, kaynak, { kutusuz = false, ipucu =
 // ---------- analiz ----------
 // Oturum sonundaki tekrar cevapları (kaynak 'tekrar') doğrusu az önce gösterilmiş soruya verilir:
 // istatistiğe, yıldızlara, günlük hedefe ve yarışa sayılmaz.
-const asilCevaplar = () => S.cevaplar.filter(c => c.kaynak !== 'tekrar');
+// Görev sonucu kaydı (kaynak 'gorev-sonuc', soru_id 'gorev:<id>') soru cevabı değildir, hiçbir sayıya girmez.
+const GOREV_SONUC = 'gorev-sonuc';
+const asilCevaplar = () => S.cevaplar.filter(c => c.kaynak !== 'tekrar' && c.kaynak !== GOREV_SONUC);
 function konuIstat(cevaplar) {
   const m = {};
   for (const c of cevaplar) {
@@ -452,50 +458,11 @@ function zayifKonular(cevaplar) {
   return Object.entries(konuIstat(cevaplar)).filter(([id, k]) => KONULAR[id] && k.son.length >= 3 && k.oran < 0.6)
     .sort((a, b) => a[1].oran - b[1].oran).map(([id, k]) => ({ id, ...k }));
 }
-// ---------- görev ağacı ----------
-// Her konunun ön koşulları (on) ve ağaçta görünen kısa adı (kisa).
-// Bir konu ★★ olunca ona bağlı konular açılır. Kişinin seviyesinin altındaki konular
-// ön koşul sayılmaz: A2'deki biri A1'i bitirmeden A2'ye geçebilir.
-// Kilit yumuşak: kilitli konuya da girilir, yalnız "önce şunu bitir" denir.
-const AGAC = {
-  tobe: { on: [], kisa: 'am / is / are' },
-  articles: { on: [], kisa: 'a / an / the' },
-  prepositions: { on: [], kisa: 'in / on / at' },
-  present_simple: { on: ['tobe'], kisa: 'Geniş zaman' },
-  possessive: { on: ['tobe'], kisa: 'my / his / \'s' },
-  there_plural: { on: ['tobe', 'articles'], kisa: 'There is / are' },
-  sorular: { on: ['tobe', 'present_simple'], kisa: 'Soru kelimeleri' },
-  present_continuous: { on: ['tobe', 'present_simple'], kisa: 'Şimdiki zaman' },
-  past_simple: { on: ['present_simple'], kisa: 'Geçmiş zaman' },
-  future: { on: ['present_simple'], kisa: 'will / going to' },
-  modals: { on: ['present_simple'], kisa: 'can / must' },
-  comparatives: { on: ['tobe', 'articles'], kisa: '-er / the -est' },
-  countable: { on: ['there_plural'], kisa: 'much / many' },
-  present_perfect: { on: ['past_simple'], kisa: 'Present Perfect' },
-  past_continuous: { on: ['past_simple', 'present_continuous'], kisa: 'Past Continuous' },
-  conditionals: { on: ['future'], kisa: 'If (0-1-2)' },
-  gerund_inf: { on: ['modals'], kisa: '-ing / to' },
-  relative: { on: ['sorular', 'there_plural'], kisa: 'who / which' },
-  passive: { on: ['present_perfect'], kisa: 'Edilgen' },
-  used_to: { on: ['past_simple'], kisa: 'used to' },
-  phrasal: { on: ['past_simple'], kisa: 'Phrasal verbs' },
-  linking: { on: ['relative'], kisa: 'although / despite' },
-  reported: { on: ['past_continuous', 'present_perfect'], kisa: 'Dolaylı anlatım' },
-  modals_past: { on: ['modals', 'present_perfect'], kisa: 'must have' },
-  conditionals_ileri: { on: ['conditionals', 'present_perfect'], kisa: '3. tip if' },
-  wish: { on: ['conditionals'], kisa: 'wish / if only' },
-  causative: { on: ['passive'], kisa: 'have sth done' },
-  inversion: { on: ['conditionals_ileri'], kisa: 'Devrik yapı' },
-  collocations: { on: ['phrasal'], kisa: 'Collocations' },
-  ileri_yapilar: { on: ['passive', 'gerund_inf'], kisa: 'İleri yapılar' },
-  cleft: { on: ['relative'], kisa: 'It was … that' },
-  reporting_passive: { on: ['passive', 'reported'], kisa: 'It is said that' },
-  word_formation: { on: ['collocations'], kisa: 'Kelime türetme' },
-};
+// Konudaki soru sayısı (yıldız eşikleri küçük konularda küçülür)
 const konuSoruSayisi = (() => { const m = {}; for (const q of HAVUZ) m[q.konu] = (m[q.konu] || 0) + 1; return m; })();
 
 // Yıldızlar konunun son cevaplarına bakar; eşikler konudaki soru sayısına göre küçülür.
-// ★: en az 3 cevap ve %60. ★★ (bağlı konuları açar): en az 8 cevap ve %75.
+// ★: en az 3 cevap ve %60. ★★: en az 8 cevap ve %75.
 // ★★★: son 10 cevapta %90 ve o konuda 1-2. kutuda bekleyen soru yok.
 function konuYildiz(id, ist) {
   const s = ist[id]; if (!s) return 0;
@@ -506,20 +473,6 @@ function konuYildiz(id, ist) {
   if (n >= Math.min(8, T) && s.oran >= 0.75) return 2;
   if (n >= Math.min(3, T) && s.oran >= 0.6) return 1;
   return 0;
-}
-
-// Her konu için: yildiz, durum ('tamam' ★★+, 'acik', 'kilitli'), eksik ön koşullar.
-function agacDurumu(cevaplar = asilCevaplar()) {
-  const ist = konuIstat(cevaplar);
-  const sev = sevSira(S.profil.seviye);
-  const d = {};
-  for (const id of Object.keys(AGAC)) d[id] = { yildiz: konuYildiz(id, ist), cevap: ist[id]?.toplam || 0 };
-  for (const [id, a] of Object.entries(AGAC)) {
-    const eksik = a.on.filter(o => d[o].yildiz < 2 && sevSira(KONULAR[o].sev) >= sev);
-    d[id].eksik = eksik;
-    d[id].durum = d[id].yildiz >= 2 ? 'tamam' : eksik.length ? 'kilitli' : 'acik';
-  }
-  return d;
 }
 
 function seri(cevaplar) {
@@ -538,14 +491,14 @@ function yeniSorular(adet) {
   for (const c of asilCevaplar()) if (!sonDogru.has(c.soru_id)) sonDogru.set(c.soru_id, c.dogru);
   const aday = HAVUZ.filter(q => !S.kutular.has(q.id) && sonDogru.get(q.id) !== true);
   const zayif = new Set(zayifKonular(asilCevaplar()).map(z => z.id));
-  const agac = agacDurumu();
+  const gorev = gorevDurumu();
   const puan = q => {
     const fark = sevSira(konuSev(q)) - seviye;
     let p = Math.random();
     if (zayif.has(q.konu)) p += 3;
-    // Ağaçta açık ama henüz bitmemiş konular öne, kilitliler geriye
-    const a = agac[q.konu];
-    if (a?.durum === 'acik') p += 1.5; else if (a?.durum === 'kilitli') p -= 1.5;
+    // Görev kitabında açık ama henüz bitmemiş görevlerin soruları öne, kilitlilerinki geriye
+    const a = gorev[soruGorevi(q)];
+    if (a === 'acik') p += 1.5; else if (a === 'kilitli') p -= 1.5;
     if (fark === 0) p += 2; else if (fark === 1) p += 1.2; else if (fark === -1) p += 0.8; else if (fark > 1) p -= 2; else p -= 1;
     if (!sonDogru.has(q.id)) p += 0.5;
     return p;
@@ -1013,62 +966,51 @@ function gunlukBaslat() {
   oturum({ baslik: 'Günlük çalışma', sorular, kaynak: 'bugun' });
 }
 
-// Seviye seviye yukarıdan aşağı akan konu ağacı; çizgiler düğümler yerleşince SVG ile çizilir.
-function agacGorunumu() {
-  const d = agacDurumu();
-  const kap = h('div', { class: 'agac' });
-  const NS = 'http://www.w3.org/2000/svg';
-  const svg = document.createElementNS(NS, 'svg');
-  svg.setAttribute('class', 'agac-cizgi'); svg.setAttribute('aria-hidden', 'true');
-  kap.append(svg);
-  const daire = {}; const sutun = {};
-  const SUTUN = 3;
-  for (const sev of SEVIYELER) {
-    let ids = Object.keys(AGAC).filter(id => KONULAR[id].sev === sev);
-    if (!ids.length) continue;
-    // Ön koşulunun altına düşsün diye: ön koşulların sütun ortalamasına göre sırala
-    const ort = id => { const o = AGAC[id].on.filter(x => x in sutun); return o.length ? o.reduce((t, x) => t + sutun[x], 0) / o.length : 1; };
-    ids = ids.map((id, i) => [ort(id) + i * 0.001, id]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
-    ids.forEach((id, i) => { sutun[id] = i % SUTUN; });
-    const izgara = h('div', { class: 'agac-izgara' }, ids.map(id => {
-      const x = d[id];
-      // "Yeni" yalnız bir ön koşul ★★ ile bitince açılmış, henüz çalışılmamış konu
-      const yeni = x.durum === 'acik' && !x.cevap && AGAC[id].on.some(o => d[o].yildiz >= 2);
-      const ic = x.durum === 'kilitli' ? '🔒' : x.durum === 'tamam' ? '✓' : yeni ? '✦' : '●';
-      const yuvarlak = h('span', { class: 'agac-daire' }, ic);
-      daire[id] = yuvarlak;
-      return h('a', { href: `#/konu/${id}`, class: `agac-dugum ${x.durum}${yeni ? ' yeni' : ''}`,
-        'aria-label': `${KONULAR[id].ad}: ${x.durum === 'tamam' ? 'bitti' : x.durum === 'kilitli' ? 'kilitli' : 'açık'}, ${x.yildiz} yıldız` },
-        yuvarlak, h('span', { class: 'agac-ad' }, AGAC[id].kisa),
-        h('span', { class: 'agac-yildiz' }, h('b', {}, '★'.repeat(x.yildiz)), '★'.repeat(3 - x.yildiz)));
-    }));
-    kap.append(h('div', { class: 'agac-seviye' },
-      h('div', { class: 'agac-baslik' }, h('span', {}, sev), sev === S.profil.seviye ? h('span', { class: 'rozet' }, 'senin seviyen') : null),
-      izgara));
-  }
-  const ro = new ResizeObserver(() => ciz());
-  function ciz() {
-    if (!kap.isConnected) return ro.disconnect();
-    const k = kap.getBoundingClientRect();
-    svg.setAttribute('width', k.width); svg.setAttribute('height', k.height);
-    svg.replaceChildren();
-    for (const [id, a] of Object.entries(AGAC)) for (const o of a.on) {
-      const p = daire[o].getBoundingClientRect(); const c = daire[id].getBoundingClientRect();
-      const x1 = p.left + p.width / 2 - k.left, y1 = p.bottom - k.top, x2 = c.left + c.width / 2 - k.left, y2 = c.top - k.top;
-      const yol = document.createElementNS(NS, 'path');
-      const egri = Math.max(18, (y2 - y1) / 2);
-      yol.setAttribute('d', `M${x1},${y1} C${x1},${y1 + egri} ${x2},${y2 - egri} ${x2},${y2}`);
-      yol.setAttribute('class', d[o].yildiz >= 2 || !d[id].eksik.includes(o) ? 'hazir' : '');
-      svg.append(yol);
+// Konular sekmesi: görev kitabı (agac.html) üst çubukla alt menünün arasını doldurur.
+// Görev kitabı (iframe) ile site arasındaki köprü: görevdeki cevaplar profilin cevaplarına,
+// görev sonuçları da 'gorev-sonuc' kaydı olarak yazılır (çevrimdışı kuyruktan gider).
+window.ingKopru = {
+  cevap(q, dogru, verilen, { tekrar, gorev }) {
+    if (!S.profil) return;
+    const kayitli = SORU[q.id];
+    // SBS gibi arama tablosunda olmayan sorular kaydedilir ama tekrar kutusuna girmez
+    const soru = kayitli || { ...q, konu: q.konu || GOREV_KONU[gorev] };
+    cevapKaydet(soru, dogru, verilen, tekrar ? 'tekrar' : 'gorev', { kutusuz: tekrar || !kayitli });
+  },
+  gorevSonuc(id, gecti, dogruSayisi, toplam) {
+    if (!S.profil) return;
+    cevapKaydet({ id: 'gorev:' + id, konu: 'gorev' }, gecti, `${dogruSayisi}/${toplam}`, GOREV_SONUC, { kutusuz: true });
+  },
+  profilSeviye: () => S.profil?.seviye || null,
+  git(hash) { location.hash = hash; },
+  gorevIlerleme() {
+    const m = {};
+    for (const c of [...S.cevaplar].reverse()) {
+      if (c.kaynak !== GOREV_SONUC || !c.soru_id?.startsWith('gorev:')) continue;
+      const id = c.soru_id.slice(6);
+      const [d, t] = String(c.verilen || '0/0').split('/').map(Number);
+      const e = m[id] || {};
+      m[id] = { tamam: !!(e.tamam || c.dogru), enIyi: Math.max(e.enIyi || 0, d || 0), son: d || 0, toplam: t || 0, tarih: c.zaman };
     }
-  }
-  ro.observe(kap);
-  return kap;
+    return m;
+  },
+};
+
+// Görev kitabındaki durum (agac.js'teki kuralın aynısı): biten görev 'tamam'; ön koşulları bitmiş ya da
+// kişinin seviyesinin altında kalan görev 'acik'; kişinin seviyesinin altındaki görev ön koşul olarak geçilmiş sayılır.
+const GOREV = Object.fromEntries(GOREVLER.map(g => [g.id, g]));
+const soruGorevi = q => (GOREV[ESLEME[q.id]] ? ESLEME[q.id] : q.gorev || GOREVLER.find(g => g.eski === q.konu)?.id);
+function gorevDurumu() {
+  const il = window.ingKopru.gorevIlerleme();
+  const altta = id => sevSira(GOREV[id].sev) < sevSira(S.profil.seviye);
+  const d = {};
+  for (const g of GOREVLER) d[g.id] = il[g.id]?.tamam ? 'tamam'
+    : altta(g.id) || g.on.every(([o]) => il[o]?.tamam || altta(o)) ? 'acik' : 'kilitli';
+  return d;
 }
 
-// Konular sekmesi: görev kitabı (agac.html) üst çubukla alt menünün arasını doldurur.
 function sayfaGorevKitabi() {
-  const cerceve = h('iframe', { class: 'kitap-cerceve', src: 'agac.html?v=1', title: 'Görev kitabı' });
+  const cerceve = h('iframe', { class: 'kitap-cerceve', src: 'agac.html?v=3', title: 'Görev kitabı' });
   const yerlestir = () => {
     const ust = document.getElementById('ust').getBoundingClientRect().bottom;
     const alt = document.getElementById('alt').getBoundingClientRect().height;
@@ -1079,37 +1021,6 @@ function sayfaGorevKitabi() {
   requestAnimationFrame(yerlestir);
   window.addEventListener('resize', yerlestir);
   window.addEventListener('hashchange', () => window.removeEventListener('resize', yerlestir), { once: true });
-}
-
-const KONU_GORUNUM = 'ingDefter.konuGorunum';
-function sayfaKonular() {
-  const gorunum = localStorage.getItem(KONU_GORUNUM) || 'agac';
-  const sec = g => { localStorage.setItem(KONU_GORUNUM, g); sayfaKonular(); };
-  const secici = h('div', { class: 'gorunum-sec', role: 'tablist' },
-    h('button', { type: 'button', role: 'tab', 'aria-selected': String(gorunum === 'agac'), class: gorunum === 'agac' ? 'aktif' : '', onclick: () => sec('agac') }, '🌳 Ağaç'),
-    h('button', { type: 'button', role: 'tab', 'aria-selected': String(gorunum === 'liste'), class: gorunum === 'liste' ? 'aktif' : '', onclick: () => sec('liste') }, '☰ Liste'));
-  if (gorunum === 'agac') {
-    const d = agacDurumu();
-    const biten = Object.values(d).filter(x => x.durum === 'tamam').length;
-    return ekrana(h('section', {},
-      h('h1', {}, 'Konular'), secici, meslekiKarti(),
-      h('p', { class: 'soluk kucuk' }, `${biten}/${Object.keys(AGAC).length} konu bitti. Bir konuda ★★ alınca ona bağlı konular açılır. Kilitli konuya da girebilirsin.`),
-      h('div', { class: 'agac-acikla kucuk soluk' },
-        h('span', {}, h('i', { class: 'agac-nokta tamam' }), 'bitti'), h('span', {}, h('i', { class: 'agac-nokta acik' }), 'açık'),
-        h('span', {}, h('i', { class: 'agac-nokta yeni' }), 'yeni açıldı'), h('span', {}, h('i', { class: 'agac-nokta kilitli' }), 'kilitli')),
-      agacGorunumu()));
-  }
-  const ist = konuIstat(asilCevaplar());
-  ekrana(h('section', {},
-    h('h1', {}, 'Konular'), secici, meslekiKarti(),
-    h('p', { class: 'soluk' }, 'Bir konuya dokun, kuralı oku ve o konudan pratik yap.'),
-    ...SEVIYELER.map(sev => h('div', { class: 'kart' },
-      h('h2', {}, sev, ' ', sev === S.profil.seviye ? h('span', { class: 'rozet' }, 'senin seviyen') : null),
-      h('ul', { class: 'liste' }, Object.entries(KONULAR).filter(([, k]) => k.sev === sev).map(([id, k]) => {
-        const s = ist[id];
-        return s ? satirCubuk(k.ad, s.oran, `%${Math.round(s.oran * 100)}`, `#/konu/${id}`)
-          : h('li', {}, h('a', { href: `#/konu/${id}` }, k.ad), h('span', { class: 'soluk kucuk' }, 'henüz yok'));
-      }))))));
 }
 
 function konuPratik(id) {
@@ -1124,18 +1035,13 @@ function sayfaKonu(id) {
   const s = konuIstat(asilCevaplar())[id];
   const sayi = HAVUZ.filter(q => q.konu === id).length;
   const kutuda = [...S.kutular.values()].filter(x => x.konu === id).length;
-  const ag = agacDurumu()[id];
-  const acacak = Object.keys(AGAC).filter(x => AGAC[x].on.includes(id));
-  const konuLink = x => h('a', { href: `#/konu/${x}` }, KONULAR[x].ad);
-  const virgullu = ids => ids.flatMap((x, i) => i ? [', ', konuLink(x)] : [konuLink(x)]);
+  const yildiz = konuYildiz(id, konuIstat(asilCevaplar()));
   ekrana(h('section', {},
     h('a', { href: '#/konular', class: 'kucuk' }, '← Konular'),
     h('h1', { style: 'margin-top:10px' }, k.ad),
     h('span', { class: 'rozet' }, k.sev), ' ',
-    ag ? h('span', { class: 'agac-yildiz buyuk', 'aria-label': `${ag.yildiz} yıldız` }, h('b', {}, '★'.repeat(ag.yildiz)), '★'.repeat(3 - ag.yildiz)) : null,
-    ag?.durum === 'kilitli' ? h('p', { class: 'kilit-uyari' }, '🔒 Bu konu henüz kilitli. Önce şunlarda ★★ al: ', ...virgullu(ag.eksik), '. Yine de istersen çalışabilirsin.') : null,
+    h('span', { class: 'agac-yildiz buyuk', 'aria-label': `${yildiz} yıldız` }, h('b', {}, '★'.repeat(yildiz)), '★'.repeat(3 - yildiz)),
     h('div', { class: 'kural-kutu', style: 'margin:16px 0' }, k.kural),
-    acacak.length && ag?.durum !== 'tamam' ? h('p', { class: 'soluk kucuk' }, '★★ alınca açılır: ', ...virgullu(acacak)) : null,
     h('div', { class: 'istatlar' },
       h('div', { class: 'istat' }, h('b', {}, s ? `%${Math.round(s.oran * 100)}` : '–'), h('span', {}, 'son 10 cevap')),
       h('div', { class: 'istat' }, h('b', {}, s?.toplam || 0), h('span', {}, 'toplam cevap')),
@@ -1146,12 +1052,6 @@ function sayfaKonu(id) {
 
 // ---------- mesleki dil ----------
 const meslekiAcik = () => S.profil?.mesleki !== false;
-function meslekiKarti() {
-  if (!meslekiAcik()) return null;
-  return h('a', { class: 'kart mesleki-giris', href: '#/mesleki' },
-    h('span', { class: 'mesleki-ikon' }, '💼'),
-    h('span', {}, h('b', {}, 'Mesleki dil'), h('br'), h('span', { class: 'soluk kucuk' }, 'İş İngilizcesi ve Elektrik-Elektronik')));
-}
 function meslekiPratik(alan) {
   const a = MESLEKI_ALANLAR[alan];
   const sonDogru = new Map();
@@ -1779,6 +1679,7 @@ function sayfaOkuma(id) {
 
 // İlerleme görünümü: hem kişinin kendi sayfası hem yönetici için
 function ilerlemeGorunumu(V) {
+  V = { ...V, cevaplar: V.cevaplar.filter(c => c.kaynak !== GOREV_SONUC) };
   const ist = konuIstat(V.cevaplar);
   const oran = V.cevaplar.length ? Math.round(V.cevaplar.filter(c => c.dogru).length / V.cevaplar.length * 100) : 0;
   const gunSay = {};
