@@ -176,7 +176,7 @@ function yanCiz() {
     ...bloklar,
     h('div', { class: 'ayrac' }, 'Seviyesiz'),
     ...DIGER.filter(d => d.id !== 'mesleki' || !kopru?.meslekiAcik || kopru.meslekiAcik()).map(d => yanOge(secim.tur === 'diger' && secim.id === d.id, d.ikon, d.ad, null, null, () => sec({ tur: 'diger', id: d.id }))),
-    kopru ? null : h('button', { type: 'button', class: 'sifirla', onclick: () => ilerlemeSifirla() }, 'İlerlemeyi sıfırla'));
+    ...(kopru ? [] : [h('button', { type: 'button', class: 'sifirla', onclick: () => ilerlemeSifirla() }, 'İlerlemeyi sıfırla')]));
 }
 
 // ---------- aile ağacı ----------
