@@ -5,6 +5,7 @@ import { KAYNAKLAR, BOLUMLER, GOREVLER } from './agac-veri.js?v=1';
 import { ESLEME } from './agac-esleme.js?v=2';
 import { YENI_SORULAR } from './agac-sorular.js?v=7';
 import { DERSLER } from './agac-dersler.js?v=4';
+import { DETAYLI_DERSLER } from './agac-detayli.js?v=1';
 import { KONULAR, SEVIYELER, TUM_SORULAR } from './sorular.js?v=14';
 import { SBS_SORULAR, BECERILER } from './sbs_sorular.js?v=3';
 import { ceviriNormal, ceviriEsit, yazNormal, yakinCevap } from './ceviri.js?v=6';
@@ -418,23 +419,57 @@ function kuralKutusu(metin, baslik) {
   return h('div', { class: 'kural' }, baslik ? h('div', { class: 'kural-baslik' }, baslik) : null, h('ul', {}, satirlar));
 }
 
+// ---------- detaylı ders (agac-detayli.js) ----------
+// Görevin detaylı dersi: kayıt varsa bölümler, yoksa "yakında" yazısı. Hem yan ayrıntıda hem pencerede kullanılır.
+function detayliDers(g) {
+  const d = DETAYLI_DERSLER[g.id];
+  if (!d?.bolumler?.length) {
+    return h('p', { class: 'detay-bos' }, 'Bu görevin detaylı dersi yakında burada olacak. Şimdilik kural özetiyle ve görevin kendi dersiyle çalışabilirsin.');
+  }
+  const paragraflar = metin => String(metin).split(/\n\n+/).map(p => h('p', { class: 'ders-metin' }, vurgula(p)));
+  return h('div', { class: 'detay', style: `--renk:${BOLUM[g.b].renk}` },
+    d.bolumler.map(b => h('section', { class: 'detay-bolum' },
+      h('h3', { class: 'ders-baslik' }, b.baslik),
+      b.metin ? paragraflar(b.metin) : null,
+      b.ornekler?.length ? h('div', { class: 'ders-ornekler' }, b.ornekler.map(o => h('div', { class: 'ders-ornek' },
+        h('span', { class: 'tr' }, vurgula(o.tr)), h('span', { class: 'ok' }, '→'), h('span', { class: 'en' }, vurgula(o.en))))) : null,
+      b.not ? h('p', { class: 'ders-not' }, '💡 ', vurgula(b.not)) : null)),
+    d.guncelleme ? h('p', { class: 'kucuk soluk' }, `Son güncelleme: ${d.guncelleme}`) : null);
+}
+// Son seçilen sekme görevler arasında korunur
+let detaySekme = 'ozet';
+
 // ---------- ayrıntı ----------
 function ayrintiGorev(g) {
   const sorular = gorevSorulari[g.id];
   const kural = g.eski ? KONULAR[g.eski]?.kural : null;
-  return [
-    h('div', { class: 'rozetler', style: `--renk:${BOLUM[g.b].renk}` },
-      h('span', { class: 'rozet' }, g.sev),
-      g.gse ? h('span', { class: 'rozet koyu' }, `GSE ${g.gse}`) : null,
-      h('span', { class: 'rozet acik' }, BOLUM[g.b].ikon, ' ', BOLUM[g.b].ad)),
-    h('h2', {}, g.ad),
+  const ozet = h('div', { class: 'sekme-panel', role: 'tabpanel' },
     h('p', {}, g.ogretir),
     h('p', { class: 'ornek' }, g.ornek),
     kural && !DERSLER[g.id] ? kuralKutusu(kural, 'Kural') : null,
     h('p', { class: 'kaynak-satir' }, g.k),
     g.on.length ? h('div', { class: 'linkler' }, h('span', { class: 'etiket-k' }, 'Önce'), g.on.map(([o, t]) => gorevLink(o, t))) : null,
     acar[g.id].length ? h('div', { class: 'linkler' }, h('span', { class: 'etiket-k' }, 'Açar'), acar[g.id].map(([o, t]) => gorevLink(o, t))) : null,
-    sorular.length ? soruListesi(sorular) : h('p', { class: 'uyari' }, 'Sorusu yok.'),
+    sorular.length ? soruListesi(sorular) : h('p', { class: 'uyari' }, 'Sorusu yok.'));
+  const detay = h('div', { class: 'sekme-panel', role: 'tabpanel' }, detayliDers(g));
+  const sekmeler = [['ozet', 'Özet', ozet], ['detay', 'Detaylı ders', detay]];
+  const gecis = ad => {
+    detaySekme = ad;
+    for (const [id, , panel] of sekmeler) panel.hidden = id !== ad;
+    sekmeBar.querySelectorAll('[role=tab]').forEach((b, i) => b.setAttribute('aria-selected', sekmeler[i][0] === ad ? 'true' : 'false'));
+  };
+  const sekmeBar = h('div', { class: 'sekmeler', role: 'tablist' },
+    sekmeler.map(([id, ad]) => h('button', { type: 'button', role: 'tab', class: 'sekme', 'aria-selected': 'false', onclick: () => gecis(id) }, ad)));
+  gecis(detaySekme);
+  return [
+    h('div', { class: 'rozetler', style: `--renk:${BOLUM[g.b].renk}` },
+      h('span', { class: 'rozet' }, g.sev),
+      g.gse ? h('span', { class: 'rozet koyu' }, `GSE ${g.gse}`) : null,
+      h('span', { class: 'rozet acik' }, BOLUM[g.b].ikon, ' ', BOLUM[g.b].ad)),
+    h('h2', {}, g.ad),
+    sekmeBar,
+    ozet,
+    detay,
   ];
 }
 
@@ -591,10 +626,16 @@ function pencereAc(id) {
   const kayit = ilerleme[id];
   const sorular = gorevSorulari[id];
   const basla = () => testBaslat(id);
+  const detayKutu = h('div', { class: 'detay-kutu', hidden: '' }, detayliDers(g));
   pencere.replaceChildren(pencereKutu(g,
     h('p', { class: 'pencere-ogretir' }, g.ogretir),
     h('p', { class: 'ornek' }, g.ornek),
     kural && !DERSLER[id] ? kuralKutusu(kural, 'Kural') : null,
+    h('button', { type: 'button', class: 'link detay-ac', 'aria-expanded': 'false', onclick: e => {
+      detayKutu.hidden = !detayKutu.hidden;
+      e.currentTarget.setAttribute('aria-expanded', String(!detayKutu.hidden));
+    } }, 'Detaylı ders'),
+    detayKutu,
     kayit ? h('p', { class: `durum-satir ${d}` }, d === 'tamam' ? `✓ Bitti · en iyi ${kayit.enIyi}/${kayit.toplam}` : `Son deneme: ${kayit.son}/${kayit.toplam}`) : null,
     eksik.length ? h('div', { class: 'eksik' },
       h('b', {}, sertEksik.length ? '🔒 Önce bunları bitir:' : 'Önerilen: önce bunları bitir'),

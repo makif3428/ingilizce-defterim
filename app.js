@@ -8,7 +8,8 @@ import { ceviriNormal, ceviriEsit, yazNormal, yakinCevap } from './ceviri.js?v=6
 import { OKUMALAR, OKUMA } from './okuma.js?v=7';
 import { DESTELER, DESTE } from './desteler.js?v=4';
 import { MESLEKI_ALANLAR, MESLEKI_SORULAR, MESLEKI_DESTELER } from './mesleki.js?v=4';
-import { GOREVLER } from './agac-veri.js?v=1';
+import { GOREVLER, BOLUMLER } from './agac-veri.js?v=1';
+import { yolKur } from './yol.js?v=1';
 import { YENI_SORULAR } from './agac-sorular.js?v=7';
 import { ESLEME } from './agac-esleme.js?v=2';
 // Mesleki sorular ve desteler arama tablolarına girer (tekrar kutusu ve deste sayfası için)
@@ -501,6 +502,7 @@ function yeniSorular(adet) {
 // ---------- soru oturumu ----------
 // donus: sonuç ekranındaki geri dönüş ({ href, ad }); yeniden: aynı yerden yeni bir tur kuran fonksiyon;
 // kutusuz: "yanlışlarımı tekrar çöz" turunda tekrar kutusu ilerlemesin (yanlış yapılan soru yine yarın gelsin)
+// bitince: sonuç ekranına kart ekleyen fonksiyon ({ dogruSay, bitenler, yanlislar, sorular }) => düğüm | null (yol.js)
 // Yarım kalan oturum: sekme kapanır ya da telefon sayfayı atarsa kaldığı yerden sürer (yalnız arama tablosundaki sorular)
 const yarimAnahtar = () => 'ingDefter.yarim.' + S.profil?.id;
 function yarimOturum() {
@@ -515,13 +517,13 @@ function yarimDevam(v) {
   oturum({ baslik: v.baslik, sorular: [], kaynak: v.kaynak, donus: v.donus, kutusuz: v.kutusuz, devam: v });
 }
 
-function oturum({ baslik, sorular, kaynak, donus = { href: '#/', ad: 'Ana sayfaya dön' }, yeniden = null, kutusuz = false, devam = null }) {
+function oturum({ baslik, sorular, kaynak, donus = { href: '#/', ad: 'Ana sayfaya dön' }, yeniden = null, kutusuz = false, bitince = null, devam = null }) {
   const kuyruk = devam ? devam.sira.map(([id, tekrar]) => ({ q: SORU[id], tekrar })) : sorular.map(q => ({ q, tekrar: false }));
   const toplam = devam ? devam.toplam : kuyruk.length;
   let i = devam?.i || 0, dogruSay = devam?.dogruSay || 0, bitenler = devam?.bitenler || 0;
   const yanlisKonu = { ...(devam?.yanlisKonu || {}) }; const kuralGosterildi = new Set();
   const yanlislar = (devam?.yanlislar || []).map(id => SORU[id]).filter(Boolean);
-  const kaydedilebilir = kuyruk.every(({ q }) => q && SORU[q.id] === q);
+  const kaydedilebilir = !bitince && kuyruk.every(({ q }) => q && SORU[q.id] === q);
   const durumKaydet = sonraki => {
     if (!kaydedilebilir || !S.profil) return;
     try {
@@ -645,11 +647,13 @@ function oturum({ baslik, sorular, kaynak, donus = { href: '#/', ad: 'Ana sayfay
     yarimSil();
     const oran = bitenler ? Math.round((dogruSay / bitenler) * 100) : 0;
     const konular = [...new Set(yanlislar.map(q => q.konu))];
+    const ek = bitince ? bitince({ dogruSay, bitenler, yanlislar, sorular }) : null;
     ekrana(h('section', {},
       h('div', { class: 'kart ortala' },
         h('h1', {}, bitenler ? (oran >= 80 ? 'Harika gidiyorsun!' : oran >= 50 ? 'Güzel çalışma!' : 'Zor bir gündü, ama yanlışlar en iyi öğretmen.') : 'Oturum bitti'),
         h('div', { class: 'seviye-buyuk' }, `${dogruSay}/${bitenler}`),
         h('p', { class: 'soluk' }, bitenler ? `%${oran} doğru. Yanlış yaptıkların yarın tekrar karşına çıkacak.` : '')),
+      ek,
       konular.length ? h('div', { class: 'kart' }, h('h3', {}, 'Bunlara bir göz at'),
         ...konular.map(k => KONULAR[k] ? h('div', { class: 'kural-kutu' }, h('b', {}, KONULAR[k].ad), KONULAR[k].kural)
           : MESLEKI_ALANLAR[k] ? h('div', { class: 'kural-kutu' }, h('b', {}, MESLEKI_ALANLAR[k].ad), MESLEKI_ALANLAR[k].kural) : null)) : null,
@@ -944,6 +948,7 @@ function sayfaBugun() {
       h('button', { class: 'btn ikincil', onclick: () => zayifPratik(zayif.map(z => z.id)) },
         zayif.length > 1 ? 'Bu konulardan karışık çöz' : 'Bu konuyu çöz')) : null,
     hedefKarti(),
+    YOL.bugunKarti(),
     h('div', { class: 'ikili' },
       h('a', { class: 'kart mini-kart', href: `#/okuma/${okuma.id}` },
         h('span', { class: 'rozet' }, `Oku · ${okuma.sev}`), h('b', {}, okuma.baslik),
@@ -1844,7 +1849,7 @@ function verimKarti() {
 }
 
 function sayfaIlerleme() {
-  ekrana(h('section', {}, h('h1', {}, 'İlerleme'), yarisKarti(), ...ilerlemeGorunumu(S), verimKarti(), pinKarti(), kaldirKarti(),
+  ekrana(h('section', {}, h('h1', {}, 'İlerleme'), YOL.ozetKarti(), yarisKarti(), ...ilerlemeGorunumu(S), verimKarti(), pinKarti(), kaldirKarti(),
     h('div', { class: 'ortala' }, h('a', { href: '#/yonetici', class: 'kucuk' }, 'Yönetici'))));
 }
 
@@ -2255,6 +2260,10 @@ async function sayfaYonetici(altSayfa) {
     h('button', { class: 'btn ikincil tam', onclick: () => { S.yoneticiSifre = null; S.yoneticiAnahtar = null; location.hash = S.profil ? '#/' : '#/secim'; } }, 'Yönetici çıkışı')));
 }
 
+// ---------- yol haritası ve tekrar (yol.js) ----------
+const YOL = yolKur({ S, h, ekrana, oturum, toast, karistir, sevSira, konuSev, SORU, HAVUZ, KONULAR, SEVIYELER, GOREVLER, BOLUMLER, GOREV, soruGorevi, gorevDurumu,
+  gorevIlerleme: () => window.ingKopru.gorevIlerleme(), cevapKaydet, asilCevaplar, satirCubuk, OKUMA, DESTELER, MESLEKI_ALANLAR, bugun, tarihStr, GOREV_SONUC, SBS_GECME });
+
 // ---------- yönlendirme ----------
 function yonlendir() {
   const [r, p] = location.hash.replace(/^#\/?/, '').split('/');
@@ -2265,6 +2274,8 @@ function yonlendir() {
   document.querySelectorAll('.alt a').forEach(a => a.classList.toggle('aktif',
     a.dataset.r === (r || '') || ((r === 'konu' || r === 'mesleki') && a.dataset.r === 'konular') || (r === 'kelime-tekrar' && a.dataset.r === 'kelimeler') || ((r === 'okuma' || r === 'dinle' || r === 'konus') && a.dataset.r === '') || (r === 'deste' && a.dataset.r === 'kelimeler')));
   if (r === 'konular') return sayfaGorevKitabi();
+  if (r === 'yol') return YOL.sayfaYol();
+  if (r === 'tekrar') return YOL.sayfaTekrar();
   if (r === 'konu') return sayfaKonu(p);
   if (r === 'mesleki') return sayfaMesleki();
   if (r === 'kelimeler') return sayfaKelimeler();
