@@ -1,0 +1,4586 @@
+{
+ "A2": [
+  {
+   "deste": "Hava, doğa ve hayvanlar",
+   "kelimeler": [
+    {
+     "k": "weather",
+     "tur": "n"
+    },
+    {
+     "k": "sunny",
+     "tur": "adj"
+    },
+    {
+     "k": "cloudy",
+     "tur": "adj"
+    },
+    {
+     "k": "windy",
+     "tur": "adj"
+    },
+    {
+     "k": "snow",
+     "tur": "n"
+    },
+    {
+     "k": "forest",
+     "tur": "n"
+    },
+    {
+     "k": "river",
+     "tur": "n"
+    },
+    {
+     "k": "lake",
+     "tur": "n"
+    },
+    {
+     "k": "mountain",
+     "tur": "n"
+    },
+    {
+     "k": "beach",
+     "tur": "n"
+    },
+    {
+     "k": "island",
+     "tur": "n"
+    },
+    {
+     "k": "hill",
+     "tur": "n"
+    },
+    {
+     "k": "field",
+     "tur": "n"
+    },
+    {
+     "k": "farm",
+     "tur": "n"
+    },
+    {
+     "k": "tree",
+     "tur": "n"
+    },
+    {
+     "k": "flower",
+     "tur": "n"
+    },
+    {
+     "k": "grass",
+     "tur": "n"
+    },
+    {
+     "k": "bird",
+     "tur": "n"
+    },
+    {
+     "k": "fish",
+     "tur": "n"
+    },
+    {
+     "k": "horse",
+     "tur": "n"
+    },
+    {
+     "k": "cow",
+     "tur": "n"
+    },
+    {
+     "k": "sheep",
+     "tur": "n"
+    },
+    {
+     "k": "rabbit",
+     "tur": "n"
+    },
+    {
+     "k": "insect",
+     "tur": "n"
+    },
+    {
+     "k": "wild",
+     "tur": "adj"
+    },
+    {
+     "k": "pet",
+     "tur": "n"
+    },
+    {
+     "k": "cool",
+     "tur": "adj"
+    },
+    {
+     "k": "freezing",
+     "tur": "adj"
+    },
+    {
+     "k": "foggy",
+     "tur": "adj"
+    },
+    {
+     "k": "sky",
+     "tur": "n"
+    },
+    {
+     "k": "sun",
+     "tur": "n"
+    },
+    {
+     "k": "moon",
+     "tur": "n"
+    },
+    {
+     "k": "star",
+     "tur": "n"
+    },
+    {
+     "k": "rock",
+     "tur": "n"
+    },
+    {
+     "k": "sand",
+     "tur": "n"
+    },
+    {
+     "k": "cave",
+     "tur": "n"
+    },
+    {
+     "k": "waterfall",
+     "tur": "n"
+    }
+   ]
+  },
+  {
+   "deste": "Şehir, binalar ve yol tarifi",
+   "kelimeler": [
+    {
+     "k": "bridge",
+     "tur": "n"
+    },
+    {
+     "k": "road",
+     "tur": "n"
+    },
+    {
+     "k": "crossing",
+     "tur": "n"
+    },
+    {
+     "k": "roundabout",
+     "tur": "n"
+    },
+    {
+     "k": "museum",
+     "tur": "n"
+    },
+    {
+     "k": "library",
+     "tur": "n"
+    },
+    {
+     "k": "bank",
+     "tur": "n"
+    },
+    {
+     "k": "castle",
+     "tur": "n"
+    },
+    {
+     "k": "church",
+     "tur": "n"
+    },
+    {
+     "k": "mosque",
+     "tur": "n"
+    },
+    {
+     "k": "square",
+     "tur": "n"
+    },
+    {
+     "k": "supermarket",
+     "tur": "n"
+    },
+    {
+     "k": "bakery",
+     "tur": "n"
+    },
+    {
+     "k": "cinema",
+     "tur": "n"
+    },
+    {
+     "k": "theatre",
+     "tur": "n"
+    },
+    {
+     "k": "stadium",
+     "tur": "n"
+    },
+    {
+     "k": "factory",
+     "tur": "n"
+    },
+    {
+     "k": "village",
+     "tur": "n"
+    },
+    {
+     "k": "town",
+     "tur": "n"
+    },
+    {
+     "k": "capital",
+     "tur": "n"
+    },
+    {
+     "k": "centre",
+     "tur": "n"
+    },
+    {
+     "k": "straight",
+     "tur": "adv"
+    },
+    {
+     "k": "opposite",
+     "tur": "adv"
+    },
+    {
+     "k": "behind",
+     "tur": "adv"
+    },
+    {
+     "k": "between",
+     "tur": "adv"
+    },
+    {
+     "k": "near",
+     "tur": "adv"
+    },
+    {
+     "k": "cross",
+     "tur": "v"
+    },
+    {
+     "k": "turn",
+     "tur": "v"
+    },
+    {
+     "k": "pavement",
+     "tur": "n"
+    },
+    {
+     "k": "traffic lights",
+     "tur": "phr"
+    },
+    {
+     "k": "post office",
+     "tur": "phr"
+    },
+    {
+     "k": "bus stop",
+     "tur": "phr"
+    }
+   ]
+  },
+  {
+   "deste": "Hobiler, spor ve boş zaman",
+   "kelimeler": [
+    {
+     "k": "hobby",
+     "tur": "n"
+    },
+    {
+     "k": "sport",
+     "tur": "n"
+    },
+    {
+     "k": "team",
+     "tur": "n"
+    },
+    {
+     "k": "match",
+     "tur": "n"
+    },
+    {
+     "k": "player",
+     "tur": "n"
+    },
+    {
+     "k": "coach",
+     "tur": "n"
+    },
+    {
+     "k": "race",
+     "tur": "n"
+    },
+    {
+     "k": "win",
+     "tur": "v"
+    },
+    {
+     "k": "lose",
+     "tur": "v"
+    },
+    {
+     "k": "score",
+     "tur": "v"
+    },
+    {
+     "k": "concert",
+     "tur": "n"
+    },
+    {
+     "k": "band",
+     "tur": "n"
+    },
+    {
+     "k": "guitar",
+     "tur": "n"
+    },
+    {
+     "k": "paint",
+     "tur": "v"
+    },
+    {
+     "k": "draw",
+     "tur": "v"
+    },
+    {
+     "k": "photograph",
+     "tur": "n"
+    },
+    {
+     "k": "camera",
+     "tur": "n"
+    },
+    {
+     "k": "chess",
+     "tur": "n"
+    },
+    {
+     "k": "swim",
+     "tur": "v"
+    },
+    {
+     "k": "jog",
+     "tur": "v"
+    },
+    {
+     "k": "climb",
+     "tur": "v"
+    },
+    {
+     "k": "skate",
+     "tur": "v"
+    },
+    {
+     "k": "ski",
+     "tur": "v"
+    },
+    {
+     "k": "cycle",
+     "tur": "v"
+    },
+    {
+     "k": "dance",
+     "tur": "v"
+    },
+    {
+     "k": "sing",
+     "tur": "v"
+    },
+    {
+     "k": "magazine",
+     "tur": "n"
+    },
+    {
+     "k": "novel",
+     "tur": "n"
+    },
+    {
+     "k": "comic",
+     "tur": "n"
+    },
+    {
+     "k": "club",
+     "tur": "n"
+    },
+    {
+     "k": "practice",
+     "tur": "v"
+    },
+    {
+     "k": "competition",
+     "tur": "n"
+    },
+    {
+     "k": "gym",
+     "tur": "n"
+    },
+    {
+     "k": "pool",
+     "tur": "n"
+    },
+    {
+     "k": "court",
+     "tur": "n"
+    },
+    {
+     "k": "prize",
+     "tur": "n"
+    },
+    {
+     "k": "fan",
+     "tur": "n"
+    },
+    {
+     "k": "puzzle",
+     "tur": "n"
+    }
+   ]
+  },
+  {
+   "deste": "Giyim ve görünüş",
+   "kelimeler": [
+    {
+     "k": "jacket",
+     "tur": "n"
+    },
+    {
+     "k": "coat",
+     "tur": "n"
+    },
+    {
+     "k": "jeans",
+     "tur": "n"
+    },
+    {
+     "k": "shirt",
+     "tur": "n"
+    },
+    {
+     "k": "dress",
+     "tur": "n"
+    },
+    {
+     "k": "skirt",
+     "tur": "n"
+    },
+    {
+     "k": "sweater",
+     "tur": "n"
+    },
+    {
+     "k": "shoes",
+     "tur": "n"
+    },
+    {
+     "k": "boots",
+     "tur": "n"
+    },
+    {
+     "k": "socks",
+     "tur": "n"
+    },
+    {
+     "k": "hat",
+     "tur": "n"
+    },
+    {
+     "k": "scarf",
+     "tur": "n"
+    },
+    {
+     "k": "gloves",
+     "tur": "n"
+    },
+    {
+     "k": "belt",
+     "tur": "n"
+    },
+    {
+     "k": "pocket",
+     "tur": "n"
+    },
+    {
+     "k": "wear",
+     "tur": "v"
+    },
+    {
+     "k": "tight",
+     "tur": "adj"
+    },
+    {
+     "k": "loose",
+     "tur": "adj"
+    },
+    {
+     "k": "fashion",
+     "tur": "n"
+    },
+    {
+     "k": "tall",
+     "tur": "adj"
+    },
+    {
+     "k": "slim",
+     "tur": "adj"
+    },
+    {
+     "k": "beard",
+     "tur": "n"
+    },
+    {
+     "k": "curly",
+     "tur": "adj"
+    },
+    {
+     "k": "blond",
+     "tur": "adj"
+    },
+    {
+     "k": "glasses",
+     "tur": "n"
+    },
+    {
+     "k": "bag",
+     "tur": "n"
+    },
+    {
+     "k": "umbrella",
+     "tur": "n"
+    },
+    {
+     "k": "watch",
+     "tur": "n"
+    },
+    {
+     "k": "ring",
+     "tur": "n"
+    },
+    {
+     "k": "necklace",
+     "tur": "n"
+    },
+    {
+     "k": "smart",
+     "tur": "adj"
+    },
+    {
+     "k": "casual",
+     "tur": "adj"
+    }
+   ]
+  },
+  {
+   "deste": "Okul ve eğitim",
+   "kelimeler": [
+    {
+     "k": "lesson",
+     "tur": "n"
+    },
+    {
+     "k": "mark",
+     "tur": "n"
+    },
+    {
+     "k": "grade",
+     "tur": "n"
+    },
+    {
+     "k": "pupil",
+     "tur": "n"
+    },
+    {
+     "k": "classroom",
+     "tur": "n"
+    },
+    {
+     "k": "university",
+     "tur": "n"
+    },
+    {
+     "k": "term",
+     "tur": "n"
+    },
+    {
+     "k": "history",
+     "tur": "n"
+    },
+    {
+     "k": "geography",
+     "tur": "n"
+    },
+    {
+     "k": "science",
+     "tur": "n"
+    },
+    {
+     "k": "maths",
+     "tur": "n"
+    },
+    {
+     "k": "language",
+     "tur": "n"
+    },
+    {
+     "k": "notebook",
+     "tur": "n"
+    },
+    {
+     "k": "pencil",
+     "tur": "n"
+    },
+    {
+     "k": "ruler",
+     "tur": "n"
+    },
+    {
+     "k": "project",
+     "tur": "n"
+    },
+    {
+     "k": "learn",
+     "tur": "v"
+    },
+    {
+     "k": "study",
+     "tur": "v"
+    },
+    {
+     "k": "answer",
+     "tur": "v"
+    },
+    {
+     "k": "correct",
+     "tur": "v"
+    },
+    {
+     "k": "spell",
+     "tur": "v"
+    },
+    {
+     "k": "copy",
+     "tur": "v"
+    },
+    {
+     "k": "timetable",
+     "tur": "n"
+    },
+    {
+     "k": "break",
+     "tur": "n"
+    },
+    {
+     "k": "playground",
+     "tur": "n"
+    },
+    {
+     "k": "lecture",
+     "tur": "n"
+    },
+    {
+     "k": "scholarship",
+     "tur": "n"
+    },
+    {
+     "k": "blackboard",
+     "tur": "n"
+    },
+    {
+     "k": "whiteboard",
+     "tur": "n"
+    },
+    {
+     "k": "desk",
+     "tur": "n"
+    },
+    {
+     "k": "textbook",
+     "tur": "n"
+    },
+    {
+     "k": "certificate",
+     "tur": "n"
+    },
+    {
+     "k": "diploma",
+     "tur": "n"
+    },
+    {
+     "k": "kindergarten",
+     "tur": "n"
+    },
+    {
+     "k": "primary",
+     "tur": "adj"
+    },
+    {
+     "k": "secondary",
+     "tur": "adj"
+    },
+    {
+     "k": "principal",
+     "tur": "n"
+    },
+    {
+     "k": "memorise",
+     "tur": "v"
+    },
+    {
+     "k": "underline",
+     "tur": "v"
+    },
+    {
+     "k": "tick",
+     "tur": "v"
+    }
+   ]
+  },
+  {
+   "deste": "Telefon, internet ve iletişim",
+   "kelimeler": [
+    {
+     "k": "mobile",
+     "tur": "n"
+    },
+    {
+     "k": "message",
+     "tur": "n"
+    },
+    {
+     "k": "text",
+     "tur": "v"
+    },
+    {
+     "k": "email",
+     "tur": "n"
+    },
+    {
+     "k": "keyboard",
+     "tur": "n"
+    },
+    {
+     "k": "mouse",
+     "tur": "n"
+    },
+    {
+     "k": "file",
+     "tur": "n"
+    },
+    {
+     "k": "link",
+     "tur": "n"
+    },
+    {
+     "k": "app",
+     "tur": "n"
+    },
+    {
+     "k": "photo",
+     "tur": "n"
+    },
+    {
+     "k": "video",
+     "tur": "n"
+    },
+    {
+     "k": "chat",
+     "tur": "v"
+    },
+    {
+     "k": "send",
+     "tur": "v"
+    },
+    {
+     "k": "receive",
+     "tur": "v"
+    },
+    {
+     "k": "reply",
+     "tur": "v"
+    },
+    {
+     "k": "number",
+     "tur": "n"
+    },
+    {
+     "k": "address",
+     "tur": "n"
+    },
+    {
+     "k": "printer",
+     "tur": "n"
+    },
+    {
+     "k": "laptop",
+     "tur": "n"
+    },
+    {
+     "k": "tablet",
+     "tur": "n"
+    },
+    {
+     "k": "headphones",
+     "tur": "n"
+    },
+    {
+     "k": "speaker",
+     "tur": "n"
+    },
+    {
+     "k": "click",
+     "tur": "v"
+    },
+    {
+     "k": "type",
+     "tur": "v"
+    },
+    {
+     "k": "voicemail",
+     "tur": "n"
+    },
+    {
+     "k": "contact",
+     "tur": "n"
+    },
+    {
+     "k": "ringtone",
+     "tur": "n"
+    },
+    {
+     "k": "wifi",
+     "tur": "n"
+    },
+    {
+     "k": "inbox",
+     "tur": "n"
+    },
+    {
+     "k": "spam",
+     "tur": "n"
+    },
+    {
+     "k": "folder",
+     "tur": "n"
+    },
+    {
+     "k": "browser",
+     "tur": "n"
+    },
+    {
+     "k": "webcam",
+     "tur": "n"
+    },
+    {
+     "k": "microphone",
+     "tur": "n"
+    },
+    {
+     "k": "remote control",
+     "tur": "phr"
+    },
+    {
+     "k": "television",
+     "tur": "n"
+    },
+    {
+     "k": "radio",
+     "tur": "n"
+    },
+    {
+     "k": "podcast",
+     "tur": "n"
+    },
+    {
+     "k": "emoji",
+     "tur": "n"
+    },
+    {
+     "k": "selfie",
+     "tur": "n"
+    }
+   ]
+  },
+  {
+   "deste": "Tatil, otel ve seyahat hazırlığı",
+   "kelimeler": [
+    {
+     "k": "hotel",
+     "tur": "n"
+    },
+    {
+     "k": "hostel",
+     "tur": "n"
+    },
+    {
+     "k": "reservation",
+     "tur": "n"
+    },
+    {
+     "k": "room",
+     "tur": "n"
+    },
+    {
+     "k": "single",
+     "tur": "adj"
+    },
+    {
+     "k": "double",
+     "tur": "adj"
+    },
+    {
+     "k": "reception",
+     "tur": "n"
+    },
+    {
+     "k": "suitcase",
+     "tur": "n"
+    },
+    {
+     "k": "tourist",
+     "tur": "n"
+    },
+    {
+     "k": "flight",
+     "tur": "n"
+    },
+    {
+     "k": "airport",
+     "tur": "n"
+    },
+    {
+     "k": "depart",
+     "tur": "v"
+    },
+    {
+     "k": "stay",
+     "tur": "v"
+    },
+    {
+     "k": "visit",
+     "tur": "v"
+    },
+    {
+     "k": "sunbathe",
+     "tur": "v"
+    },
+    {
+     "k": "pack",
+     "tur": "v"
+    },
+    {
+     "k": "cancel",
+     "tur": "v"
+    },
+    {
+     "k": "customs",
+     "tur": "n"
+    },
+    {
+     "k": "currency",
+     "tur": "n"
+    },
+    {
+     "k": "insurance",
+     "tur": "n"
+    },
+    {
+     "k": "camp",
+     "tur": "v"
+    },
+    {
+     "k": "tent",
+     "tur": "n"
+    },
+    {
+     "k": "swimsuit",
+     "tur": "n"
+    },
+    {
+     "k": "sunscreen",
+     "tur": "n"
+    },
+    {
+     "k": "sandals",
+     "tur": "n"
+    },
+    {
+     "k": "sunglasses",
+     "tur": "n"
+    },
+    {
+     "k": "postcard",
+     "tur": "n"
+    },
+    {
+     "k": "brochure",
+     "tur": "n"
+    },
+    {
+     "k": "ticket office",
+     "tur": "phr"
+    },
+    {
+     "k": "tourist office",
+     "tur": "phr"
+    },
+    {
+     "k": "round trip",
+     "tur": "phr"
+    },
+    {
+     "k": "one-way",
+     "tur": "adj"
+    },
+    {
+     "k": "cabin",
+     "tur": "n"
+    },
+    {
+     "k": "deck",
+     "tur": "n"
+    },
+    {
+     "k": "harbour",
+     "tur": "n"
+    },
+    {
+     "k": "lifeguard",
+     "tur": "n"
+    },
+    {
+     "k": "campsite",
+     "tur": "n"
+    },
+    {
+     "k": "sleeping bag",
+     "tur": "phr"
+    },
+    {
+     "k": "rucksack",
+     "tur": "n"
+    },
+    {
+     "k": "travel agent",
+     "tur": "phr"
+    }
+   ]
+  },
+  {
+   "deste": "Sık zarflar ve işlevsel kelimeler",
+   "kelimeler": [
+    {
+     "k": "already",
+     "tur": "adv"
+    },
+    {
+     "k": "yet",
+     "tur": "adv"
+    },
+    {
+     "k": "still",
+     "tur": "adv"
+    },
+    {
+     "k": "soon",
+     "tur": "adv"
+    },
+    {
+     "k": "later",
+     "tur": "adv"
+    },
+    {
+     "k": "early",
+     "tur": "adv"
+    },
+    {
+     "k": "late",
+     "tur": "adv"
+    },
+    {
+     "k": "suddenly",
+     "tur": "adv"
+    },
+    {
+     "k": "quickly",
+     "tur": "adv"
+    },
+    {
+     "k": "slowly",
+     "tur": "adv"
+    },
+    {
+     "k": "carefully",
+     "tur": "adv"
+    },
+    {
+     "k": "easily",
+     "tur": "adv"
+    },
+    {
+     "k": "probably",
+     "tur": "adv"
+    },
+    {
+     "k": "perhaps",
+     "tur": "adv"
+    },
+    {
+     "k": "maybe",
+     "tur": "adv"
+    },
+    {
+     "k": "really",
+     "tur": "adv"
+    },
+    {
+     "k": "quite",
+     "tur": "adv"
+    },
+    {
+     "k": "almost",
+     "tur": "adv"
+    },
+    {
+     "k": "together",
+     "tur": "adv"
+    },
+    {
+     "k": "alone",
+     "tur": "adv"
+    },
+    {
+     "k": "everywhere",
+     "tur": "adv"
+    },
+    {
+     "k": "anywhere",
+     "tur": "adv"
+    },
+    {
+     "k": "nowhere",
+     "tur": "adv"
+    },
+    {
+     "k": "instead",
+     "tur": "adv"
+    },
+    {
+     "k": "anyway",
+     "tur": "adv"
+    },
+    {
+     "k": "also",
+     "tur": "adv"
+    },
+    {
+     "k": "either",
+     "tur": "adv"
+    },
+    {
+     "k": "both",
+     "tur": "adv"
+    },
+    {
+     "k": "each",
+     "tur": "adj"
+    },
+    {
+     "k": "every",
+     "tur": "adj"
+    },
+    {
+     "k": "another",
+     "tur": "adj"
+    },
+    {
+     "k": "other",
+     "tur": "adj"
+    },
+    {
+     "k": "whole",
+     "tur": "adj"
+    },
+    {
+     "k": "else",
+     "tur": "adv"
+    },
+    {
+     "k": "forever",
+     "tur": "adv"
+    },
+    {
+     "k": "recently",
+     "tur": "adv"
+    },
+    {
+     "k": "exactly",
+     "tur": "adv"
+    },
+    {
+     "k": "especially",
+     "tur": "adv"
+    }
+   ]
+  },
+  {
+   "deste": "Sık fiiller",
+   "kelimeler": [
+    {
+     "k": "begin",
+     "tur": "v"
+    },
+    {
+     "k": "finish",
+     "tur": "v"
+    },
+    {
+     "k": "decide",
+     "tur": "v"
+    },
+    {
+     "k": "forget",
+     "tur": "v"
+    },
+    {
+     "k": "remember",
+     "tur": "v"
+    },
+    {
+     "k": "choose",
+     "tur": "v"
+    },
+    {
+     "k": "change",
+     "tur": "v"
+    },
+    {
+     "k": "believe",
+     "tur": "v"
+    },
+    {
+     "k": "hope",
+     "tur": "v"
+    },
+    {
+     "k": "carry",
+     "tur": "v"
+    },
+    {
+     "k": "drop",
+     "tur": "v"
+    },
+    {
+     "k": "hit",
+     "tur": "v"
+    },
+    {
+     "k": "invite",
+     "tur": "v"
+    },
+    {
+     "k": "keep",
+     "tur": "v"
+    },
+    {
+     "k": "offer",
+     "tur": "v"
+    },
+    {
+     "k": "pay",
+     "tur": "v"
+    },
+    {
+     "k": "prepare",
+     "tur": "v"
+    },
+    {
+     "k": "push",
+     "tur": "v"
+    },
+    {
+     "k": "pull",
+     "tur": "v"
+    },
+    {
+     "k": "sell",
+     "tur": "v"
+    },
+    {
+     "k": "shout",
+     "tur": "v"
+    },
+    {
+     "k": "smile",
+     "tur": "v"
+    },
+    {
+     "k": "throw",
+     "tur": "v"
+    },
+    {
+     "k": "touch",
+     "tur": "v"
+    },
+    {
+     "k": "wait",
+     "tur": "v"
+    },
+    {
+     "k": "wake",
+     "tur": "v"
+    },
+    {
+     "k": "wash",
+     "tur": "v"
+    },
+    {
+     "k": "describe",
+     "tur": "v"
+    },
+    {
+     "k": "discuss",
+     "tur": "v"
+    },
+    {
+     "k": "notice",
+     "tur": "v"
+    }
+   ]
+  },
+  {
+   "deste": "Aile, kutlama ve ilişkiler",
+   "kelimeler": [
+    {
+     "k": "cousin",
+     "tur": "n"
+    },
+    {
+     "k": "uncle",
+     "tur": "n"
+    },
+    {
+     "k": "aunt",
+     "tur": "n"
+    },
+    {
+     "k": "grandparents",
+     "tur": "n"
+    },
+    {
+     "k": "nephew",
+     "tur": "n"
+    },
+    {
+     "k": "niece",
+     "tur": "n"
+    },
+    {
+     "k": "relative",
+     "tur": "n"
+    },
+    {
+     "k": "partner",
+     "tur": "n"
+    },
+    {
+     "k": "boyfriend",
+     "tur": "n"
+    },
+    {
+     "k": "girlfriend",
+     "tur": "n"
+    },
+    {
+     "k": "wedding",
+     "tur": "n"
+    },
+    {
+     "k": "birthday",
+     "tur": "n"
+    },
+    {
+     "k": "party",
+     "tur": "n"
+    },
+    {
+     "k": "guest",
+     "tur": "n"
+    },
+    {
+     "k": "gift",
+     "tur": "n"
+    },
+    {
+     "k": "present",
+     "tur": "n"
+    },
+    {
+     "k": "invitation",
+     "tur": "n"
+    },
+    {
+     "k": "celebrate",
+     "tur": "v"
+    },
+    {
+     "k": "holiday",
+     "tur": "n"
+    },
+    {
+     "k": "tradition",
+     "tur": "n"
+    },
+    {
+     "k": "festival",
+     "tur": "n"
+    },
+    {
+     "k": "greet",
+     "tur": "v"
+    },
+    {
+     "k": "hug",
+     "tur": "v"
+    },
+    {
+     "k": "kiss",
+     "tur": "v"
+    },
+    {
+     "k": "thank",
+     "tur": "v"
+    },
+    {
+     "k": "congratulate",
+     "tur": "v"
+    },
+    {
+     "k": "wish",
+     "tur": "v"
+    },
+    {
+     "k": "surprise",
+     "tur": "n"
+    },
+    {
+     "k": "secret",
+     "tur": "n"
+    },
+    {
+     "k": "promise",
+     "tur": "n"
+    },
+    {
+     "k": "lucky",
+     "tur": "adj"
+    }
+   ]
+  }
+ ],
+ "B1": [
+  {
+   "deste": "Seyahat, turizm ve kültür",
+   "kelimeler": [
+    {
+     "k": "tourism",
+     "tur": "n"
+    },
+    {
+     "k": "destination",
+     "tur": "n"
+    },
+    {
+     "k": "attraction",
+     "tur": "n"
+    },
+    {
+     "k": "resort",
+     "tur": "n"
+    },
+    {
+     "k": "excursion",
+     "tur": "n"
+    },
+    {
+     "k": "itinerary",
+     "tur": "n"
+    },
+    {
+     "k": "fare",
+     "tur": "n"
+    },
+    {
+     "k": "voyage",
+     "tur": "n"
+    },
+    {
+     "k": "cruise",
+     "tur": "n"
+    },
+    {
+     "k": "ferry",
+     "tur": "n"
+    },
+    {
+     "k": "border",
+     "tur": "n"
+    },
+    {
+     "k": "visa",
+     "tur": "n"
+    },
+    {
+     "k": "tour",
+     "tur": "n"
+    },
+    {
+     "k": "overseas",
+     "tur": "adv"
+    },
+    {
+     "k": "local",
+     "tur": "adj"
+    },
+    {
+     "k": "traditional",
+     "tur": "adj"
+    },
+    {
+     "k": "ancient",
+     "tur": "adj"
+    },
+    {
+     "k": "historic",
+     "tur": "adj"
+    },
+    {
+     "k": "cuisine",
+     "tur": "n"
+    },
+    {
+     "k": "custom",
+     "tur": "n"
+    },
+    {
+     "k": "heritage",
+     "tur": "n"
+    },
+    {
+     "k": "monument",
+     "tur": "n"
+    },
+    {
+     "k": "ruins",
+     "tur": "n"
+    },
+    {
+     "k": "landscape",
+     "tur": "n"
+    },
+    {
+     "k": "scenery",
+     "tur": "n"
+    },
+    {
+     "k": "peaceful",
+     "tur": "adj"
+    },
+    {
+     "k": "accommodation",
+     "tur": "n"
+    },
+    {
+     "k": "cottage",
+     "tur": "n"
+    },
+    {
+     "k": "backpacker",
+     "tur": "n"
+    },
+    {
+     "k": "guidebook",
+     "tur": "n"
+    },
+    {
+     "k": "hospitality",
+     "tur": "n"
+    }
+   ]
+  },
+  {
+   "deste": "Sağlık, tıp ve spor",
+   "kelimeler": [
+    {
+     "k": "allergy",
+     "tur": "n"
+    },
+    {
+     "k": "flu",
+     "tur": "n"
+    },
+    {
+     "k": "stomach ache",
+     "tur": "phr"
+    },
+    {
+     "k": "vitamin",
+     "tur": "n"
+    },
+    {
+     "k": "calorie",
+     "tur": "n"
+    },
+    {
+     "k": "muscle",
+     "tur": "n"
+    },
+    {
+     "k": "bone",
+     "tur": "n"
+    },
+    {
+     "k": "recover",
+     "tur": "v"
+    },
+    {
+     "k": "cure",
+     "tur": "v"
+    },
+    {
+     "k": "heal",
+     "tur": "v"
+    },
+    {
+     "k": "sprain",
+     "tur": "v"
+    },
+    {
+     "k": "bruise",
+     "tur": "n"
+    },
+    {
+     "k": "ambulance",
+     "tur": "n"
+    },
+    {
+     "k": "dentist",
+     "tur": "n"
+    },
+    {
+     "k": "fitness",
+     "tur": "n"
+    },
+    {
+     "k": "stamina",
+     "tur": "n"
+    },
+    {
+     "k": "stretch",
+     "tur": "v"
+    },
+    {
+     "k": "unhealthy",
+     "tur": "adj"
+    },
+    {
+     "k": "chemist",
+     "tur": "n"
+    },
+    {
+     "k": "surgeon",
+     "tur": "n"
+    },
+    {
+     "k": "therapist",
+     "tur": "n"
+    },
+    {
+     "k": "check-up",
+     "tur": "n"
+    },
+    {
+     "k": "waiting room",
+     "tur": "phr"
+    },
+    {
+     "k": "wound",
+     "tur": "n"
+    },
+    {
+     "k": "bandage",
+     "tur": "n"
+    },
+    {
+     "k": "plaster",
+     "tur": "n"
+    },
+    {
+     "k": "crutch",
+     "tur": "n"
+    },
+    {
+     "k": "wheelchair",
+     "tur": "n"
+    },
+    {
+     "k": "blood pressure",
+     "tur": "phr"
+    },
+    {
+     "k": "pulse",
+     "tur": "n"
+    },
+    {
+     "k": "throat",
+     "tur": "n"
+    },
+    {
+     "k": "lung",
+     "tur": "n"
+    },
+    {
+     "k": "skin",
+     "tur": "n"
+    },
+    {
+     "k": "spine",
+     "tur": "n"
+    },
+    {
+     "k": "joint",
+     "tur": "n"
+    },
+    {
+     "k": "sore",
+     "tur": "adj"
+    },
+    {
+     "k": "dizzy",
+     "tur": "adj"
+    },
+    {
+     "k": "sick",
+     "tur": "adj"
+    },
+    {
+     "k": "pregnant",
+     "tur": "adj"
+    },
+    {
+     "k": "breathe",
+     "tur": "v"
+    }
+   ]
+  },
+  {
+   "deste": "Yemek, mutfak ve restoran",
+   "kelimeler": [
+    {
+     "k": "bake",
+     "tur": "v"
+    },
+    {
+     "k": "roast",
+     "tur": "v"
+    },
+    {
+     "k": "grill",
+     "tur": "v"
+    },
+    {
+     "k": "chop",
+     "tur": "v"
+    },
+    {
+     "k": "mix",
+     "tur": "v"
+    },
+    {
+     "k": "stir",
+     "tur": "v"
+    },
+    {
+     "k": "pour",
+     "tur": "v"
+    },
+    {
+     "k": "serve",
+     "tur": "v"
+    },
+    {
+     "k": "taste",
+     "tur": "v"
+    },
+    {
+     "k": "flavour",
+     "tur": "n"
+    },
+    {
+     "k": "sour",
+     "tur": "adj"
+    },
+    {
+     "k": "bitter",
+     "tur": "adj"
+    },
+    {
+     "k": "raw",
+     "tur": "adj"
+    },
+    {
+     "k": "frozen",
+     "tur": "adj"
+    },
+    {
+     "k": "leftovers",
+     "tur": "n"
+    },
+    {
+     "k": "portion",
+     "tur": "n"
+    },
+    {
+     "k": "appetiser",
+     "tur": "n"
+    },
+    {
+     "k": "starter",
+     "tur": "n"
+    },
+    {
+     "k": "waiter",
+     "tur": "n"
+    },
+    {
+     "k": "takeaway",
+     "tur": "n"
+    },
+    {
+     "k": "pan",
+     "tur": "n"
+    },
+    {
+     "k": "barbecue",
+     "tur": "n"
+    },
+    {
+     "k": "casserole",
+     "tur": "n"
+    },
+    {
+     "k": "stew",
+     "tur": "n"
+    },
+    {
+     "k": "soup",
+     "tur": "n"
+    },
+    {
+     "k": "salad",
+     "tur": "n"
+    },
+    {
+     "k": "pasta",
+     "tur": "n"
+    },
+    {
+     "k": "dough",
+     "tur": "n"
+    },
+    {
+     "k": "flour",
+     "tur": "n"
+    },
+    {
+     "k": "sugar",
+     "tur": "n"
+    },
+    {
+     "k": "butter",
+     "tur": "n"
+    },
+    {
+     "k": "cream",
+     "tur": "n"
+    },
+    {
+     "k": "yoghurt",
+     "tur": "n"
+    },
+    {
+     "k": "vinegar",
+     "tur": "n"
+    },
+    {
+     "k": "garlic",
+     "tur": "n"
+    },
+    {
+     "k": "onion",
+     "tur": "n"
+    },
+    {
+     "k": "herb",
+     "tur": "n"
+    },
+    {
+     "k": "spice",
+     "tur": "n"
+    },
+    {
+     "k": "sauce",
+     "tur": "n"
+    },
+    {
+     "k": "toast",
+     "tur": "n"
+    }
+   ]
+  },
+  {
+   "deste": "Ev, mahalle ve yaşam",
+   "kelimeler": [
+    {
+     "k": "landlord",
+     "tur": "n"
+    },
+    {
+     "k": "tenant",
+     "tur": "n"
+    },
+    {
+     "k": "flat",
+     "tur": "n"
+    },
+    {
+     "k": "apartment",
+     "tur": "n"
+    },
+    {
+     "k": "neighbourhood",
+     "tur": "n"
+    },
+    {
+     "k": "suburb",
+     "tur": "n"
+    },
+    {
+     "k": "district",
+     "tur": "n"
+    },
+    {
+     "k": "basement",
+     "tur": "n"
+    },
+    {
+     "k": "attic",
+     "tur": "n"
+    },
+    {
+     "k": "balcony",
+     "tur": "n"
+    },
+    {
+     "k": "garage",
+     "tur": "n"
+    },
+    {
+     "k": "lift",
+     "tur": "n"
+    },
+    {
+     "k": "stairs",
+     "tur": "n"
+    },
+    {
+     "k": "heating",
+     "tur": "n"
+    },
+    {
+     "k": "electricity",
+     "tur": "n"
+    },
+    {
+     "k": "repair",
+     "tur": "v"
+    },
+    {
+     "k": "decorate",
+     "tur": "v"
+    },
+    {
+     "k": "messy",
+     "tur": "adj"
+    },
+    {
+     "k": "spacious",
+     "tur": "adj"
+    },
+    {
+     "k": "cramped",
+     "tur": "adj"
+    },
+    {
+     "k": "cosy",
+     "tur": "adj"
+    },
+    {
+     "k": "move in",
+     "tur": "phr"
+    },
+    {
+     "k": "move out",
+     "tur": "phr"
+    },
+    {
+     "k": "deposit",
+     "tur": "n"
+    },
+    {
+     "k": "lease",
+     "tur": "n"
+    },
+    {
+     "k": "housework",
+     "tur": "n"
+    },
+    {
+     "k": "vacuum",
+     "tur": "v"
+    },
+    {
+     "k": "dust",
+     "tur": "n"
+    },
+    {
+     "k": "wardrobe",
+     "tur": "n"
+    },
+    {
+     "k": "cupboard",
+     "tur": "n"
+    },
+    {
+     "k": "sofa",
+     "tur": "n"
+    },
+    {
+     "k": "armchair",
+     "tur": "n"
+    },
+    {
+     "k": "carpet",
+     "tur": "n"
+    },
+    {
+     "k": "curtain",
+     "tur": "n"
+    },
+    {
+     "k": "wallpaper",
+     "tur": "n"
+    },
+    {
+     "k": "ceiling",
+     "tur": "n"
+    },
+    {
+     "k": "roof",
+     "tur": "n"
+    },
+    {
+     "k": "chimney",
+     "tur": "n"
+    },
+    {
+     "k": "fence",
+     "tur": "n"
+    },
+    {
+     "k": "freezer",
+     "tur": "n"
+    }
+   ]
+  },
+  {
+   "deste": "Haber, medya ve sosyal medya",
+   "kelimeler": [
+    {
+     "k": "journalist",
+     "tur": "n"
+    },
+    {
+     "k": "edition",
+     "tur": "n"
+    },
+    {
+     "k": "episode",
+     "tur": "n"
+    },
+    {
+     "k": "series",
+     "tur": "n"
+    },
+    {
+     "k": "documentary",
+     "tur": "n"
+    },
+    {
+     "k": "advert",
+     "tur": "n"
+    },
+    {
+     "k": "celebrity",
+     "tur": "n"
+    },
+    {
+     "k": "influencer",
+     "tur": "n"
+    },
+    {
+     "k": "follower",
+     "tur": "n"
+    },
+    {
+     "k": "profile",
+     "tur": "n"
+    },
+    {
+     "k": "comment",
+     "tur": "n"
+    },
+    {
+     "k": "trend",
+     "tur": "n"
+    },
+    {
+     "k": "viral",
+     "tur": "adj"
+    },
+    {
+     "k": "rumour",
+     "tur": "n"
+    },
+    {
+     "k": "gossip",
+     "tur": "n"
+    },
+    {
+     "k": "fake",
+     "tur": "adj"
+    },
+    {
+     "k": "source",
+     "tur": "n"
+    },
+    {
+     "k": "opinion",
+     "tur": "n"
+    },
+    {
+     "k": "audience",
+     "tur": "n"
+    },
+    {
+     "k": "viewer",
+     "tur": "n"
+    },
+    {
+     "k": "stream",
+     "tur": "v"
+    },
+    {
+     "k": "publish",
+     "tur": "v"
+    },
+    {
+     "k": "censor",
+     "tur": "v"
+    },
+    {
+     "k": "tabloid",
+     "tur": "n"
+    },
+    {
+     "k": "editor",
+     "tur": "n"
+    },
+    {
+     "k": "columnist",
+     "tur": "n"
+    },
+    {
+     "k": "reporter",
+     "tur": "n"
+    },
+    {
+     "k": "correspondent",
+     "tur": "n"
+    },
+    {
+     "k": "press",
+     "tur": "n"
+    },
+    {
+     "k": "newspaper",
+     "tur": "n"
+    },
+    {
+     "k": "weather forecast",
+     "tur": "phr"
+    },
+    {
+     "k": "sitcom",
+     "tur": "n"
+    },
+    {
+     "k": "trailer",
+     "tur": "n"
+    },
+    {
+     "k": "sequel",
+     "tur": "n"
+    },
+    {
+     "k": "subtitles",
+     "tur": "n"
+    },
+    {
+     "k": "leak",
+     "tur": "n"
+    },
+    {
+     "k": "hoax",
+     "tur": "n"
+    },
+    {
+     "k": "clickbait",
+     "tur": "n"
+    },
+    {
+     "k": "algorithm",
+     "tur": "n"
+    },
+    {
+     "k": "notification",
+     "tur": "n"
+    }
+   ]
+  },
+  {
+   "deste": "Alışveriş, hizmet ve şikâyet",
+   "kelimeler": [
+    {
+     "k": "warranty",
+     "tur": "n"
+    },
+    {
+     "k": "sale",
+     "tur": "n"
+    },
+    {
+     "k": "assistant",
+     "tur": "n"
+    },
+    {
+     "k": "cashier",
+     "tur": "n"
+    },
+    {
+     "k": "trolley",
+     "tur": "n"
+    },
+    {
+     "k": "basket",
+     "tur": "n"
+    },
+    {
+     "k": "return",
+     "tur": "v"
+    },
+    {
+     "k": "damaged",
+     "tur": "adj"
+    },
+    {
+     "k": "faulty",
+     "tur": "adj"
+    },
+    {
+     "k": "credit card",
+     "tur": "phr"
+    },
+    {
+     "k": "packaging",
+     "tur": "n"
+    },
+    {
+     "k": "product",
+     "tur": "n"
+    },
+    {
+     "k": "quality",
+     "tur": "n"
+    },
+    {
+     "k": "compare",
+     "tur": "v"
+    },
+    {
+     "k": "recommend",
+     "tur": "v"
+    },
+    {
+     "k": "stall",
+     "tur": "n"
+    },
+    {
+     "k": "checkout",
+     "tur": "n"
+    },
+    {
+     "k": "second-hand",
+     "tur": "adj"
+    },
+    {
+     "k": "overpriced",
+     "tur": "adj"
+    },
+    {
+     "k": "instalment",
+     "tur": "n"
+    },
+    {
+     "k": "purchase",
+     "tur": "n"
+    },
+    {
+     "k": "shopper",
+     "tur": "n"
+    },
+    {
+     "k": "retailer",
+     "tur": "n"
+    },
+    {
+     "k": "wholesale",
+     "tur": "n"
+    },
+    {
+     "k": "in stock",
+     "tur": "phr"
+    },
+    {
+     "k": "sold out",
+     "tur": "phr"
+    },
+    {
+     "k": "on sale",
+     "tur": "phr"
+    },
+    {
+     "k": "special offer",
+     "tur": "phr"
+    },
+    {
+     "k": "gift wrap",
+     "tur": "phr"
+    },
+    {
+     "k": "shopping list",
+     "tur": "phr"
+    },
+    {
+     "k": "window shopping",
+     "tur": "phr"
+    },
+    {
+     "k": "customer service",
+     "tur": "phr"
+    },
+    {
+     "k": "cashpoint",
+     "tur": "n"
+    },
+    {
+     "k": "wallet",
+     "tur": "n"
+    },
+    {
+     "k": "purse",
+     "tur": "n"
+    },
+    {
+     "k": "coin",
+     "tur": "n"
+    },
+    {
+     "k": "note",
+     "tur": "n"
+    }
+   ]
+  },
+  {
+   "deste": "Kişilik, davranış ve duygular",
+   "kelimeler": [
+    {
+     "k": "stubborn",
+     "tur": "adj"
+    },
+    {
+     "k": "creative",
+     "tur": "adj"
+    },
+    {
+     "k": "cheerful",
+     "tur": "adj"
+    },
+    {
+     "k": "moody",
+     "tur": "adj"
+    },
+    {
+     "k": "embarrassed",
+     "tur": "adj"
+    },
+    {
+     "k": "disappointed",
+     "tur": "adj"
+    },
+    {
+     "k": "furious",
+     "tur": "adj"
+    },
+    {
+     "k": "curious",
+     "tur": "adj"
+    },
+    {
+     "k": "determined",
+     "tur": "adj"
+    },
+    {
+     "k": "mature",
+     "tur": "adj"
+    },
+    {
+     "k": "sensible",
+     "tur": "adj"
+    },
+    {
+     "k": "sociable",
+     "tur": "adj"
+    },
+    {
+     "k": "blame",
+     "tur": "v"
+    },
+    {
+     "k": "outgoing",
+     "tur": "adj"
+    },
+    {
+     "k": "easy-going",
+     "tur": "adj"
+    },
+    {
+     "k": "bossy",
+     "tur": "adj"
+    },
+    {
+     "k": "greedy",
+     "tur": "adj"
+    },
+    {
+     "k": "mean",
+     "tur": "adj"
+    },
+    {
+     "k": "foolish",
+     "tur": "adj"
+    },
+    {
+     "k": "wise",
+     "tur": "adj"
+    },
+    {
+     "k": "brave",
+     "tur": "adj"
+    },
+    {
+     "k": "calm",
+     "tur": "adj"
+    },
+    {
+     "k": "cruel",
+     "tur": "adj"
+    },
+    {
+     "k": "gentle",
+     "tur": "adj"
+    },
+    {
+     "k": "humble",
+     "tur": "adj"
+    },
+    {
+     "k": "arrogant",
+     "tur": "adj"
+    },
+    {
+     "k": "sensitive",
+     "tur": "adj"
+    },
+    {
+     "k": "thoughtful",
+     "tur": "adj"
+    },
+    {
+     "k": "trustworthy",
+     "tur": "adj"
+    },
+    {
+     "k": "talkative",
+     "tur": "adj"
+    },
+    {
+     "k": "imaginative",
+     "tur": "adj"
+    },
+    {
+     "k": "energetic",
+     "tur": "adj"
+    },
+    {
+     "k": "pessimistic",
+     "tur": "adj"
+    },
+    {
+     "k": "open-minded",
+     "tur": "adj"
+    },
+    {
+     "k": "hard-working",
+     "tur": "adj"
+    },
+    {
+     "k": "bad-tempered",
+     "tur": "adj"
+    },
+    {
+     "k": "frightened",
+     "tur": "adj"
+    },
+    {
+     "k": "amazed",
+     "tur": "adj"
+    },
+    {
+     "k": "delighted",
+     "tur": "adj"
+    }
+   ]
+  },
+  {
+   "deste": "Ulaşım, trafik ve yolculuk",
+   "kelimeler": [
+    {
+     "k": "commute",
+     "tur": "v"
+    },
+    {
+     "k": "traffic jam",
+     "tur": "phr"
+    },
+    {
+     "k": "licence",
+     "tur": "n"
+    },
+    {
+     "k": "pedestrian",
+     "tur": "n"
+    },
+    {
+     "k": "passenger",
+     "tur": "n"
+    },
+    {
+     "k": "driver",
+     "tur": "n"
+    },
+    {
+     "k": "engine",
+     "tur": "n"
+    },
+    {
+     "k": "petrol",
+     "tur": "n"
+    },
+    {
+     "k": "tyre",
+     "tur": "n"
+    },
+    {
+     "k": "brake",
+     "tur": "n"
+    },
+    {
+     "k": "accident",
+     "tur": "n"
+    },
+    {
+     "k": "speed",
+     "tur": "n"
+    },
+    {
+     "k": "fine",
+     "tur": "n"
+    },
+    {
+     "k": "parking",
+     "tur": "n"
+    },
+    {
+     "k": "motorway",
+     "tur": "n"
+    },
+    {
+     "k": "junction",
+     "tur": "n"
+    },
+    {
+     "k": "route",
+     "tur": "n"
+    },
+    {
+     "k": "departure",
+     "tur": "n"
+    },
+    {
+     "k": "arrival",
+     "tur": "n"
+    },
+    {
+     "k": "terminal",
+     "tur": "n"
+    },
+    {
+     "k": "gate",
+     "tur": "n"
+    },
+    {
+     "k": "boarding",
+     "tur": "n"
+    },
+    {
+     "k": "aisle",
+     "tur": "n"
+    },
+    {
+     "k": "public transport",
+     "tur": "phr"
+    },
+    {
+     "k": "subway",
+     "tur": "n"
+    },
+    {
+     "k": "tram",
+     "tur": "n"
+    },
+    {
+     "k": "taxi",
+     "tur": "n"
+    },
+    {
+     "k": "seatbelt",
+     "tur": "n"
+    },
+    {
+     "k": "helmet",
+     "tur": "n"
+    },
+    {
+     "k": "zebra crossing",
+     "tur": "phr"
+    },
+    {
+     "k": "speed limit",
+     "tur": "phr"
+    },
+    {
+     "k": "park",
+     "tur": "v"
+    },
+    {
+     "k": "overtake",
+     "tur": "v"
+    },
+    {
+     "k": "reverse",
+     "tur": "v"
+    },
+    {
+     "k": "steering wheel",
+     "tur": "phr"
+    },
+    {
+     "k": "bonnet",
+     "tur": "n"
+    },
+    {
+     "k": "windscreen",
+     "tur": "n"
+    },
+    {
+     "k": "number plate",
+     "tur": "phr"
+    },
+    {
+     "k": "breakdown",
+     "tur": "n"
+    },
+    {
+     "k": "mechanic",
+     "tur": "n"
+    }
+   ]
+  },
+  {
+   "deste": "Okul, iş ve gelecek planları",
+   "kelimeler": [
+    {
+     "k": "profession",
+     "tur": "n"
+    },
+    {
+     "k": "talent",
+     "tur": "n"
+    },
+    {
+     "k": "vacancy",
+     "tur": "n"
+    },
+    {
+     "k": "internship",
+     "tur": "n"
+    },
+    {
+     "k": "graduate",
+     "tur": "v"
+    },
+    {
+     "k": "dream",
+     "tur": "n"
+    },
+    {
+     "k": "plan",
+     "tur": "n"
+    },
+    {
+     "k": "develop",
+     "tur": "v"
+    },
+    {
+     "k": "manage",
+     "tur": "v"
+    },
+    {
+     "k": "organise",
+     "tur": "v"
+    },
+    {
+     "k": "freelance",
+     "tur": "adj"
+    },
+    {
+     "k": "shift",
+     "tur": "n"
+    },
+    {
+     "k": "workplace",
+     "tur": "n"
+    },
+    {
+     "k": "staff",
+     "tur": "n"
+    },
+    {
+     "k": "teamwork",
+     "tur": "n"
+    },
+    {
+     "k": "referee",
+     "tur": "n"
+    },
+    {
+     "k": "cover letter",
+     "tur": "phr"
+    },
+    {
+     "k": "job offer",
+     "tur": "phr"
+    },
+    {
+     "k": "sack",
+     "tur": "v"
+    },
+    {
+     "k": "dismiss",
+     "tur": "v"
+    },
+    {
+     "k": "strike",
+     "tur": "n"
+    },
+    {
+     "k": "union",
+     "tur": "n"
+    },
+    {
+     "k": "pay rise",
+     "tur": "phr"
+    },
+    {
+     "k": "self-employed",
+     "tur": "adj"
+    },
+    {
+     "k": "loss",
+     "tur": "n"
+    },
+    {
+     "k": "expense",
+     "tur": "n"
+    },
+    {
+     "k": "sales",
+     "tur": "n"
+    },
+    {
+     "k": "accountant",
+     "tur": "n"
+    },
+    {
+     "k": "engineer",
+     "tur": "n"
+    },
+    {
+     "k": "architect",
+     "tur": "n"
+    },
+    {
+     "k": "electrician",
+     "tur": "n"
+    },
+    {
+     "k": "plumber",
+     "tur": "n"
+    },
+    {
+     "k": "technician",
+     "tur": "n"
+    },
+    {
+     "k": "secretary",
+     "tur": "n"
+    },
+    {
+     "k": "receptionist",
+     "tur": "n"
+    },
+    {
+     "k": "cleaner",
+     "tur": "n"
+    },
+    {
+     "k": "farmer",
+     "tur": "n"
+    },
+    {
+     "k": "pilot",
+     "tur": "n"
+    }
+   ]
+  },
+  {
+   "deste": "Bağlaçlar ve işlevsel ifadeler",
+   "kelimeler": [
+    {
+     "k": "although",
+     "tur": "conj"
+    },
+    {
+     "k": "however",
+     "tur": "adv"
+    },
+    {
+     "k": "therefore",
+     "tur": "adv"
+    },
+    {
+     "k": "besides",
+     "tur": "adv"
+    },
+    {
+     "k": "otherwise",
+     "tur": "adv"
+    },
+    {
+     "k": "unless",
+     "tur": "conj"
+    },
+    {
+     "k": "while",
+     "tur": "conj"
+    },
+    {
+     "k": "whereas",
+     "tur": "conj"
+    },
+    {
+     "k": "despite",
+     "tur": "prep"
+    },
+    {
+     "k": "during",
+     "tur": "prep"
+    },
+    {
+     "k": "throughout",
+     "tur": "prep"
+    },
+    {
+     "k": "within",
+     "tur": "prep"
+    },
+    {
+     "k": "without",
+     "tur": "prep"
+    },
+    {
+     "k": "towards",
+     "tur": "prep"
+    },
+    {
+     "k": "among",
+     "tur": "prep"
+    },
+    {
+     "k": "in fact",
+     "tur": "phr"
+    },
+    {
+     "k": "at least",
+     "tur": "phr"
+    },
+    {
+     "k": "at first",
+     "tur": "phr"
+    },
+    {
+     "k": "by the way",
+     "tur": "phr"
+    },
+    {
+     "k": "on purpose",
+     "tur": "phr"
+    },
+    {
+     "k": "by accident",
+     "tur": "phr"
+    },
+    {
+     "k": "in advance",
+     "tur": "phr"
+    },
+    {
+     "k": "for example",
+     "tur": "phr"
+    },
+    {
+     "k": "in addition",
+     "tur": "phr"
+    },
+    {
+     "k": "in the end",
+     "tur": "phr"
+    },
+    {
+     "k": "as a result",
+     "tur": "phr"
+    },
+    {
+     "k": "so far",
+     "tur": "phr"
+    },
+    {
+     "k": "from now on",
+     "tur": "phr"
+    },
+    {
+     "k": "meanwhile",
+     "tur": "adv"
+    },
+    {
+     "k": "nevertheless",
+     "tur": "adv"
+    },
+    {
+     "k": "furthermore",
+     "tur": "adv"
+    },
+    {
+     "k": "moreover",
+     "tur": "adv"
+    },
+    {
+     "k": "consequently",
+     "tur": "adv"
+    },
+    {
+     "k": "instead of",
+     "tur": "phr"
+    },
+    {
+     "k": "as soon as",
+     "tur": "phr"
+    },
+    {
+     "k": "as long as",
+     "tur": "phr"
+    },
+    {
+     "k": "in case",
+     "tur": "phr"
+    },
+    {
+     "k": "even if",
+     "tur": "phr"
+    },
+    {
+     "k": "so that",
+     "tur": "phr"
+    },
+    {
+     "k": "in order to",
+     "tur": "phr"
+    }
+   ]
+  }
+ ],
+ "B2": [
+  {
+   "deste": "Soyut isimler ve fikirler",
+   "kelimeler": [
+    {
+     "k": "benefit",
+     "tur": "n"
+    },
+    {
+     "k": "risk",
+     "tur": "n"
+    },
+    {
+     "k": "impact",
+     "tur": "n"
+    },
+    {
+     "k": "effect",
+     "tur": "n"
+    },
+    {
+     "k": "consequence",
+     "tur": "n"
+    },
+    {
+     "k": "cause",
+     "tur": "n"
+    },
+    {
+     "k": "reason",
+     "tur": "n"
+    },
+    {
+     "k": "proof",
+     "tur": "n"
+    },
+    {
+     "k": "assumption",
+     "tur": "n"
+    },
+    {
+     "k": "concept",
+     "tur": "n"
+    },
+    {
+     "k": "principle",
+     "tur": "n"
+    },
+    {
+     "k": "approach",
+     "tur": "n"
+    },
+    {
+     "k": "solution",
+     "tur": "n"
+    },
+    {
+     "k": "challenge",
+     "tur": "n"
+    },
+    {
+     "k": "opportunity",
+     "tur": "n"
+    },
+    {
+     "k": "factor",
+     "tur": "n"
+    },
+    {
+     "k": "aspect",
+     "tur": "n"
+    },
+    {
+     "k": "issue",
+     "tur": "n"
+    },
+    {
+     "k": "tendency",
+     "tur": "n"
+    },
+    {
+     "k": "pattern",
+     "tur": "n"
+    },
+    {
+     "k": "context",
+     "tur": "n"
+    },
+    {
+     "k": "viewpoint",
+     "tur": "n"
+    },
+    {
+     "k": "claim",
+     "tur": "n"
+    },
+    {
+     "k": "conclusion",
+     "tur": "n"
+    },
+    {
+     "k": "debate",
+     "tur": "n"
+    },
+    {
+     "k": "response",
+     "tur": "n"
+    },
+    {
+     "k": "reaction",
+     "tur": "n"
+    },
+    {
+     "k": "influence",
+     "tur": "n"
+    },
+    {
+     "k": "limit",
+     "tur": "n"
+    },
+    {
+     "k": "contrast",
+     "tur": "n"
+    },
+    {
+     "k": "dimension",
+     "tur": "n"
+    },
+    {
+     "k": "framework",
+     "tur": "n"
+    },
+    {
+     "k": "potential",
+     "tur": "n"
+    },
+    {
+     "k": "sequence",
+     "tur": "n"
+    }
+   ]
+  },
+  {
+   "deste": "Hukuk, güvenlik ve suç",
+   "kelimeler": [
+    {
+     "k": "crime",
+     "tur": "n"
+    },
+    {
+     "k": "criminal",
+     "tur": "n"
+    },
+    {
+     "k": "witness",
+     "tur": "n"
+    },
+    {
+     "k": "suspect",
+     "tur": "n"
+    },
+    {
+     "k": "trial",
+     "tur": "n"
+    },
+    {
+     "k": "prison",
+     "tur": "n"
+    },
+    {
+     "k": "victim",
+     "tur": "n"
+    },
+    {
+     "k": "robbery",
+     "tur": "n"
+    },
+    {
+     "k": "theft",
+     "tur": "n"
+    },
+    {
+     "k": "fraud",
+     "tur": "n"
+    },
+    {
+     "k": "violence",
+     "tur": "n"
+    },
+    {
+     "k": "arrest",
+     "tur": "v"
+    },
+    {
+     "k": "accuse",
+     "tur": "v"
+    },
+    {
+     "k": "guilty",
+     "tur": "adj"
+    },
+    {
+     "k": "innocent",
+     "tur": "adj"
+    },
+    {
+     "k": "lawyer",
+     "tur": "n"
+    },
+    {
+     "k": "judge",
+     "tur": "n"
+    },
+    {
+     "k": "law",
+     "tur": "n"
+    },
+    {
+     "k": "rule",
+     "tur": "n"
+    },
+    {
+     "k": "regulation",
+     "tur": "n"
+    },
+    {
+     "k": "illegal",
+     "tur": "adj"
+    },
+    {
+     "k": "legal",
+     "tur": "adj"
+    },
+    {
+     "k": "right",
+     "tur": "n"
+    },
+    {
+     "k": "duty",
+     "tur": "n"
+    },
+    {
+     "k": "permit",
+     "tur": "n"
+    },
+    {
+     "k": "ban",
+     "tur": "v"
+    },
+    {
+     "k": "enforce",
+     "tur": "v"
+    },
+    {
+     "k": "security",
+     "tur": "n"
+    },
+    {
+     "k": "surveillance",
+     "tur": "n"
+    },
+    {
+     "k": "threat",
+     "tur": "n"
+    },
+    {
+     "k": "alarm",
+     "tur": "n"
+    },
+    {
+     "k": "punish",
+     "tur": "v"
+    }
+   ]
+  },
+  {
+   "deste": "Toplum, yönetim ve kamu hizmetleri",
+   "kelimeler": [
+    {
+     "k": "government",
+     "tur": "n"
+    },
+    {
+     "k": "vote",
+     "tur": "v"
+    },
+    {
+     "k": "parliament",
+     "tur": "n"
+    },
+    {
+     "k": "minister",
+     "tur": "n"
+    },
+    {
+     "k": "mayor",
+     "tur": "n"
+    },
+    {
+     "k": "council",
+     "tur": "n"
+    },
+    {
+     "k": "tax",
+     "tur": "n"
+    },
+    {
+     "k": "unemployment",
+     "tur": "n"
+    },
+    {
+     "k": "immigration",
+     "tur": "n"
+    },
+    {
+     "k": "community",
+     "tur": "n"
+    },
+    {
+     "k": "society",
+     "tur": "n"
+    },
+    {
+     "k": "population",
+     "tur": "n"
+    },
+    {
+     "k": "reform",
+     "tur": "n"
+    },
+    {
+     "k": "public",
+     "tur": "adj"
+    },
+    {
+     "k": "authority",
+     "tur": "n"
+    },
+    {
+     "k": "service",
+     "tur": "n"
+    },
+    {
+     "k": "charity",
+     "tur": "n"
+    },
+    {
+     "k": "donate",
+     "tur": "v"
+    },
+    {
+     "k": "propose",
+     "tur": "v"
+    },
+    {
+     "k": "oppose",
+     "tur": "v"
+    },
+    {
+     "k": "constitution",
+     "tur": "n"
+    },
+    {
+     "k": "dictatorship",
+     "tur": "n"
+    },
+    {
+     "k": "monarchy",
+     "tur": "n"
+    },
+    {
+     "k": "republic",
+     "tur": "n"
+    },
+    {
+     "k": "diplomat",
+     "tur": "n"
+    },
+    {
+     "k": "embassy",
+     "tur": "n"
+    },
+    {
+     "k": "treaty",
+     "tur": "n"
+    },
+    {
+     "k": "sanction",
+     "tur": "n"
+    },
+    {
+     "k": "peace",
+     "tur": "n"
+    },
+    {
+     "k": "army",
+     "tur": "n"
+    },
+    {
+     "k": "soldier",
+     "tur": "n"
+    },
+    {
+     "k": "civil",
+     "tur": "adj"
+    },
+    {
+     "k": "majority",
+     "tur": "n"
+    },
+    {
+     "k": "racism",
+     "tur": "n"
+    },
+    {
+     "k": "equality",
+     "tur": "n"
+    },
+    {
+     "k": "gender",
+     "tur": "n"
+    },
+    {
+     "k": "human rights",
+     "tur": "phr"
+    },
+    {
+     "k": "freedom",
+     "tur": "n"
+    },
+    {
+     "k": "corruption",
+     "tur": "n"
+    },
+    {
+     "k": "bribe",
+     "tur": "n"
+    }
+   ]
+  },
+  {
+   "deste": "Psikoloji ve davranış",
+   "kelimeler": [
+    {
+     "k": "anxiety",
+     "tur": "n"
+    },
+    {
+     "k": "motivation",
+     "tur": "n"
+    },
+    {
+     "k": "confidence",
+     "tur": "n"
+    },
+    {
+     "k": "habit",
+     "tur": "n"
+    },
+    {
+     "k": "behaviour",
+     "tur": "n"
+    },
+    {
+     "k": "personality",
+     "tur": "n"
+    },
+    {
+     "k": "emotion",
+     "tur": "n"
+    },
+    {
+     "k": "mood",
+     "tur": "n"
+    },
+    {
+     "k": "memory",
+     "tur": "n"
+    },
+    {
+     "k": "concentrate",
+     "tur": "v"
+    },
+    {
+     "k": "distract",
+     "tur": "v"
+    },
+    {
+     "k": "mental",
+     "tur": "adj"
+    },
+    {
+     "k": "emotional",
+     "tur": "adj"
+    },
+    {
+     "k": "rational",
+     "tur": "adj"
+    },
+    {
+     "k": "instinct",
+     "tur": "n"
+    },
+    {
+     "k": "impulse",
+     "tur": "n"
+    },
+    {
+     "k": "obsession",
+     "tur": "n"
+    },
+    {
+     "k": "addiction",
+     "tur": "n"
+    },
+    {
+     "k": "burnout",
+     "tur": "n"
+    },
+    {
+     "k": "guilt",
+     "tur": "n"
+    },
+    {
+     "k": "fear",
+     "tur": "n"
+    },
+    {
+     "k": "pressure",
+     "tur": "n"
+    },
+    {
+     "k": "struggle",
+     "tur": "v"
+    },
+    {
+     "k": "cope",
+     "tur": "v"
+    },
+    {
+     "k": "overcome",
+     "tur": "v"
+    },
+    {
+     "k": "suffer",
+     "tur": "v"
+    },
+    {
+     "k": "admire",
+     "tur": "v"
+    },
+    {
+     "k": "resent",
+     "tur": "v"
+    },
+    {
+     "k": "tolerate",
+     "tur": "v"
+    },
+    {
+     "k": "hesitate",
+     "tur": "v"
+    },
+    {
+     "k": "self-esteem",
+     "tur": "n"
+    },
+    {
+     "k": "coping",
+     "tur": "n"
+    },
+    {
+     "k": "mindset",
+     "tur": "n"
+    },
+    {
+     "k": "frustration",
+     "tur": "n"
+    },
+    {
+     "k": "grief",
+     "tur": "n"
+    },
+    {
+     "k": "loneliness",
+     "tur": "n"
+    }
+   ]
+  },
+  {
+   "deste": "Sanat, kültür ve eğlence",
+   "kelimeler": [
+    {
+     "k": "exhibition",
+     "tur": "n"
+    },
+    {
+     "k": "gallery",
+     "tur": "n"
+    },
+    {
+     "k": "sculpture",
+     "tur": "n"
+    },
+    {
+     "k": "painting",
+     "tur": "n"
+    },
+    {
+     "k": "portrait",
+     "tur": "n"
+    },
+    {
+     "k": "masterpiece",
+     "tur": "n"
+    },
+    {
+     "k": "artist",
+     "tur": "n"
+    },
+    {
+     "k": "author",
+     "tur": "n"
+    },
+    {
+     "k": "poet",
+     "tur": "n"
+    },
+    {
+     "k": "poem",
+     "tur": "n"
+    },
+    {
+     "k": "plot",
+     "tur": "n"
+    },
+    {
+     "k": "character",
+     "tur": "n"
+    },
+    {
+     "k": "scene",
+     "tur": "n"
+    },
+    {
+     "k": "director",
+     "tur": "n"
+    },
+    {
+     "k": "cast",
+     "tur": "n"
+    },
+    {
+     "k": "soundtrack",
+     "tur": "n"
+    },
+    {
+     "k": "genre",
+     "tur": "n"
+    },
+    {
+     "k": "review",
+     "tur": "n"
+    },
+    {
+     "k": "critic",
+     "tur": "n"
+    },
+    {
+     "k": "performance",
+     "tur": "n"
+    },
+    {
+     "k": "stage",
+     "tur": "n"
+    },
+    {
+     "k": "rehearsal",
+     "tur": "n"
+    },
+    {
+     "k": "orchestra",
+     "tur": "n"
+    },
+    {
+     "k": "composer",
+     "tur": "n"
+    },
+    {
+     "k": "lyrics",
+     "tur": "n"
+    },
+    {
+     "k": "album",
+     "tur": "n"
+    },
+    {
+     "k": "architecture",
+     "tur": "n"
+    },
+    {
+     "k": "design",
+     "tur": "n"
+    },
+    {
+     "k": "style",
+     "tur": "n"
+    },
+    {
+     "k": "inspire",
+     "tur": "v"
+    },
+    {
+     "k": "imagine",
+     "tur": "v"
+    },
+    {
+     "k": "entertain",
+     "tur": "v"
+    },
+    {
+     "k": "amusing",
+     "tur": "adj"
+    },
+    {
+     "k": "moving",
+     "tur": "adj"
+    },
+    {
+     "k": "dull",
+     "tur": "adj"
+    },
+    {
+     "k": "brilliant",
+     "tur": "adj"
+    },
+    {
+     "k": "original",
+     "tur": "adj"
+    }
+   ]
+  },
+  {
+   "deste": "Teknoloji ve yenilik",
+   "kelimeler": [
+    {
+     "k": "invention",
+     "tur": "n"
+    },
+    {
+     "k": "gadget",
+     "tur": "n"
+    },
+    {
+     "k": "software",
+     "tur": "n"
+    },
+    {
+     "k": "hardware",
+     "tur": "n"
+    },
+    {
+     "k": "network",
+     "tur": "n"
+    },
+    {
+     "k": "database",
+     "tur": "n"
+    },
+    {
+     "k": "digital",
+     "tur": "adj"
+    },
+    {
+     "k": "automatic",
+     "tur": "adj"
+    },
+    {
+     "k": "artificial",
+     "tur": "adj"
+    },
+    {
+     "k": "robot",
+     "tur": "n"
+    },
+    {
+     "k": "data",
+     "tur": "n"
+    },
+    {
+     "k": "hacker",
+     "tur": "n"
+    },
+    {
+     "k": "upgrade",
+     "tur": "v"
+    },
+    {
+     "k": "function",
+     "tur": "n"
+    },
+    {
+     "k": "feature",
+     "tur": "n"
+    },
+    {
+     "k": "interface",
+     "tur": "n"
+    },
+    {
+     "k": "cloud",
+     "tur": "n"
+    },
+    {
+     "k": "wireless",
+     "tur": "adj"
+    },
+    {
+     "k": "remote",
+     "tur": "adj"
+    },
+    {
+     "k": "advanced",
+     "tur": "adj"
+    },
+    {
+     "k": "cutting-edge",
+     "tur": "adj"
+    },
+    {
+     "k": "breakthrough",
+     "tur": "n"
+    },
+    {
+     "k": "prototype",
+     "tur": "n"
+    },
+    {
+     "k": "operate",
+     "tur": "v"
+    },
+    {
+     "k": "process",
+     "tur": "v"
+    },
+    {
+     "k": "artificial intelligence",
+     "tur": "phr"
+    },
+    {
+     "k": "machine learning",
+     "tur": "phr"
+    },
+    {
+     "k": "encryption",
+     "tur": "n"
+    },
+    {
+     "k": "bandwidth",
+     "tur": "n"
+    },
+    {
+     "k": "server",
+     "tur": "n"
+    },
+    {
+     "k": "code",
+     "tur": "n"
+    },
+    {
+     "k": "program",
+     "tur": "v"
+    },
+    {
+     "k": "debug",
+     "tur": "v"
+    },
+    {
+     "k": "bug",
+     "tur": "n"
+    },
+    {
+     "k": "glitch",
+     "tur": "n"
+    },
+    {
+     "k": "wearable",
+     "tur": "n"
+    },
+    {
+     "k": "drone",
+     "tur": "n"
+    },
+    {
+     "k": "satellite",
+     "tur": "n"
+    },
+    {
+     "k": "automation",
+     "tur": "n"
+    },
+    {
+     "k": "microchip",
+     "tur": "n"
+    }
+   ]
+  },
+  {
+   "deste": "Akademik hayat ve araştırma",
+   "kelimeler": [
+    {
+     "k": "research",
+     "tur": "n"
+    },
+    {
+     "k": "questionnaire",
+     "tur": "n"
+    },
+    {
+     "k": "sample",
+     "tur": "n"
+    },
+    {
+     "k": "result",
+     "tur": "n"
+    },
+    {
+     "k": "finding",
+     "tur": "n"
+    },
+    {
+     "k": "analysis",
+     "tur": "n"
+    },
+    {
+     "k": "method",
+     "tur": "n"
+    },
+    {
+     "k": "thesis",
+     "tur": "n"
+    },
+    {
+     "k": "essay",
+     "tur": "n"
+    },
+    {
+     "k": "assignment",
+     "tur": "n"
+    },
+    {
+     "k": "seminar",
+     "tur": "n"
+    },
+    {
+     "k": "tutor",
+     "tur": "n"
+    },
+    {
+     "k": "professor",
+     "tur": "n"
+    },
+    {
+     "k": "faculty",
+     "tur": "n"
+    },
+    {
+     "k": "campus",
+     "tur": "n"
+    },
+    {
+     "k": "tuition",
+     "tur": "n"
+    },
+    {
+     "k": "enrol",
+     "tur": "v"
+    },
+    {
+     "k": "academic",
+     "tur": "adj"
+    },
+    {
+     "k": "theoretical",
+     "tur": "adj"
+    },
+    {
+     "k": "practical",
+     "tur": "adj"
+    },
+    {
+     "k": "reference",
+     "tur": "n"
+    },
+    {
+     "k": "citation",
+     "tur": "n"
+    },
+    {
+     "k": "draft",
+     "tur": "n"
+    },
+    {
+     "k": "edit",
+     "tur": "v"
+    },
+    {
+     "k": "evaluate",
+     "tur": "v"
+    },
+    {
+     "k": "examine",
+     "tur": "v"
+    },
+    {
+     "k": "investigate",
+     "tur": "v"
+    },
+    {
+     "k": "define",
+     "tur": "v"
+    },
+    {
+     "k": "illustrate",
+     "tur": "v"
+    },
+    {
+     "k": "bibliography",
+     "tur": "n"
+    },
+    {
+     "k": "plagiarism",
+     "tur": "n"
+    },
+    {
+     "k": "journal",
+     "tur": "n"
+    },
+    {
+     "k": "abstract",
+     "tur": "n"
+    }
+   ]
+  },
+  {
+   "deste": "Çevre, enerji ve şehirleşme",
+   "kelimeler": [
+    {
+     "k": "greenhouse",
+     "tur": "n"
+    },
+    {
+     "k": "wildfire",
+     "tur": "n"
+    },
+    {
+     "k": "renewable",
+     "tur": "adj"
+    },
+    {
+     "k": "landfill",
+     "tur": "n"
+    },
+    {
+     "k": "endangered",
+     "tur": "adj"
+    },
+    {
+     "k": "supply",
+     "tur": "n"
+    },
+    {
+     "k": "rural",
+     "tur": "adj"
+    },
+    {
+     "k": "infrastructure",
+     "tur": "n"
+    },
+    {
+     "k": "housing",
+     "tur": "n"
+    },
+    {
+     "k": "congestion",
+     "tur": "n"
+    },
+    {
+     "k": "preserve",
+     "tur": "v"
+    },
+    {
+     "k": "damage",
+     "tur": "v"
+    },
+    {
+     "k": "carbon",
+     "tur": "n"
+    },
+    {
+     "k": "carbon footprint",
+     "tur": "phr"
+    },
+    {
+     "k": "erosion",
+     "tur": "n"
+    },
+    {
+     "k": "glacier",
+     "tur": "n"
+    },
+    {
+     "k": "sea level",
+     "tur": "phr"
+    },
+    {
+     "k": "ozone",
+     "tur": "n"
+    },
+    {
+     "k": "hazardous",
+     "tur": "adj"
+    },
+    {
+     "k": "contamination",
+     "tur": "n"
+    },
+    {
+     "k": "sewage",
+     "tur": "n"
+    },
+    {
+     "k": "compost",
+     "tur": "n"
+    },
+    {
+     "k": "organic",
+     "tur": "adj"
+    },
+    {
+     "k": "pesticide",
+     "tur": "n"
+    },
+    {
+     "k": "fertiliser",
+     "tur": "n"
+    },
+    {
+     "k": "irrigation",
+     "tur": "n"
+    },
+    {
+     "k": "harvest",
+     "tur": "n"
+    },
+    {
+     "k": "crop",
+     "tur": "n"
+    },
+    {
+     "k": "livestock",
+     "tur": "n"
+    },
+    {
+     "k": "reserve",
+     "tur": "n"
+    },
+    {
+     "k": "national park",
+     "tur": "phr"
+    },
+    {
+     "k": "nuclear",
+     "tur": "adj"
+    },
+    {
+     "k": "turbine",
+     "tur": "n"
+    },
+    {
+     "k": "geothermal",
+     "tur": "adj"
+    },
+    {
+     "k": "skyscraper",
+     "tur": "n"
+    }
+   ]
+  },
+  {
+   "deste": "Üst düzey fiiller",
+   "kelimeler": [
+    {
+     "k": "acquire",
+     "tur": "v"
+    },
+    {
+     "k": "adapt",
+     "tur": "v"
+    },
+    {
+     "k": "adjust",
+     "tur": "v"
+    },
+    {
+     "k": "affect",
+     "tur": "v"
+    },
+    {
+     "k": "aim",
+     "tur": "v"
+    },
+    {
+     "k": "allow",
+     "tur": "v"
+    },
+    {
+     "k": "appear",
+     "tur": "v"
+    },
+    {
+     "k": "arise",
+     "tur": "v"
+    },
+    {
+     "k": "attract",
+     "tur": "v"
+    },
+    {
+     "k": "avoid",
+     "tur": "v"
+    },
+    {
+     "k": "combine",
+     "tur": "v"
+    },
+    {
+     "k": "consider",
+     "tur": "v"
+    },
+    {
+     "k": "contribute",
+     "tur": "v"
+    },
+    {
+     "k": "deny",
+     "tur": "v"
+    },
+    {
+     "k": "depend",
+     "tur": "v"
+    },
+    {
+     "k": "deserve",
+     "tur": "v"
+    },
+    {
+     "k": "determine",
+     "tur": "v"
+    },
+    {
+     "k": "discover",
+     "tur": "v"
+    },
+    {
+     "k": "distinguish",
+     "tur": "v"
+    },
+    {
+     "k": "encourage",
+     "tur": "v"
+    },
+    {
+     "k": "ensure",
+     "tur": "v"
+    },
+    {
+     "k": "establish",
+     "tur": "v"
+    },
+    {
+     "k": "expose",
+     "tur": "v"
+    },
+    {
+     "k": "extend",
+     "tur": "v"
+    },
+    {
+     "k": "gather",
+     "tur": "v"
+    },
+    {
+     "k": "generate",
+     "tur": "v"
+    },
+    {
+     "k": "indicate",
+     "tur": "v"
+    },
+    {
+     "k": "involve",
+     "tur": "v"
+    },
+    {
+     "k": "maintain",
+     "tur": "v"
+    },
+    {
+     "k": "neglect",
+     "tur": "v"
+    },
+    {
+     "k": "obtain",
+     "tur": "v"
+    },
+    {
+     "k": "occur",
+     "tur": "v"
+    },
+    {
+     "k": "predict",
+     "tur": "v"
+    },
+    {
+     "k": "prevent",
+     "tur": "v"
+    },
+    {
+     "k": "promote",
+     "tur": "v"
+    },
+    {
+     "k": "recognise",
+     "tur": "v"
+    },
+    {
+     "k": "reflect",
+     "tur": "v"
+    },
+    {
+     "k": "reject",
+     "tur": "v"
+    },
+    {
+     "k": "remain",
+     "tur": "v"
+    },
+    {
+     "k": "replace",
+     "tur": "v"
+    }
+   ]
+  },
+  {
+   "deste": "Üst düzey sıfatlar ve zarflar",
+   "kelimeler": [
+    {
+     "k": "significant",
+     "tur": "adj"
+    },
+    {
+     "k": "considerable",
+     "tur": "adj"
+    },
+    {
+     "k": "substantial",
+     "tur": "adj"
+    },
+    {
+     "k": "essential",
+     "tur": "adj"
+    },
+    {
+     "k": "crucial",
+     "tur": "adj"
+    },
+    {
+     "k": "vital",
+     "tur": "adj"
+    },
+    {
+     "k": "obvious",
+     "tur": "adj"
+    },
+    {
+     "k": "apparent",
+     "tur": "adj"
+    },
+    {
+     "k": "evident",
+     "tur": "adj"
+    },
+    {
+     "k": "likely",
+     "tur": "adj"
+    },
+    {
+     "k": "unlikely",
+     "tur": "adj"
+    },
+    {
+     "k": "reluctant",
+     "tur": "adj"
+    },
+    {
+     "k": "eager",
+     "tur": "adj"
+    },
+    {
+     "k": "willing",
+     "tur": "adj"
+    },
+    {
+     "k": "aware",
+     "tur": "adj"
+    },
+    {
+     "k": "capable",
+     "tur": "adj"
+    },
+    {
+     "k": "flexible",
+     "tur": "adj"
+    },
+    {
+     "k": "rigid",
+     "tur": "adj"
+    },
+    {
+     "k": "vague",
+     "tur": "adj"
+    },
+    {
+     "k": "precise",
+     "tur": "adj"
+    },
+    {
+     "k": "brief",
+     "tur": "adj"
+    },
+    {
+     "k": "complex",
+     "tur": "adj"
+    },
+    {
+     "k": "controversial",
+     "tur": "adj"
+    },
+    {
+     "k": "relevant",
+     "tur": "adj"
+    },
+    {
+     "k": "suitable",
+     "tur": "adj"
+    },
+    {
+     "k": "appropriate",
+     "tur": "adj"
+    },
+    {
+     "k": "temporary",
+     "tur": "adj"
+    },
+    {
+     "k": "permanent",
+     "tur": "adj"
+    },
+    {
+     "k": "nearly",
+     "tur": "adv"
+    },
+    {
+     "k": "hardly",
+     "tur": "adv"
+    },
+    {
+     "k": "barely",
+     "tur": "adv"
+    },
+    {
+     "k": "merely",
+     "tur": "adv"
+    },
+    {
+     "k": "gradually",
+     "tur": "adv"
+    },
+    {
+     "k": "eventually",
+     "tur": "adv"
+    },
+    {
+     "k": "apparently",
+     "tur": "adv"
+    },
+    {
+     "k": "absolutely",
+     "tur": "adv"
+    },
+    {
+     "k": "entirely",
+     "tur": "adv"
+    }
+   ]
+  }
+ ]
+}

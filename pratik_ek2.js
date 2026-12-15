@@ -97,7 +97,7 @@ export const EK2 = [
   Y('y_rp2', 'reported', '"I have to renew my visa," Deniz remarked. → Deniz remarked that she ___ (have to) renew her visa.', ['had to'], 'Dolaylı anlatımda \'have to\' yapısı geçmişe kayarak \'had to\' biçimine dönüşür.'), // k_rp2 sorular.js'teki bir soruyla aynıydı, 2026-12-14 değiştirildi
   Y('k_rp3', 'reported', '"Where do you live?" he asked. → He asked me where I ___.', ['lived'], 'Soru düz cümle sırasına döner, zaman geri kayar: lived.'),
   M('k_rp4', 'reported', 'She ___ me that she was leaving.', ['said', 'told', 'spoke', 'talked'], 1, 'Kişi varsa tell: told me.'),
-  M('k_rp5', 'reported', '"I can swim," Ali said. → Ali said he ___ swim.', ['can', 'could', 'could have', 'was able'], 1, 'can → could.'),
+  M('k_rp5', 'reported', '"I can swim," Ali said. → Ali said he ___ swim.', ['can to', 'could', 'could have', 'was able'], 1, 'can → could (aktarma fiili geçmişte olduğunda kaydırılır).'),
   M('k_rp6', 'reported', '"Have you seen the film?" she asked. → She asked me ___ the film.', ['if I had seen', 'have I seen', 'if had I seen', 'did I see'], 0, 'Evet/hayır sorusu: if/whether + düz cümle, have seen → had seen.'),
   M('k_rp7', 'reported', '"Don\'t touch it," the teacher said. → The teacher told us ___ it.', ['don\'t touch', 'not touch', 'not to touch', 'to not touching'], 2, 'Olumsuz emir: told + kişi + not to.'),
   Y('k_rp8', 'reported', '"I have finished," he said. → He said he ___ finished.', ['had'], 'have finished → had finished.'),
@@ -147,7 +147,7 @@ export const EK2 = [
   M('k_ca8', 'causative', 'They are having a new kitchen ___ next week.', ['install', 'installed', 'installing', 'to install'], 1, 'having + nesne + V3.'),
   // wish
   M('k_wi1', 'wish', 'I wish I ___ taller.', ['am', 'were', 'will be', 'have been'], 1, 'Şimdiki dilek: wish + past (were).'),
-  M('k_wi2', 'wish', 'I wish I ___ to the party last night. It was great.', ['went', 'had gone', 'would go', 'go'], 1, 'Geçmişe pişmanlık: wish + had V3.'),
+  M('k_wi2', 'wish', 'I wish I ___ harder for the exam last week. I failed it.', ['studied', 'had studied', 'would study', 'study'], 1, 'Geçmişe pişmanlık: wish + had V3 (had studied).'),
   Y('k_wi3', 'wish', 'I wish I ___ (have) a car. I have to take the bus every day.', ['had'], 'Şimdiki dilek: wish + past (had).'),
   Y('y_wi4', 'wish', 'The glass teapot cracked during the move; I wish I ___ (wrap) it more carefully before packing.', ['had wrapped', '\'d wrapped'], 'Geçmişte yapılan veya yapılmayan bir şeyden duyulan pişmanlık için \'wish + had + V3\' (had wrapped) kullanılır.'), // k_wi4 sorular.js'teki bir soruyla aynıydı, 2026-12-14 değiştirildi
   M('k_wi5', 'wish', 'If only I ___ more time!', ['have', 'had', 'will have', 'am having'], 1, 'If only + past = wish + past.'),

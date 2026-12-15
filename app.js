@@ -2,15 +2,15 @@
 // telefonda saklıyor, böylece site internetsiz de açılıyor.
 const { createClient } = window.supabase;
 import { SUPABASE_URL, SUPABASE_KEY } from './config.js';
-import { KONULAR, SEVIYELER, TUM_SORULAR, SORU } from './sorular.js?v=13';
-import { SBS_SORULAR, BECERILER } from './sbs_sorular.js?v=2';
-import { ceviriNormal, ceviriEsit, yazNormal, yakinCevap } from './ceviri.js?v=5';
+import { KONULAR, SEVIYELER, TUM_SORULAR, SORU } from './sorular.js?v=14';
+import { SBS_SORULAR, BECERILER } from './sbs_sorular.js?v=3';
+import { ceviriNormal, ceviriEsit, yazNormal, yakinCevap } from './ceviri.js?v=6';
 import { OKUMALAR, OKUMA } from './okuma.js?v=7';
 import { DESTELER, DESTE } from './desteler.js?v=4';
-import { MESLEKI_ALANLAR, MESLEKI_SORULAR, MESLEKI_DESTELER } from './mesleki.js?v=3';
+import { MESLEKI_ALANLAR, MESLEKI_SORULAR, MESLEKI_DESTELER } from './mesleki.js?v=4';
 import { GOREVLER, BOLUMLER } from './agac-veri.js?v=1';
 import { yolKur } from './yol.js?v=1';
-import { YENI_SORULAR } from './agac-sorular.js?v=6';
+import { YENI_SORULAR } from './agac-sorular.js?v=7';
 import { ESLEME } from './agac-esleme.js?v=2';
 // Mesleki sorular ve desteler arama tablolarına girer (tekrar kutusu ve deste sayfası için)
 // ama genel havuza ve konu listesine girmez: yalnız Mesleki dil sayfasından çalışılır.
@@ -21,9 +21,12 @@ for (const d of MESLEKI_DESTELER) DESTE[d.id] = d;
 const GOREV_AD = {};
 for (const g of GOREVLER) GOREV_AD['gorev_' + g.id] = g.ad;
 const GOREV_KONU = Object.fromEntries(GOREVLER.map(g => [g.id, g.eski || 'gorev_' + g.id]));
-for (const q of YENI_SORULAR) SORU[q.id] = { ...q, konu: GOREV_KONU[q.gorev] };
+const GOREV_SEV = Object.fromEntries(GOREVLER.map(g => [g.id, g.sev]));
+const GOREV_SORULARI = YENI_SORULAR.map(q => ({ ...q, konu: GOREV_KONU[q.gorev], sev: q.sev || GOREV_SEV[q.gorev] }));
+for (const q of GOREV_SORULARI) SORU[q.id] = q;
 // SBS'nin kendi soru havuzu var; pratik havuzu (160 soru) SBS'de çıkmaz.
-const HAVUZ = TUM_SORULAR;
+// Görev kitabının soruları da günlük çalışmaya ve zayıf konulara girer.
+const HAVUZ = [...TUM_SORULAR, ...GOREV_SORULARI];
 
 // İnternet yokken beklemesin: yeniden deneme kapalı, istek 10 sn'de kesilir,
 // telefon zaten çevrimdışıysa hiç denenmez. Bekleyen yazmalar kuyrukta zaten tekrar denenir.
@@ -47,6 +50,21 @@ function anahtarAl(id) {
   } catch { return null; }
 }
 const anahtarSil = id => localStorage.removeItem(ANAHTAR_ON + id);
+// Çıkış yapılan PIN'li profilin anahtarı, gönderilmemiş kayıtları gidince silinir (internetsiz çıkışta da).
+const CIKIS_LISTESI = 'ingDefter.cikisBekleyen';
+const cikisBekleyen = () => { try { return JSON.parse(localStorage.getItem(CIKIS_LISTESI) || '[]'); } catch { return []; } };
+const cikisListesiYaz = l => (l.length ? localStorage.setItem(CIKIS_LISTESI, JSON.stringify(l)) : localStorage.removeItem(CIKIS_LISTESI));
+function anahtarYaz(id, data) {
+  localStorage.setItem(ANAHTAR_ON + id, JSON.stringify({ anahtar: data.anahtar, bitis: data.bitis }));
+  cikisListesiYaz(cikisBekleyen().filter(x => x !== id));
+}
+function cikisAnahtarlariniTemizle() {
+  const kalan = cikisBekleyen().filter(id => {
+    if (id === S.profil?.id || kuyruk.some(i => kuyrukProfili(i) === id)) return true;
+    anahtarSil(id); return false;
+  });
+  cikisListesiYaz(kalan);
+}
 function tumAnahtarlar() {
   const liste = [];
   for (let i = 0; i < localStorage.length; i++) {
@@ -288,6 +306,7 @@ function kuyruguGonder() {
       kuyruk.splice(i, 1); kuyrukKaydet(); durumGuncelle();
     }
     cevrimdisiOl(false);
+    cikisAnahtarlariniTemizle();
   })().finally(() => { gonderim = null; });
   return gonderim;
 }
@@ -421,7 +440,7 @@ function konuIstat(cevaplar) {
   return m;
 }
 function zayifKonular(cevaplar) {
-  return Object.entries(konuIstat(cevaplar)).filter(([id, k]) => KONULAR[id] && k.son.length >= 3 && k.oran < 0.6)
+  return Object.entries(konuIstat(cevaplar)).filter(([id, k]) => (KONULAR[id] || GOREV_AD[id]) && k.son.length >= 3 && k.oran < 0.6)
     .sort((a, b) => a[1].oran - b[1].oran).map(([id, k]) => ({ id, ...k }));
 }
 // Konudaki soru sayısı (yıldız eşikleri küçük konularda küçülür)
@@ -484,11 +503,35 @@ function yeniSorular(adet) {
 // donus: sonuç ekranındaki geri dönüş ({ href, ad }); yeniden: aynı yerden yeni bir tur kuran fonksiyon;
 // kutusuz: "yanlışlarımı tekrar çöz" turunda tekrar kutusu ilerlemesin (yanlış yapılan soru yine yarın gelsin)
 // bitince: sonuç ekranına kart ekleyen fonksiyon ({ dogruSay, bitenler, yanlislar, sorular }) => düğüm | null (yol.js)
-function oturum({ baslik, sorular, kaynak, donus = { href: '#/', ad: 'Ana sayfaya dön' }, yeniden = null, kutusuz = false, bitince = null }) {
-  const kuyruk = sorular.map(q => ({ q, tekrar: false }));
-  const toplam = kuyruk.length;
-  let i = 0, dogruSay = 0, bitenler = 0;
-  const yanlisKonu = {}; const kuralGosterildi = new Set(); const yanlislar = [];
+// Yarım kalan oturum: sekme kapanır ya da telefon sayfayı atarsa kaldığı yerden sürer (yalnız arama tablosundaki sorular)
+const yarimAnahtar = () => 'ingDefter.yarim.' + S.profil?.id;
+function yarimOturum() {
+  try {
+    const v = JSON.parse(localStorage.getItem(yarimAnahtar()) || 'null');
+    if (!v || Date.now() - v.zaman > 24 * 3600e3 || !v.sira.every(([id]) => SORU[id]) || v.i >= v.sira.length) return null;
+    return v;
+  } catch { return null; }
+}
+const yarimSil = () => localStorage.removeItem(yarimAnahtar());
+function yarimDevam(v) {
+  oturum({ baslik: v.baslik, sorular: [], kaynak: v.kaynak, donus: v.donus, kutusuz: v.kutusuz, devam: v });
+}
+
+function oturum({ baslik, sorular, kaynak, donus = { href: '#/', ad: 'Ana sayfaya dön' }, yeniden = null, kutusuz = false, bitince = null, devam = null }) {
+  const kuyruk = devam ? devam.sira.map(([id, tekrar]) => ({ q: SORU[id], tekrar })) : sorular.map(q => ({ q, tekrar: false }));
+  const toplam = devam ? devam.toplam : kuyruk.length;
+  let i = devam?.i || 0, dogruSay = devam?.dogruSay || 0, bitenler = devam?.bitenler || 0;
+  const yanlisKonu = { ...(devam?.yanlisKonu || {}) }; const kuralGosterildi = new Set();
+  const yanlislar = (devam?.yanlislar || []).map(id => SORU[id]).filter(Boolean);
+  const kaydedilebilir = !bitince && kuyruk.every(({ q }) => q && SORU[q.id] === q);
+  const durumKaydet = sonraki => {
+    if (!kaydedilebilir || !S.profil) return;
+    try {
+      localStorage.setItem(yarimAnahtar(), JSON.stringify({ baslik, kaynak, donus, kutusuz, toplam, i: sonraki, dogruSay, bitenler, yanlisKonu,
+        yanlislar: yanlislar.map(q => q.id), sira: kuyruk.map(({ q, tekrar }) => [q.id, tekrar]), zaman: Date.now() }));
+    } catch { /* yer yoksa devam kaydı tutulmaz */ }
+  };
+  if (!devam) yarimSil();
 
   function goster() {
     if (i >= kuyruk.length) return bitir();
@@ -506,6 +549,7 @@ function oturum({ baslik, sorular, kaynak, donus = { href: '#/', ad: 'Ana sayfay
         yanlisKonu[q.konu] = (yanlisKonu[q.konu] || 0) + 1;
         if (!tekrar) kuyruk.push({ q, tekrar: true }); // oturum sonunda bir kez daha
       }
+      durumKaydet(i + 1);
       const kutu = h('div', { class: 'geri-bildirim ' + (dogru ? 'dogru' : 'yanlis') },
         h('b', {}, dogru ? (ipucu ? 'İpucuyla doğru! Bu soru yakında tekrar gelecek.' : 'Doğru!') : `Doğrusu: ${dogruCevap(q)}`),
         not ? h('div', { class: 'not' }, not) : null, q.ac,
@@ -600,6 +644,7 @@ function oturum({ baslik, sorular, kaynak, donus = { href: '#/', ad: 'Ana sayfay
   }
 
   function bitir() {
+    yarimSil();
     const oran = bitenler ? Math.round((dogruSay / bitenler) * 100) : 0;
     const konular = [...new Set(yanlislar.map(q => q.konu))];
     const ek = bitince ? bitince({ dogruSay, bitenler, yanlislar, sorular }) : null;
@@ -706,7 +751,7 @@ function profilOlusturEkrani() {
     const { data, error } = await sb.rpc('ing_profil_olustur', { p_ad: a, p_pin: pin.value || null });
     btn.disabled = false; btn.textContent = 'Profilimi aç';
     if (error) return (mesaj.textContent = agHatasi(error) ? 'Profil açmak için internet gerekli.' : error.message);
-    if (data.anahtar) localStorage.setItem(ANAHTAR_ON + data.id, JSON.stringify({ anahtar: data.anahtar, bitis: data.bitis }));
+    if (data.anahtar) anahtarYaz(data.id, data);
     await profilleriYukle();
     toast(`Hoş geldin ${a}!`);
     profilSec(data.id);
@@ -736,7 +781,7 @@ function pinEkrani(p, not) {
     bekliyor = false; pin = ''; ciz();
     if (error) { mesaj.textContent = agHatasi(error) ? 'PIN ile ilk giriş için internet gerekli.' : error.message; return; }
     if (data.tamam) {
-      localStorage.setItem(ANAHTAR_ON + p.id, JSON.stringify({ anahtar: data.anahtar, bitis: data.bitis }));
+      anahtarYaz(p.id, data);
       document.removeEventListener('keydown', klavye);
       if (kuyruk.length) kuyruguGonder();
       return profilSec(p.id);
@@ -882,7 +927,14 @@ function sayfaBugun() {
   const cozulen = bugunCozulen();
   const kelimeVade = S.kelimeler.filter(k => k.sonraki <= bugun()).length;
   const { metin: okuma, okunan } = gununOkumasi();
+  const yarim = yarimOturum();
   ekrana(h('section', {},
+    yarim ? h('div', { class: 'kart' },
+      h('h3', {}, '⏸️ Yarım kalan çalışma'),
+      h('p', { class: 'soluk kucuk' }, `${yarim.baslik}: ${Math.min(yarim.bitenler, yarim.toplam)}/${yarim.toplam} soru çözüldü.`),
+      h('div', { class: 'btnler' },
+        h('button', { class: 'btn', style: 'flex:1', onclick: () => yarimDevam(yarim) }, 'Kaldığın yerden devam et'),
+        h('button', { class: 'btn hayalet', onclick: () => { yarimSil(); sayfaBugun(); } }, 'Bırak'))) : null,
     h('div', { class: 'kart vurgu' },
       h('h1', {}, `Merhaba ${S.profil.ad}`),
       h('p', {}, cozulen ? `Bugün ${cozulen} soru çözdün. ` + (vade.length ? `${vade.length} tekrar sorusu bekliyor.` : 'Tekrarların bitti!') :
@@ -891,8 +943,8 @@ function sayfaBugun() {
     zayif.length ? h('div', { class: 'kart zayif-kart' },
       h('h3', {}, '🎯 Bugün şuna çalış'),
       h('p', { class: 'soluk kucuk' }, 'En çok zorlandığın konular (son cevaplarından kaçı doğru):'),
-      h('ul', { class: 'liste' }, zayif.map(z => satirCubuk(KONULAR[z.id]?.ad || z.id, z.oran,
-        `${z.son.filter(Boolean).length}/${z.son.length}`, `#/konu/${z.id}`))),
+      h('ul', { class: 'liste' }, zayif.map(z => satirCubuk(konuEtiket(z.id), z.oran,
+        `${z.son.filter(Boolean).length}/${z.son.length}`, KONULAR[z.id] ? `#/konu/${z.id}` : '#/konular'))),
       h('button', { class: 'btn ikincil', onclick: () => zayifPratik(zayif.map(z => z.id)) },
         zayif.length > 1 ? 'Bu konulardan karışık çöz' : 'Bu konuyu çöz')) : null,
     hedefKarti(),
@@ -952,6 +1004,7 @@ window.ingKopru = {
     cevapKaydet({ id: 'gorev:' + id, konu: 'gorev' }, gecti, `${dogruSayisi}/${toplam}`, GOREV_SONUC, { kutusuz: true });
   },
   profilSeviye: () => S.profil?.seviye || null,
+  meslekiAcik: () => S.profil?.mesleki !== false,
   git(hash) { location.hash = hash; },
   gorevIlerleme() {
     const m = {};
@@ -1035,7 +1088,7 @@ function meslekiPratik(alan) {
 function sayfaMesleki() {
   if (!meslekiAcik()) { location.hash = '#/konular'; return; }
   const ist = konuIstat(asilCevaplar());
-  const ekli = ekliKelimeler();
+  const ekli = ekliCiftler();
   ekrana(h('section', {},
     h('a', { href: '#/konular', class: 'kucuk' }, '← Konular'),
     h('h1', { style: 'margin-top:10px' }, 'Mesleki dil'),
@@ -1048,7 +1101,7 @@ function sayfaMesleki() {
         h('div', { class: 'kural-kutu' }, a.kural),
         h('button', { class: 'btn tam', style: 'margin:12px 0', onclick: () => meslekiPratik(id) }, `Pratik yap (10 soru, havuzda ${sayi})`),
         h('ul', { class: 'liste' }, a.desteler.map(did => {
-          const d = DESTE[did]; const n = d.kelimeler.filter(k => ekli.has(k[0].toLowerCase())).length;
+          const d = DESTE[did]; const n = d.kelimeler.filter(k => ekli.has(ciftAnahtar(k[0], k[1]))).length;
           return satirCubuk(`Kelimeler · ${d.ad}`, n / d.kelimeler.length, `${n}/${d.kelimeler.length}`, `#/deste/${d.id}`);
         })));
     })));
@@ -1236,20 +1289,37 @@ async function yazimKontrol(metin) {
 }
 
 const ekliKelimeler = () => new Set(S.kelimeler.map(k => k.en.trim().toLowerCase()));
+// Destelerde farklı anlamlarla geçen kelimelerde (miss: kaçırmak / özlemek) anlam da karşılaştırılır,
+// böylece kelime ikinci desteden ayrı anlamıyla eklenebilir; ötekilerde (anlamı sonradan düzenlenmiş olsa da) kelime yeter.
+const CIFT_ANLAMLI = (() => {
+  const anlam = new Map();
+  for (const d of [...DESTELER, ...MESLEKI_DESTELER]) for (const [en, tr] of d.kelimeler) {
+    const k = en.trim().toLowerCase(); (anlam.get(k) || anlam.set(k, new Set()).get(k)).add(String(tr).trim().toLocaleLowerCase('tr'));
+  }
+  // Anlamlardan ikisinin ortak kelimesi yoksa gerçekten ayrı anlamdır; "uyumak / uyku; uyumak" değildir
+  const sozcuk = t => new Set(t.split(/[\s,;/()….'-]+/).filter(Boolean));
+  const ayri = t => [...t].some((x, i) => [...t].slice(i + 1).some(y => { const a = sozcuk(x); return ![...sozcuk(y)].some(w => a.has(w)); }));
+  return new Set([...anlam].filter(([, t]) => t.size > 1 && ayri(t)).map(([k]) => k));
+})();
+const ciftAnahtar = (en, tr) => {
+  const k = String(en).trim().toLowerCase();
+  return CIFT_ANLAMLI.has(k) ? `${k}|${String(tr || '').trim().toLocaleLowerCase('tr')}` : k;
+};
+const ekliCiftler = () => new Set(S.kelimeler.map(k => ciftAnahtar(k.en, k.tr)));
 function desteKarti() {
-  const ekli = ekliKelimeler(); const sev = sevSira(S.profil.seviye);
+  const ekli = ekliCiftler(); const sev = sevSira(S.profil.seviye);
   const sirali = [...DESTELER].sort((x, y) => Math.abs(sevSira(x.sev) - sev) - Math.abs(sevSira(y.sev) - sev));
   return h('div', { class: 'kart' }, h('h3', {}, 'Hazır desteler'),
     h('p', { class: 'soluk kucuk' }, 'Konulara göre seçilmiş kelimeler. Bir desteyi aç, istediklerini kelimelerine ekle.'),
     h('ul', { class: 'liste' }, sirali.map(d => {
-      const n = d.kelimeler.filter(k => ekli.has(k[0].toLowerCase())).length;
+      const n = d.kelimeler.filter(k => ekli.has(ciftAnahtar(k[0], k[1]))).length;
       return satirCubuk(`${d.sev} · ${d.ad}`, n / d.kelimeler.length, `${n}/${d.kelimeler.length}`, `#/deste/${d.id}`);
     })));
 }
 
 async function kelimeleriEkle(liste) {
-  const ekli = ekliKelimeler();
-  const yeni = liste.filter(k => !ekli.has(k[0].toLowerCase()));
+  const ekli = ekliCiftler();
+  const yeni = liste.filter(k => !ekli.has(ciftAnahtar(k[0], k[1])));
   if (!yeni.length) return 0;
   kelimeEkleYerel(yeni);
   return yeni.length;
@@ -1267,8 +1337,8 @@ function sayfaDeste(id) {
   if (!d) { location.hash = '#/kelimeler'; return; }
   // Destenin kelime seslerini arka planda önceden indir: 🔊'ye basınca beklemeden çalsın
   if (sesVar) d.kelimeler.forEach(k => hazirSes(k[0]));
-  const ekli = ekliKelimeler();
-  const kalan = d.kelimeler.filter(k => !ekli.has(k[0].toLowerCase()));
+  const ekli = ekliCiftler();
+  const kalan = d.kelimeler.filter(k => !ekli.has(ciftAnahtar(k[0], k[1])));
   const ekle = async (liste, dugme) => {
     if (dugme) dugme.disabled = true;
     const n = await kelimeleriEkle(liste);
@@ -1285,7 +1355,7 @@ function sayfaDeste(id) {
       : h('p', { class: 'kural-kutu', style: 'margin:14px 0' }, 'Bu destenin tüm kelimeleri kelimelerinde. Tekrar zamanı gelince karşına çıkacaklar.'),
     h('p', { class: 'soluk kucuk' }, 'İpucu: Günde 10 yeni kelime idealdir. Eklediklerin "Kelime tekrarı"nda sorulur.'),
     h('div', { class: 'kart' }, h('ul', { class: 'liste deste-liste' }, d.kelimeler.map(k => {
-      const var_ = ekli.has(k[0].toLowerCase());
+      const var_ = ekli.has(ciftAnahtar(k[0], k[1]));
       return h('li', {},
         h('span', {}, h('b', {}, k[0]), ' — ', k[1], h('div', { class: 'kucuk soluk' }, k[2])),
         sesVar ? h('button', { class: 'ses-kucuk', type: 'button', 'aria-label': `${k[0]} sesli oku`, onclick: () => seslendir(k[0]) }, '🔊') : null,
@@ -1405,7 +1475,7 @@ function dinlemeHavuzu({ onEk = 'dn_', kaynak = 'dinle', konu = 'dinleme', enUzu
   const dogruYazilan = new Set(S.cevaplar.filter(c => c.kaynak === kaynak && c.dogru).map(c => c.soru_id));
   const gorulen = new Set();
   const aday = [];
-  for (const q of HAVUZ) {
+  for (const q of TUM_SORULAR) { // görev soruları dinlemeye girmez (sesleri ayrı ele alınacak)
     const fark = sevSira(konuSev(q)) - sev;
     if (fark > 1 || fark < -2) continue;
     const c = tamCumle(q);
@@ -1705,7 +1775,7 @@ function pinKarti() {
         : `Şu anki PIN yanlış. ${data.kalan} deneme hakkın kaldı.`;
       return;
     }
-    localStorage.setItem(ANAHTAR_ON + p.id, JSON.stringify({ anahtar: data.anahtar, bitis: data.bitis }));
+    anahtarYaz(p.id, data);
     const ilk = !p.pinli;
     p.pinli = true;
     const yerel = S.profiller?.find(x => x.id === p.id); if (yerel) yerel.pinli = true;
@@ -2225,15 +2295,18 @@ document.getElementById('degistir').addEventListener('click', async () => {
   localStorage.removeItem(PROFIL_ANAHTAR);
   S.profil = null; location.hash = '#/secim';
   // Aynı cihazı kullanan biri başka profile PIN'siz geçemesin: anahtar unutulur.
-  // Gönderilmemiş kaydı varsa anahtar, kayıtlar gidene kadar kalır.
-  if (id && S.profiller.find(p => p.id === id)?.pinli) {
+  // Gönderilmemiş kaydı varsa anahtar, kayıtlar gidene kadar kalır (internet gelince kuyruk gidip anahtar silinir).
+  // Profil listesi internetsiz yüklenemediyse anahtarın varlığı PIN'li olduğunu gösterir.
+  if (id && (S.profiller.find(p => p.id === id)?.pinli || localStorage.getItem(ANAHTAR_ON + id))) {
+    cikisListesiYaz([...new Set([...cikisBekleyen(), id])]);
     if (kuyruk.length) await kuyruguGonder();
-    if (!kuyruk.some(i => kuyrukProfili(i) === id)) anahtarSil(id);
+    cikisAnahtarlariniTemizle();
   }
 });
 
 (async function basla() {
   ekrana(h('p', { class: 'bos' }, 'Yükleniyor…'));
+  cikisAnahtarlariniTemizle();
   try { await profilleriYukle(); } catch (err) {
     return ekrana(h('div', { class: 'kart' }, h('h2', {}, 'Bağlanılamadı'),
       h('p', {}, agHatasi(err) ? 'İnternet yok. Siteyi bu cihazda bir kez internetle açman gerekiyor, sonra internetsiz de çalışır.' : String(err.message || err)),
