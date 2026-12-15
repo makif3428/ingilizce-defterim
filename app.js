@@ -5,7 +5,7 @@ import { SUPABASE_URL, SUPABASE_KEY } from './config.js';
 import { KONULAR, SEVIYELER, TUM_SORULAR, SORU } from './sorular.js?v=13';
 import { SBS_SORULAR, BECERILER } from './sbs_sorular.js?v=2';
 import { ceviriNormal, ceviriEsit, yazNormal, yakinCevap } from './ceviri.js?v=5';
-import { OKUMALAR, OKUMA } from './okuma.js?v=6';
+import { OKUMALAR, OKUMA } from './okuma.js?v=7';
 import { DESTELER, DESTE } from './desteler.js?v=4';
 import { MESLEKI_ALANLAR, MESLEKI_SORULAR, MESLEKI_DESTELER } from './mesleki.js?v=3';
 import { GOREVLER } from './agac-veri.js?v=1';
@@ -990,7 +990,7 @@ function gorevDurumu() {
 }
 
 function sayfaGorevKitabi() {
-  const cerceve = h('iframe', { class: 'kitap-cerceve', src: 'agac.html?v=9', title: 'Görev kitabı' });
+  const cerceve = h('iframe', { class: 'kitap-cerceve', src: 'agac.html?v=10', title: 'Görev kitabı' });
   const yerlestir = () => {
     const ust = document.getElementById('ust').getBoundingClientRect().bottom;
     const alt = document.getElementById('alt').getBoundingClientRect().height;
