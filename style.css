@@ -235,3 +235,13 @@ select.hedef-sec { width: auto; min-height: 36px; padding: 6px 10px; }
 
 /* Konular sekmesi: görev kitabı çerçevesi */
 .kitap-cerceve { position: fixed; left: 0; right: 0; top: 60px; width: 100%; height: calc(100vh - 124px); border: 0; background: var(--kagit); z-index: 4; }
+
+/* Yol haritası ve Tekrar (#38) */
+.rozet.gri { background: var(--cizgi); color: var(--soluk, #6b6b6b); }
+.btn.mini { padding: 6px 12px; font-size: .85rem; flex: none; width: auto; margin: 0; }
+.yol-buyuk { font-size: 2rem; font-weight: 800; line-height: 1.1; }
+.yol-kart { margin-top: 14px; }
+.yol-mini { padding: 10px 12px; }
+.yol-mini .btnler { margin-top: 0; }
+.yol-mini .btn { flex: 1; text-align: center; }
+.yol-olcut li { align-items: flex-start; }

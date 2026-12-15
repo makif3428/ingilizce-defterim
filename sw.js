@@ -8,7 +8,7 @@
      app.js'teki kuyrukta bekler.
    Dosya listesi değişirse SURUM'ü artır; eski önbellek silinir. */
 
-const SURUM = 'defter-v20';
+const SURUM = 'defter-v21';
 // Hazır sesler (Supabase kovası, mp3): önce telefondaki kopya. Sürüm değişse de silinmez; dosya adı içeriğin özetidir.
 const SES_ONBELLEK = 'defter-sesler';
 const SES_YOLU = '/storage/v1/object/public/ing-sesler/';
@@ -17,7 +17,7 @@ const KUTUPHANE = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/di
 const DOSYALAR = [
   './', './index.html', './style.css', './app.js', './config.js',
   './sorular.js', './sbs_sorular.js', './pratik_ek.js', './pratik_ek2.js', './pratik_ek3.js', './pratik_ek4.js', './pratik_ek5.js', './ceviri.js', './okuma.js', './desteler.js', './mesleki.js',
-  './agac.html', './agac.css', './agac.js', './agac-veri.js', './agac-sorular.js', './agac-esleme.js', './agac-dersler.js',
+  './agac.html', './agac.css', './agac.js', './agac-veri.js', './agac-sorular.js', './agac-esleme.js', './agac-dersler.js', './agac-detayli.js', './yol.js',
   './icon.svg', './manifest.webmanifest',
 ];
 
