@@ -365,7 +365,7 @@ export function yolKur(ctx) {
     const yoklamaKarti = h('div', { class: 'kart' }, h('h3', {}, 'Yoklama zamanı gelenler'),
       gelen.length ? h('ul', { class: 'liste' }, gelen.map(y => gorevSatiri(y.g, 'bitireli epey oldu', [yokla(y)])))
         : h('p', { class: 'soluk' }, siradaki ? `Şu an yoklanacak görev yok. Sıradaki: ${siradaki.g.ad}, ${tarihKisa(siradaki.vade)}.`
-          : hepsi.length ? 'Şu an yoklanacak görev yok.' : 'Bitirdiğin görevler burada belirli aralıklarla yoklanır. Önce Konular sekmesinden bir görev bitir.'));
+          : hepsi.length ? 'Şu an yoklanacak görev yok.' : 'Bitirdiğin görevler burada belirli aralıklarla yoklanır. Önce Görevler sekmesinden bir görev bitir.'));
 
     const zayifKarti = zayif.length ? h('div', { class: 'kart zayif-kart' }, h('h3', {}, 'Tekrar önerilenler'),
       h('p', { class: 'soluk kucuk' }, 'Son yoklamada takıldığın görevler.'),

@@ -1,5 +1,5 @@
-/* Görev kitabı taslak sayfası (#15) */
-:root {
+/* Görev kitabı (#15): sitede gölge kökte (:host), tek başına agac.html'de (:root) */
+:root, :host {
   --kagit: #f6f1ea;
   --murekkep: #1f2a27;
   --soluk: #6b7470;
@@ -13,6 +13,7 @@
 }
 * { box-sizing: border-box; }
 body { margin: 0; min-height: 100dvh; padding: 10px; }
+:host { display: block; background: transparent; }
 h2, h3 { font-family: Georgia, "Times New Roman", serif; margin: 0 0 .5rem; line-height: 1.2; }
 h2 { font-size: 1.3rem; }
 h3 { font-size: 1rem; margin-top: 16px; }
@@ -32,7 +33,7 @@ p { margin: 0 0 .6rem; line-height: 1.5; }
   background: var(--kahve);
   border-radius: 18px;
   box-shadow: 0 10px 30px rgba(58, 44, 31, .28), inset 0 0 0 2px #5a4530;
-  height: calc(100dvh - 20px);
+  height: var(--kitap-boy, calc(100dvh - 20px));
   min-height: 560px;
 }
 
@@ -406,3 +407,18 @@ mark.vurgu { background: color-mix(in srgb, var(--renk) 18%, #fff); color: color
 .detay-bolum { margin-bottom: 18px; }
 .detay-kutu { margin: 8px 0 12px; }
 .detay-ac[aria-expanded="true"] { border-color: var(--sari); background: #fff7e3; }
+
+/* ---------- sitenin içinde (Görevler sekmesi) ----------
+   Geniş ekranda kitap üst çubukla alt menünün arasını doldurur (--kitap-boy, app.js).
+   Dar ekranda sayfa tek kaydırılır: yan menü ve ağaç kendi içinde dikey kaymaz, ağaç yalnız yatay kayar. */
+.kitap.gomulu { border-radius: 14px; }
+@media (max-width: 1150px) {
+  .kitap.gomulu { min-height: 0; }
+  .kitap.gomulu .kitap-yan { max-height: none; overflow: visible; }
+  .kitap.gomulu .kitap-sag { height: auto; }
+  .kitap.gomulu .kitap-kaydir { overflow-x: auto; overflow-y: hidden; }
+  .kitap.gomulu .ayrinti { overflow: visible; }
+}
+@media (max-width: 720px) {
+  .kitap.gomulu { padding: 6px; border-radius: 12px; }
+}

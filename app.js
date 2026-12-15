@@ -1043,8 +1043,8 @@ function gunlukBaslat() {
   calistir(0);
 }
 
-// Konular sekmesi: görev kitabı (agac.html) üst çubukla alt menünün arasını doldurur.
-// Görev kitabı (iframe) ile site arasındaki köprü: görevdeki cevaplar profilin cevaplarına,
+// Görevler sekmesi: görev kitabı (agac.js) sitenin içinde, kendi gölge kökünde çizilir.
+// Görev kitabı ile site arasındaki köprü: görevdeki cevaplar profilin cevaplarına,
 // görev sonuçları da 'gorev-sonuc' kaydı olarak yazılır (çevrimdışı kuyruktan gider).
 window.ingKopru = {
   cevap(q, dogru, verilen, { tekrar, gorev }) {
@@ -1087,24 +1087,32 @@ function gorevDurumu() {
   return d;
 }
 
-function sayfaGorevKitabi() {
-  const cerceve = h('iframe', { class: 'kitap-cerceve', src: 'agac.html?v=12', title: 'Görev kitabı' });
-  const yerlestir = () => {
-    const ust = document.getElementById('ust').getBoundingClientRect().bottom;
-    const alt = document.getElementById('alt').getBoundingClientRect().height;
-    cerceve.style.top = Math.max(0, ust) + 'px';
-    cerceve.style.height = Math.max(200, window.innerHeight - Math.max(0, ust) - alt) + 'px';
+// Geniş ekranda kitap üst çubukla alt menünün arasını doldurur; dar ekranda sayfayla birlikte kayar (agac.css).
+async function sayfaGorevKitabi() {
+  const kap = h('div', { class: 'kitap-gomulu' });
+  ekrana(h('section', {}, kap));
+  const boyla = () => {
+    const ust = kap.getBoundingClientRect().top + window.scrollY;
+    // kitabın altındaki boşluk: sayfanın ve ana alanın alt dolgusu (alt menü payı dahil), sayfa kaymasın
+    const dolgu = el => parseFloat(getComputedStyle(el).paddingBottom) || 0;
+    const altBosluk = dolgu(document.body) + dolgu(document.getElementById('ana'));
+    kap.style.setProperty('--kitap-boy', Math.max(560, window.innerHeight - ust - altBosluk) + 'px');
   };
-  ekrana(h('section', {}, cerceve));
-  requestAnimationFrame(yerlestir);
-  window.addEventListener('resize', yerlestir);
-  window.addEventListener('hashchange', () => window.removeEventListener('resize', yerlestir), { once: true });
+  boyla();
+  window.addEventListener('resize', boyla);
+  window.addEventListener('hashchange', () => window.removeEventListener('resize', boyla), { once: true });
+  try {
+    const { kitapAc } = await import('./agac.js?v=13');
+    if (kap.isConnected) kitapAc(kap, window.ingKopru);
+  } catch (e) {
+    kap.replaceChildren(h('div', { class: 'kart' }, h('p', {}, 'Görev kitabı yüklenemedi. İnternete bağlanıp sayfayı yenile.')));
+  }
 }
 
 function konuPratik(id) {
   const k = KONULAR[id];
   oturum({ baslik: k.ad, sorular: karistir(HAVUZ.filter(q => q.konu === id)).slice(0, 8), kaynak: 'pratik',
-    donus: { href: '#/konular', ad: 'Konulara dön' }, yeniden: () => konuPratik(id) });
+    donus: { href: '#/konular', ad: 'Görevlere dön' }, yeniden: () => konuPratik(id) });
 }
 
 function sayfaKonu(id) {
@@ -1115,7 +1123,7 @@ function sayfaKonu(id) {
   const kutuda = [...S.kutular.values()].filter(x => x.konu === id).length;
   const yildiz = konuYildiz(id, konuIstat(asilCevaplar(), S.eski?.konular));
   ekrana(h('section', {},
-    h('a', { href: '#/konular', class: 'kucuk' }, '← Konular'),
+    h('a', { href: '#/konular', class: 'kucuk' }, '← Görevler'),
     h('h1', { style: 'margin-top:10px' }, k.ad),
     h('span', { class: 'rozet' }, k.sev), ' ',
     h('span', { class: 'agac-yildiz buyuk', 'aria-label': `${yildiz} yıldız` }, h('b', {}, '★'.repeat(yildiz)), '★'.repeat(3 - yildiz)),
@@ -1144,7 +1152,7 @@ function sayfaMesleki() {
   const ist = konuIstat(asilCevaplar(), S.eski?.konular);
   const ekli = ekliCiftler();
   ekrana(h('section', {},
-    h('a', { href: '#/konular', class: 'kucuk' }, '← Konular'),
+    h('a', { href: '#/konular', class: 'kucuk' }, '← Görevler'),
     h('h1', { style: 'margin-top:10px' }, 'Mesleki dil'),
     h('p', { class: 'soluk' }, 'İş hayatında ve mühendislikte kullanılan İngilizce. Yanlış yaptıkların tekrar kutusuna girer.'),
     ...Object.entries(MESLEKI_ALANLAR).map(([id, a]) => {
