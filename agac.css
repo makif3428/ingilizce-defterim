@@ -396,3 +396,13 @@ mark.vurgu { background: color-mix(in srgb, var(--renk) 18%, #fff); color: color
 .kitap.ayrintisiz { grid-template-columns: 240px minmax(0, 1fr); }
 @media (max-width: 1150px) { .kitap.ayrintisiz { grid-template-columns: 220px minmax(0, 1fr); } }
 @media (max-width: 720px) { .kitap.ayrintisiz { grid-template-columns: 1fr; } }
+/* Detaylı ders sekmesi (agac-detayli.js) */
+.sekmeler { display: flex; gap: 4px; border-bottom: 2px solid #eadcc6; margin: 0 0 12px; }
+.sekme { border: 0; background: transparent; font: inherit; font-size: .88rem; font-weight: 700; color: var(--soluk); padding: 6px 14px; border-radius: 8px 8px 0 0; cursor: pointer; margin-bottom: -2px; border-bottom: 2px solid transparent; }
+.sekme:hover { color: var(--murekkep); }
+.sekme[aria-selected="true"] { color: var(--murekkep); background: #fff; border-bottom-color: var(--sari); }
+.sekme-panel[hidden], .detay-kutu[hidden] { display: none; }
+.detay-bos { background: #fff7e3; border: 1px dashed var(--sari); border-radius: 12px; padding: 12px 14px; color: #5c5146; line-height: 1.55; margin: 0; }
+.detay-bolum { margin-bottom: 18px; }
+.detay-kutu { margin: 8px 0 12px; }
+.detay-ac[aria-expanded="true"] { border-color: var(--sari); background: #fff7e3; }

@@ -316,6 +316,25 @@ export const DERSLER = {
       "not": "Konuşmada \"There is\" kısaltılıp [[There's]] olur ama \"There are\" genelde uzun yazılır."
     },
     {
+      "baslik": "Sayılamayan isimlerde de is",
+      "metin": "Su, süt, para, zaman gibi tek tek sayamadığımız şeylere sayılamayan isim denir. Bunlar çoğul olmaz, hep tekil gibi davranır; bu yüzden [[There is]] ile kullanılır. Miktar için [[some]] ya da [[a lot of]] gelir; olumsuz ve soru cümlesinde [[any]] kullanılır.",
+      "ornekler": [
+        {
+          "tr": "Buzdolabında biraz süt [[var]].",
+          "en": "[[There is]] some milk in the fridge."
+        },
+        {
+          "tr": "Bardakta çok su [[var]].",
+          "en": "[[There is]] a lot of water in the glass."
+        },
+        {
+          "tr": "Çantamda hiç para [[yok]].",
+          "en": "[[There isn't]] any money in my bag."
+        }
+      ],
+      "not": "Olumsuz ve soru cümlesinde \"çok\" için [[much]] kullanılır: [[There isn't much]] time. [[Is there much]] traffic?"
+    },
+    {
       "baslik": "En sık yapılan iki hata",
       "hatalar": [
         {

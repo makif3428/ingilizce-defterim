@@ -1,0 +1,769 @@
+mother	A1
+father	A1
+sister	A1
+brother	A1
+family	A1
+friend	A1
+child	A1
+husband	A1
+wife	A1
+name	A1
+day	A1
+week	A1
+month	A1
+year	A1
+today	A1
+tomorrow	A1
+yesterday	A1
+morning	A1
+evening	A1
+night	A1
+weekend	A1
+red	A1
+blue	A1
+green	A1
+big	A1
+small	A1
+new	A1
+old	A1
+happy	A1
+tired	A1
+eat	A1
+drink	A1
+water	A1
+bread	A1
+tea	A1
+breakfast	A1
+lunch	A1
+dinner	A1
+apple	A1
+egg	A1
+kitchen	A1
+bedroom	A1
+door	A1
+window	A1
+table	A1
+chair	A1
+bed	A1
+car	A1
+bus	A1
+street	A1
+shop	A1
+market	A1
+hospital	A1
+money	A1
+buy	A1
+go	A1
+come	A1
+sleep	A1
+read	A1
+cook	A1
+furniture	A2
+neighbour	A2
+rent	A2
+upstairs	A2
+downstairs	A2
+tidy	A2
+wash up	A2
+laundry	A2
+iron	A2
+shelf	A2
+drawer	A2
+fridge	A2
+oven	A2
+pillow	A2
+blanket	A2
+towel	A2
+rubbish	A2
+plant	A2
+switch off	A2
+turn on	A2
+comfortable	A2
+quiet	A2
+noisy	A2
+borrow	A2
+lend	A2
+fix	A2
+share	A2
+wake up	A2
+get dressed	A2
+routine	A2
+recipe	A2
+ingredient	A2
+boil	A2
+fry	A2
+slice	A2
+spicy	A2
+sweet	A2
+salty	A2
+fresh	A2
+meal	A2
+snack	A2
+dessert	A2
+bill	A2
+tip	A2
+order	A2
+menu	A2
+price	A2
+cheap	A2
+expensive	A2
+discount	A2
+receipt	A2
+cash	A2
+try on	A2
+size	A2
+fit	A2
+queue	A2
+customer	A2
+bargain	A2
+spend	A2
+afford	A2
+journey	A2
+trip	A2
+luggage	A2
+passport	A2
+ticket	A2
+platform	A2
+delay	A2
+miss	A2
+catch	A2
+get on	A2
+get off	A2
+arrive	A2
+leave	A2
+book	A2
+check in	A2
+abroad	A2
+map	A2
+traffic	A2
+crowded	A2
+view	A2
+sightseeing	A2
+souvenir	A2
+guide	A2
+direction	A2
+straight on	A2
+corner	A2
+far	A2
+nearby	A2
+lost	A2
+seat	A2
+job	A2
+interview	A2
+apply	A2
+salary	A2
+boss	A2
+colleague	A2
+office	A2
+meeting	A2
+busy	A2
+experience	A2
+skill	A2
+earn	A2
+part-time	A2
+full-time	A2
+degree	A2
+subject	A2
+exam	A2
+pass	A2
+fail	A2
+revise	A2
+homework	A2
+course	A2
+teacher	A2
+mistake	A2
+improve	A2
+practise	A2
+deadline	A2
+task	A2
+uniform	A2
+retire	A2
+angry	A2
+upset	A2
+worried	A2
+nervous	A2
+proud	A2
+surprised	A2
+bored	A2
+boring	A2
+excited	A2
+scared	A2
+lonely	A2
+relaxed	A2
+tired	A2
+kind	A2
+polite	A2
+rude	A2
+shy	A2
+lazy	A2
+honest	A2
+funny	A2
+clever	A2
+patient	A2
+selfish	A2
+generous	A2
+friendly	A2
+confident	A2
+jealous	A2
+cheer up	A2
+calm down	A2
+headache	A2
+sore throat	A2
+fever	A2
+cough	A2
+cold	A2
+ill	A2
+hurt	A2
+pain	A2
+medicine	A2
+pill	A2
+pharmacy	A2
+appointment	A2
+nurse	A2
+healthy	A2
+diet	A2
+exercise	A2
+weight	A2
+sleep	A2
+rest	A2
+injury	A2
+broken	A2
+blood	A2
+heart	A2
+stomach	A2
+shoulder	A2
+tooth	A2
+feel better	A2
+get better	A2
+stressed	A2
+career	B1
+employer	B1
+employee	B1
+manager	B1
+candidate	B1
+qualification	B1
+responsible for	B1
+promotion	B1
+resign	B1
+fire	B1
+hire	B1
+contract	B1
+negotiate	B1
+deal with	B1
+in charge of	B1
+schedule	B1
+attend	B1
+achieve	B1
+goal	B1
+efficient	B1
+reliable	B1
+experienced	B1
+overtime	B1
+unemployed	B1
+cv	B1
+application	B1
+training	B1
+take over	B1
+set up	B1
+run	B1
+device	B1
+download	B1
+upload	B1
+install	B1
+update	B1
+password	B1
+account	B1
+log in	B1
+search	B1
+website	B1
+screen	B1
+charge	B1
+battery	B1
+connection	B1
+crash	B1
+save	B1
+delete	B1
+attach	B1
+social media	B1
+post	B1
+follow	B1
+news	B1
+headline	B1
+article	B1
+advertisement	B1
+channel	B1
+subscribe	B1
+online	B1
+virus	B1
+privacy	B1
+relationship	B1
+get on with	B1
+fall out	B1
+make up	B1
+argue	B1
+argument	B1
+apologise	B1
+forgive	B1
+trust	B1
+support	B1
+rely on	B1
+look after	B1
+get to know	B1
+keep in touch	B1
+in common	B1
+attitude	B1
+behave	B1
+respect	B1
+complain	B1
+mention	B1
+explain	B1
+persuade	B1
+advice	B1
+agree	B1
+disagree	B1
+misunderstand	B1
+engaged	B1
+married	B1
+break up	B1
+ex	B1
+save up	B1
+waste	B1
+owe	B1
+loan	B1
+debt	B1
+budget	B1
+income	B1
+bill	B1
+refund	B1
+exchange	B1
+bank account	B1
+withdraw	B1
+value	B1
+worth	B1
+economical	B1
+luxury	B1
+fee	B1
+deliver	B1
+delivery	B1
+out of stock	B1
+brand	B1
+complaint	B1
+guarantee	B1
+appointment	B1
+form	B1
+fill in	B1
+sign	B1
+run out of	B1
+pay back	B1
+environment	B1
+pollution	B1
+recycle	B1
+climate	B1
+global warming	B1
+flood	B1
+earthquake	B1
+drought	B1
+storm	B1
+protect	B1
+destroy	B1
+species	B1
+wildlife	B1
+energy	B1
+solar	B1
+fuel	B1
+plastic	B1
+rubbish bin	B1
+countryside	B1
+coast	B1
+valley	B1
+temperature	B1
+shortage	B1
+reduce	B1
+harmful	B1
+natural	B1
+disappear	B1
+cut down	B1
+throw away	B1
+give up	B1
+find out	B1
+look for	B1
+look up	B1
+look forward to	B1
+put off	B1
+carry on	B1
+turn down	B1
+turn up	B1
+come across	B1
+get over	B1
+go on	B1
+pick up	B1
+drop off	B1
+take off	B1
+put on	B1
+work out	B1
+figure out	B1
+bring up	B1
+grow up	B1
+set off	B1
+show up	B1
+end up	B1
+sort out	B1
+call back	B1
+hang up	B1
+fill up	B1
+break down	B1
+let down	B1
+point out	B1
+profit	B2
+revenue	B2
+inflation	B2
+recession	B2
+invest	B2
+funding	B2
+entrepreneur	B2
+corporation	B2
+sector	B2
+competitive	B2
+consumer	B2
+demand	B2
+commercial	B2
+export	B2
+mortgage	B2
+wage	B2
+bonus	B2
+pension	B2
+recruit	B2
+redundant	B2
+ambitious	B2
+collaborate	B2
+delegate	B2
+productivity	B2
+incentive	B2
+expertise	B2
+executive	B2
+expand	B2
+launch	B2
+strategy	B2
+broadcast	B2
+journalism	B2
+coverage	B2
+bias	B2
+censorship	B2
+publicity	B2
+controversy	B2
+scandal	B2
+campaign	B2
+survey	B2
+citizen	B2
+democracy	B2
+election	B2
+policy	B2
+legislation	B2
+protest	B2
+inequality	B2
+discrimination	B2
+prejudice	B2
+stereotype	B2
+diversity	B2
+minority	B2
+poverty	B2
+welfare	B2
+refugee	B2
+crisis	B2
+conflict	B2
+justice	B2
+urban	B2
+volunteer	B2
+hypothesis	B2
+experiment	B2
+laboratory	B2
+evidence	B2
+analyse	B2
+theory	B2
+innovation	B2
+discovery	B2
+phenomenon	B2
+genetic	B2
+symptom	B2
+diagnosis	B2
+treatment	B2
+vaccine	B2
+immune	B2
+infection	B2
+chronic	B2
+surgery	B2
+nutrition	B2
+prescription	B2
+ecosystem	B2
+biodiversity	B2
+emission	B2
+sustainable	B2
+conservation	B2
+habitat	B2
+extinct	B2
+deforestation	B2
+toxic	B2
+atmosphere	B2
+perspective	B2
+convince	B2
+interpret	B2
+criticise	B2
+emphasise	B2
+assume	B2
+acknowledge	B2
+contradict	B2
+clarify	B2
+compromise	B2
+consensus	B2
+objection	B2
+imply	B2
+assess	B2
+in favour of	B2
+to some extent	B2
+regardless of	B2
+on the other hand	B2
+sceptical	B2
+frustrated	B2
+overwhelmed	B2
+anxious	B2
+relieved	B2
+enthusiastic	B2
+ashamed	B2
+grateful	B2
+sympathetic	B2
+desperate	B2
+optimistic	B2
+regret	B2
+dichotomy	C1
+empirical	C1
+paradigm	C1
+methodology	C1
+correlation	C1
+discrepancy	C1
+inference	C1
+synthesis	C1
+criterion	C1
+premise	C1
+corroborate	C1
+refute	C1
+extrapolate	C1
+scrutinise	C1
+postulate	C1
+elucidate	C1
+substantiate	C1
+deduce	C1
+conceptualise	C1
+quantify	C1
+replicate	C1
+anomaly	C1
+rationale	C1
+implication	C1
+validity	C1
+coherence	C1
+dissertation	C1
+discourse	C1
+ambiguity	C1
+prevalent	C1
+resilience	C1
+complacency	C1
+integrity	C1
+autonomy	C1
+altruism	C1
+apathy	C1
+nostalgia	C1
+empathy	C1
+adversity	C1
+pragmatic	C1
+meticulous	C1
+ubiquitous	C1
+ambivalent	C1
+elusive	C1
+tenuous	C1
+nuanced	C1
+ephemeral	C1
+volatile	C1
+eloquent	C1
+stringent	C1
+alleviate	C1
+exacerbate	C1
+undermine	C1
+mitigate	C1
+foster	C1
+reconcile	C1
+compel	C1
+perpetuate	C1
+bolster	C1
+evoke	C1
+in the long run	C1
+strike a balance	C1
+at the expense of	C1
+on the verge of	C1
+by and large	C1
+at odds with	C1
+out of the question	C1
+in the wake of	C1
+in light of	C1
+bear in mind	C1
+come to terms with	C1
+turn a blind eye	C1
+make ends meet	C1
+read between the lines	C1
+cut corners	C1
+go to great lengths	C1
+get to the bottom of	C1
+with a view to	C1
+by no means	C1
+in retrospect	C1
+rule of thumb	C1
+second to none	C1
+a blessing in disguise	C1
+the tip of the iceberg	C1
+beyond a shadow of a doubt	C1
+for the sake of	C1
+give rise to	C1
+under the impression	C1
+pave the way for	C1
+burn the midnight oil	C1
+minutes	B2
+action item	B2
+stakeholder	B2
+milestone	B2
+scope	B2
+budget	B2
+estimate	B2
+negotiate	B2
+proposal	B2
+requirement	B2
+feasibility	B2
+outcome	B2
+priority	B2
+resource	B2
+workload	B2
+handover	B2
+give feedback	B2
+summary	B2
+slide	B2
+outline	B2
+highlight	B2
+in charge of	B2
+on behalf of	B2
+ahead of schedule	B2
+behind schedule	B2
+sign off	B2
+point of contact	B2
+hands-on	B2
+brainstorm	B2
+follow up on	B2
+oscilloscope	B2
+clamp meter	B2
+ammeter	B2
+voltmeter	B2
+waveform	B2
+transistor	B2
+rectifier	B2
+inverter	B2
+printed circuit board	B2
+solder	B2
+microcontroller	B2
+amplifier	B2
+signal	B2
+noise	B2
+power factor	B2
+reactive power	B2
+apparent power	B2
+step-down transformer	B2
+substation	B2
+transmission line	B2
+distribution	B2
+renewable energy	B2
+photovoltaic panel	B2
+voltage drop	B2
+cross-section	B2
+live	B2
+lockout/tagout	B2
+protective equipment	B2
+arc flash	B2
+rated current	B2
+meeting	B1
+deadline	B1
+attachment	B1
+agenda	B1
+colleague	B1
+supervisor	B1
+approve	B1
+request	B1
+invoice	B1
+quotation	B1
+supplier	B1
+customer	B1
+delay	B1
+postpone	B1
+confirm	B1
+available	B1
+experience	B1
+skill	B1
+apply for	B1
+interview	B1
+position	B1
+salary	B1
+task	B1
+report	B1
+follow up	B1
+voltage	B1
+current	B1
+resistance	B1
+power	B1
+frequency	B1
+circuit	B1
+short circuit	B1
+earthing	B1
+insulation	B1
+conductor	B1
+cable	B1
+wire	B1
+switch	B1
+fuse	B1
+circuit breaker	B1
+socket	B1
+plug	B1
+transformer	B1
+generator	B1
+resistor	B1
+capacitor	B1
+inductor	B1
+diode	B1
+load	B1
+phase	B1
+neutral	B1
+measure	B1
+multimeter	B1
+power cut	B1
+switchboard	B1
+contactor	B1
+relay	B1
+terminal block	B1
+cable tray	B1
+cable lug	B1
+busbar	B1
+enclosure	B1
+sensor	B1
+actuator	B1
+drive	B1
+input	B1
+output	B1
+wiring diagram	B1
+single-line diagram	B1
+commissioning	B1
+maintenance	B1
+troubleshooting	B1
+fault	B1
+overload	B1
+rated voltage	B1
+emergency stop	B1
+interlock	B1
+setpoint	B1
+feedback	B1
+isolate	B1
+tighten	B1
+label	B1
+datasheet	B1

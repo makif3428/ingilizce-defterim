@@ -64,7 +64,7 @@ export const MESLEKI_SORULAR = [
   M('mg37', 'mes_genel', 'Telefonda: "Could you ___ me through to the sales department?"', ['put', 'make', 'give', 'pass by'], 0, 'put sb through = telefonu birine bağlamak.'),
   M('mg38', 'mes_genel', 'Telefonda: "Can I take a ___?"', ['message', 'note down', 'call', 'word'], 0, 'take a message = mesaj almak; leave a message = mesaj bırakmak.'),
   M('mg39', 'mes_genel', 'Raporda: "The figures ___ a steady increase in sales."', ['show', 'say', 'tell', 'speak'], 0, 'Veriler gösterir: the figures / the results show …'),
-  M('mg40', 'mes_genel', 'Mülakatta: "What are your main ___?" (güçlü yönler)', ['strengths', 'strongs', 'powers', 'forces'], 0, 'strengths and weaknesses = güçlü ve zayıf yönler.'),
+  M('mg40', 'mes_genel', 'Mülakatta: "What is your greatest ___?" (en büyük başarın)', ['achievement', 'achieve', 'achieving', 'achiever'], 0, 'achievement = başarı (isim). Fiil achieve, kişi achiever.'),
   M('mg41', 'mes_genel', 'I have ___ experience in PLC programming.', ['hands-on', 'hand-made', 'handy', 'handful'], 0, 'hands-on experience = uygulamalı deneyim.'),
   M('mg42', 'mes_genel', 'Please let me know ___ you have any questions.', ['if', 'what', 'that', 'whether if'], 0, 'Kalıp: Please let me know if …'),
   Y('mg43', 'mes_genel', 'I\'m writing to ___ (takip etmek, 2 kelime: follow …) on our meeting last week.', ['follow up'], 'follow up on sth = bir konuyu takip etmek.'),
