@@ -2,14 +2,14 @@
 // telefonda saklıyor, böylece site internetsiz de açılıyor.
 const { createClient } = window.supabase;
 import { SUPABASE_URL, SUPABASE_KEY } from './config.js';
-import { KONULAR, SEVIYELER, TUM_SORULAR, SORU } from './sorular.js?v=12';
+import { KONULAR, SEVIYELER, TUM_SORULAR, SORU } from './sorular.js?v=13';
 import { SBS_SORULAR, BECERILER } from './sbs_sorular.js?v=2';
-import { ceviriNormal, ceviriEsit, yazNormal, yakinCevap } from './ceviri.js?v=4';
+import { ceviriNormal, ceviriEsit, yazNormal, yakinCevap } from './ceviri.js?v=5';
 import { OKUMALAR, OKUMA } from './okuma.js?v=5';
 import { DESTELER, DESTE } from './desteler.js?v=4';
 import { MESLEKI_ALANLAR, MESLEKI_SORULAR, MESLEKI_DESTELER } from './mesleki.js?v=3';
 import { GOREVLER } from './agac-veri.js?v=1';
-import { YENI_SORULAR } from './agac-sorular.js?v=4';
+import { YENI_SORULAR } from './agac-sorular.js?v=5';
 import { ESLEME } from './agac-esleme.js?v=2';
 // Mesleki sorular ve desteler arama tablolarına girer (tekrar kutusu ve deste sayfası için)
 // ama genel havuza ve konu listesine girmez: yalnız Mesleki dil sayfasından çalışılır.
@@ -202,11 +202,12 @@ function tamCumle(q) {
   let i = 0;
   // Parantezler (ipucu ya da Türkçe not: "(a / an / the)", "(would)", "(1 kelime)") okunmaz;
   // boşluğa gelen kısaltma kendinden önceki kelimeye yapışır: "I 'll" → "I'll".
-  const r = q.s.replace(/___\s*\([^)]*\)/g, '___').replace(/___/g, () => parcalar[i++] ?? parcalar[0])
+  const r = q.s.replace(/___\s*\([^)]*\)/g, '___').replace(/___/g, () => { const p = parcalar[i++] ?? parcalar[0]; return p === '-' ? '' : p; }) // '-' = artikel yok, okunmaz
     .replace(/\s*\([^)]*\)/g, '').replace(/\s+'(ll|s|re|ve|d|m)\b/g, "'$1").replace(/\s+([.,!?;:])/g, '$1').replace(/\s+/g, ' ').trim();
   // "Mülakatta: \"What are your main strengths?\"" gibi Türkçe etiketli sorularda yalnız tırnaktaki İngilizce okunur
   const etiketli = /^[^"]*[çğıöşüÇĞİÖŞÜ][^"]*:\s*"([^"]+)"\s*$/.exec(r);
-  return etiketli ? etiketli[1] : r;
+  const cumle = etiketli ? etiketli[1] : r;
+  return c === '-' ? cumle.charAt(0).toUpperCase() + cumle.slice(1) : cumle;
 }
 const konuEtiket = id => KONULAR[id]?.ad || MESLEKI_ALANLAR[id]?.ad || GOREV_AD[id] || { okuma: 'Okuma', dinleme: 'Dinle ve yaz', konusma: 'Konuşma', kelime: 'Kelime tekrarı' }[id] || id;
 const gunlukHedef = () => S.profil?.gunluk_hedef || 15;
@@ -989,7 +990,7 @@ function gorevDurumu() {
 }
 
 function sayfaGorevKitabi() {
-  const cerceve = h('iframe', { class: 'kitap-cerceve', src: 'agac.html?v=7', title: 'Görev kitabı' });
+  const cerceve = h('iframe', { class: 'kitap-cerceve', src: 'agac.html?v=8', title: 'Görev kitabı' });
   const yerlestir = () => {
     const ust = document.getElementById('ust').getBoundingClientRect().bottom;
     const alt = document.getElementById('alt').getBoundingClientRect().height;
@@ -1805,6 +1806,8 @@ async function sbsDurumu(profil) {
     sb.from('ing_sbs').select('*').eq('profil', profil.id).order('zaman', { ascending: false }).limit(30),
     sb.from('ing_sbs_cevaplar').select('soru_id,seviye,kat,konu,dogru,zaman').eq('profil', profil.id).order('zaman', { ascending: false }).limit(2000),
   ]);
+  // Hata yutulursa geçmiş boş görünür ve kişiye yanlışlıkla yerleştirme sınavı açılır
+  if (g.error || c.error) throw g.error || c.error;
   const gecmis = g.data || []; const cevaplar = c.data || [];
   const tur = !gecmis.length || profil.sbs_tam_sinav ? 'yerlestirme' : 'ilerleme';
   const hedef = tur === 'ilerleme' ? SEVIYELER[sevSira(profil.seviye) + 1] || null : null;
@@ -1832,13 +1835,58 @@ function internetGerekli(baslik, aciklama) {
       h('a', { class: 'btn', style: 'flex:1', href: S.profil ? '#/' : '#/secim' }, 'Ana sayfa'))));
 }
 
+// Sınav sonucu önce bu cihaza yazılır, sunucu kabul edince silinir: son soruda internet koparsa sonuç kaybolmaz.
+const sbsBekleyenAnahtar = id => 'ingDefter.sbsBekleyen.' + id;
+const sbsBekleyen = id => { try { return JSON.parse(localStorage.getItem(sbsBekleyenAnahtar(id)) || 'null'); } catch { return null; } };
+// Dönen: { yeni } kaydedildi · { hata, bekliyor: true } sonra yeniden denenecek · { hata } sunucu kabul etmedi
+async function sbsGonder(profilId) {
+  const b = sbsBekleyen(profilId);
+  if (!b) return null;
+  const sil = () => localStorage.removeItem(sbsBekleyenAnahtar(profilId));
+  try {
+    if (b.denendi) {
+      // Önceki denemede cevap bize ulaşmamış ama sunucu kaydetmiş olabilir: aynı sınav iki kez yazılmasın
+      let s = sb.from('ing_sbs').select('seviye,onceki_seviye,tur,gecti').eq('profil', profilId).order('zaman', { ascending: false }).limit(1);
+      if (b.sonSinav) s = s.gt('zaman', b.sonSinav);
+      const { data, error } = await s;
+      if (error) return { hata: error, bekliyor: true };
+      if (data.length) {
+        const k = data[0];
+        sil();
+        return { yeni: k.tur === 'ilerleme' && !k.gecti ? k.onceki_seviye : k.seviye };
+      }
+    }
+    localStorage.setItem(sbsBekleyenAnahtar(profilId), JSON.stringify({ ...b, denendi: true }));
+    const { data, error } = await sb.rpc('ing_sbs_kaydet', b.paket);
+    if (!error) { sil(); return { yeni: data.yeni }; }
+    if (agHatasi(error) || error.code === '42501') return { hata: error, bekliyor: true };
+    sil();
+    return { hata: error };
+  } catch (e) { return { hata: e, bekliyor: true }; }
+}
+
 async function sayfaSbs() {
   ekrana(h('p', { class: 'bos' }, 'Yükleniyor…'));
   try { await profilleriYukle(); } catch { cevrimdisiOl(true); }
   if (!location.hash.startsWith('#/sbs')) return;   // bu arada başka sayfaya geçildiyse üstüne yazma
   if (cevrimdisi) return internetGerekli('SBS', 'Sınavın 7 günlük kilidi ve sonucu sunucuda tutuluyor, o yüzden SBS internet ister. Bu arada günlük çalışmaya devam edebilirsin.');
+  // Gönderilememiş sınav varsa önce o gider; gitmeden yeni sınav açılmaz
+  if (sbsBekleyen(S.profil.id)) {
+    const r = await sbsGonder(S.profil.id);
+    if (!location.hash.startsWith('#/sbs')) return;
+    if (r?.hata?.code === '42501') return pinGerekti(S.profil.id);
+    if (r?.bekliyor) return ekrana(h('div', { class: 'kart' }, h('h2', {}, 'Sınav sonucun bekliyor'),
+      h('p', {}, 'Son sınavının sonucu bu cihazda duruyor ama henüz gönderilemedi.'),
+      h('button', { class: 'btn', onclick: () => sayfaSbs() }, 'Tekrar gönder')));
+    if (r?.hata) toast('Sonuç kaydedilemedi: ' + r.hata.message);
+    else if (r) { toast('Bekleyen sınav sonucun kaydedildi.'); try { await profilleriYukle(); } catch { /* seviye sonraki açılışta gelir */ } }
+  }
   S.profil = S.profiller.find(p => p.id === S.profil.id);
-  const D = await sbsDurumu(S.profil);
+  let D;
+  try { D = await sbsDurumu(S.profil); } catch (err) {
+    return ekrana(h('div', { class: 'kart' }, h('h2', {}, 'Sınav bilgisi alınamadı'), h('p', {}, agHatasi(err) ? 'İnternet bağlantını kontrol edip tekrar dene.' : String(err.message || err)),
+      h('button', { class: 'btn', onclick: () => sayfaSbs() }, 'Tekrar dene')));
+  }
   if (!location.hash.startsWith('#/sbs')) return;
   let ust;
   if (D.kilitli) {
@@ -1919,14 +1967,18 @@ function sbsSinav(D) {
     const zayifTekrar = cevaplar.filter(c => eskiZayif.has(c.q.konu));
 
     ekrana(h('p', { class: 'bos' }, 'Sonuç kaydediliyor…'));
-    const { data: kayit, error } = await sb.rpc('ing_sbs_kaydet', {
+    const profilId = S.profil.id;
+    const paket = {
       p_profil: S.profil.id, p_tur: D.tur, p_seviye: seviye, p_hedef: D.hedef, p_gecti: gecti,
       p_dogru: dogru, p_toplam: cevaplar.length, p_detay: { beceri, seviyeDogru },
       p_cevaplar: cevaplar.map(c => ({ soru_id: c.q.id, seviye: c.q.sev, kat: c.q.kat, konu: c.q.konu, dogru: c.dogru })),
-    });
-    if (error) toast('Sonuç kaydedilemedi: ' + error.message);
-    else { S.profil.seviye = kayit.yeni; }
-    const yeniSeviye = kayit?.yeni || S.profil.seviye;
+    };
+    localStorage.setItem(sbsBekleyenAnahtar(profilId), JSON.stringify({ paket, sonSinav: D.gecmis[0]?.zaman || null }));
+    const sonuc = await sbsGonder(profilId);
+    if (sonuc?.hata && !sonuc.bekliyor) toast('Sonuç kaydedilemedi: ' + sonuc.hata.message);
+    if (sonuc?.yeni) S.profil.seviye = sonuc.yeni;
+    // Kayıt beklerken de hesaplanan seviye gösterilir, eski seviye değil
+    const yeniSeviye = sonuc?.yeni || (D.tur === 'yerlestirme' || gecti ? seviye : S.profil.seviye);
 
     const yanlislar = cevaplar.filter(c => !c.dogru);
     const konular = [...new Set(yanlislar.map(c => c.q.konu))];
@@ -1936,7 +1988,10 @@ function sbsSinav(D) {
           h('p', { class: 'soluk' }, `${D.hedef} sınavı`),
           h('div', { class: 'seviye-buyuk' }, gecti ? `${yeniSeviye}!` : `%${Math.round(oran(cevaplar) * 100)}`),
           h('p', {}, gecti ? `Tebrikler, ${D.hedef} seviyesine geçtin!` : `Bu sefer olmadı, seviyen ${yeniSeviye} olarak kalıyor. Aşağıdaki konulara çalışıp tekrar dene.`));
-    ekrana(h('section', {}, baslik,
+    const beklemeKarti = sonuc?.bekliyor ? h('div', { class: 'kart' }, h('h3', {}, 'Sonucun henüz gönderilemedi'),
+      h('p', {}, 'Sonuç bu cihazda saklandı. İnternet gelince SBS sayfasını açman yeterli.'),
+      h('a', { class: 'btn', href: '#/sbs', onclick: () => { if (location.hash === '#/sbs') sayfaSbs(); } }, 'Şimdi tekrar gönder')) : null;
+    ekrana(h('section', {}, baslik, beklemeKarti,
       h('div', { class: 'kart' }, h('h3', {}, 'Becerilere göre'),
         h('ul', { class: 'liste' }, Object.entries(BECERILER).map(([k, ad]) => satirCubuk(ad, beceri[k], `%${Math.round(beceri[k] * 100)}`))),
         D.tur === 'ilerleme' ? h('p', { class: 'soluk kucuk', style: 'margin:8px 0 0' }, `Geçmek için: genel en az %${SBS_GECME.genel * 100}, her beceri en az %${SBS_GECME.beceri * 100}.`) : null),

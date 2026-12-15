@@ -5,6 +5,36 @@
   "kova": "ing-sesler",
   "cumleler": [
     {
+      "id": "k_ar5",
+      "metin": "I don't like coffee.",
+      "dosya": "f23fa08c8b1d647b94df8cae7b420af6f0f8dcf3ed9325905fa33e3076b3a6ad.mp3"
+    },
+    {
+      "id": "c1_rp2",
+      "metin": "The thieves are believed to have got in through a back window last night.",
+      "dosya": "ecc36bdcc4392a1f55f80add14e8b6df39c3857f31adea343969d9f119f2bb63.mp3"
+    },
+    {
+      "id": "cv57",
+      "metin": "Ali must have left his keys at home this morning.",
+      "dosya": "91d01a8edb2df39cc465326f5fc5b2d75a99f799f54b6ac4e3a5e8c5b900ac26.mp3"
+    },
+    {
+      "id": "ag_artikelsiz_2",
+      "metin": "In Turkey, hospitality is a very important part of daily life.",
+      "dosya": "9a28a1bad6a44cbead1426178a36220235b2fb345051e22f465e2eb0c26cbdd4.mp3"
+    },
+    {
+      "id": "ag_artikelsiz_4",
+      "metin": "Do you think electric cars will replace petrol cars soon?",
+      "dosya": "43720aed03ca280dcb31fde010b44da058a059a93ac1404d353762db72d9e922.mp3"
+    },
+    {
+      "id": "ag_will_going_fark_3",
+      "metin": "A: Oh no, I left my wallet at home! B: Don't worry, I will pay for your tea.",
+      "dosya": "3e442e5e7b2371c47f6d4be410f01bf4ff2554b14a37507bdce8ab4fe08a9eb7.mp3"
+    },
+    {
       "id": "ag_how_soru_1",
       "metin": "\"How far is it from your house to the bus stop?\" \"About two kilometres.\"",
       "dosya": "8f2463c4c95b2ddc93c175c793c8efdfd19c9bdccc0bc116f1f4e9030001d6bf.mp3"
@@ -138,11 +168,6 @@
       "id": "ag_say_tell_7",
       "metin": "The teacher said that the exam was easy.",
       "dosya": "540e92bee77723f2f80830ec6618f6db9b6088967139f1513a1d4e640a16c1c4.mp3"
-    },
-    {
-      "id": "c1_rp2",
-      "metin": "The thieves are believed to have got in through a back window last night.",
-      "dosya": "ecc36bdcc4392a1f55f80add14e8b6df39c3857f31adea343969d9f119f2bb63.mp3"
     }
   ]
 }

@@ -3,11 +3,11 @@
 // seviyeye girmeyenler (mesleki dil, seviye sınavı, kaynaklar) kendi listelerinde.
 import { KAYNAKLAR, BOLUMLER, GOREVLER } from './agac-veri.js?v=1';
 import { ESLEME } from './agac-esleme.js?v=2';
-import { YENI_SORULAR } from './agac-sorular.js?v=4';
-import { DERSLER } from './agac-dersler.js?v=2';
-import { KONULAR, SEVIYELER, TUM_SORULAR } from './sorular.js?v=12';
+import { YENI_SORULAR } from './agac-sorular.js?v=5';
+import { DERSLER } from './agac-dersler.js?v=3';
+import { KONULAR, SEVIYELER, TUM_SORULAR } from './sorular.js?v=13';
 import { SBS_SORULAR, BECERILER } from './sbs_sorular.js?v=2';
-import { ceviriNormal, ceviriEsit, yazNormal, yakinCevap } from './ceviri.js?v=4';
+import { ceviriNormal, ceviriEsit, yazNormal, yakinCevap } from './ceviri.js?v=5';
 import { OKUMALAR } from './okuma.js?v=5';
 import { DESTELER } from './desteler.js?v=4';
 import { MESLEKI_ALANLAR, MESLEKI_SORULAR, MESLEKI_DESTELER } from './mesleki.js?v=3';
@@ -583,7 +583,8 @@ function pencereKutu(g, ...icerik) {
 function pencereAc(id) {
   const g = GOREV[id];
   const d = durum(id);
-  const eksik = g.on.filter(([o]) => !tamamMi(o));
+  // durum() ile aynı kural: kişinin seviyesinin altındaki ön koşul geçilmiş sayılır
+  const eksik = g.on.filter(([o]) => !tamamMi(o) && !altta(o));
   const sertEksik = eksik.filter(([, t]) => t === 's');
   const kural = g.eski ? KONULAR[g.eski]?.kural : null;
   const kayit = ilerleme[id];
