@@ -4,7 +4,7 @@
 import { KAYNAKLAR, BOLUMLER, GOREVLER } from './agac-veri.js';
 import { ESLEME } from './agac-esleme.js';
 import { YENI_SORULAR } from './agac-sorular.js?v=3';
-import { DERSLER } from './agac-dersler.js';
+import { DERSLER } from './agac-dersler.js?v=2';
 import { KONULAR, SEVIYELER, TUM_SORULAR } from './sorular.js?v=11';
 import { SBS_SORULAR, BECERILER } from './sbs_sorular.js?v=2';
 import { ceviriNormal } from './ceviri.js?v=3';
