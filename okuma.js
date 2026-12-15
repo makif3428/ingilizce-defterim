@@ -14,7 +14,7 @@ export const OKUMALAR = [
   },
   {
     id: 'a1_2', sev: 'A1', baslik: 'At the market',
-    metin: 'Today is Saturday. Ali [goes shopping] with his grandmother. They go to the market near their house. There are a lot of fruits and vegetables. His grandmother buys tomatoes, apples and bread. Ali wants some oranges. "[How much] are the oranges?" he asks. "Twenty lira [a kilo]," the man says. Ali buys two kilos. Then they [go home] and make lunch together.',
+    metin: 'Today is Saturday. Ali [goes shopping] with his grandmother. They go to the market near their house. They sell a lot of fruit and vegetables there. His grandmother buys tomatoes, apples and bread. Ali wants some oranges. "[How much] are the oranges?" he asks. "Twenty lira [a kilo]," the man says. Ali buys two kilos. Then they [go home] and make lunch together.',
     kaliplar: { 'goes shopping': 'alışverişe gider', 'How much': 'ne kadar (fiyat)', 'a kilo': 'kilosu', 'go home': 'eve gitmek' },
     sorular: [
       { s: 'Who goes to the market with Ali?', c: ['His mother', 'His grandmother', 'His friend'], a: 1 },
@@ -358,7 +358,7 @@ export const OKUMALAR = [
   },
   {
     id: 'b2_9', sev: 'B2', baslik: 'Tourism beyond the summer rush',
-    metin: 'For decades, many coastal towns in southern Turkey have depended heavily on July and August. During those months, harbour cafés are packed, yet by late October the streets fall silent. Hotel owners often admit that such a short season makes it hard to [hold on to] skilled staff, as workers left for winter jobs elsewhere. Lately, however, local councils have begun to [branch out] into year-round tourism. Rather than promoting only beaches, they advertise autumn hiking trails, olive harvests and cycling routes that attract travellers seeking mild weather. In some towns there are signs that off-season bookings are [picking up]. If this trend continues, these towns may finally [strike a balance] between summer crowds and quiet winters, giving families income they can [rely on].',
+    metin: 'For decades, many coastal towns in southern Turkey have depended heavily on July and August. During those months, harbour cafés are packed, yet by late October the streets fall silent. Hotel owners often admit that such a short season makes it hard to [hold on to] skilled staff, as workers leave for winter jobs elsewhere. Lately, however, local councils have begun to [branch out] into year-round tourism. Rather than promoting only beaches, they advertise autumn hiking trails, olive harvests and cycling routes that attract travellers seeking mild weather. In some towns there are signs that off-season bookings are [picking up]. If this trend continues, these towns may finally [strike a balance] between summer crowds and quiet winters, giving families income they can [rely on].',
     kaliplar: { 'hold on to': 'elinde tutmak', 'branch out': 'yeni alanlara açılmak', 'picking up': 'artıyor, canlanıyor', 'strike a balance': 'denge kurmak', 'rely on': 'güvenmek, bel bağlamak' },
     sorular: [
       { s: 'Why did hotel owners struggle to keep skilled employees?', c: ['Hotels were too crowded during July and August', 'Employees had to find work in other places during winter', 'Local councils discouraged tourism after October'], a: 1 },
