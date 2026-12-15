@@ -59,7 +59,7 @@ export const EK = [
   M('mo9', 'modals', 'You ___ see a doctor about that cough.', ['should', 'mustn\'t', 'don\'t', 'couldn\'t'], 0, 'Tavsiye: should.'),
   M('mo10', 'modals', D, ['You must to wear a helmet.', 'You must wear a helmet.', 'You must wearing a helmet.', 'You musts wear a helmet.'], 1, 'must + yalın fiil, "to" almaz.'),
   M('mo11', 'modals', 'Students ___ use their phones during the exam. It\'s forbidden.', ['mustn\'t', 'don\'t have to', 'needn\'t', 'may'], 0, 'Yasak: mustn\'t.'),
-  M('mo12', 'modals', '___ I use your phone? Mine is dead.', ['May', 'Must', 'Should', 'Have'], 0, 'İzin isteme: May I / Can I.'),
+  M('mo12', 'modals', '___ I use your phone? Mine is dead.', ['May', 'Must to', 'Should to', 'Have'], 0, 'İzin isteme: May I / Can I.'),
   // present_perfect (B1)
   Y('pp5', 'present_perfect', 'I ___ (lose) my wallet. I can\'t find it anywhere.', ['have lost', '\'ve lost'], 'Sonucu şimdi önemli: have lost.'),
   M('pp6', 'present_perfect', 'She has lived in London ___ 2018.', ['for', 'since', 'ago', 'from'], 1, 'Başlangıç noktası: since.'),

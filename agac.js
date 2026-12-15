@@ -3,14 +3,14 @@
 // seviyeye girmeyenler (mesleki dil, seviye sınavı, kaynaklar) kendi listelerinde.
 import { KAYNAKLAR, BOLUMLER, GOREVLER } from './agac-veri.js?v=1';
 import { ESLEME } from './agac-esleme.js?v=2';
-import { YENI_SORULAR } from './agac-sorular.js?v=6';
-import { DERSLER } from './agac-dersler.js?v=3';
-import { KONULAR, SEVIYELER, TUM_SORULAR } from './sorular.js?v=13';
-import { SBS_SORULAR, BECERILER } from './sbs_sorular.js?v=2';
-import { ceviriNormal, ceviriEsit, yazNormal, yakinCevap } from './ceviri.js?v=5';
+import { YENI_SORULAR } from './agac-sorular.js?v=7';
+import { DERSLER } from './agac-dersler.js?v=4';
+import { KONULAR, SEVIYELER, TUM_SORULAR } from './sorular.js?v=14';
+import { SBS_SORULAR, BECERILER } from './sbs_sorular.js?v=3';
+import { ceviriNormal, ceviriEsit, yazNormal, yakinCevap } from './ceviri.js?v=6';
 import { OKUMALAR } from './okuma.js?v=7';
 import { DESTELER } from './desteler.js?v=4';
-import { MESLEKI_ALANLAR, MESLEKI_SORULAR, MESLEKI_DESTELER } from './mesleki.js?v=3';
+import { MESLEKI_ALANLAR, MESLEKI_SORULAR, MESLEKI_DESTELER } from './mesleki.js?v=4';
 
 // ---------- yardımcılar ----------
 function h(etiket, ozellik = {}, ...cocuklar) {
@@ -104,6 +104,7 @@ const DIGER = [
 const ANAHTAR = 'agacTaslak.secim2';
 let secim = JSON.parse(localStorage.getItem(ANAHTAR) || 'null') || { tur: 'bolum', sev: 'A1', id: 'temel' };
 const kaydet = () => localStorage.setItem(ANAHTAR, JSON.stringify(secim));
+if (secim.tur === 'diger' && secim.id === 'mesleki' && kopru?.meslekiAcik && !kopru.meslekiAcik()) secim = { tur: 'bolum', sev: 'A1', id: 'temel' };
 
 const yan = document.getElementById('yan');
 const baslik = document.getElementById('baslik');
@@ -173,7 +174,7 @@ function yanCiz() {
   yan.replaceChildren(
     ...bloklar,
     h('div', { class: 'ayrac' }, 'Seviyesiz'),
-    ...DIGER.map(d => yanOge(secim.tur === 'diger' && secim.id === d.id, d.ikon, d.ad, null, null, () => sec({ tur: 'diger', id: d.id }))),
+    ...DIGER.filter(d => d.id !== 'mesleki' || !kopru?.meslekiAcik || kopru.meslekiAcik()).map(d => yanOge(secim.tur === 'diger' && secim.id === d.id, d.ikon, d.ad, null, null, () => sec({ tur: 'diger', id: d.id }))),
     kopru ? null : h('button', { type: 'button', class: 'sifirla', onclick: () => ilerlemeSifirla() }, 'İlerlemeyi sıfırla'));
 }
 
