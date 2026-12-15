@@ -126,14 +126,74 @@ export const CEVIRI = [
   C('cv96', 'ileri_yapilar', 'Artık yeni bir araba almamızın tam zamanı.', ['It\'s high time we bought a new car', 'It\'s high time that we bought a new car', 'It\'s about time we bought a new car', 'It\'s time we bought a new car', 'It\'s time for us to buy a new car', 'It\'s high time for us to buy a new car', 'It\'s high time we got a new car', 'It is about time that we bought a new car'], '\'It\'s high time\' yapısı şimdiki zaman için aciliyet bildirir ancak ardından geçmiş zaman (bought) alır.'),
 ];
 
+// İngiliz ve Amerikan yazımı aynı kelimedir: ikisi de kabul edilir (realise = realize, colour = color).
+// Yalnız listedeki kelimeler eşlenir; "advise", "exercise" gibi tek yazımı olanlara dokunulmaz.
+const YAZIM = [
+  [/\b(real|organ|recogn|apolog|memor|special|critic|summar|emphas|priorit|modern|final|minim|maxim|util|general)is(e|es|ed|er|ers|ing|ation|ations)\b/g, '$1iz$2'],
+  [/\banalys(e|es|ed|ing)\b/g, 'analyz$1'],
+  [/\b(col|fav|flav|neighb|harb|behavi|hon|lab|hum|rum)our/g, '$1or'],
+  [/\b(cent|theat|lit|kilomet|centimet|met)re(s?)\b/g, '$1er$2'],
+  [/\b(travel|cancel|model|label)l(ed|ing|er|ers)\b/g, '$1$2'],
+  [/\bgrey/g, 'gray'], [/\bjewellery\b/g, 'jewelry'], [/\bprogramme(s?)\b/g, 'program$1'],
+  [/\b(learn|dream|burn)t\b/g, '$1ed'],
+];
+const yazimBirle = s => YAZIM.reduce((x, [r, y]) => x.replace(r, y), s);
+
+// Yazmalı cevap: harf büyüklüğü, kesme işareti, sondaki noktalama ve İngiliz/Amerikan yazımı fark etmez
+export const yazNormal = s => yazimBirle(String(s).toLowerCase().replace(/[’‘`´]/g, "'").replace(/[.!?]+$/, '').replace(/\s+/g, ' ').trim());
+
 // Kısaltmaları açar, noktalamayı siler: "Don't worry, I'll" → "do not worry i will"
 const KISALTMA = [
   [/\bcan't\b/g, 'cannot'], [/\bcan not\b/g, 'cannot'], [/\bwon't\b/g, 'will not'], [/\bshan't\b/g, 'shall not'],
-  [/\b(\w+)n't\b/g, '$1 not'], [/\bi'm\b/g, 'i am'], [/'re\b/g, ' are'], [/'ve\b/g, ' have'], [/'ll\b/g, ' will'], [/'d\b/g, ' would'],
-  [/\b(it|he|she|that|there|what|where|who)'s\b/g, '$1 is'],
+  [/\b(\w+)n't\b/g, '$1 not'], [/\bi'm\b/g, 'i am'], [/'re\b/g, ' are'], [/'ve\b/g, ' have'], [/'ll\b/g, ' will'],
 ];
-export function ceviriNormal(s) {
+const IS_HAS = /\b(it|he|she|that|there|what|where|who)'s\b/;
+function temelNormal(s) {
   let x = String(s).toLowerCase().replace(/[’‘`´]/g, "'");
   for (const [r, y] of KISALTMA) x = x.replace(r, y);
-  return x.replace(/\bmum\b|\bmom\b/g, 'mother').replace(/[.,!?;:"]/g, ' ').replace(/\s+/g, ' ').trim();
+  return yazimBirle(x.replace(/\bmum\b|\bmom\b/g, 'mother').replace(/[.,!?;:"]/g, ' ').replace(/\s+/g, ' ').trim());
+}
+// 'd hem would hem had, 's hem is hem has olabilir: bütün okunuşları üretir
+function okunuslar(s) {
+  let liste = [temelNormal(s)];
+  for (const [r, acilim] of [[/'d\b/, [' would', ' had']], [IS_HAS, ['$1 is', '$1 has']]]) {
+    // En çok 4 kısaltma açılır (16 okunuş), uzun metinde liste büyümesin
+    for (let n = 0; n < 4 && liste.some(x => r.test(x)); n++) {
+      liste = liste.flatMap(x => (r.test(x) ? acilim.map(a => x.replace(r, a)) : [x]));
+    }
+  }
+  return liste;
+}
+// Tek metin gereken yerler (yazım hatası ölçümü, dikte) için ilk okunuş: 'd → would, 's → is
+export const ceviriNormal = s => okunuslar(s)[0];
+// İki cümle aynı mı: "I'd seen it" = "I had seen it", "He's gone" = "He has gone"
+export function ceviriEsit(a, b) {
+  const x = okunuslar(a);
+  return okunuslar(b).some(y => x.includes(y));
+}
+
+// ---------- yazım hatası toleransı ----------
+// Harf farkı sayısı (Levenshtein)
+function harfFarki(a, b) {
+  const d = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    let onceki = d[0]; d[0] = i;
+    for (let j = 1; j <= b.length; j++) {
+      const t = d[j];
+      d[j] = Math.min(d[j] + 1, d[j - 1] + 1, onceki + (a[i - 1] === b[j - 1] ? 0 : 1));
+      onceki = t;
+    }
+  }
+  return d[b.length];
+}
+// Küçük yazım hatasına tolerans: kelimede 4+ harfte 1, 8+ harfte 2; cümlede (kelime sayısı aynıysa) 12+ harfte 1, 30+ harfte 2
+export function yakinCevap(verilen, kabuller, normalize, cumle) {
+  const v = normalize(verilen);
+  for (const k of kabuller) {
+    const n = normalize(k);
+    const tol = cumle ? (n.length >= 30 ? 2 : n.length >= 12 ? 1 : 0) : (n.length >= 8 ? 2 : n.length >= 4 ? 1 : 0);
+    if (cumle && v.split(' ').length !== n.split(' ').length) continue; // eksik/fazla kelime yazım hatası değildir
+    if (tol && harfFarki(v, n) <= tol) return k;
+  }
+  return null;
 }

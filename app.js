@@ -2,15 +2,15 @@
 // telefonda saklıyor, böylece site internetsiz de açılıyor.
 const { createClient } = window.supabase;
 import { SUPABASE_URL, SUPABASE_KEY } from './config.js';
-import { KONULAR, SEVIYELER, TUM_SORULAR, SORU } from './sorular.js?v=11';
+import { KONULAR, SEVIYELER, TUM_SORULAR, SORU } from './sorular.js?v=12';
 import { SBS_SORULAR, BECERILER } from './sbs_sorular.js?v=2';
-import { ceviriNormal } from './ceviri.js?v=3';
+import { ceviriNormal, ceviriEsit, yazNormal, yakinCevap } from './ceviri.js?v=4';
 import { OKUMALAR, OKUMA } from './okuma.js?v=5';
 import { DESTELER, DESTE } from './desteler.js?v=4';
 import { MESLEKI_ALANLAR, MESLEKI_SORULAR, MESLEKI_DESTELER } from './mesleki.js?v=3';
 import { GOREVLER } from './agac-veri.js?v=1';
-import { YENI_SORULAR } from './agac-sorular.js?v=3';
-import { ESLEME } from './agac-esleme.js?v=1';
+import { YENI_SORULAR } from './agac-sorular.js?v=4';
+import { ESLEME } from './agac-esleme.js?v=2';
 // Mesleki sorular ve desteler arama tablolarına girer (tekrar kutusu ve deste sayfası için)
 // ama genel havuza ve konu listesine girmez: yalnız Mesleki dil sayfasından çalışılır.
 for (const q of MESLEKI_SORULAR) SORU[q.id] = q;
@@ -118,30 +118,6 @@ const sevSira = s => SEVIYELER.indexOf(s);
 const konuSev = q => q.sev || KONULAR[q.konu]?.sev || 'A1';
 const dogruCevap = q => q.t === 'mc' ? q.c[q.a] : q.a[0];
 
-// Harf farkı sayısı (Levenshtein)
-function harfFarki(a, b) {
-  const d = Array.from({ length: b.length + 1 }, (_, j) => j);
-  for (let i = 1; i <= a.length; i++) {
-    let onceki = d[0]; d[0] = i;
-    for (let j = 1; j <= b.length; j++) {
-      const t = d[j];
-      d[j] = Math.min(d[j] + 1, d[j - 1] + 1, onceki + (a[i - 1] === b[j - 1] ? 0 : 1));
-      onceki = t;
-    }
-  }
-  return d[b.length];
-}
-// Küçük yazım hatasına tolerans: kelimede 4+ harfte 1, 8+ harfte 2; cümlede (kelime sayısı aynıysa) 12+ harfte 1, 30+ harfte 2
-function yakinCevap(verilen, kabuller, normalize, cumle) {
-  const v = normalize(verilen);
-  for (const k of kabuller) {
-    const n = normalize(k);
-    const tol = cumle ? (n.length >= 30 ? 2 : n.length >= 12 ? 1 : 0) : (n.length >= 8 ? 2 : n.length >= 4 ? 1 : 0);
-    if (cumle && v.split(' ').length !== n.split(' ').length) continue; // eksik/fazla kelime yazım hatası değildir
-    if (tol && harfFarki(v, n) <= tol) return k;
-  }
-  return null;
-}
 // İpucu merdiveni: kelime cevabında harf, cümlede kelime açar
 function ipucuMetni(cevap, adim) {
   if (cevap.includes(' ')) {
@@ -232,7 +208,7 @@ function tamCumle(q) {
   const etiketli = /^[^"]*[çğıöşüÇĞİÖŞÜ][^"]*:\s*"([^"]+)"\s*$/.exec(r);
   return etiketli ? etiketli[1] : r;
 }
-const konuEtiket = id => KONULAR[id]?.ad || MESLEKI_ALANLAR[id]?.ad || GOREV_AD[id] || { okuma: 'Okuma', dinleme: 'Dinle ve yaz', konusma: 'Konuşma' }[id] || id;
+const konuEtiket = id => KONULAR[id]?.ad || MESLEKI_ALANLAR[id]?.ad || GOREV_AD[id] || { okuma: 'Okuma', dinleme: 'Dinle ve yaz', konusma: 'Konuşma', kelime: 'Kelime tekrarı' }[id] || id;
 const gunlukHedef = () => S.profil?.gunluk_hedef || 15;
 
 function soruMetni(s) {
@@ -408,7 +384,10 @@ async function cevapKaydet(q, dogru, verilen, kaynak, { kutusuz = false, ipucu =
   const profil = S.profil.id;
   // Zaman cihazda alınır: internetsiz çözülen soru da çözüldüğü güne sayılır.
   const zaman = new Date().toISOString();
-  if (bugunCozulen() === gunlukHedef()) setTimeout(() => toast(`🎯 Günlük hedefine ulaştın: ${gunlukHedef()} soru!`), 400);
+  // Bellekteki liste de hemen güncellenir: günlük hedef, seri ve görev ilerlemesi sayfa yenilenmeden doğru kalsın
+  S.cevaplar.unshift({ soru_id: q.id, konu: q.konu, dogru, kaynak, zaman, verilen: String(verilen ?? '').slice(0, 200) });
+  const sayilir = kaynak !== 'tekrar' && kaynak !== GOREV_SONUC;
+  if (sayilir && bugunCozulen() === gunlukHedef()) setTimeout(() => toast(`🎯 Günlük hedefine ulaştın: ${gunlukHedef()} soru!`), 400);
   const yazmalar = [{ tip: 'cevap', satir: { istemci_id: yeniKimlik(), profil, soru_id: q.id, konu: q.konu, dogru, verilen: String(verilen ?? '').slice(0, 200), kaynak, zaman } }];
 
   const eski = kutusuz ? null : S.kutular.get(q.id);
@@ -570,7 +549,7 @@ function oturum({ baslik, sorular, kaynak, donus = { href: '#/', ad: 'Ana sayfay
         e.preventDefault(); if (cevaplandi || !girdi.value.trim()) return;
         girdi.disabled = true; kontrol.hidden = true;
         ip.dugme.hidden = true;
-        if (q.a.some(x => ceviriNormal(x) === ceviriNormal(girdi.value))) return sonuc(true, girdi.value);
+        if (q.a.some(x => ceviriEsit(x, girdi.value))) return sonuc(true, girdi.value);
         const yakin = yakinCevap(girdi.value, q.a, ceviriNormal, true);
         if (yakin) return sonuc(true, girdi.value, `Neredeyse tam! Küçük bir yazım farkı var. Doğru yazımı: ${yakin}`);
         geri.replaceChildren(h('div', { class: 'geri-bildirim', style: 'background:var(--sari-acik)' },
@@ -606,7 +585,7 @@ function oturum({ baslik, sorular, kaynak, donus = { href: '#/', ad: 'Ana sayfay
       cevapAlani = h('form', { onsubmit: e => {
         e.preventDefault(); if (cevaplandi || !girdi.value.trim()) return;
         girdi.disabled = true; kontrol.hidden = true; ip.dugme.hidden = true;
-        if (q.a.some(x => normal(x) === normal(girdi.value))) return sonuc(true, girdi.value);
+        if (q.a.some(x => yazNormal(x) === yazNormal(girdi.value))) return sonuc(true, girdi.value);
         const yakin = yakinCevap(girdi.value, q.a, normal, false);
         sonuc(false, girdi.value, yakin ? `Çok yaklaştın! Ama burada tek harf bile kuralın kendisi olabiliyor (began / begun gibi), o yüzden yanlış sayıldı.` : null);
       } }, girdi, ip.yazi, h('div', { class: 'btnler' }, kontrol, ip.dugme));
@@ -1010,7 +989,7 @@ function gorevDurumu() {
 }
 
 function sayfaGorevKitabi() {
-  const cerceve = h('iframe', { class: 'kitap-cerceve', src: 'agac.html?v=6', title: 'Görev kitabı' });
+  const cerceve = h('iframe', { class: 'kitap-cerceve', src: 'agac.html?v=7', title: 'Görev kitabı' });
   const yerlestir = () => {
     const ust = document.getElementById('ust').getBoundingClientRect().bottom;
     const alt = document.getElementById('alt').getBoundingClientRect().height;
@@ -1391,7 +1370,9 @@ function kelimeTekrar() {
       const kutu = dogru ? (ipucu ? Math.max(k.kutu || 1, 1) : Math.min((k.kutu || 1) + 1, 6)) : 1;
       const sonraki = gunEkle(dogru ? ARALIK[kutu] : 1);
       Object.assign(k, { kutu, sonraki });
-      yaz({ tip: 'kelime-tekrar', id: k.id, istemci_id: k.istemci_id, kutu, sonraki });
+      yaz({ tip: 'kelime-tekrar', profil: S.profil.id, id: k.id, istemci_id: k.istemci_id, kutu, sonraki });
+      // Kelime de cevap olarak kaydedilir: günlük hedefe, seriye ve yarışa sayılır (soru_id en çok 40 karakter)
+      cevapKaydet({ id: `kelime:${k.en}`.slice(0, 40), konu: 'kelime' }, dogru, verilen, 'pratik', { kutusuz: true });
       geri.replaceChildren(h('div', { class: 'geri-bildirim ' + (dogru ? 'dogru' : 'yanlis') },
         h('b', {}, dogru ? (yakin ? `Neredeyse tam! Doğru yazımı: ${beklenen}` : ipucu ? 'İpucuyla doğru!' : 'Doğru!')
           : verilen ? `Doğrusu: ${beklenen}` : `Cevap: ${beklenen}`),
@@ -1679,7 +1660,7 @@ function sayfaOkuma(id) {
 
 // İlerleme görünümü: hem kişinin kendi sayfası hem yönetici için
 function ilerlemeGorunumu(V) {
-  V = { ...V, cevaplar: V.cevaplar.filter(c => c.kaynak !== GOREV_SONUC) };
+  V = { ...V, cevaplar: V.cevaplar.filter(c => c.kaynak !== 'tekrar' && c.kaynak !== GOREV_SONUC) };
   const ist = konuIstat(V.cevaplar);
   const oran = V.cevaplar.length ? Math.round(V.cevaplar.filter(c => c.dogru).length / V.cevaplar.length * 100) : 0;
   const gunSay = {};
