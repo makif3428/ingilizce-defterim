@@ -160,7 +160,7 @@ export function yolKur(ctx) {
   function hizliTekrar(g) {
     const sorular = karistir(gorevSorulari(g.id)).slice(0, 10);
     if (!sorular.length) return toast('Bu görevde soru yok.');
-    oturum({ baslik: 'Hızlı tekrar: ' + g.ad, sorular, kaynak: 'test', donus: { href: '#/tekrar', ad: 'Tekrar bölümüne dön' },
+    oturum({ baslik: 'Hızlı tekrar: ' + g.ad, sorular, kaynak: 'pratik', donus: { href: '#/tekrar', ad: 'Tekrar bölümüne dön' },
       yeniden: () => hizliTekrar(g) });
   }
 
@@ -168,9 +168,11 @@ export function yolKur(ctx) {
     const sorular = karistir(gorevSorulari(g.id)).slice(0, 5);
     if (sorular.length < 5) return toast('Bu görevin yoklaması için yeterli soru yok.');
     oturum({
-      baslik: 'Yoklama: ' + g.ad, sorular, kaynak: 'yoklama', donus: { href: '#/tekrar', ad: 'Tekrar bölümüne dön' },
+      baslik: 'Yoklama: ' + g.ad, sorular, kaynak: 'pratik', donus: { href: '#/tekrar', ad: 'Tekrar bölümüne dön' },
       bitince: ({ dogruSay, bitenler }) => {
-        if (bitenler < 1) return null;
+        // Yarıda bırakılan yoklama sonuç sayılmaz (ing_cevaplar'ın kaynak listesi yüzünden cevaplar 'pratik' olarak yazılır)
+        if (bitenler < sorular.length) return h('div', { class: 'kart yol-kart' }, h('b', {}, 'Yoklama yarıda kaldı'),
+          h('p', { class: 'soluk kucuk' }, 'Sonuç kaydedilmedi. Tekrar bölümünden yeniden başlatabilirsin.'));
         const gecti = dogruSay >= Math.ceil(sorular.length * 0.8);
         cevapKaydet({ id: 'yoklama:' + g.id, konu: 'gorev' }, gecti, `${dogruSay}/${bitenler}`, GOREV_SONUC, { kutusuz: true });
         return gecti
@@ -224,7 +226,7 @@ export function yolKur(ctx) {
     const sirali = aday.map(q => [puan(q), q]).sort((a, b) => b[0] - a[0]).map(x => x[1]);
     const sorular = karistir(cesitliSec(sirali, 10, 2, q => soruGorevi(q) || q.konu));
     if (!sorular.length) return toast('Bu seviyede soru bulunamadı.');
-    oturum({ baslik: 'Gramer testi', sorular, kaynak: 'test', donus: { href: '#/tekrar', ad: 'Tekrar bölümüne dön' },
+    oturum({ baslik: 'Gramer testi', sorular, kaynak: 'pratik', donus: { href: '#/tekrar', ad: 'Tekrar bölümüne dön' },
       yeniden: gramerTesti, bitince: eksikKarti });
   }
 
@@ -244,14 +246,22 @@ export function yolKur(ctx) {
     }
     const sorular = secilen.map(({ d, k }) => {
       const [en, tr, ornek] = k;
-      const ayni = desteler.filter(x => x.sev === d.sev).flatMap(x => x.kelimeler).map(x => x[1]);
-      const yanlis = karistir([...new Set(ayni)].filter(t => t !== tr)).slice(0, 3);
+      // Çeldirici doğru cevapla ortak anlam taşımasın ('koca, eş' ile 'karı, eş' gibi): virgülle ayrılan parçalar karşılaştırılır
+      const parca = s => s.split(',').map(x => x.trim().toLocaleLowerCase('tr'));
+      const dogruParca = new Set(parca(tr));
+      const ayni = desteler.filter(x => x.sev === d.sev).flatMap(x => x.kelimeler).filter(x => x[0] !== en).map(x => x[1]);
+      const yanlis = [];
+      for (const t of karistir([...new Set(ayni)])) {
+        if (yanlis.length >= 3) break;
+        if (parca(t).some(x => dogruParca.has(x) || yanlis.some(y => parca(y).includes(x)))) continue;
+        yanlis.push(t);
+      }
       const siklar = karistir([tr, ...yanlis]);
       return { id: `kt_${d.id}_${en}`.slice(0, 40), t: 'mc', konu: 'kelime', sev: d.sev, s: `"${en}" ne demek?`, c: siklar, a: siklar.indexOf(tr),
         ac: `${en}: ${tr}.${ornek ? ' ' + ornek : ''}` };
     }).filter(q => q.c.length >= 3);
     if (!sorular.length) return toast('Kelime sorusu hazırlanamadı.');
-    oturum({ baslik: 'Kelime testi', sorular, kaynak: 'test', kutusuz: true, donus: { href: '#/tekrar', ad: 'Tekrar bölümüne dön' }, yeniden: kelimeTesti });
+    oturum({ baslik: 'Kelime testi', sorular, kaynak: 'pratik', kutusuz: true, donus: { href: '#/tekrar', ad: 'Tekrar bölümüne dön' }, yeniden: kelimeTesti });
   }
 
   function bolumGorevleri(b) {
@@ -262,7 +272,7 @@ export function yolKur(ctx) {
     const sirali = karistir(bolumGorevleri(b).flatMap(g => gorevSorulari(g.id)));
     const sorular = karistir(cesitliSec(sirali, 8, 2, q => soruGorevi(q)));
     if (!sorular.length) return toast('Bu bölümde soru bulunamadı.');
-    oturum({ baslik: 'Konu testi: ' + b.ad, sorular, kaynak: 'test', donus: { href: '#/tekrar', ad: 'Tekrar bölümüne dön' },
+    oturum({ baslik: 'Konu testi: ' + b.ad, sorular, kaynak: 'pratik', donus: { href: '#/tekrar', ad: 'Tekrar bölümüne dön' },
       yeniden: () => bolumTesti(b), bitince: eksikKarti });
   }
 
@@ -332,7 +342,7 @@ export function yolKur(ctx) {
   function bugunKarti() {
     try {
       const hepsi = yoklamalar();
-      const sirali = [...hepsi.filter(y => y.durum === 'zayif'), ...hepsi.filter(y => y.durum !== 'zayif' && y.vadeGeldi)]
+      const sirali = hepsi.filter(y => y.vadeGeldi)
         .sort((a, b) => a.vade - b.vade).slice(0, 3);
       const baglar = h('div', { class: 'btnler' },
         h('a', { class: 'btn hayalet', href: '#/yol' }, '🧭 Yol haritası'),
