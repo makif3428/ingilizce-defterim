@@ -16,7 +16,7 @@ export const CEVIRI = [
   C('cv8', 'present_continuous', 'Bu hafta evden çalışıyoruz.', ['We are working from home this week', 'This week we are working from home'], 'Geçici durum: are working.'),
   // comparatives
   C('cv9', 'comparatives', 'Kardeşim benden daha uzun.', ['My brother is taller than me', 'My sister is taller than me', 'My brother is taller than I am', 'My sister is taller than I am', 'My sibling is taller than me'], 'tall → taller + than.'),
-  C('cv10', 'comparatives', 'Burası dünyanın en güzel şehri.', ['This is the most beautiful city in the world'], 'Uzun sıfat: the most beautiful; "dünyada" → in the world.'),
+  C('cv10', 'comparatives', 'Burası dünyanın en güzel şehri.', ['This is the most beautiful city in the world', 'This is the most beautiful city in the whole world', 'This is the most beautiful city on earth', 'This place is the most beautiful city in the world', 'It is the most beautiful city in the world', 'This is the world\'s most beautiful city', 'This is the prettiest city in the world', 'This is the loveliest city in the world'], 'Uzun sıfat: the most beautiful; "dünyada" → in the world.'),
   C('cv11', 'comparatives', 'Bugün dünden daha soğuk.', ['Today is colder than yesterday', 'It is colder today than yesterday', 'It is colder today than it was yesterday'], 'cold → colder + than.'),
   C('cv12', 'comparatives', 'O benim kadar hızlı değil.', ['He is not as fast as me', 'She is not as fast as me', 'He is not as fast as I am', 'She is not as fast as I am', 'He is not so fast as me', 'She is not so fast as me'], 'Eşitlik: (not) as … as.'),
   // countable
@@ -35,7 +35,7 @@ export const CEVIRI = [
   C('cv23', 'modals', 'Yarın erken kalkmak zorunda değilim.', ['I do not have to get up early tomorrow', 'I do not have to wake up early tomorrow', 'Tomorrow I do not have to get up early'], 'Gerek yok: don\'t have to.'),
   C('cv24', 'modals', 'Doktora gitmelisin.', ['You should go to the doctor', 'You should see a doctor', 'You should go to a doctor', 'You should go to the doctor\'s'], 'Tavsiye: should.'),
   // present_perfect
-  C('cv25', 'present_perfect', 'Hiç Paris\'e gittin mi?', ['Have you ever been to Paris'], 'Deneyim: Have you ever been to…'),
+  C('cv25', 'present_perfect', 'Hiç Paris\'e gittin mi?', ['Have you ever been to Paris', 'Have you ever been to Paris before', 'Have you been to Paris before', 'Have you ever visited Paris', 'Have you visited Paris before', 'Have you ever gone to Paris'], 'Deneyim: Have you ever been to…'),
   C('cv26', 'present_perfect', 'Anahtarlarımı kaybettim. (hâlâ bulamadım)', ['I have lost my keys'], 'Sonucu şimdi önemli: have lost.'),
   C('cv27', 'present_perfect', '2020\'den beri burada yaşıyorum.', ['I have lived here since 2020', 'I have been living here since 2020'], 'since + başlangıç, present perfect.'),
   C('cv28', 'present_perfect', 'Henüz ödevimi bitirmedim.', ['I have not finished my homework yet', 'I have not done my homework yet', 'I have not finished my homework'], 'Olumsuz + yet (sonda).'),
@@ -50,7 +50,7 @@ export const CEVIRI = [
   C('cv35', 'conditionals', 'Zengin olsaydım dünyayı gezerdim.', ['If I were rich I would travel the world', 'If I were rich I would travel around the world', 'If I was rich I would travel the world', 'If I was rich I would travel around the world', 'I would travel the world if I were rich'], '2. tip: If + past, would.'),
   C('cv36', 'conditionals', 'Acele etmezsen otobüsü kaçıracaksın.', ['If you do not hurry you will miss the bus', 'Unless you hurry you will miss the bus', 'You will miss the bus if you do not hurry', 'You will miss the bus unless you hurry'], '1. tip; if not = unless.'),
   // passive
-  C('cv37', 'passive', 'Bu köprü 1973\'te yapıldı.', ['This bridge was built in 1973'], 'Edilgen geçmiş: was built.'),
+  C('cv37', 'passive', 'Bu köprü 1973\'te yapıldı.', ['This bridge was built in 1973', 'The bridge was built in 1973', 'This bridge was constructed in 1973', 'In 1973 this bridge was built', 'In 1973 the bridge was built', 'This bridge was built in the year 1973'], 'Edilgen geçmiş: was built.'),
   C('cv38', 'passive', 'Peynir sütten yapılır.', ['Cheese is made from milk'], 'Genel edilgen: is made from.'),
   C('cv39', 'passive', 'Arabam çalındı.', ['My car was stolen', 'My car has been stolen'], 'Edilgen: was / has been stolen.'),
   C('cv40', 'passive', 'Sonuçlar yarın açıklanacak.', ['The results will be announced tomorrow', 'The results are going to be announced tomorrow'], 'Gelecek edilgen: will be + V3.'),

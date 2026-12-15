@@ -1,6 +1,6 @@
-import { EK } from './pratik_ek.js?v=1';
-import { CEVIRI } from './ceviri.js?v=5';
-import { EK2 } from './pratik_ek2.js?v=2';
+import { EK } from './pratik_ek.js?v=2';
+import { CEVIRI } from './ceviri.js?v=6';
+import { EK2 } from './pratik_ek2.js?v=3';
 import { EK3 } from './pratik_ek3.js?v=5';
 import { EK4 } from './pratik_ek4.js?v=2';
 import { YAZMALI } from './pratik_ek5.js?v=1';
@@ -67,7 +67,7 @@ export const SEVIYE_TESTI = [
   { id: 'p10', konu: 'present_continuous', sev: 'A2', t: 'mc', s: 'Look! It ___.', c: ['rains', 'is raining', 'rain', 'rained'], a: 1, ac: '"Look!" şu an olduğunu gösterir: is raining.' },
   { id: 'p11', konu: 'comparatives', sev: 'A2', t: 'mc', s: 'My house is ___ than yours.', c: ['big', 'bigger', 'biggest', 'more big'], a: 1, ac: 'Kısa sıfat + than: bigger than.' },
   { id: 'p12', konu: 'countable', sev: 'A2', t: 'mc', s: 'How ___ money do you have?', c: ['many', 'much', 'few', 'lot'], a: 1, ac: '"money" sayılamaz, bu yüzden "much".' },
-  { id: 'p13', konu: 'future', sev: 'A2', t: 'mc', s: 'Look at those dark clouds! It ___ rain.', c: ['will', 'is going to', 'going', 'shall to'], a: 1, ac: 'Kanıtı görülen tahmin: be going to.' },
+  { id: 'p13', konu: 'future', sev: 'A2', t: 'mc', s: 'Look at those dark clouds! It ___ rain.', c: ['will to', 'is going to', 'going', 'shall to'], a: 1, ac: 'Kanıtı görülen tahmin: be going to.' },
   { id: 'p14', konu: 'modals', sev: 'A2', t: 'mc', s: 'You ___ wear a seatbelt. It\'s the law.', c: ['can', 'have to', 'might', 'would'], a: 1, ac: 'Kural/yasa kaynaklı zorunluluk: have to.' },
   { id: 'p15', konu: 'past_simple', sev: 'A2', t: 'mc', s: 'I ___ see him yesterday.', c: ['didn\'t', 'don\'t', 'wasn\'t', 'haven\'t'], a: 0, ac: 'Geçmişte olumsuz: didn\'t + yalın fiil.' },
   { id: 'p16', konu: 'comparatives', sev: 'A2', t: 'mc', s: 'This is the ___ film I have ever seen.', c: ['good', 'better', 'best', 'most good'], a: 2, ac: 'good → better → the best (düzensiz).' },
