@@ -55,25 +55,10 @@ function tumAnahtarlar() {
   if (S.yoneticiAnahtar) liste.push(S.yoneticiAnahtar);
   return liste;
 }
-// ---------- yapay zekâ (Gemini, Supabase edge function üzerinden) ----------
-// Gemini anahtarı sitede değil, sunucuda durur. Anahtar yoksa ya da internet yoksa özellik sessizce kapanır.
-let yzAcik = null;
-async function yapayZeka(govde) {
-  if (yzAcik === false || cevrimdisi || !S.profil) return null;
-  try {
-    const kes = new AbortController(); const zaman = setTimeout(() => kes.abort(), 15000);
-    const y = await hizliFetch(`${SUPABASE_URL}/functions/v1/ing-yapay-zeka`, {
-      method: 'POST', signal: kes.signal,
-      headers: { 'Content-Type': 'application/json', apikey: SUPABASE_KEY },
-      body: JSON.stringify({ ...govde, profil: S.profil.id }),
-    });
-    clearTimeout(zaman);
-    const j = await y.json().catch(() => ({}));
-    if (j.hata === 'anahtar_yok') { yzAcik = false; return null; }
-    yzAcik = true;
-    return y.ok ? j : { hata: j.hata || 'hata' };
-  } catch { return null; }
-}
+// Yapay zekâ (Gemini) 2026-12-15'te siteden çıkarıldı (Akif kararı). Çeviri ve kelime anlamı
+// kontrolündeki düğmeler kapalı kalır; kod sonra temizlenebilir.
+const yzAcik = false;
+const yapayZeka = async () => null;
 const yzHataMetni = h => ({ sinir: 'Bugünkü yapay zekâ hakkın doldu, yarın yine dene.', kota: 'Yapay zekâ şu an çok yoğun, biraz sonra dene.', izin: "PIN'ini yeniden girmen gerekiyor." }[h] || 'Yapay zekâya şu an ulaşılamadı.');
 
 const sb = createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false }, db: { retry: false, timeout: 10000 }, global: { fetch: hizliFetch } });
@@ -2238,9 +2223,6 @@ document.getElementById('degistir').addEventListener('click', async () => {
 
 (async function basla() {
   ekrana(h('p', { class: 'bos' }, 'Yükleniyor…'));
-  // Yapay zekâ açık mı (sunucuda Gemini anahtarı var mı)? Kapalıysa düğmeler hiç görünmez.
-  if (navigator.onLine !== false) fetch(`${SUPABASE_URL}/functions/v1/ing-yapay-zeka`, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SUPABASE_KEY }, body: '{"tur":"durum"}' })
-    .then(r => r.json()).then(j => { yzAcik = !!j.acik; }).catch(() => {});
   try { await profilleriYukle(); } catch (err) {
     return ekrana(h('div', { class: 'kart' }, h('h2', {}, 'Bağlanılamadı'),
       h('p', {}, agHatasi(err) ? 'İnternet yok. Siteyi bu cihazda bir kez internetle açman gerekiyor, sonra internetsiz de çalışır.' : String(err.message || err)),
