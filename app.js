@@ -1010,7 +1010,7 @@ function gorevDurumu() {
 }
 
 function sayfaGorevKitabi() {
-  const cerceve = h('iframe', { class: 'kitap-cerceve', src: 'agac.html?v=5', title: 'Görev kitabı' });
+  const cerceve = h('iframe', { class: 'kitap-cerceve', src: 'agac.html?v=6', title: 'Görev kitabı' });
   const yerlestir = () => {
     const ust = document.getElementById('ust').getBoundingClientRect().bottom;
     const alt = document.getElementById('alt').getBoundingClientRect().height;
