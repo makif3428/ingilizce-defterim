@@ -5,11 +5,11 @@ import { SUPABASE_URL, SUPABASE_KEY } from './config.js';
 import { KONULAR, SEVIYELER, TUM_SORULAR, SORU } from './sorular.js?v=13';
 import { SBS_SORULAR, BECERILER } from './sbs_sorular.js?v=2';
 import { ceviriNormal, ceviriEsit, yazNormal, yakinCevap } from './ceviri.js?v=5';
-import { OKUMALAR, OKUMA } from './okuma.js?v=5';
+import { OKUMALAR, OKUMA } from './okuma.js?v=6';
 import { DESTELER, DESTE } from './desteler.js?v=4';
 import { MESLEKI_ALANLAR, MESLEKI_SORULAR, MESLEKI_DESTELER } from './mesleki.js?v=3';
 import { GOREVLER } from './agac-veri.js?v=1';
-import { YENI_SORULAR } from './agac-sorular.js?v=5';
+import { YENI_SORULAR } from './agac-sorular.js?v=6';
 import { ESLEME } from './agac-esleme.js?v=2';
 // Mesleki sorular ve desteler arama tablolarına girer (tekrar kutusu ve deste sayfası için)
 // ama genel havuza ve konu listesine girmez: yalnız Mesleki dil sayfasından çalışılır.
@@ -990,7 +990,7 @@ function gorevDurumu() {
 }
 
 function sayfaGorevKitabi() {
-  const cerceve = h('iframe', { class: 'kitap-cerceve', src: 'agac.html?v=8', title: 'Görev kitabı' });
+  const cerceve = h('iframe', { class: 'kitap-cerceve', src: 'agac.html?v=9', title: 'Görev kitabı' });
   const yerlestir = () => {
     const ust = document.getElementById('ust').getBoundingClientRect().bottom;
     const alt = document.getElementById('alt').getBoundingClientRect().height;
@@ -1589,7 +1589,7 @@ function sayfaOkumalar() {
   ekrana(h('section', {},
     h('a', { href: '#/', class: 'kucuk' }, '← Bugün'),
     h('h1', { style: 'margin-top:10px' }, 'Okuma metinleri'),
-    h('p', { class: 'soluk' }, 'Renkli kalıplara dokununca anlamları çıkar. Her metnin sonunda 3 soru var.'),
+    h('p', { class: 'soluk' }, 'Renkli kalıplara dokununca anlamları çıkar. Her metnin sonunda anlama soruları var.'),
     ...SEVIYELER.filter(sev => OKUMALAR.some(o => o.sev === sev)).map(sev => h('div', { class: 'kart' },
       h('h2', {}, sev, ' ', sev === S.profil.seviye ? h('span', { class: 'rozet' }, 'senin seviyen') : null),
       h('ul', { class: 'liste' }, OKUMALAR.filter(o => o.sev === sev).map(o => h('li', {},
