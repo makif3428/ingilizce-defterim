@@ -5,7 +5,7 @@ import { SUPABASE_URL, SUPABASE_KEY } from './config.js';
 import { KONULAR, SEVIYELER, TUM_SORULAR, SORU } from './sorular.js?v=14';
 import { SBS_SORULAR, BECERILER } from './sbs_sorular.js?v=3';
 import { ceviriNormal, ceviriEsit, yazNormal, yakinCevap } from './ceviri.js?v=6';
-import { OKUMALAR, OKUMA } from './okuma.js?v=7';
+import { OKUMALAR, OKUMA } from './okuma.js?v=8';
 import { DESTELER, DESTE } from './desteler.js?v=4';
 import { MESLEKI_ALANLAR, MESLEKI_SORULAR, MESLEKI_DESTELER } from './mesleki.js?v=4';
 import { GOREVLER, BOLUMLER } from './agac-veri.js?v=1';
@@ -1102,7 +1102,7 @@ async function sayfaGorevKitabi() {
   window.addEventListener('resize', boyla);
   window.addEventListener('hashchange', () => window.removeEventListener('resize', boyla), { once: true });
   try {
-    const { kitapAc } = await import('./agac.js?v=13');
+    const { kitapAc } = await import('./agac.js?v=14');
     if (kap.isConnected) kitapAc(kap, window.ingKopru);
   } catch (e) {
     kap.replaceChildren(h('div', { class: 'kart' }, h('p', {}, 'Görev kitabı yüklenemedi. İnternete bağlanıp sayfayı yenile.')));
