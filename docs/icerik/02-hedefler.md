@@ -4,6 +4,8 @@ Amaç: A2 -> B2 yolundaki Türk öğrenciler için her seviyede ne kadar içerik
 Günlük yük varsayımı: 20-30 dakika (hesaplarda 25 dk).
 Not: Bulamadığım ya da kaynağını doğrulayamadığım sayılar "(doğrulanamadı)" diye işaretli. Bunlar tahmindir.
 
+**Doğrulama (2026-12-16, #50):** işaretli yerler Gemini ile web'den kontrol edildi, bir kısmı ayrıca Sonnet alt ajanıyla örneklendi. Doğrulananın işareti kaldırıldı; kaynağı bulunamayan ya da tek kaynaklı kalan yerlerde "(doğrulanamadı)" duruyor.
+
 ---
 
 ## 1. Araştırma bulguları
@@ -24,19 +26,19 @@ Not: Bulamadığım ya da kaynağını doğrulayamadığım sayılar "(doğrulan
 Birim "lemma" mı "kelime ailesi" mi, kaynakta açık değil (doğrulanamadı). Sayılar birbirine yakın, aralıklar da üst üste biniyor. Yani seviyeler arası fark sadece birkaç yüz kelime.
 
 **Oxford 3000 / 5000.**
-- Oxford 3000: A1-B2 arası 3000 çekirdek kelime. OUP blogunda dağılım yaklaşık A1 900, A2 800, B1 700, B2 600 diye geçiyor (ikincil kaynak, sayfayı doğrudan okuyamadım; doğrulanamadı).
+- Oxford 3000: A1-B2 arası 3000 çekirdek kelime. OUP'un 2019 tarihli Teaching English blog yazısında revize listenin dağılımı yaklaşık A1 900, A2 800, B1 700, B2 600 (doğrulandı: Gemini ve Sonnet örneklemesi; sözlük sayfasının kendisi açılamadı).
 - Oxford 5000: 3000'in üstüne B2 ve C1 için yaklaşık 2000 kelime ekler.
 - Bir kelime, sözcük türüne göre farklı seviyede olabilir (ör. "book" isim A1, fiil A2).
 
-**English Vocabulary Profile (EVP).** İngiliz İngilizcesi bölümünde toplam 15.671 madde ve 6.747 tekil kelime var. Seviye başına dağılımı sayfalardan çıkaramadım (doğrulanamadı).
+**English Vocabulary Profile (EVP).** İngiliz İngilizcesi bölümünde toplam 15.671 madde ve 6.747 tekil kelime var. Seviye başına dağılımı sayfalardan çıkaramadım. Gemini sayıları BEA 2025 makalesine (arXiv 2506.02758) dayandırdı; Sonnet örneklemesi sayıları bulamadı, o yüzden bu iki sayı da (doğrulanamadı) kalıyor.
 
-**Cambridge sınav listeleri.** A2 Key listesi yaklaşık 31-32 sayfa, B1 Preliminary listesi yaklaşık 53 sayfa (Ağustos 2025 PDF'leri). Kelime sayısı yazmıyor (doğrulanamadı). Cambridge, listenin sınavdaki her kelimeyi kapsamadığını söylüyor. B2 First için resmi kelime listesi bulamadım (doğrulanamadı).
+**Cambridge sınav listeleri.** A2 Key listesi yaklaşık 31-32 sayfa, B1 Preliminary listesi yaklaşık 53 sayfa (Ağustos 2025 PDF'leri). Kelime sayısı yazmıyor. Cambridge, listenin sınavdaki her kelimeyi kapsamadığını söylüyor. B2 First ve üstü için ayrı resmi liste yok, Cambridge English Vocabulary Profile'a yönlendiriyor (doğrulandı: Gemini).
 
-**CEFR-J (Tono).** A1 üç, A2 iki alt seviyeye bölünmüş; B1 ve B2 de ikişer alt seviye. Seviye başına kelime sayısını bulamadım (doğrulanamadı). Dosyalar GitHub'da var, sayılabilir.
+**CEFR-J (Tono).** A1 üç, A2 iki alt seviyeye bölünmüş; B1 ve B2 de ikişer alt seviye. Seviye başına kelime sayısı: Gemini ana seviyeler için A1 1166, A2 1411, B1 2445, B2 2779 (toplam 7801, Wordlist v1.6) dedi; Sonnet örneklemesi bu sayıları GitHub README'sinde bulamadı (doğrulanamadı). Dosyalar `openlanguageprofiles/olp-en-cefrj` GitHub deposunda, sayılabilir.
 
 ### 1.2 Gramer
 
-- English Grammar Profile (EGP): Cambridge Öğrenci Derlemi'ne (yaklaşık 55 milyon kelime) dayanan, 1200'den fazla "can-do" maddesi. Seviye başına madde sayısını bulamadım (doğrulanamadı).
+- English Grammar Profile (EGP): Cambridge Öğrenci Derlemi'ne (yaklaşık 55 milyon kelime) dayanan, 1200'den fazla "can-do" maddesi. Resmi sayfa seviye başına sabit bir sayı tablosu vermiyor (doğrulandı: Gemini); toplam yaklaşık 1222 madde.
 - Aşağıdaki başlıklar EGP sitesinden doğrulanmış liste değil; genel bilgime göre derlenmiş kısa bir özet (doğrulanamadı). Kendi cümlelerimle yazdım.
 
 | Seviye | Gramerde ana alanlar |
@@ -77,11 +79,11 @@ Not: LanguageCert farklı, seviye başına ayrı tahmin yayınlıyor (A1 95, A2 
 | Upper Intermediate | 1251-2100 |
 | Advanced | 2101-3600 |
 
-Hangisi hangi CEFR seviyesi, bu sayfada yok. Benim tahminim: Elementary ~A1-A2, Intermediate ~A2-B1, Upper Int ~B1-B2, Advanced ~B2-C1 (doğrulanamadı).
-- Oxford Bookworms: Starter ve 1-6. Cambridge English Readers: Starter ve 1-6. Her aşamanın tam headword sayısını bu aramada doğrulayamadım (doğrulanamadı).
+Hangisi hangi CEFR seviyesi, bu sayfada yok. Benim tahminim: Elementary ~A1-A2, Intermediate ~A2-B1, Upper Int ~B1-B2, Advanced ~B2-C1. Gemini daha düşük bir eşleme önerdi (Intermediate ~A2, Upper Int ~B1, Advanced ~B2-C1); resmi eşleme bulunamadı (doğrulanamadı).
+- Oxford Bookworms: Starter ve 1-6. Cambridge English Readers: Starter ve 1-6. Oxford Bookworms Library headword sayıları: Starter 250, 1: 400, 2: 700, 3: 1000, 4: 1400, 5: 1800, 6: 2500 (doğrulandı: Gemini ve Sonnet; Stage 3-5 yalnız OUP Japan kataloğundan). Cambridge English Readers: Starter 250, 1: 400, 2: 800, 3: 1300, 4: 1900, 5: 2800, 6: 3800 (Gemini; Sonnet bakmadı).
 - Nation (2009): yılda yaklaşık 500.000 kelime okumak hedefi; yıllarca sürdürülmeli.
 - Day ve Bamford: kısa, kolay kitaplarla haftada bir kitap. Nation ve Wang (1999): seviye 2-3'te haftada bir, seviye 4'te 1,5, seviye 5-6'da iki kitap.
-- "1 milyon kelime" hedefi yaygın ama ikincil kaynaktan (doğrulanamadı).
+- "1 milyon kelime" hedefi yaygın; Sakai (2002) ve Nation'ın okuma çalışmalarına dayanıyor (doğrulandı: yalnız Gemini).
 
 **Bizim için:** 500.000 kelime/yıl günde 25 dakikayla (hepsi okumaya ayrılsa bile) mümkün değil. Uygulamadaki metinler "bol okuma" değil, "kısa, yoğun okuma + kelime pekiştirme". Bu yüzden metin sayısını gerçekçi tutuyoruz ve kullanıcıyı dış okumaya (graded reader) yönlendirmeyi öneriyoruz.
 
@@ -89,13 +91,13 @@ Hangisi hangi CEFR seviyesi, bu sayfada yok. Benim tahminim: Elementary ~A1-A2, 
 
 - **Bir kelimeyi öğrenmek için karşılaşma sayısı:** Webb'e göre tam bilgi için 10'dan fazla tekrar gerekebilir; anlam için 1-4 karşılaşma bile işe yarayabilir. Uzun metinlerden öğrenmede 8-12 karşılaşma öneren çalışma var. Tek bir sayı yok; tür ve ölçüme göre değişiyor.
 - **Aralıklı tekrar yükü:** Anki belgeleri, günde 20 yeni kart eklenince ilk dönemde günlük tekrarın yaklaşık 200 karta çıkabileceğini söylüyor. Uygulama blogları günde 10-20 yeni kelimeyi sürdürülebilir buluyor (araştırma değil, pratik tavsiye).
-- **Bir gramer noktasını oturtmak için kaç soru:** Güvenilir bir kaynak bulamadım (doğrulanamadı). Aşağıda kendi tasarım tahminimi kullandım.
+- **Bir gramer noktasını oturtmak için kaç soru:** Evrensel sabit bir sayı yok; en yakın ampirik kaynak Koedinger vd. (2023, PNAS): bir bilgi bileşeninde ustalaşmak için ortalama ~7 geri bildirimli pratik fırsatı (doğrulandı: Gemini). Aşağıda kendi tasarım tahminimi kullandım.
 
 **Leitner yük hesabı (koordinatör düzeltmesi).** Uygulamadaki aralıklar: 1, 3, 7, 14, 30, 60 gün. Hiç yanlış yapılmazsa bir kelime ilk görüldükten sonra yaklaşık 6 tekrar alır (1., 4., 11., 25., 55., 115. günler). Günde N yeni kelime eklenirse, birkaç ay sonra her gün yaklaşık 6xN tekrar gelir (her kelime 6 tekrar, kelimeler üst üste biner). Yanlışlar kelimeyi geri düşürdüğü için gerçek yük biraz daha fazladır (~7-8xN). Günde 8 yeni kelime = yaklaşık 50-65 tekrar/gün; kart başına 6-8 saniyeyle 6-8 dakika. Günde 15 yeni kelime = 90-120 tekrar/gün, 25 dakikalık günü tek başına doldurur. Yani günde 8-10 yeni kelime sürdürülebilir üst sınır. Bir kelime 6 başarılı tekrar + metin/soru içinde karşılaşmalarla Webb'in ~10 karşılaşmasına ulaşır.
 
 ### 1.6 Sınav biçimi (şablon olarak)
 
-Kaynak: Cambridge İngilizce sınav biçimi sayfaları. Metin uzunluğunu sayfalar vermiyor (doğrulanamadı), sadece FCE'de toplam okuma 2200-2500 kelime.
+Kaynak: Cambridge İngilizce sınav biçimi sayfaları. A2 Key ve B1 Preliminary sayfaları metin uzunluğu vermiyor; FCE'de toplam okuma 2200-2500, C1 Advanced'de yaklaşık 3000-3500 kelime (Gemini; düzeltildi).
 
 **A2 Key** (Reading+Writing 60 dk, 7 bölüm, 32 soru; Listening yaklaşık 30 dk, 5 bölüm, 25 soru)
 | Bölüm | Tür | Soru |
@@ -182,7 +184,7 @@ Kurallar:
 
 Gerekçe:
 - Sınavda bir bölüm 5-10 soru (FCE R1-R3 8'er). Oturum başına 10 soru ~8-10 dk sürer, 25 dk'lık günlük yüke sığar.
-- Havuzu oturumdan 2,5-3 kat büyük tutmak (24-30), aynı soruyu tekrar sormadan 2-3 farklı oturum sağlar. Böylece bir noktaya 20-30 soruluk toplam pratik düşer; bu sayı bilimsel doğrulanmış değil (doğrulanamadı), Leitner tekrarı ve soru çeşitliliği ile desteklenir.
+- Havuzu oturumdan 2,5-3 kat büyük tutmak (24-30), aynı soruyu tekrar sormadan 2-3 farklı oturum sağlar. Böylece bir noktaya 20-30 soruluk toplam pratik düşer; bu sayı bir tasarım tercihi; en yakın kanıt Koedinger vd. 2023 (~7 fırsat/bileşen, doğrulandı), Leitner tekrarı ve soru çeşitliliği ile desteklenir.
 - Soru tipi karışımı: ~60% mc, ~40% yaz (yazarak cevap daha çok hafıza kurar). Her soruda kısa Türkçe açıklama (`ac`).
 
 ### 2.4 Dinleme diyalogları

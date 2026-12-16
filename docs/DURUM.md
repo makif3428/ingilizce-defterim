@@ -26,7 +26,7 @@ Akif'in kararları köşeli parantezde (2026-12-16).
 
 ### Sırada
 1. **Detaylı ders içerikleri**: `agac-detayli.js` boş, 93 görevin her biri için uzun anlatım (biçim dosyanın başında). [Akif: Gemini yazar, Sonnet hafifçe denetler]
-2. **İçerik üretimi**: okuma metinleri A2 10, B1 11, B2 11 (hedef seviye başına 20+); görev havuzları küçük. Yol haritası `docs/icerik/`te. Önce 02-hedefler ve 03-kaynaklar'daki "doğrulanamadı" işaretli 34 yer kaynağından kontrol edilmeli, aday kelimelerin (`aday-kelimeler.json`) seviyeleri doğrulanmalı. [Akif: Gemini üretir, Sonnet hafifçe denetler]
+2. **İçerik üretimi**: okuma metinleri tamamlandı (#50: A1 16, A2 21, B1 21, B2 21, C1 20; sesleri bekliyor). Doğrulama yapıldı (`docs/icerik/kelime-seviye-kontrol.md`). Kalan: görev havuzları küçük, yeni kelime desteleri, dinleme. Yol haritası `docs/icerik/`te. Önce 02-hedefler ve 03-kaynaklar'daki "doğrulanamadı" işaretli 34 yer kaynağından kontrol edilmeli, aday kelimelerin (`aday-kelimeler.json`) seviyeleri doğrulanmalı. [Akif: Gemini üretir, Sonnet hafifçe denetler]
 3. **Görevlere sesli dinleme soruları** eklenecek (soru türü); sesleri sonra üretilip eklenecek. Bütün görev sorularının seslendirilmesine gerek yok.
 4. `docs/ses-bekleyen.json`'daki 3 cümlenin sesi.
 5. **Ses üretim hattı**: Kokoro'yu Akif'in bilgisayarı yerine Gemini/Google aboneliğinin sunduğu bulut GPU'sunda (araştırılacak) çalıştırmak; her ses Whisper'dan geçirilip "metin / ses / Whisper dökümü" yan yana bir listede gösterilsin, Akif eşleşmeyenlere bakar.

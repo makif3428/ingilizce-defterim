@@ -11,6 +11,7 @@ Araştırmayı Claude alt ajanları (Sonnet) yaptı; koordinatör (Claude Opus) 
 | [04-uretim-rehberi.md](04-uretim-rehberi.md) | Kim yazar, kim denetler, biçim kuralları, kalite kontrol listesi, betik kontrolleri, üretim sırası |
 | [05-konu-ve-kelime-listeleri.md](05-konu-ve-kelime-listeleri.md) | Hazır konu planları: okuma konuları, diyalog durumları, gramer boşlukları, deste önerileri, phrasal verb adayları |
 | [aday-kelimeler.json](aday-kelimeler.json) | A2/B1/B2 için 30 deste önerisi, 1107 aday kelime (mevcut destelerle çakışmasız; seviyeleri doğrulanmalı) |
+| [kelime-seviye-kontrol.md](kelime-seviye-kontrol.md) | Aday kelimelerin seviye kontrolü (#50): önerilen seviyeyle uyuşmayan 564 kelime |
 | [mevcut-kelimeler.txt](mevcut-kelimeler.txt) | 2026-12-15'te destelerde olan 752 tekil kelime ve seviyesi (çakışma kontrolü için) |
 
 ## Kısa sonuç
@@ -54,6 +55,6 @@ Yani açık büyük: okumada ~3 kat, kelimede ~4-5 kat, görev sorularında ~2-3
 
 ## Bilinen eksikler
 
-- `02`: EGP/EVP/CEFR-J seviye başına sayılar ve bazı lisanslar "(doğrulanamadı)" işaretli; kullanmadan önce kaynağa bakılmalı.
-- `05`: Aday kelime seviyeleri ajanın kendi bilgisinden; CEFR-J ile doğrulanmalı. Gramer boşlukları görev adlarına göre çıkarıldı; soru bankasında dağınık soru olabilir.
+- `02`/`03`: 2026-12-16'da "doğrulanamadı" işaretli 34 yerin 26'sı kaynağından kontrol edildi (6'sı düzeltildi); kalan 8'i bulunamayan ya da meta not. Gemini sonuçlarının bir kısmı Sonnet ile örneklendi.
+- `05`: Aday kelime seviyeleri Gemini ile kontrol edildi, sonuç `kelime-seviye-kontrol.md`'de (yarıya yakını farklı seviyede çıktı; deste yazarken ona göre seçilmeli). Gramer boşlukları görev adlarına göre çıkarıldı; soru bankasında dağınık soru olabilir.
 - `CLAUDE.md` "SBS_SORULAR şu an boş" diyor, gerçekte 180 soru var (bu PR'da değiştirilmedi).

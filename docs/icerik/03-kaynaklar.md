@@ -1,6 +1,6 @@
 # Açık kaynaklar ve lisanslar (içerik araştırması)
 
-Tarih: 2026-12-15. Bu not hukuki tavsiye değildir. Emin olmadığım yerleri "(doğrulanamadı)" diye işaretledim. Kullanmadan önce ilgili sayfayı bir kez daha açıp bakın.
+Tarih: 2026-12-15. Bu not hukuki tavsiye değildir. Emin olmadığım yerleri "(doğrulanamadı)" diye işaretledim. 2026-12-16'da (#50) Gemini ile web'den kontrol edildi; bir kısmı Sonnet alt ajanıyla örneklendi. Aşağıda doğrulananların işareti kaldırıldı, tek kaynaklı olanlar "(Gemini)" ile belirtildi. Kullanmadan önce ilgili sayfayı bir kez daha açıp bakın.
 
 ## Önce kısa karar
 
@@ -15,33 +15,33 @@ Kısaltma: B = birebir kopyalama, U = uyarlama (atıfla), İ = yalnız ilham / k
 
 | Kaynak | Ne verir | Lisans | Kullanım | Atıf |
 |---|---|---|---|---|
-| NGSL (newgeneralservicelist.com) | ~2800 genel sık kelime | "Creative Commons, ticari kullanım dahil" (sürüm belirtilmemiş, doğrulanamadı) | B (liste) | Kaynak adı yazılsın; sürüm net olmadığı için yazara sorulabilir |
-| NAWL, TSL (aynı site) | Akademik / TOEIC kelimeleri | NGSL ile aynı sitede; ayrı bir lisans sayfası görmedim (doğrulanamadı) | B (liste), emin değilsek U | Kaynak adı |
+| NGSL (newgeneralservicelist.com) | ~2800 genel sık kelime | CC BY-SA 4.0 (ticari kullanım dahil; doğrulandı: Gemini + Sonnet) | B (liste) | Kaynak adı yazılsın; türevlerde ShareAlike |
+| NAWL, TSL (aynı site) | Akademik / TOEIC kelimeleri | NGSL ile aynı sitede; Gemini CC BY-SA 4.0 dedi; Sonnet ayrı lisans ifadesi bulamadı (doğrulanamadı) | B (liste), emin değilsek U | Kaynak adı |
 | CEFR-J Wordlist (cefr-j.org) | A1-B2 seviyeli kelime listesi, CEFR seviyeli | Tono Lab (TUFS) telifi; araştırma ve ticari kullanım serbest, "uygun atıfla"; değiştirip yeni liste yapmak serbest, kaynak gösterilir | B ve U | Zorunlu: kaynak gösterimi (Tono Laboratory, TUFS) |
-| CEFR-J Grammar Profile | Seviyeli dilbilgisi maddeleri | Atıf zorunlu; yeniden dağıtım şartı belirtilmemiş (doğrulanamadı) | U / İ | Atıf zorunlu |
+| CEFR-J Grammar Profile | Seviyeli dilbilgisi maddeleri | Telif TUFS Tono Laboratuvarı'nda; araştırma ve ticari amaçla ücretsiz, atıfla paylaşılabilir (standart CC lisansı değil; doğrulandı: Gemini + Sonnet) | U / İ | Atıf zorunlu |
 | Oxford 3000 / 5000 | A1-C1 çekirdek kelime listesi, seviyeli | © Oxford University Press; açık lisans bulamadım | **İ** (listeyi dosya olarak repoya koymayın) | Alıntı yapılırsa OUP |
-| English Vocabulary Profile (Cambridge) | Kelime-anlam-seviye veritabanı | © Cambridge; web'de serbest gezilir, açık lisans yok (doğrulanamadı) | **İ** | Yok (kopyalanmaz) |
-| Cambridge KET/PET kelime listeleri (PDF) | Sınav kelime listeleri | © Cambridge; yeniden dağıtım izni yok (doğrulanamadı) | **İ** (konu listesi gibi bak) | Yok |
-| Academic Word List (Coxhead) | 570 akademik kelime ailesi | Üniversite sayfasında net lisans yok; makale atıfla yaygın kullanılıyor (doğrulanamadı) | İ veya U (kelimeler) | Coxhead (2000), TESOL Quarterly 34(2) |
+| English Vocabulary Profile (Cambridge) | Kelime-anlam-seviye veritabanı | © Cambridge University Press; açık lisans yok, yalnız ticari olmayan kullanım (doğrulandı: Gemini) | **İ** | Yok (kopyalanmaz) |
+| Cambridge KET/PET kelime listeleri (PDF) | Sınav kelime listeleri | © Cambridge; yazılı izin olmadan yeniden dağıtım ve barındırma yasak (doğrulandı: Gemini) | **İ** (konu listesi gibi bak) | Yok |
+| Academic Word List (Coxhead) | 570 akademik kelime ailesi | © Victoria University of Wellington; açık CC lisansı yok, eğitim/araştırma için atıfla ücretsiz, ticari yeniden kullanım için izin gerekir (doğrulandı: Gemini) | İ veya U (kelimeler) | Coxhead (2000), TESOL Quarterly 34(2) |
 | Kelly list | CEFR seviyeli sıklık listesi | Bir R paketi CC BY-NC-SA 2.0 diyor; ana sayfayı doğrulayamadım | **İ** (NC + SA var) | Yazar atfı |
-| SUBTLEX-UK/US | Film altyazı sıklıkları | Genelde "araştırma amaçlı" (doğrulanamadı) | İ (sıralama için) | Makale atfı |
-| Wiktionary | Tanım, örnek, çeviri | CC BY-SA 4.0 (+GFDL) (bilgi; bu oturumda sayfa açmadım, doğrulanamadı) | **İ** | SA: kopyalarsak SA zorunlu |
-| WordNet (Princeton) | Kelime ilişkileri, tanımlar | Princeton'ın kendi serbest lisansı (BSD benzeri; doğrulanamadı) | U (ilişki/eş anlamlı fikri) | Telif bildirimini koru |
+| SUBTLEX-UK/US | Film altyazı sıklıkları | Ghent Üniversitesi: makale atfıyla araştırma amaçlı ücretsiz, ticari kullanım için izin gerekir (doğrulandı: Gemini) | İ (sıralama için) | Makale atfı |
+| Wiktionary | Tanım, örnek, çeviri | CC BY-SA 4.0 (+GFDL) (doğrulandı: Gemini) | **İ** | SA: kopyalarsak SA zorunlu |
+| WordNet (Princeton) | Kelime ilişkileri, tanımlar | Princeton'ın kendi serbest lisansı (BSD benzeri, ticari kullanım dahil; telif bildirimi korunur; doğrulandı: Gemini) | U (ilişki/eş anlamlı fikri) | Telif bildirimini koru |
 | Tatoeba | Cümleler, İngilizce-Türkçe çeviri çiftleri | Varsayılan CC BY 2.0 FR; cümle başına farklı lisans olabilir (NC, ND, SA gibi) | B (CC BY olanlar), U | **Zorunlu: yazar adı** (cümle başına) |
-| Simple English Wikipedia | Basit İngilizce makaleler | CC BY-SA 4.0 (doğrulanamadı, bilgi) | **İ** (SA) | SA bulaşır |
-| Wikinews | Haber metinleri | CC BY 2.5 / 4.0 karışık (doğrulanamadı) | U ile dikkatli | Atıf |
+| Simple English Wikipedia | Basit İngilizce makaleler | CC BY-SA 4.0 (+GFDL; doğrulandı: Gemini) | **İ** (SA) | SA bulaşır |
+| Wikinews | Haber metinleri | Tarihe göre: 25 Eyl 2005 öncesi kamu malı, 2005-16 Ara 2024 CC BY 2.5, sonrası CC BY 4.0 (doğrulandı: Gemini + Sonnet) | U ile dikkatli | Atıf |
 | VOA Learning English | Seviyeli haber/hikaye metinleri, ses | VOA'nın kendi ürettiği metin/ses/video kamu malı; kredi isteniyor; fotoğraflar ve ortak kaynaklar hariç | B ve U (yalnız metin) | İstenen: "VOA / Voice of America / voanews.com" |
 | Project Gutenberg | Eski kitaplar | ABD'de çoğu kamu malı; "Project Gutenberg" adını kaldırırsak serbest | B ve U | Adı kullanmazsak gerekmez; yine de yazarı yazmak iyi |
-| Wikibooks | Ders kitapları (ör. İngilizce dilbilgisi) | CC BY-SA 4.0 (doğrulanamadı) | **İ** | SA bulaşır |
+| Wikibooks | Ders kitapları (ör. İngilizce dilbilgisi) | CC BY-SA 4.0 (+GFDL; doğrulandı: Gemini) | **İ** | SA bulaşır |
 | StoryWeaver / Global Digital Library | Seviyeli çocuk hikayeleri | Çoğu CC BY 4.0 (başlık başına kontrol et) | U (A1-A2 hikaye) | Zorunlu: yazar, çizer, kaynak, değişiklik notu |
-| CommonLit | Okuma metinleri | Metinlerin çoğu başkasının telifli; CommonLit kendi sitesinde kullanım izni var (doğrulanamadı) | **İ** | Yok |
-| Breaking News English | Seviyeli haber dersleri | Lisans bilgisini bulamadım (doğrulanamadı) | **İ** | Yok |
+| CommonLit | Okuma metinleri | Metinlerin çoğu başkasının telifli; CommonLit'in kendi dersleri ve müfredatı CC BY-NC-SA 4.0 (ticari olmayan; doğrulandı: Gemini) | **İ** | Yok |
+| Breaking News English | Seviyeli haber dersleri | © Sean Banville; kopyalama, başka sitede/uygulamada paylaşma ve satış yasak, yalnız kendi öğrencin/bireysel çalışma için çıktı serbest (doğrulandı: Gemini + Sonnet) | **İ** | Yok |
 | British Council LearnEnglish | Okuma, dinleme, dilbilgisi | © British Council, telifli | **İ** (konu listesi) | Yok (kopyalanmaz) |
 | BBC Learning English | Dersler, diyaloglar | © BBC, telifli | **İ** | Yok (kopyalanmaz) |
-| English Grammar Profile (Cambridge) | Seviyeli dilbilgisi yapıları | © Cambridge, açık lisans yok (doğrulanamadı) | **İ** (hangi yapı hangi seviyede) | Yok |
+| English Grammar Profile (Cambridge) | Seviyeli dilbilgisi yapıları | © Cambridge University Press; açık lisans yok, yalnız ticari olmayan kullanım (doğrulandı: Gemini) | **İ** (hangi yapı hangi seviyede) | Yok |
 | DailyDialog (veri seti) | 13 bin günlük diyalog | CC BY-NC-SA 4.0 (Hugging Face kartı; "yalnız araştırma") | **İ** (NC + SA) | Kopyalamıyoruz |
-| CEFR Companion Volume (Avrupa Konseyi) | Can-do ifadeleri (seviye tanımları) | © Council of Europe; kopyalama için başvuru formu var (doğrulanamadı) | **İ** (kendi cümlelerimizle yeniden yaz) | Atıf iyi olur |
-| OpenStax / LibreTexts ESL | Ders kitapları | OpenStax'ın İngilizce öğretimi kitabı yok; LibreTexts karışık lisans (doğrulanamadı) | İ | - |
+| CEFR Companion Volume (Avrupa Konseyi) | Can-do ifadeleri (seviye tanımları) | © Council of Europe; 500 kelimeden kısa alıntı atıfla serbest; fazlası için izin formu / publishing@coe.int (doğrulandı: Gemini) | **İ** (kendi cümlelerimizle yeniden yaz) | Atıf iyi olur |
+| OpenStax / LibreTexts ESL | Ders kitapları | OpenStax'ın İngilizce öğretimi kitabı yok; LibreTexts ESL rafı kitaba göre CC BY / BY-NC / BY-NC-SA karışık, OpenStax CC BY-NC-SA 4.0 (doğrulandı: Gemini) | İ | - |
 
 ## Notlar
 
@@ -116,5 +116,5 @@ Konu havuzu (CEFR-J, Cambridge ve genel konu listelerinden ilhamla): selamlaşma
 - DailyDialog (Hugging Face): https://huggingface.co/datasets/li2017dailydialog/daily_dialog
 - CEFR Companion Volume: https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-companion-volume-and-its-language-versions
 - AEL/AWL (Coxhead): https://www.wgtn.ac.nz/lals/resources/academicwordlist
-- Kelly list (R paketi kaydı; asıl sayfa doğrulanamadı): https://rdrr.io/github/antdurrant/word.lists/man/list_kelly.html
-- Wiktionary, Simple English Wikipedia, Wikibooks, Wikinews, WordNet, SUBTLEX, EVP, English Grammar Profile: bu oturumda lisans sayfalarını açmadım; genel bilgiye dayanıyor (doğrulanamadı). Kullanmadan önce kontrol edin.
+- Kelly list (R paketi kaydı, MIT; resmi KELLY sayfaları Språkbanken ve Sketch Engine'de, lisans CC BY 4.0 / BY-SA arası değişiyor: Gemini): https://rdrr.io/github/antdurrant/word.lists/man/list_kelly.html
+- Wiktionary, Simple English Wikipedia, Wikibooks, Wikinews, WordNet, SUBTLEX, EVP, English Grammar Profile: 2026-12-16'da Gemini ile lisans sayfalarından kontrol edildi (ayrıntı yukarıdaki tabloda). Kullanmadan önce yine de sayfayı bir kez daha açıp bakın.
