@@ -1,6 +1,6 @@
 # İngilizce Defterim: durum ve devir notu
 
-Son güncelleme: 2026-12-16 03:00 (Akif'in Claude'u). Akif'in limiti bittiğinde işi Karpuz devralsın diye yazıldı.
+Son güncelleme: 2026-12-16 04:20 (Akif'in Claude'u). Akif'in limiti bittiğinde işi Karpuz devralsın diye yazıldı.
 Kod bilgisi `CLAUDE.md`'de; burada ne yapıldı, nerede kalındı ve sırada ne var yazıyor.
 
 ## 2026-12-15/16 gecesi canlıya çıkanlar
@@ -12,9 +12,12 @@ Kod bilgisi `CLAUDE.md`'de; burada ne yapıldı, nerede kalındı ve sırada ne 
 | #43 | #38 | Yol haritası (`#/yol`), Tekrar bölümü (`#/tekrar`: beceri testleri + biten görevin 10/30/3 gün aralıkla 5 soruluk yoklaması), görev penceresinde "Detaylı ders" sekmesi (`agac-detayli.js`, içerik şimdilik boş). Kod `yol.js`'te, `yolKur(ctx)` ile app.js'ten bağımlılık alır. |
 | #44 | #35 | İçerik zenginleştirme araştırması `docs/icerik/` (envanter, hedefler, kaynaklar, üretim rehberi, konu ve kelime listeleri). Yalnız belge; içerik üretilmedi. |
 | #45 | #15 | Görev kitabı siteye gömüldü: iframe yok, `agac.js` `kitapAc(kapsayici, kopru)` ile sitenin içinde gölge kökte (shadow DOM) çizilir. Telefonda tek kaydırma. Alt menüde "Konular" sekmesinin adı **Görevler** oldu (adres hâlâ `#/konular`). |
+| #51 | #49 | Detaylı dersler: `agac-detayli.js` 93/93 görev dolu (Gemini neon-high yazdı, 3 Sonnet denetçi). PR'da açık kalan yumuşatmalar: aşırı kesin ifadeler, siz/sen tutarlılığı, `reported_soru` "wanted to know me" notu, `passive_basit` örneği, `future_cont` çevirisi, `en` alanındaki "(Yanlış: …)" notları. |
+| #53 | #52 | Ses hattı ilk denemesi: bekleyen 3 cümle Kokoro → Whisper (3/3 tuttu) → kovaya yüklendi. |
+| #54 | #50 | Okuma metinleri +53 (A1 16, A2 21, B1 21, B2 21, C1 20; toplam 99, hepsi ≤1500 karakter). 02/03'teki 34 "doğrulanamadı"dan 26'sı çözüldü, 8'i işaretli kaldı. Aday kelime seviyeleri `docs/icerik/kelime-seviye-kontrol.md` (Gemini 1107'nin 564'ünü farklı buldu; B1 deste 3 ve 9 kontrol edilmedi). `docs/ses-bekleyen.json`'da 591 ses bekliyor. |
 
 Supabase'e uygulanan migration'lar: `20261215_ing_kelime_kaynak` (kaynak kısıtına 'kelime'), `20261216_ing_cevap_gecmisi` (yalnız okuyan özet fonksiyonu, RLS'e uyar).
-Şu anki sürümler: `app.js?v=50`, `agac.js?v=13`, `agac.css?v=13`, `sw.js` `SURUM = 'defter-v23'`.
+Şu anki sürümler: `app.js?v=52`, `agac.js?v=15`, `okuma.js?v=8`, `agac-detayli.js?v=2`, `agac.css?v=13`, `sw.js` `SURUM = 'defter-v23'`.
 
 ## Bilinen küçük ödünler (bilerek böyle)
 - Yarım kalıp sürdürülen günlük akış oturumunda sonuç ekranındaki "Devam: <sonraki adım>" düğmesi çıkmaz (fonksiyon saklanamıyor); kişi ana sayfadan devam eder.
@@ -25,11 +28,10 @@ Supabase'e uygulanan migration'lar: `20261215_ing_kelime_kaynak` (kaynak kısıt
 Akif'in kararları köşeli parantezde (2026-12-16).
 
 ### Sırada
-1. **Detaylı ders içerikleri**: `agac-detayli.js` boş, 93 görevin her biri için uzun anlatım (biçim dosyanın başında). [Akif: Gemini yazar, Sonnet hafifçe denetler]
-2. **İçerik üretimi**: okuma metinleri tamamlandı (#50: A1 16, A2 21, B1 21, B2 21, C1 20; sesleri bekliyor). Doğrulama yapıldı (`docs/icerik/kelime-seviye-kontrol.md`). Kalan: görev havuzları küçük, yeni kelime desteleri, dinleme. Yol haritası `docs/icerik/`te. Önce 02-hedefler ve 03-kaynaklar'daki "doğrulanamadı" işaretli 34 yer kaynağından kontrol edilmeli, aday kelimelerin (`aday-kelimeler.json`) seviyeleri doğrulanmalı. [Akif: Gemini üretir, Sonnet hafifçe denetler]
-3. **Görevlere sesli dinleme soruları** eklenecek (soru türü); sesleri sonra üretilip eklenecek. Bütün görev sorularının seslendirilmesine gerek yok.
-4. `docs/ses-bekleyen.json`'daki 3 cümlenin sesi.
-5. **Ses üretim hattı**: Kokoro'yu Akif'in bilgisayarı yerine Gemini/Google aboneliğinin sunduğu bulut GPU'sunda (araştırılacak) çalıştırmak; her ses Whisper'dan geçirilip "metin / ses / Whisper dökümü" yan yana bir listede gösterilsin, Akif eşleşmeyenlere bakar.
+1. **591 sesi üret**: `docs/ses-bekleyen.json` (yeni okuma metinleri, kalıplar). Hat kurulu: `kokoro-ses` skill'i (Kokoro `--yalniz-uret` → `kontrol.py` Whisper → tutmayanlar `gemini_dinle.py` → Akif onayı → `--yukle`). Bulut GPU gereksiz: Colab AI Pro 200 birim/ay var ama yerel ~1 sn/cümle.
+2. **Görevlere sesli dinleme soruları** eklenecek (soru türü); sesleri sonra üretilip eklenecek. Bütün görev sorularının seslendirilmesine gerek yok.
+3. **Detaylı derslerde kalan yumuşatmalar** (#51'deki liste), istenirse ikinci tur.
+4. **İçerik üretiminin devamı**: görev havuzları küçük, yeni kelime desteleri (aday kelime kontrolüne göre), 8 doğrulanamayan kaynak işareti. [Akif: Gemini üretir, Sonnet hafifçe denetler]
 
 ### Rafta / sonraya
 - **Üretim (serbest yazma, mülakat, rol oyunu)** [Akif: rafa kalktı, panoda Ertelendi].
