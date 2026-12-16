@@ -1102,7 +1102,7 @@ async function sayfaGorevKitabi() {
   window.addEventListener('resize', boyla);
   window.addEventListener('hashchange', () => window.removeEventListener('resize', boyla), { once: true });
   try {
-    const { kitapAc } = await import('./agac.js?v=14');
+    const { kitapAc } = await import('./agac.js?v=15');
     if (kap.isConnected) kitapAc(kap, window.ingKopru);
   } catch (e) {
     kap.replaceChildren(h('div', { class: 'kart' }, h('p', {}, 'Görev kitabı yüklenemedi. İnternete bağlanıp sayfayı yenile.')));
