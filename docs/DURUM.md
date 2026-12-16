@@ -44,7 +44,7 @@ Akif'in kararları köşeli parantezde (2026-12-16).
 - SRS: kutu 1'deki yanlışlar sırada geride kalabiliyor; öncelik verilmeli.
 - Şıklı soru oranı hâlâ yüksek (#3).
 - #27'nin kutuları işaretlenmedi: maddelerin çoğu PR #28, #40, #41, #42'de kapandı; kalanlar gözden geçirilip issue kapatılmalı. PIN düz metin maddesi Akif kararıyla yapılmayacak.
-- `CLAUDE.md`'de edge function (Gemini) hâlâ anlatılıyor; site Gemini'yi artık çağırmıyor (#34, `yapayZeka` boş). Function silinsin mi, Akif karar verecek.
+- Edge function `ing-yapay-zeka`: Gemini kısımları (çeviri/kelime kontrolü) artık kullanılmıyor (#34), ama **toplu Kokoro ses yüklemesi bu function'dan geçiyor, function silinmez**. Ölü Gemini kodunun temizlenmesi Akif'in kararına bağlı.
 - Backlog: #25 B1+ arayüz İngilizce, #10 ebeveynler için kolay mod, #11 aile meydan okuması.
 
 ## Devralırken
