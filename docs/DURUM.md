@@ -19,21 +19,26 @@ Supabase'e uygulanan migration'lar: `20261215_ing_kelime_kaynak` (kaynak kısıt
 ## Bilinen küçük ödünler (bilerek böyle)
 - Yarım kalıp sürdürülen günlük akış oturumunda sonuç ekranındaki "Devam: <sonraki adım>" düğmesi çıkmaz (fonksiyon saklanamıyor); kişi ana sayfadan devam eder.
 - Yol haritası yoklamaları (`bitince` olan oturumlar) yarım kalırsa saklanmaz, baştan başlar.
-- Görev testleri hâlâ görev kitabının kendi test motorunda (`agac.js`); sitenin soru ekranındaki ipucu/dinle düğmeleri orada yok.
+- Görev testleri görev kitabının kendi test motorunda (`agac.js`) kalacak [Akif 2026-12-16: ders anlatımından sonra ya da doğrudan teste geçilince test ağaç kısmında çözülsün; sitenin soru ekranına taşınmayacak].
 
 ## Yapılacaklar
-Akif'in kararları köşeli parantezde. Ses işleri ayrı ve kapsamlı bir seslendirme işi olarak ele alınacak [Akif: şimdilik sese girme].
+Akif'in kararları köşeli parantezde (2026-12-16).
 
-### Büyük işler
-1. **Üretim (serbest yazma, mülakat, rol oyunu)** yok; konuşma yalnız cümle okumak. Yapay zekâ çıkarıldı (#4), yapay zekâsız bir yolu düşünülmeli. [Akif: ertelendi]
-2. **Gerçek dinleme** yok: diyalog/anons + anlama soruları. Şu an tek cümle dikte. [Akif: ertelendi]
-3. **İçerik üretimi**: okuma metinleri A2 10, B1 11, B2 11 (hedef seviye başına 20+); görev havuzları küçük. Yol haritası `docs/icerik/`te. Önce 02-hedefler ve 03-kaynaklar'daki "doğrulanamadı" işaretli 34 yer kaynağından kontrol edilmeli, aday kelimelerin (`aday-kelimeler.json`) seviyeleri doğrulanmalı.
-4. **Detaylı ders içerikleri**: `agac-detayli.js` boş, 93 görevin her biri için uzun anlatım yazılacak (biçim dosyanın başında).
-5. **Görev testlerini sitenin soru ekranına taşımak** (`oturum()`): tek motor, ipucu ve yazım toleransı aynı olur.
-6. **Seslendirme işi (toplu)**: #9 kişinin eklediği kelimelerin sesi; ders kartlarında ve görev testlerinde dinle düğmesi; görev sorularının sesleri (bu yüzden dinlemeye girmiyorlar); `docs/ses-bekleyen.json`'daki 3 cümle; kelime tekrarında her kartta çıkan "sesi hazır değil" uyarısı.
-7. **Görünüş**: görev kitabının renkleri sitenin geri kalanından farklı; telefonda görev kitabının sol menüsü uzun (seçimde ağaca kaydırılıyor ama menü yine üstte). [Akif: görünüş sonraya]
+### Sırada
+1. **Detaylı ders içerikleri**: `agac-detayli.js` boş, 93 görevin her biri için uzun anlatım (biçim dosyanın başında). [Akif: Gemini yazar, Sonnet hafifçe denetler]
+2. **İçerik üretimi**: okuma metinleri A2 10, B1 11, B2 11 (hedef seviye başına 20+); görev havuzları küçük. Yol haritası `docs/icerik/`te. Önce 02-hedefler ve 03-kaynaklar'daki "doğrulanamadı" işaretli 34 yer kaynağından kontrol edilmeli, aday kelimelerin (`aday-kelimeler.json`) seviyeleri doğrulanmalı. [Akif: Gemini üretir, Sonnet hafifçe denetler]
+3. **Görevlere sesli dinleme soruları** eklenecek (soru türü); sesleri sonra üretilip eklenecek. Bütün görev sorularının seslendirilmesine gerek yok.
+4. `docs/ses-bekleyen.json`'daki 3 cümlenin sesi.
+5. **Ses üretim hattı**: Kokoro'yu Akif'in bilgisayarı yerine Gemini/Google aboneliğinin sunduğu bulut GPU'sunda (araştırılacak) çalıştırmak; her ses Whisper'dan geçirilip "metin / ses / Whisper dökümü" yan yana bir listede gösterilsin, Akif eşleşmeyenlere bakar.
 
-### Küçük işler
+### Rafta / sonraya
+- **Üretim (serbest yazma, mülakat, rol oyunu)** [Akif: rafa kalktı, panoda Ertelendi].
+- #9 kişinin eklediği kelimelerin sesi [Akif: yapay zekâ işine dahil, rafa kalktı].
+- **Gerçek dinleme** (30-90 saniyelik diyalog/anons + anlama soruları; şu an tek cümle dikte) [Akif: ertelendi].
+- Ders kartlarında ve görev testlerinde dinle düğmesi [Akif: gerek yok; görevlerde sese yalnız okuma ve kelime kısmında gerek var, onlar zaten sitenin sesli sayfalarına gidiyor].
+- **Görünüş**: görev kitabının renkleri sitenin geri kalanından farklı; telefonda sol menü uzun [Akif: sonraya].
+
+### Küçük işler [Akif: sonra konuşulacak]
 - SBS seviye sınavı yarıda kalınca baştan başlıyor (yalnız gönderilemeyen sonuç saklanıyor, `sbsBekleyen`).
 - Günlük hatırlatıcı yok (PWA bildirimi ya da takvim dosyası).
 - SRS: kutu 1'deki yanlışlar sırada geride kalabiliyor; öncelik verilmeli.
