@@ -10,6 +10,7 @@ import { DESTELER, DESTE } from './desteler.js?v=4';
 import { MESLEKI_ALANLAR, MESLEKI_SORULAR, MESLEKI_DESTELER } from './mesleki.js?v=4';
 import { GOREVLER, BOLUMLER } from './agac-veri.js?v=1';
 import { yolKur } from './yol.js?v=1';
+import { karsilamaKur } from './karsilama.js?v=1';
 import { YENI_SORULAR } from './agac-sorular.js?v=7';
 import { ESLEME } from './agac-esleme.js?v=2';
 // Mesleki sorular ve desteler arama tablolarına girer (tekrar kutusu ve deste sayfası için)
@@ -972,6 +973,7 @@ function sayfaBugun() {
   const { metin: okuma, okunan } = gununOkumasi();
   const yarim = yarimOturum();
   ekrana(h('section', {},
+    KARSILAMA.karsilamaKarti(),
     yarim ? h('div', { class: 'kart' },
       h('h3', {}, '⏸️ Yarım kalan çalışma'),
       h('p', { class: 'soluk kucuk' }, `${yarim.baslik}: ${Math.min(yarim.bitenler, yarim.toplam)}/${yarim.toplam} soru çözüldü.`),
@@ -1943,7 +1945,7 @@ function verimKarti() {
 }
 
 function sayfaIlerleme() {
-  ekrana(h('section', {}, h('h1', {}, 'İlerleme'), YOL.ozetKarti(), yarisKarti(), ...ilerlemeGorunumu(S), verimKarti(), pinKarti(), kaldirKarti(),
+  ekrana(h('section', {}, h('h1', {}, 'İlerleme'), YOL.ozetKarti(), KARSILAMA.hatirlaticiKarti(), yarisKarti(), ...ilerlemeGorunumu(S), verimKarti(), pinKarti(), kaldirKarti(),
     h('div', { class: 'ortala' }, h('a', { href: '#/yonetici', class: 'kucuk' }, 'Yönetici'))));
 }
 
@@ -2357,6 +2359,9 @@ async function sayfaYonetici(altSayfa) {
 // ---------- yol haritası ve tekrar (yol.js) ----------
 const YOL = yolKur({ S, h, ekrana, oturum, toast, karistir, sevSira, konuSev, SORU, HAVUZ, KONULAR, SEVIYELER, GOREVLER, BOLUMLER, GOREV, soruGorevi, gorevDurumu,
   gorevIlerleme: () => window.ingKopru.gorevIlerleme(), cevapKaydet, asilCevaplar, satirCubuk, OKUMA, DESTELER, MESLEKI_ALANLAR, bugun, tarihStr, GOREV_SONUC, SBS_GECME });
+
+// ---------- karşılama ve günlük hatırlatıcı (karsilama.js) ----------
+const KARSILAMA = karsilamaKur({ h, S, toast });
 
 // ---------- yönlendirme ----------
 function yonlendir() {
