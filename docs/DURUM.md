@@ -17,7 +17,7 @@ Belinay (A1'den başlıyor) siteyi kullanmaya başlamadan önce yapılanlar. Hep
 | SBS kaldığı yerden | Yarım kalan SBS sınavı profil başına `ingDefter.sbsYarim.<profil>` ile 24 saat saklanır, SBS sayfasında "Devam et / Baştan başla" çıkar. `sbsBekleyen` davranışı aynı. |
 | SRS önceliği | Vadesi gelen tekrarlarda (gramer ve kelime) küçük kutu önce (kutu 1 = yeni yanlışlar), aynı kutuda en eski vadeli önce. Sayı sınırları değişmedi. |
 | SBS soru havuzu | `sbs_sorular.js` +80 soru (Gemini yazdı, Sonnet denetledi): A2 +10, B1 +30, B2 +30, C1 +10 (A1 12, A2 52, B1 72, B2 72, C1 52; toplam 260). Yeni sorular her seviyenin sonuna eklendi, eski kimlikler değişmedi. Çalışma, çeviri, görev soruları ve eski SBS sorularıyla benzerlik kontrolünden geçti (ikizler değiştirildi). SBS ekranında ses olmadığı için ses gerekmez. |
-| Ses | `docs/ses-bekleyen.json`'daki 591 ses Kokoro → Whisper → Gemini hattından geçiyor, onaylananlar kovaya yükleniyor (ayrı küçük PR ile liste boşaltılacak). |
+| Ses | `docs/ses-bekleyen.json`'daki 591 ses Kokoro → Whisper → Gemini hattından geçti: 563'ü kovaya yüklendi, 28'i şüpheli kaldı (Akif dinleyecek; listede duruyor). `uret_kokoro.py`'ye `TELAFFUZ` tablosu eklendi (ekran metni aynı, seslendirilen yazılış farklı). |
 
 Profil: `belinay` A1'e alındı (Akif'in kararı). Test profilleri profil seçiminde ve yarışta görünür kalıyor (Akif'in kararı).
 
