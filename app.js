@@ -177,14 +177,14 @@ async function hazirSes(metin) {
 // 2026-12-14 Akif: yalnız Kokoro sesi çalar. Kovada sesi olmayan metin hiç okunmaz
 // (yanlış ya da robotik telaffuz öğretmesin); eksik ses Claude ile üretilip kovaya eklenir.
 let sesSirasi = 0;
-async function seslendir(metin, hiz = 0.92) {
+async function seslendir(metin, hiz = 0.92, sessiz = false) {
   metin = String(metin || '').trim(); if (!metin) return;
   oynaticiyiAc();
   const bu = ++sesSirasi; // art arda basılırsa yalnız sonuncusu çalsın
   oynatici.pause();
   const url = await hazirSes(metin);
   if (bu !== sesSirasi) return;
-  if (!url) return toast(navigator.onLine === false ? 'Bu sesi çalmak için internet gerekiyor (bir kez dinlenince internetsiz de çalar).' : 'Bunun sesi henüz hazır değil.', 2600);
+  if (!url) return sessiz ? undefined : toast(navigator.onLine === false ? 'Bu sesi çalmak için internet gerekiyor (bir kez dinlenince internetsiz de çalar).' : 'Bunun sesi henüz hazır değil.', 2600);
   oynatici.src = url; oynatici.playbackRate = hiz < 0.8 ? 0.75 : 1; oynatici.play().catch(() => {});
 }
 const sesDugmesi = (metin, etiket = '🔊 Dinle', hiz) => sesVar && metin
@@ -1521,7 +1521,7 @@ function kelimeTekrar({ enCok = 20, sonra = null, ust = '' } = {}) {
         k.ornek ? h('p', { class: 'soluk', style: 'margin:0' }, k.ornek) : null,
         sesVar ? h('div', { class: 'btnler', style: 'margin-top:8px' }, sesDugmesi(k.en), k.ornek ? sesDugmesi(k.ornek, '🔊 Örnek cümle') : null) : null));
       devam.hidden = false; devam.focus();
-      seslendir(k.en);
+      seslendir(k.en, 0.92, true); // kendiliğinden çalan sesin yokluğu uyarı çıkarmaz; düğmeye basılırsa çıkar
     }
     const form = h('form', { onsubmit: e => {
       e.preventDefault(); if (bitti || !girdi.value.trim()) return;
