@@ -4,8 +4,8 @@ Son güncelleme: 2026-12-17 20:35 (Akif'in Claude'u). Akif'in limiti bittiğinde
 Kod bilgisi `CLAUDE.md`'de; burada ne yapıldı, nerede kalındı ve sırada ne var yazıyor.
 
 ## Nerede kaldık (2026-12-17 20:35)
-- **Canlıda:** `defter-v25`, `app.js?v=54`. #25 (PR #58), Belinay hazırlığı (#57) ve sesler (#59, #60) birleşti. Belinay profili A1'de, bu akşam kullanmaya başlıyor.
-- **Sürüyor:** Günlük akışta yarım kalıp devam edilen oturumun sonunda "Devam: <sonraki adım>" düğmesi çıkmıyor. Sonnet alt oturumunda düzeltiliyor (dal `claude/devam-dugmesi-*`, push yok). Akif önizlemede görüp "at" deyince canlıya çıkacak.
+- **Canlıda:** `defter-v26`, `app.js?v=55`. #25 (PR #58), Belinay hazırlığı (#57) ve sesler (#59, #60) birleşti. Belinay profili A1'de, bu akşam kullanmaya başlıyor.
+- **Devam düğmesi (canlıda, `app.js?v=55`, `defter-v26`):** Günlük akışta yarım kalıp sürdürülen gramer oturumunun sonunda artık "Devam: <sonraki adım>" düğmesi çıkıyor. Kayda `gunluk` işareti konuyor, kalan adımlar (`gunlukAdimlari` / `gunlukKos`) o anki duruma göre yeniden kuruluyor.
 - **Bekleyen 16 ses** (`docs/ses-bekleyen.json`): önce `a1_8` (Ece/Waiter diyaloğu, A1'deki tek sessiz okuma; konuşmacı adlarından sonra duraklama yok, "Ece" yanlış okunuyor). Ardından kantin metni ("8:00 am", "ayran"), geçmiş zaman "read", "use up" ve Gemini'nin itiraz ettiği 12 B1+ metin. Bunlar dinlenmedi, karar Claude + Gemini'nin. Hat: `kokoro-ses` skill'i, `uret_kokoro.py` içindeki `TELAFFUZ` tablosu.
 - **Test profilleri:** Deneme-MAK ve Deneme-SK'nın SBS kilidi 0'a alındı (Akif). Deneme-MAK'taki 0/40 test kaydı bilerek duruyor.
 
