@@ -64,7 +64,7 @@ export const DETAYLI_DERSLER = {
           { en: 'My brother [[is]] ten.', tr: 'Erkek kardeşim [[on yaşında]]. (has ten değil)' },
           { en: 'The rooms [[are]] clean.', tr: 'Odalar [[temiz]]. (The rooms is değil)' },
         ],
-        not: 'Cümlede meslek, sıfat ya da yer varsa [[am / is / are]] mutlaka görünmelidir.',
+        not: 'Başka bir fiil yokken meslek, sıfat ya da yer anlatıyorsan [[am / is / are]] kullanılmalıdır.',
       },
       {
         baslik: 'İnce noktalar ve kısa özet',
@@ -92,11 +92,11 @@ export const DETAYLI_DERSLER = {
           { en: 'They [[are not]] late.', tr: 'Onlar geç [[değil]].' },
           { en: 'This bag [[is not]] heavy.', tr: 'Bu çanta ağır [[değil]].' },
         ],
-        not: '[[not]] her zaman [[am]], [[is]] veya [[are]] kelimesinden hemen sonra gelir; asla öncesine konmaz.',
+        not: 'Düz olumsuz cümlede [[not]], [[am]], [[is]] veya [[are]] kelimesinden hemen sonra gelir; öncesine konmaz.',
       },
       {
         baslik: 'Olumsuz kısaltmalar ve \'am not\' istisnası',
-        metin: 'Günlük İngilizcede olumsuz yapılar neredeyse her zaman kısaltılarak kullanılır. [[is not]] ifadesi [[isn\'t]], [[are not]] ifadesi ise [[aren\'t]] biçimine dönüşür. İstersen özne ile fiili birleştirip [[not]] kelimesini ayrı bırakmak da tamamen doğrudur: [[he\'s not]], [[she\'s not]], [[you\'re not]], [[they\'re not]]. İki biçim arasında anlam farkı yoktur.\n\nAncak birinci tekil kişi olan [[I am not]] için çok önemli bir istisna vardır. [[am]] ve [[not]] hiçbir zaman birbirine yapışmaz; yani [[amn\'t]] diye bir kelime yoktur. Olumsuz kısaltma yalnızca özneyle birleşerek [[I\'m not]] biçiminde yapılır. Resmi yazılarda ise kısaltma yerine uzun hâller tercih edilir.',
+        metin: 'Günlük İngilizcede olumsuz yapılar çoğunlukla kısaltılarak kullanılır. [[is not]] ifadesi [[isn\'t]], [[are not]] ifadesi ise [[aren\'t]] biçimine dönüşür. İstersen özne ile fiili birleştirip [[not]] kelimesini ayrı bırakmak da tamamen doğrudur: [[he\'s not]], [[she\'s not]], [[you\'re not]], [[they\'re not]]. İki biçim arasında anlam farkı yoktur.\n\nAncak birinci tekil kişi olan [[I am not]] için çok önemli bir istisna vardır. [[am]] ve [[not]] hiçbir zaman birbirine yapışmaz; yani [[amn\'t]] diye bir kelime yoktur. Olumsuz kısaltma yalnızca özneyle birleşerek [[I\'m not]] biçiminde yapılır. Resmi yazılarda ise kısaltma yerine uzun hâller tercih edilir.',
         ornekler: [
           { en: '[[I\'m not]] tired at all.', tr: 'Hiç yorgun [[değilim]].' },
           { en: 'She [[isn\'t]] from Izmir.', tr: 'O İzmirli [[değil]].' },
@@ -112,13 +112,13 @@ export const DETAYLI_DERSLER = {
           { en: '[[Are]] you ready?', tr: 'Hazır [[mısın]]?' },
           { en: '[[Is]] he your brother? — Yes, he [[is]].', tr: 'O senin erkek kardeşin [[mi]]? — Evet, [[öyle]].' },
           { en: '[[Am]] I late? — No, you [[aren\'t]].', tr: 'Geç [[mi]] kaldım? — Hayır, [[kalmadın]].' },
-          { en: '[[Are]] the shops open today?', tr: 'Dükkanlar bugün açık [[mı]]?' },
+          { en: '[[Are]] the shops open today?', tr: 'Dükkânlar bugün açık [[mı]]?' },
         ],
         not: 'Olumlu kısa cevapta kısaltma yapılmaz: [[Yes, I am]] doğrudur, [[Yes, I\'m]] yanlıştır.',
       },
       {
         baslik: 'Sık yapılan hatalar',
-        metin: 'Bu konuda en yaygın hata, geniş zamanda eylem fiilleriyle kullanılan [[do]], [[does]] ve [[don\'t]] kelimelerini [[am / is / are]] ile karıştırmaktır. [[I don\'t am tired]] ya da [[Do you are a student?]] gibi cümleler yanlıştır; çünkü [[be]] fiili kendi olumsuzunu ve kendi sorusunu tek başına yapar.\n\nİkinci sık hata, soruda fiili başa almayı unutup cümleyi düz sırada bırakmaktır. [[She is here?]] yerine mutlaka [[Is she here?]] yazılmalıdır. Üçüncü hata ise olumlu kısa cevabı kısaltmaktır: [[Is it hot?]] sorusuna [[Yes, it\'s]] değil, [[Yes, it is]] diye cevap verilir. Son olarak, [[Are you...?]] sorusuna cevap verirken özneyi [[I]] ya da [[we]] yapmayı unutma.',
+        metin: 'Bu konuda en yaygın hata, geniş zamanda eylem fiilleriyle kullanılan [[do]], [[does]] ve [[don\'t]] kelimelerini [[am / is / are]] ile karıştırmaktır. [[I don\'t am tired]] ya da [[Do you are a student?]] gibi cümleler yanlıştır; çünkü [[be]] fiili kendi olumsuzunu ve kendi sorusunu tek başına yapar.\n\nİkinci sık hata, soruda fiili başa almayı unutup cümleyi düz sırada bırakmaktır. [[She is here?]] yerine [[Is she here?]] yazılmalıdır. Üçüncü hata ise olumlu kısa cevabı kısaltmaktır: [[Is it hot?]] sorusuna [[Yes, it\'s]] değil, [[Yes, it is]] diye cevap verilir. Son olarak, [[Are you...?]] sorusuna cevap verirken özneyi [[I]] ya da [[we]] yapmayı unutma.',
         ornekler: [
           { en: 'I [[am not]] a doctor.', tr: 'Doktor [[değilim]]. (I don\'t am değil)' },
           { en: '[[Is]] she at school?', tr: 'O okulda [[mı]]? (Does she is değil)' },
@@ -146,20 +146,20 @@ export const DETAYLI_DERSLER = {
     bolumler: [
       {
         baslik: 'Türkçede sayı varken ek yok, İngilizcede hep var',
-        metin: 'Türkçede birden fazla nesneyi göstermek için ismin sonuna [[-ler]] ya da [[-lar]] ekleriz: [[kitaplar]], [[masalar]]. Ancak ismin önüne bir sayı ya da [[birçok]], [[birkaç]] gibi miktar kelimesi geldiğinde çoğul ekini düşürürüz; [[üç kitaplar]] değil, [[üç kitap]] deriz.\n\nİngilizcede durum tam tersidir. Bir isim sayılabiliyorsa ve birden fazlaysa, önünde sayı olsa bile sonuna mutlaka çoğul eki gelir. [[two book]] demek dilbilgisi açısından yanlıştır; doğrusu [[two books]] olur. Aynı kural [[many]], [[a few]] ve [[some]] gibi çoğul miktar kelimelerinden sonra da geçerlidir. Bu farkı en baştan kavramak konuşma ve yazmada çok büyük doğruluk kazandırır.',
+        metin: 'Türkçede birden fazla nesneyi göstermek için ismin sonuna [[-ler]] ya da [[-lar]] ekleriz: [[kitaplar]], [[masalar]]. Ancak ismin önüne bir sayı ya da [[birçok]], [[birkaç]] gibi miktar kelimesi geldiğinde çoğul ekini düşürürüz; [[üç kitaplar]] değil, [[üç kitap]] deriz.\n\nİngilizcede durum tam tersidir. Bir isim sayılabiliyorsa ve birden fazlaysa, önünde sayı olsa bile sonuna çoğul eki gelir. [[two book]] demek dilbilgisi açısından yanlıştır; doğrusu [[two books]] olur. Aynı kural [[many]], [[a few]] ve [[some]] gibi çoğul miktar kelimelerinden sonra da geçerlidir. Bu farkı en baştan kavramak konuşma ve yazmada çok büyük doğruluk kazandırır.',
         ornekler: [
           { en: 'I have three [[books]] on my desk.', tr: 'Masamda üç [[kitap]] var.' },
           { en: 'There are two [[cats]] in the yard.', tr: 'Bahçede iki [[kedi]] var.' },
           { en: 'She bought five [[apples]].', tr: 'O beş [[elma]] aldı.' },
           { en: 'We need four [[chairs]].', tr: 'Dört [[sandalyeye]] ihtiyacımız var.' },
         ],
-        not: 'İngilizcede 1 dışındaki her sayıda sayılabilir isim mutlaka çoğul biçimde yazılır.',
+        not: 'İngilizcede 1\'den fazla sayıda sayılabilir isim çoğul biçimde yazılır.',
       },
       {
         baslik: 'Düzenli çoğullar: -s, -es ve -ies kuralları',
         metin: 'İngilizcede isimlerin büyük çoğunluğu yalnız [[-s]] alarak çoğul olur: [[pen → pens]], [[car → cars]], [[table → tables]]. Ancak bazı harf bitişlerinde okunuşu kolaylaştırmak için ek biraz değişir.\n\nSonu [[-s]], [[-ss]], [[-x]], [[-ch]] veya [[-sh]] ile biten isimlere [[-es]] eklenir: [[bus → buses]], [[class → classes]], [[box → boxes]], [[watch → watches]], [[dish → dishes]]. Ayrıca [[tomato → tomatoes]] ve [[potato → potatoes]] gibi yaygın [[-o]] bitişli isimler de [[-es]] alır. Sonu bir ünsüz harf ve [[y]] ile biten kelimelerde [[y]] düşer, yerine [[-ies]] gelir: [[city → cities]], [[baby → babies]]. Ancak [[y]] harfinden önce ünlü harf varsa [[y]] korunur ve yalnız [[-s]] gelir: [[day → days]], [[boy → boys]].',
         ornekler: [
-          { en: 'Please carry these two [[boxes]].', tr: 'Lütfen şu iki [[kutuyu]] taşı.' },
+          { en: 'Please carry these two [[boxes]].', tr: 'Lütfen bu iki [[kutuyu]] taşı.' },
           { en: 'Istanbul and Ankara are big [[cities]].', tr: 'İstanbul ve Ankara büyük [[şehirlerdir]].' },
           { en: 'Wash the [[dishes]] after dinner.', tr: 'Akşam yemeğinden sonra [[bulaşıkları]] yıka.' },
           { en: 'We have three [[days]] left.', tr: 'Üç [[günümüz]] kaldı.' },
@@ -190,14 +190,14 @@ export const DETAYLI_DERSLER = {
       },
       {
         baslik: 'İnce noktalar ve kısa özet',
-        metin: '[[people]] kelimesi Türkçeye bazen [[insan]] ya da [[halk]] gibi tekil çevrilse de İngilizcede çoğul sayılır ve fiili her zaman çoğul alır: [[People are friendly here]]. Ayrıca gözlük, pantolon, makas gibi iki parçadan oluşan eşyalar İngilizcede daima çoğul kabul edilir: [[glasses]], [[jeans]], [[trousers]], [[scissors]]. Bunlar için [[is]] değil [[are]] kullanılır: [[My glasses are on the table]].\n\nDiğer yandan su, süt, bilgi, para gibi sayılamayan isimler çoğul olmaz: [[waters]] veya [[informations]] denmez. Özetle: genel kural [[-s]], hışırtılı bitişlerde [[-es]], ünsüz + [[y]] bitişinde [[-ies]] ve yaygın düzensizleri ([[men, women, children, people]]) olduğu gibi kullanmaktır.',
+        metin: '[[people]] kelimesi Türkçeye bazen [[insan]] gibi tekil çevrilse de İngilizcede çoğul sayılır ve bu anlamda fiili çoğul alır: [[People are friendly here]]. Ayrıca gözlük, pantolon, makas gibi iki parçadan oluşan eşyalar İngilizcede genellikle çoğul kabul edilir: [[glasses]], [[jeans]], [[trousers]], [[scissors]]. Bunlar için [[is]] değil [[are]] kullanılır: [[My glasses are on the table]].\n\nDiğer yandan su, süt, bilgi, para gibi sayılamayan isimler çoğul olmaz: [[waters]] veya [[informations]] denmez. Özetle: genel kural [[-s]], hışırtılı bitişlerde [[-es]], ünsüz + [[y]] bitişinde [[-ies]] ve yaygın düzensizleri ([[men, women, children, people]]) olduğu gibi kullanmaktır.',
         ornekler: [
           { en: '[[People are]] very helpful in this town.', tr: 'Bu kasabada [[insanlar]] çok yardımsever.' },
           { en: 'My [[glasses are]] in my bag.', tr: '[[Gözlüğüm]] çantamda.' },
           { en: 'These [[jeans are]] comfortable.', tr: 'Bu [[kot pantolon]] rahat.' },
           { en: 'There are ten [[fish]] in the tank.', tr: 'Akvaryumda on [[balık]] var.' },
         ],
-        not: '[[glasses]], [[jeans]] ve [[scissors]] daima çoğul kabul edilir ve [[are]] ile kullanılır.',
+        not: '[[glasses]], [[jeans]] ve [[scissors]] genellikle çoğul kabul edilir ve [[are]] ile kullanılır.',
       },
     ],
   },
@@ -312,7 +312,7 @@ export const DETAYLI_DERSLER = {
       },
       {
         baslik: 'İnce noktalar ve kısa özet',
-        metin: 'Birden fazla kişi, hayvan ya da cansız eşyaya ait bir şeyden söz ediyorsak her durumda [[their]] kullanılır. Yani [[its]] kelimesinin çoğulu [[their]] olur: [[The dogs are eating their food]] ya da [[The rooms have their own keys]]. Evcil bir hayvanın cinsiyeti biliniyorsa konuşmada sıcak bir ifade olarak [[his]] veya [[her]] kullanılabilir; ancak genel dilbilgisi kuralı hayvanlar ve eşyalar için [[its]] kullanmaktır.\n\nÖzetle: [[my, your, his, her, its, our, their]] daima bir ismin önünde durur, isim çoğul olsa da değişmez ve [[onun]] için sahibe göre [[his / her / its]] ayrımı yapılır. Bu yedi kelimeyi doğru yerleştirdiğinde günlük konuşmaların büyük bölümünde sahipliği hatasız ifade edersin.',
+        metin: 'Birden fazla kişiye (onlara), hayvana ya da cansız eşyaya ait bir şeyden söz ediyorsak [[their]] kullanılır. Yani [[its]] kelimesinin çoğulu [[their]] olur: [[The dogs are eating their food]] ya da [[The rooms have their own keys]]. Evcil bir hayvanın cinsiyeti biliniyorsa konuşmada sıcak bir ifade olarak [[his]] veya [[her]] kullanılabilir; ancak genel dilbilgisi kuralı hayvanlar ve eşyalar için [[its]] kullanmaktır.\n\nÖzetle: [[my, your, his, her, its, our, their]] daima bir ismin önünde durur, isim çoğul olsa da değişmez ve [[onun]] için sahibe göre [[his / her / its]] ayrımı yapılır. Bu yedi kelimeyi doğru yerleştirdiğinde günlük konuşmaların büyük bölümünde sahipliği hatasız ifade edersin.',
         ornekler: [
           { en: 'The cats are drinking [[their]] milk.', tr: 'Kediler [[sütlerini]] içiyor.' },
           { en: 'The hotel is famous for [[its]] view.', tr: 'Otel [[manzarasıyla]] ünlü.' },
@@ -340,7 +340,7 @@ export const DETAYLI_DERSLER = {
       },
       {
         baslik: 'Tekil, çoğul ve düzensiz isimlerde kesme işareti',
-        metin: 'Kesme işaretinin yeri cümledeki sahip sayısını tamamen değiştirir. Tekil bir isimde her zaman [[\'s]] eklenir: [[my friend\'s house]] (bir arkadaşımın evi). Sahip zaten [[-s]] ile biten düzenli çoğul bir isimse, ikinci bir [[s]] eklenmez; yalnızca [[s]] harfinin sağına kesme işareti konur: [[my friends\' house]] (arkadaşlarımın evi), [[my parents\' car]] (anne babamın arabası).\n\nAncak [[children]], [[men]], [[women]], [[people]] gibi [[-s]] ile bitmeyen düzensiz çoğullarda kesme işareti tekil gibi [[\'s]] biçiminde konur: [[children\'s books]], [[women\'s clothes]]. İki kişi bir şeye ortak sahipse [[\'s]] yalnızca son isme eklenir ([[Ali and Ece\'s flat]]); ayrı ayrı sahiplerse ikisine de eklenir ([[Ali\'s and Ece\'s bags]]).',
+        metin: 'Kesme işaretinin yeri cümledeki sahip sayısını tamamen değiştirir. Tekil bir isimde [[\'s]] eklenir: [[my friend\'s house]] (bir arkadaşımın evi). Sahip zaten [[-s]] ile biten düzenli çoğul bir isimse, ikinci bir [[s]] eklenmez; yalnızca [[s]] harfinin sağına kesme işareti konur: [[my friends\' house]] (arkadaşlarımın evi), [[my parents\' car]] (anne babamın arabası).\n\nAncak [[children]], [[men]], [[women]], [[people]] gibi [[-s]] ile bitmeyen düzensiz çoğullarda kesme işareti tekil gibi [[\'s]] biçiminde konur: [[children\'s books]], [[women\'s clothes]]. İki kişi bir şeye ortak sahipse [[\'s]] yalnızca son isme eklenir ([[Ali and Ece\'s flat]]); ayrı ayrı sahiplerse ikisine de eklenir ([[Ali\'s and Ece\'s bags]]).',
         ornekler: [
           { en: 'The [[student\'s]] bag is blue.', tr: '[[Öğrencinin]] çantası mavi. (tekil)' },
           { en: 'The [[students\']] bags are in the hall.', tr: '[[Öğrencilerin]] çantaları koridorda. (çoğul)' },
@@ -351,14 +351,14 @@ export const DETAYLI_DERSLER = {
       },
       {
         baslik: 'its mi, it\'s mi? En yaygın yazım tuzağı',
-        metin: 'İngilizce öğrenenlerin, hatta ana dili İngilizce olanların bile en çok karıştırdığı ikili [[its]] ve [[it\'s]] kelimeleridir. İkisi de birebir aynı okunur ama görevleri bambaşkadır. Kesme işaretli [[it\'s]] hiçbir zaman sahiplik bildirmez; her zaman [[it is]] (ya da üst seviyelerde [[it has]]) ifadesinin kısaltmasıdır.\n\nKesme işaretsiz [[its]] ise [[onun]] anlamına gelen iyelik sıfatıdır; tıpkı [[his]], [[her]] ve [[our]] gibi kesme işareti almaz. Hangi biçimi yazacağından emin olamadığında çok pratik bir test uygula: cümlede o kelimenin yerine [[it is]] koy. Cümle anlamlı oluyorsa [[it\'s]], anlamsız oluyorsa [[its]] doğrudur.',
+        metin: 'İngilizce öğrenenlerin, hatta ana dili İngilizce olanların bile en çok karıştırdığı ikili [[its]] ve [[it\'s]] kelimeleridir. İkisi de birebir aynı okunur ama görevleri bambaşkadır. Kesme işaretli [[it\'s]] hiçbir zaman sahiplik bildirmez; her zaman [[it is]] (ya da üst seviyelerde [[it has]]) ifadesinin kısaltmasıdır.\n\nKesme işaretsiz [[its]] ise [[onun]] anlamına gelen iyelik sıfatıdır; tıpkı [[his]], [[her]] ve [[our]] gibi kesme işareti almaz. Hangi biçimi yazacağından emin olamadığında çok pratik bir test uygula: cümlede o kelimenin yerine [[it is]] (ya da [[it has]]) koy. Cümle anlamlı oluyorsa [[it\'s]], anlamsız oluyorsa [[its]] doğrudur.',
         ornekler: [
           { en: 'The dog wagged [[its]] tail.', tr: 'Köpek [[kuyruğunu]] salladı.' },
           { en: '[[It\'s]] raining outside.', tr: 'Dışarıda yağmur [[yağıyor]]. (It is)' },
           { en: 'The shop changed [[its]] opening hours.', tr: 'Dükkan [[açılış]] saatlerini değiştirdi.' },
           { en: 'Look at that café; [[it\'s]] very crowded.', tr: 'Şu kafeye bak; [[çok]] kalabalık. (it is)' },
         ],
-        not: 'Hızlı kontrol: [[it is]] yerine uyuyorsa [[it\'s]], uymuyorsa mutlaka kesmesiz [[its]] yaz.',
+        not: 'Hızlı kontrol: [[it is]] (ya da [[it has]]) yerine uyuyorsa [[it\'s]], uymuyorsa kesmesiz [[its]] yaz.',
       },
       {
         baslik: 'Sık yapılan hatalar',
@@ -380,7 +380,7 @@ export const DETAYLI_DERSLER = {
           { en: 'I need to go to [[the chemist\'s]].', tr: '[[Eczaneye]] gitmem gerekiyor.' },
           { en: '[[It\'s]] a nice flat, and [[its]] kitchen is bright.', tr: 'Güzel bir [[daire]] ve [[mutfağı]] aydınlık.' },
         ],
-        not: 'İsim + [[\'s]] gördüğünde arkasına bak: isim geliyorsa sahiplik, [[a / an]] veya sıfat geliyorsa [[is]] kısaltmasıdır.',
+        not: 'İsim + [[\'s]] gördüğünde arkasına bak: isim geliyorsa sahiplik, [[a / an]] veya tek başına sıfat geliyorsa [[is]] kısaltmasıdır.',
       },
     ],
   },
@@ -390,7 +390,7 @@ export const DETAYLI_DERSLER = {
     bolumler: [
       {
         baslik: 'İşi yapan (özne) ve işten etkilenen (nesne)',
-        metin: 'Türkçede [[ben]] kelimesi cümledeki görevine göre sonuna hâl ekleri alır: işi yapıyorsa [[ben]], işten etkileniyorsa [[beni]], [[bana]], [[bende]], [[benden]] olur. Kelimenin kökü hep aynı kalır, yalnız ekler değişir.\n\nİngilizcede ise isimlerin ve zamirlerin sonuna böyle hâl ekleri eklenmez. Bunun yerine ismin yerini tutan zamirin kendisi biçim değiştirir. Eylemi yapan kişi için [[özne zamiri]] kullanılır ve fiilden önce yazılır. Eylemden etkilenen kişi için [[nesne zamiri]] kullanılır ve fiilden sonra yazılır. Bu iki grubu net biçimde ayırmak, A1 seviyesinde anlaşılır cümle kurmanın temel taşlarından biridir.',
+        metin: 'Türkçede [[ben]] kelimesi cümledeki görevine göre sonuna hâl ekleri alır: işi yapıyorsa [[ben]], işten etkileniyorsa [[beni]], [[bana]], [[bende]], [[benden]] olur. Kelimenin kökü çoğunlukla aynı kalır, sonuna ekler gelir.\n\nİngilizcede ise isimlerin ve zamirlerin sonuna böyle hâl ekleri eklenmez. Bunun yerine ismin yerini tutan zamirin kendisi biçim değiştirir. Eylemi yapan kişi için [[özne zamiri]] kullanılır ve fiilden önce yazılır. Eylemden etkilenen kişi için [[nesne zamiri]] kullanılır ve fiilden sonra yazılır. Bu iki grubu net biçimde ayırmak, A1 seviyesinde anlaşılır cümle kurmanın temel taşlarından biridir.',
         ornekler: [
           { en: '[[I]] called Ali, and Ali called [[me]].', tr: '[[Ben]] Ali\'yi aradım ve Ali [[beni]] aradı.' },
           { en: '[[She]] knows [[him]] from school.', tr: '[[O]], [[onu]] okuldan tanıyor.' },
@@ -423,7 +423,7 @@ export const DETAYLI_DERSLER = {
       },
       {
         baslik: 'Sık yapılan hatalar',
-        metin: 'En sık yapılan hata, fiilden sonra ya da edattan sonra özne zamiri kullanmaktır. [[She likes I]], [[Call he]] veya [[Sit next to we]] cümleleri yanlıştır; doğruları [[She likes me]], [[Call him]] ve [[Sit next to us]] olmalıdır.\n\nİkinci yaygın hata, iyelik sıfatı ile nesne zamirini karıştırmaktır. [[her]] kelimesi şans eseri iki grupta da aynıdır ([[her bag]] / [[I saw her]]), ancak erkek için durum farklıdır: [[his]] yalnızca iyelik sıfatıdır ([[his bag]]), nesne zamiri ise [[him]] olur ([[I saw him]]). Üçüncü hata ise cümle başında nesne zamiri kullanmaktır: [[Me and Ali went out]] günlük konuşmada duyulsa da doğru dilbilgisi [[Ali and I went out]] biçimidir.',
+        metin: 'En sık yapılan hata, fiilden sonra ya da edattan sonra özne zamiri kullanmaktır. [[She likes I]], [[Call he]] veya [[Sit next to we]] cümleleri yanlıştır; doğruları [[She likes me]], [[Call him]] ve [[Sit next to us]] olmalıdır.\n\nİkinci yaygın hata, iyelik sıfatı ile nesne zamirini karıştırmaktır. [[her]] kelimesi şans eseri iki grupta da aynıdır ([[her bag]] / [[I saw her]]), ancak erkek için durum farklıdır: [[his]] iyelik bildirir ([[his bag]]), nesne zamiri olarak kullanılmaz; nesne zamiri [[him]] olur ([[I saw him]]). Üçüncü hata ise cümle başında nesne zamiri kullanmaktır: [[Me and Ali went out]] günlük konuşmada duyulsa da doğru dilbilgisi [[Ali and I went out]] biçimidir.',
         ornekler: [
           { en: 'I saw [[him]] at the bus stop.', tr: '[[Onu]] otobüs durağında gördüm. (saw his değil)' },
           { en: 'Wait for [[us]] at the gate.', tr: 'Kapıda [[bizi]] bekle. (for we değil)' },
@@ -480,7 +480,7 @@ export const DETAYLI_DERSLER = {
           { en: '[[Don\'t be]] afraid to ask.', tr: 'Sormaktan [[korkma]].' },
           { en: '[[Let\'s]] take a short break.', tr: '[[Haydi]] kısa bir mola verelim.' },
         ],
-        not: 'Sıfatla emir verirken fiil her zaman yalın [[Be]] olur: [[Be quiet]], [[Don\'t be shy]].',
+        not: 'Sıfatla "ol" anlamında emir verirken [[am / is / are]] yerine yalın [[Be]] kullanılır: [[Be quiet]], [[Don\'t be shy]].',
       },
       {
         baslik: 'Sık yapılan hatalar',
@@ -491,11 +491,11 @@ export const DETAYLI_DERSLER = {
           { en: '[[Be]] polite to the guests.', tr: 'Misafirlere nazik [[ol]]. (Are polite değil)' },
           { en: '[[Don\'t worry]], everything is fine.', tr: '[[Endişelenme]], her şey yolunda. (Not worry değil)' },
         ],
-        not: 'Fiille yasak kurarken [[No]] veya [[Not]] değil, her zaman [[Don\'t]] kullan.',
+        not: 'Fiille yasak kurarken [[No]] veya [[Not]] değil, [[Don\'t]] (veya resmi dilde [[Do not]]) kullan.',
       },
       {
         baslik: 'İnce noktalar ve kısa özet',
-        metin: '[[Always]] (her zaman) ve [[Never]] (asla) zarfları emir cümlesinin en başına gelerek güçlü bir tavsiye ya da kesin bir yasak anlatır: [[Always check your bags]], [[Never give up!]]. Burada dikkat edilmesi gereken nokta şudur: [[Never]] zaten olumsuz anlam taşıdığı için yanında asla [[Don\'t]] kullanılmaz; [[Don\'t never]] yanlıştır.\n\nAyrıca [[Let\'s]] kalıbının olumsuzunda [[don\'t]] değil [[Let\'s not]] kullanılır: [[Let\'s not wait here]]. Özetlemek gerekirse: olumlu emirde [[yalın fiil]], olumsuzda [[Don\'t + yalın fiil]], sıfatla kurulan emirlerde [[Be / Don\'t be + sıfat]], kibar ricada ise [[please]] ekle.',
+        metin: '[[Always]] (her zaman) ve [[Never]] (asla) zarfları emir cümlesinin en başına gelerek güçlü bir tavsiye ya da kesin bir yasak anlatır: [[Always check your bags]], [[Never give up!]]. Burada dikkat edilmesi gereken nokta şudur: [[Never]] zaten olumsuz anlam taşıdığı için yanında asla [[Don\'t]] kullanılmaz; [[Don\'t never]] yanlıştır.\n\nAyrıca [[Let\'s]] kalıbının olumsuzunda [[don\'t]] değil [[Let\'s not]] kullanılır: [[Let\'s not wait here]]. Özetlemek gerekirse: olumlu emirde [[yalın fiil]], olumsuzda [[Don\'t + yalın fiil]], sıfatla kurulan emirlerde [[Be / Don\'t be + sıfat]] kullan; kibar ricada ise [[please]] ekle.',
         ornekler: [
           { en: '[[Always]] wear your seatbelt.', tr: 'Emniyet kemerini [[her zaman]] tak.' },
           { en: '[[Never]] leave your bag unattended.', tr: 'Çantanı [[asla]] başıboş bırakma.' },
@@ -511,8 +511,8 @@ export const DETAYLI_DERSLER = {
     guncelleme: '2026-12-16',
     bolumler: [
       {
-        baslik: 'Soru kelimesi her zaman cümlenin en başında',
-        metin: 'Türkçede soru kelimesi cümlenin ortasında, çoğu zaman fiilin hemen önünde durur: [[Sen nerede yaşıyorsun?]], [[Dükkan saat kaçta açılıyor?]]. Cümleye kişiyle başlayıp soru kelimesini araya yerleştirmek Türkçede çok doğaldır.\n\nİngilizcede ise kural kesindir: [[What]], [[Where]], [[Who]], [[When]], [[Why]] gibi soru kelimeleri daima cümlenin EN BAŞINA gider. Soru kelimesini başa almak tek başına yetmez; hemen arkasından İngilizcenin standart soru sırası, yani yardımcı fiil veya [[be]] fiili ve ardından özne gelir. Bu düzeni kavradığında her türlü bilgi sorusunu hatasız kurabilirsin.',
+        baslik: 'Soru kelimesi cümlenin en başında',
+        metin: 'Türkçede soru kelimesi cümlenin ortasında, çoğu zaman fiilin hemen önünde durur: [[Sen nerede yaşıyorsun?]], [[Dükkân saat kaçta açılıyor?]]. Cümleye kişiyle başlayıp soru kelimesini araya yerleştirmek Türkçede çok doğaldır.\n\nİngilizcede ise temel kural şudur: [[What]], [[Where]], [[Who]], [[When]], [[Why]] gibi soru kelimeleri doğrudan bilgi sorularında cümlenin EN BAŞINA gider. Soru kelimesini başa almak tek başına yetmez; genellikle arkasından İngilizcenin standart soru sırası, yani yardımcı fiil veya [[be]] fiili ve ardından özne gelir. Bu düzeni kavradığında her türlü bilgi sorusunu hatasız kurabilirsin.',
         ornekler: [
           { en: '[[Where]] do you live?', tr: '[[Nerede]] yaşıyorsun?' },
           { en: '[[Who]] is that woman?', tr: 'Şu kadın [[kim]]?' },
@@ -545,7 +545,7 @@ export const DETAYLI_DERSLER = {
       },
       {
         baslik: 'Sık yapılan hatalar',
-        metin: 'En yaygın birinci hata, Türkçe söz dizimini koruyup soru kelimesini ortaya ya da sona koymaktır: [[You go where?]] yerine mutlaka [[Where do you go?]] denir. İkinci çok sık hata eylem cümlelerinde [[do]] veya [[does]] kelimesini atlamaktır: [[What you do?]] yanlıştır, doğrusu [[What do you do?]] olur.\n\nÜçüncü hata [[does]] kullandıktan sonra ana fiile hâlâ [[-s]] eklemektir: [[Where does she lives?]] değil, [[Where does she live?]] doğrudur; çünkü [[-s]] görevini [[does]] üstlenmiştir. Dördüncü hata ise [[be]] ile [[do / does]] yapılarını aynı soruda birleştirmektir: [[Why do you are tired?]] yerine [[Why are you tired?]] yazılır.',
+        metin: 'En yaygın birinci hata, Türkçe söz dizimini koruyup soru kelimesini ortaya ya da sona koymaktır: [[You go where?]] yerine [[Where do you go?]] denir. İkinci çok sık hata eylem cümlelerinde [[do]] veya [[does]] kelimesini atlamaktır: [[What you do?]] yanlıştır, doğrusu [[What do you do?]] olur.\n\nÜçüncü hata [[does]] kullandıktan sonra ana fiile hâlâ [[-s]] eklemektir: [[Where does she lives?]] değil, [[Where does she live?]] doğrudur; çünkü [[-s]] görevini [[does]] üstlenmiştir. Dördüncü hata ise [[be]] ile [[do / does]] yapılarını aynı soruda birleştirmektir: [[Why do you are tired?]] yerine [[Why are you tired?]] yazılır.',
         ornekler: [
           { en: 'What [[do]] you want to drink?', tr: 'Ne içmek [[istiyorsun]]? (What you want değil)' },
           { en: 'Where [[does]] he [[live]]?', tr: 'O nerede [[yaşıyor]]? (does he lives değil)' },
@@ -584,7 +584,7 @@ export const DETAYLI_DERSLER = {
       },
       {
         baslik: 'How many mi, How much mı?',
-        metin: 'Hem [[How many]] hem de [[How much]] miktar sorar ama aralarında çok net bir ayrım vardır. [[How many]] (kaç tane) tek tek sayabildiğimiz isimlerle kullanılır ve hemen arkasına mutlaka çoğul bir isim gelir: [[How many rooms]], [[How many cousins]]. Bu ikili parça cümlenin en başında birlikte yer alır.\n\n[[How much]] (ne kadar) ise su, kahve, şeker, zaman, para gibi tek tek sayılamayan isimlerle kullanılır: [[How much coffee do you drink?]]. Ayrıca [[How much]] fiyat sormanın en temel yoludur; bu kullanımda isim olmadan doğrudan [[How much is...?]] (tekil) ya da [[How much are...?]] (çoğul) biçiminde sorulur.',
+        metin: 'Hem [[How many]] hem de [[How much]] miktar sorar ama aralarında çok net bir ayrım vardır. [[How many]] (kaç tane) tek tek sayabildiğimiz isimlerle kullanılır ve isimle kullanıldığında hemen arkasına çoğul bir isim gelir: [[How many rooms]], [[How many cousins]]. Bu ikili parça cümlenin en başında birlikte yer alır.\n\n[[How much]] (ne kadar) ise su, kahve, şeker, zaman, para gibi tek tek sayılamayan isimlerle kullanılır: [[How much coffee do you drink?]]. Ayrıca [[How much]] fiyat sormanın en temel yoludur; bu kullanımda isim olmadan doğrudan [[How much is...?]] (tekil) ya da [[How much are...?]] (çoğul) biçiminde sorulur.',
         ornekler: [
           { en: '[[How many]] brothers do you have?', tr: '[[Kaç]] erkek kardeşin var?' },
           { en: '[[How much]] water do you drink a day?', tr: 'Günde [[ne kadar]] su içersin?' },
@@ -602,11 +602,11 @@ export const DETAYLI_DERSLER = {
           { en: '[[How far]] is your office from home?', tr: 'Ofisin evden [[ne kadar uzak]]?' },
           { en: '[[How often]] does the ferry leave?', tr: 'Vapur [[ne sıklıkla]] kalkıyor?' },
         ],
-        not: '[[How often]] = kaç kez / ne aralıkla, [[How long]] = ne kadar süre, [[How far]] = ne kadar mesafe.',
+        not: '[[How often]] = ne sıklıkla / ne aralıkla, [[How long]] = ne kadar süre, [[How far]] = ne kadar mesafe.',
       },
       {
         baslik: 'Sık yapılan hatalar',
-        metin: 'Bu konuda en sık yapılan hata [[money]] ve [[time]] gibi kelimeleri Türkçedeki [[kaç para]] mantığıyla sayılabilir sanıp [[How many money?]] demektir. İngilizcede [[money]] ve [[time]] sayılamayan isimlerdir; bu yüzden mutlaka [[How much money?]] ve [[How much time?]] denir (ama [[How many liras?]] ya da [[How many hours?]] sayılabilir olduğu için doğrudur).\n\nİkinci yaygın hata [[How many]] sonrasında ismi tekil bırakmaktır: [[How many book do you have?]] yanlış, [[How many books do you have?]] doğrudur. Üçüncü hata ise [[How many]] ile ismi birbirinden ayırmaktır: [[How many do you have cats?]] yerine [[How many cats do you have?]] yazılmalıdır. Fiyat sorarken de asla [[How many is this?]] denmez.',
+        metin: 'Bu konuda en sık yapılan hata [[money]] ve [[time]] gibi kelimeleri Türkçedeki [[kaç para]] mantığıyla sayılabilir sanıp [[How many money?]] demektir. İngilizcede [[money]] ve zaman anlamındaki [[time]] sayılamayan isimlerdir; bu yüzden [[How much money?]] ve [[How much time?]] denir (ama [[How many liras?]] ya da [[How many hours?]] sayılabilir olduğu için doğrudur).\n\nİkinci yaygın hata [[How many]] sonrasında ismi tekil bırakmaktır: [[How many book do you have?]] yanlış, [[How many books do you have?]] doğrudur. Üçüncü hata ise [[How many]] ile ismi birbirinden ayırmaktır: [[How many do you have cats?]] yerine [[How many cats do you have?]] yazılmalıdır. Fiyat sorarken de asla [[How many is this?]] denmez.',
         ornekler: [
           { en: '[[How much time]] do we have left?', tr: '[[Ne kadar zamanımız]] kaldı? (How many time değil)' },
           { en: '[[How many hours]] do you sleep?', tr: '[[Kaç saat]] uyursun? (How many hour değil)' },
@@ -624,7 +624,7 @@ export const DETAYLI_DERSLER = {
           { en: '[[How long]] do you study each evening?', tr: 'Her akşam [[ne kadar süre]] çalışırsın?' },
           { en: '[[How big]] is your new kitchen?', tr: 'Yeni mutfağın [[ne kadar büyük]]?' },
         ],
-        not: 'Yaş, boy, hız, büyüklük gibi her ölçü sorusu [[How + sıfat]] kalıbıyla kurulur.',
+        not: 'Yaş, boy, hız, büyüklük gibi pek çok ölçü sorusu [[How + sıfat]] kalıbıyla kurulur.',
       },
     ],
   },
@@ -633,7 +633,7 @@ export const DETAYLI_DERSLER = {
     bolumler: [
       {
         baslik: 'Geçmişte bilgi sormak neden farklıdır?',
-        metin: 'Günlük hayatta başkalarının dün ne yaptığını, bir yere ne zaman gittiğini, tatilde nerede kaldığını ya da bir eşyayı kaça aldığını sormak için geçmiş zamanlı bilgi sorularına ihtiyaç duyarız. Türkçede "Dün nereye gittin?" derken soru kelimesi cümlenin ortasında durabilir ve geçmiş zaman eki (-di) fiilin sonuna yapışır. Bu yüzden geçmiş anlamını fiilin kendisinden hemen anlarız.\n\nİngilizcede ise düzen bambaşkadır. Soru kelimesi her zaman cümlenin en başına gelir. Geçmiş zaman yükünü fiil değil, soru kelimesinden hemen sonra gelen [[did]] yardımcı fiili taşır. Böylece karşıdaki kişi daha cümlenin ikinci kelimesinde sorunun geçmişle ilgili olduğunu hemen kavrar ve iletişim çok daha akıcı hâle gelir.',
+        metin: 'Günlük hayatta başkalarının dün ne yaptığını, bir yere ne zaman gittiğini, tatilde nerede kaldığını ya da bir eşyayı kaça aldığını sormak için geçmiş zamanlı bilgi sorularına ihtiyaç duyarız. Türkçede "Dün nereye gittin?" derken soru kelimesi cümlenin ortasında durabilir ve geçmiş zaman eki (-di) fiilin sonuna yapışır. Bu yüzden geçmiş anlamını fiilin kendisinden hemen anlarız.\n\nİngilizcede ise düzen bambaşkadır. Soru kelimesi genellikle cümlenin en başına gelir. Eylem fiillerinde geçmiş zaman yükünü fiil değil, çoğu zaman soru kelimesinden hemen sonra gelen [[did]] yardımcı fiili taşır. Böylece karşıdaki kişi daha cümlenin ikinci kelimesinde sorunun geçmişle ilgili olduğunu hemen kavrar ve iletişim çok daha akıcı hâle gelir.',
         ornekler: [
           { en: '[[Where did]] you go yesterday?', tr: 'Dün [[nereye]] gittin?' },
           { en: '[[What did]] she eat for lunch?', tr: 'Öğle yemeğinde [[ne]] yedi?' },
@@ -644,14 +644,14 @@ export const DETAYLI_DERSLER = {
       },
       {
         baslik: 'Altın formül: Soru kelimesi + did + özne + yalın fiil',
-        metin: 'Geçmişte bilgi sorusu kurmanın sırası neredeyse hiç değişmez: [[Soru kelimesi + did + özne + yalın fiil]]. Geniş zamanda özneye göre do ve does arasında seçim yapman gerekirken geçmiş zamanda işin çok daha kolaydır. Özne I, you, he, she, it, we ya da they olsun, bütün özneler için tek bir yardımcı fiil kullanılır: [[did]].\n\nBuradaki en kritik kural asıl fiilin hâlidir. Cümlede [[did]] zaten geçmiş zamanı gösterdiği için fiil ikinci hâline (went, ate, saw, worked) geçmez; her zaman birinci yani [[yalın]] hâlinde (go, eat, see, work) kalır. İngilizcede aynı cümlede iki ayrı kelimeye geçmiş zaman yükü verilmez; [[did]] geldiği anda fiil üzerindeki tüm ekler düşer.',
+        metin: 'Geçmişte bilgi sorusu kurmanın sırası neredeyse hiç değişmez: [[Soru kelimesi + did + özne + yalın fiil]]. Geniş zamanda özneye göre do ve does arasında seçim yapman gerekirken geçmiş zamanda işin çok daha kolaydır. Özne I, you, he, she, it, we ya da they olsun, bütün özneler için tek bir yardımcı fiil kullanılır: [[did]].\n\nBuradaki en kritik kural asıl fiilin hâlidir. Cümlede [[did]] zaten geçmiş zamanı gösterdiği için fiil ikinci hâline (went, ate, saw, worked) geçmez; her zaman birinci yani [[yalın]] hâlinde (go, eat, see, work) kalır. İngilizcede aynı eylem için iki ayrı kelimeye geçmiş zaman yükü verilmez; [[did]] geldiği anda fiil üzerindeki tüm ekler düşer.',
         ornekler: [
           { en: 'What [[did]] you [[buy]] at the market?', tr: 'Marketten ne [[satın aldın]]?' },
           { en: 'Where [[did]] he [[work]] last year?', tr: 'Geçen yıl nerede [[çalıştı]]?' },
           { en: 'How [[did]] they [[travel]] to Izmir?', tr: 'İzmir\'e nasıl [[seyahat ettiler]]?' },
           { en: 'When [[did]] the film [[start]]?', tr: 'Film ne zaman [[başladı]]?' },
         ],
-        not: 'Cümlede [[did]] gördüğün her yerde asıl fiili [[yalın]] hâlde bırak.',
+        not: 'Yardımcı fiil olarak [[did]] kullandığın her yerde asıl fiili [[yalın]] hâlde bırak.',
       },
       {
         baslik: 'Soru kelimeleri ve How many / How much ayrımı',
@@ -830,7 +830,7 @@ export const DETAYLI_DERSLER = {
       },
       {
         baslik: 'Özne grupları: Kimde -s var, kimde yok?',
-        metin: 'Türkçede geniş zamanda her kişi için fiilin sonu değişir: çalışırım, çalışırsın, çalışır, çalışırız, çalışırlar. İngilizcede olumlu geniş zaman cümlesi bu açıdan çok daha kolaydır çünkü bütün özneler yalnızca iki gruba ayrılır.\n\nBirinci grupta [[I, you, we, they]] ve çoğul isimler (my friends, the children) yer alır; bu öznelerle fiil hiç ek almaz, sözlükteki yalın hâliyle yazılır. İkinci grupta ise tekil üçüncü kişiler, yani [[he, she, it]] ve bunların yerine geçen tekil isimler (Ali, Ayşe, my brother, the bus) bulunur. Bu ikinci grupta olumlu cümle kurarken fiilin sonuna mutlaka [[-s]] eki eklenir.',
+        metin: 'Türkçede geniş zamanda her kişi için fiilin sonu değişir: çalışırım, çalışırsın, çalışır, çalışırız, çalışırlar. İngilizcede olumlu geniş zaman cümlesi bu açıdan çok daha kolaydır çünkü bütün özneler yalnızca iki gruba ayrılır.\n\nBirinci grupta [[I, you, we, they]] ve çoğul isimler (my friends, the children) yer alır; bu öznelerle fiil hiç ek almaz, sözlükteki yalın hâliyle yazılır. İkinci grupta ise tekil üçüncü kişiler, yani [[he, she, it]] ve bunların yerine geçen tekil isimler (Ali, Ayşe, my brother, the bus) bulunur. Bu ikinci grupta olumlu cümle kurarken fiilin sonuna [[-s]] (-es/-ies) eki eklenir.',
         ornekler: [
           { en: 'I [[work]] in a school.', tr: 'Bir okulda [[çalışırım]].' },
           { en: 'They [[play]] football on Saturdays.', tr: 'Cumartesileri futbol [[oynarlar]].' },
@@ -860,11 +860,11 @@ export const DETAYLI_DERSLER = {
           { en: 'He [[has breakfast]] at eight o\'clock.', tr: 'Saat sekizde [[kahvaltı yapar]].' },
           { en: 'Our house [[has]] a big garden.', tr: 'Evimizin büyük bir bahçesi [[var]].' },
         ],
-        not: 'I/you/we/they + [[have]]; he/she/it + [[has]]. "Haves" diye bir kelime yoktur.',
+        not: 'I/you/we/they + [[have]]; he/she/it + [[has]]. "Haves" diye bir fiil biçimi yoktur.',
       },
       {
         baslik: 'Sık yapılan hatalar ve kısa özet',
-        metin: 'A1 seviyesinde en sık yapılan hata, he, she ve it özneleriyle fiilin sonundaki [[-s]] ekini unutmaktır. Özellikle özne doğrudan "he" veya "she" değil de "my mother", "my teacher" ya da "the train" gibi bir isim olduğunda bu ek kolayca atlanır. Bunu önlemek için özneyi zihninde zamire çevir: "my mother" aslında [[she]] demektir, o hâlde fiil mutlaka [[-s]] almalıdır.\n\nİkinci yaygın hata ise iş fiilinin önüne gereksiz yere [[am, is, are]] koymaktır. "I am work in a bank" yanlıştır; doğrusu [[I work in a bank]] olmalıdır. Özetle: alışkanlık ve genel gerçeklerde [[I/you/we/they + yalın fiil]], [[he/she/it + fiil-s/-es/-ies]] ve [[have → has]] kurallarını hatırlaman yeterlidir.',
+        metin: 'A1 seviyesinde en sık yapılan hata, he, she ve it özneleriyle fiilin sonundaki [[-s]] ekini unutmaktır. Özellikle özne doğrudan "he" veya "she" değil de "my mother", "my teacher" ya da "the train" gibi bir isim olduğunda bu ek kolayca atlanır. Bunu önlemek için özneyi zihninde zamire çevir: "my mother" aslında [[she]] demektir, o hâlde fiil [[-s]] (-es/-ies) almalıdır.\n\nİkinci yaygın hata ise iş fiilinin önüne gereksiz yere [[am, is, are]] koymaktır. "I am work in a bank" yanlıştır; doğrusu [[I work in a bank]] olmalıdır. Özetle: alışkanlık ve genel gerçeklerde [[I/you/we/they + yalın fiil]], [[he/she/it + fiil-s/-es/-ies]] ve [[have → has]] kurallarını hatırlaman yeterlidir.',
         ornekler: [
           { en: 'My mother [[cooks]] delicious soup.', tr: 'Annem lezzetli çorba [[pişirir]].' },
           { en: 'The train [[leaves]] at nine every morning.', tr: 'Tren her sabah dokuzda [[kalkar]].' },
@@ -932,7 +932,7 @@ export const DETAYLI_DERSLER = {
           { en: '[[Are]] you hungry right now?', tr: 'Şu an aç [[mısın]]?' },
           { en: 'He [[isn\'t]] at home on Mondays.', tr: 'Pazartesileri evde [[değildir]].' },
         ],
-        not: '[[has]] sadece olumlu cümlede vardır; olumsuz ve soruda [[doesn\'t have]] / [[Does … have?]] olur.',
+        not: 'Geniş zamanda [[has]] olumlu düz cümlede kullanılır; olumsuz ve soruda [[doesn\'t have]] / [[Does … have?]] olur.',
       },
     ],
   },
@@ -1004,11 +1004,11 @@ export const DETAYLI_DERSLER = {
     bolumler: [
       {
         baslik: 'Şimdiki zaman ne zaman kullanılır?',
-        metin: 'Türkçede şu an yaptığımız işleri fiilin sonuna [[-yor]] eki getirerek anlatırız: okuyorum, oynuyor, yağmur yağıyor. İngilizcede bu anlamı [[Present Continuous]] (şimdiki zaman) karşılar. Bu zamanın A1 seviyesinde bilmen gereken iki temel kullanım alanı vardır.\n\nİlk kullanım, tam konuşma anında gözümüzün önünde gerçekleşen eylemlerdir; cümlede sıkça [[now]], [[right now]], [[at the moment]] veya [[Look!]] gibi ipuçları bulunur. İkinci kullanım ise tam o saniyede yapmasan bile sadece [[bu günlerde, bu hafta veya bu ay]] devam eden geçici durumlardır (this week, these days, today). Örneğin bir kafede otururken "Bu hafta yeni bir roman okuyorum" derken de yine bu zamanı kullanırsın.',
+        metin: 'Türkçede şu an yaptığımız işleri fiilin sonuna [[-yor]] eki getirerek anlatırız: okuyorum, oynuyor, yağmur yağıyor. İngilizcede bu anlamı [[Present Continuous]] (şimdiki zaman) karşılar. Bu zamanın A1 seviyesinde bilmen gereken iki temel kullanım alanı vardır.\n\nİlk kullanım, tam konuşma anında gözümüzün önünde gerçekleşen eylemlerdir; cümlede sıkça [[now]], [[right now]], [[at the moment]] veya [[Look!]] gibi ipuçları bulunur. İkinci kullanım ise tam o saniyede yapmasan bile sadece [[bugünlerde, bu hafta veya bu ay]] devam eden geçici durumlardır (this week, these days, today). Örneğin bir kafede otururken "Bu hafta yeni bir roman okuyorum" derken de yine bu zamanı kullanırsın.',
         ornekler: [
           { en: 'Look! It [[is raining]] outside.', tr: 'Bak! Dışarıda yağmur [[yağıyor]].' },
           { en: 'She [[is reading]] a book right now.', tr: 'Şu an bir kitap [[okuyor]].' },
-          { en: 'I [[am learning]] English these days.', tr: 'Bu günlerde İngilizce [[öğreniyorum]].' },
+          { en: 'I [[am learning]] English these days.', tr: 'Bugünlerde İngilizce [[öğreniyorum]].' },
           { en: 'They [[are staying]] at a hotel this week.', tr: 'Bu hafta bir otelde [[kalıyorlar]].' },
         ],
         not: '[[now]], [[at the moment]], [[Look!]] (şu an) ve [[this week]], [[these days]] (geçici durum) şimdiki zaman ipuçlarıdır.',
@@ -1027,7 +1027,7 @@ export const DETAYLI_DERSLER = {
       },
       {
         baslik: '-ing eklerken yazım kuralları',
-        metin: 'Çoğu fiilin sonuna hiçbir değişiklik yapmadan doğrudan [[-ing]] eklenir: play → playing, read → reading, work → working, study → studying. Ancak yazım hatası yapmamak için üç küçük kuralı bilmen gerekir.\n\nBirincisi: fiil okunmayan tek bir [[-e]] harfiyle bitiyorsa e düşer ve -ing gelir (make → [[making]], write → [[writing]], come → [[coming]]). İkincisi: tek heceli kısa bir fiil [[ünsüz + tek ünlü + tek ünsüz]] ile bitiyorsa son ünsüz harf çift yazılır (sit → [[sitting]], run → [[running]], swim → [[swimming]], stop → [[stopping]]). Üçüncüsü: sonu [[-ie]] ile biten kısa fiillerde ie düşer ve [[-ying]] gelir (lie → [[lying]]).',
+        metin: 'Çoğu fiilin sonuna hiçbir değişiklik yapmadan doğrudan [[-ing]] eklenir: play → playing, read → reading, work → working, study → studying. Ancak yazım hatası yapmamak için üç küçük kuralı bilmen gerekir.\n\nBirincisi: fiil okunmayan tek bir [[-e]] harfiyle bitiyorsa e düşer ve -ing gelir (make → [[making]], write → [[writing]], come → [[coming]]). İkincisi: tek heceli kısa bir fiil [[ünsüz + tek ünlü + tek ünsüz]] ile bitiyorsa (w, x, y hariç) son ünsüz harf çift yazılır (sit → [[sitting]], run → [[running]], swim → [[swimming]], stop → [[stopping]]). Üçüncüsü: sonu [[-ie]] ile biten kısa fiillerde ie düşer ve [[-ying]] gelir (lie → [[lying]]).',
         ornekler: [
           { en: 'She is [[writing]] an email right now.', tr: 'Şu an bir e-posta [[yazıyor]].' },
           { en: 'The children are [[running]] in the garden.', tr: 'Çocuklar bahçede [[koşuyor]].' },
@@ -1118,7 +1118,7 @@ export const DETAYLI_DERSLER = {
           { en: 'I [[think]] this book is very interesting.', tr: 'Bu kitabın çok ilginç olduğunu [[düşünüyorum]].' },
           { en: 'Be quiet, please. I [[am thinking]] about the question.', tr: 'Sessiz ol lütfen. Soru hakkında [[düşünüyorum]].' },
         ],
-        not: '[[have]] sahiplikte sadece geniş zaman (has a car), eylem kalıplarında şimdiki zaman alabilir (is having lunch).',
+        not: '[[have]] sahiplikte şimdiki zaman almaz (has a car), eylem kalıplarında şimdiki zaman alabilir (is having lunch).',
       },
     ],
   },
@@ -1128,7 +1128,7 @@ export const DETAYLI_DERSLER = {
     bolumler: [
       {
         baslik: 'Şimdiki zamanla gelecek nasıl anlatılır?',
-        metin: 'Türkçede gelecekle ilgili kesinleşmiş bir planımızdan bahsederken çoğu zaman "-ecek" yerine şimdiki zaman ekini kullanırız: "Yarın doktorla görüşüyorum", "Cuma günü İzmir\'e uçuyoruz" ya da "Bu akşam arkadaşlarla buluşuyoruz." Bunu dediğimizde olayın sadece bir niyet olmadığını, çoktan ayarlandığını hissettiririz.\n\nİngilizcede de birebir aynı kural vardır. Gününü, saatini, yerini ya da kiminle yapacağını önceden ayarladığın [[kesin gelecek planları]] (arrangements) için şimdiki zaman, yani [[am / is / are + fiil-ing]] kullanılır. Biletini aldığın bir yolculuk, saatini belirlediğin bir randevu ya da davet ettiğin bir akşam yemeği bu yapının en doğal kullanım alanlarıdır.',
+        metin: 'Türkçede gelecekle ilgili kesinleşmiş bir planımızdan bahsederken çoğu zaman "-ecek" yerine şimdiki zaman ekini kullanırız: "Yarın doktorla görüşüyorum", "Cuma günü İzmir\'e uçuyoruz" ya da "Bu akşam arkadaşlarla buluşuyoruz." Bunu dediğimizde olayın sadece bir niyet olmadığını, çoktan ayarlandığını hissettiririz.\n\nİngilizcede de birebir aynı kural vardır. Gününü, saatini, yerini ya da kiminle yapacağını önceden ayarladığın [[kesin gelecek planları]] (arrangements) için şimdiki zaman, yani [[am / is / are + fiil-ing]] kullanılır. Biletini aldığın bir yolculuk, saatini belirlediğin bir randevu ya da misafir davet ettiğin bir akşam yemeği bu yapının en doğal kullanım alanlarıdır.',
         ornekler: [
           { en: 'I\'m [[meeting]] Ali tomorrow afternoon.', tr: 'Yarın öğleden sonra Ali ile [[buluşuyorum]].' },
           { en: 'We\'re [[flying]] to Izmir on Friday.', tr: 'Cuma günü İzmir\'e [[uçuyoruz]].' },
@@ -1139,7 +1139,7 @@ export const DETAYLI_DERSLER = {
       },
       {
         baslik: 'Gelecek zaman ifadesi neden şarttır?',
-        metin: 'Şimdiki zaman yapısı tek başına hem "tam şu an" hem de "ayarlanmış gelecek plan" anlamına gelebilir. Bu yüzden cümlenin gelecekten bahsettiğini netleştirmek için neredeyse her zaman bir [[gelecek zaman ifadesi]] eklenir (ya da konuşmanın konusu zaten gelecek bir gün olmalıdır).\n\nÖrneğin tek başına "I am flying to Izmir" dersen karşındaki kişi senin şu an uçakta olduğunu düşünebilir. Ancak cümlenin sonuna [[tomorrow]] (yarın), [[tonight]] (bu gece), [[this evening]] (bu akşam), [[this weekend]] (bu hafta sonu), [[next week]] (gelecek hafta) veya [[on Friday]] (cuma günü) eklediğinde anlam anında geleceğe döner ve hiçbir belirsizlik kalmaz.',
+        metin: 'Şimdiki zaman yapısı tek başına hem "tam şu an" hem de "ayarlanmış gelecek planı" anlamına gelebilir. Bu yüzden cümlenin gelecekten bahsettiğini netleştirmek için neredeyse her zaman bir [[gelecek zaman ifadesi]] eklenir (ya da konuşmanın konusu zaten gelecek bir gün olmalıdır).\n\nÖrneğin tek başına "I am flying to Izmir" dersen karşındaki kişi senin şu an uçakta olduğunu düşünebilir. Ancak cümlenin sonuna [[tomorrow]] (yarın), [[tonight]] (bu gece), [[this evening]] (bu akşam), [[this weekend]] (bu hafta sonu), [[next week]] (gelecek hafta) veya [[on Friday]] (cuma günü) eklediğinde anlam anında geleceğe döner ve hiçbir belirsizlik kalmaz.',
         ornekler: [
           { en: 'He is starting his new job [[next Monday]].', tr: 'Yeni işine [[gelecek pazartesi]] başlıyor.' },
           { en: 'Are you doing anything [[this weekend]]?', tr: '[[Bu hafta sonu]] bir şey yapıyor musun?' },
@@ -1161,14 +1161,14 @@ export const DETAYLI_DERSLER = {
       },
       {
         baslik: 'Sık yapılan hatalar',
-        metin: 'A2 öğrencilerinin bu konuda yaptığı birinci hata, yardımcı fiil olan [[am, is, are]] parçasını unutmak ya da fiile -ing eklememektir. "I meeting him tomorrow" ve "We are fly on Friday" yanlıştır; doğrusu [[I\'m meeting him tomorrow]] ve [[We are flying on Friday]] olmalıdır.\n\nİkinci ve daha ince bir hata ise kendi kontrolümüz dışındaki olaylar ya da hava tahminleri için bu yapıyı kullanmaktır. Yağmurun yağması senin başkasıyla ayarladığın bir randevu değildir; bu yüzden "It is raining tomorrow" denmez. Hava tahmini veya genel gelecek öngörüleri için "It is going to rain" ya da "It will rain" kullanılır; şimdiki zaman yalnızca [[insanların ayarladığı planlar]] içindir.',
+        metin: 'A2 öğrencilerinin bu konuda yaptığı birinci hata, yardımcı fiil olan [[am, is, are]] parçasını unutmak ya da fiile -ing eklememektir. "I meeting him tomorrow" ve "We are fly on Friday" yanlıştır; doğrusu [[I\'m meeting him tomorrow]] ve [[We are flying on Friday]] olmalıdır.\n\nİkinci ve daha ince bir hata ise kendi kontrolümüz dışındaki olaylar ya da hava tahminleri için bu yapıyı kullanmaktır. Yağmurun yağması senin başkasıyla ayarladığın bir randevu değildir; bu yüzden "It is raining tomorrow" denmez. Hava tahmini veya genel gelecek öngörüleri için "It is going to rain" ya da "It will rain" kullanılır; gelecek anlamında şimdiki zaman yalnızca [[insanların ayarladığı planlar]] içindir.',
         ornekler: [
           { en: 'I\'m [[visiting]] my parents this Sunday.', tr: 'Bu pazar annemle babamı [[ziyaret ediyorum]].' },
           { en: 'We [[are moving]] to a new flat next month.', tr: 'Gelecek ay yeni bir daireye [[taşınıyoruz]].' },
           { en: 'He [[isn\'t playing]] in tomorrow\'s match.', tr: 'Yarınki maçta [[oynamıyor]].' },
           { en: '[[Are]] you [[staying]] in Izmir next week?', tr: 'Gelecek hafta İzmir\'de [[mi kalıyorsun]]?' },
         ],
-        not: 'Hava durumu ve tahmini olaylar için şimdiki zaman kullanılmaz; bu yapı yalnızca [[ayarlanmış planlar]] içindir.',
+        not: 'Gelecekteki hava durumu ve tahmini olaylar için şimdiki zaman kullanılmaz; bu kullanım yalnızca [[ayarlanmış planlar]] içindir.',
       },
       {
         baslik: 'İnce nokta: Kişisel plan mı, sabit çizelge mi?',
@@ -1258,18 +1258,18 @@ export const DETAYLI_DERSLER = {
           { en: 'We [[watched]] a great film last night.', tr: 'Dün gece harika bir film [[izledik]].' },
           { en: 'They [[played]] chess in the garden.', tr: 'Bahçede satranç [[oynadılar]].' },
         ],
-        not: 'Olumlu geçmiş zaman cümlesinde özne ne olursa olsun fiilin [[aynı ikinci hâli]] kullanılır.',
+        not: 'Olumlu geçmiş zaman cümlesinde (be fiili hariç) özne ne olursa olsun fiilin [[aynı ikinci hâli]] kullanılır.',
       },
       {
         baslik: 'Düzenli fiiller ve -ed yazım kuralları',
-        metin: 'İngilizcede fiillerin büyük çoğunluğu düzenlidir ve geçmiş hâlini oluşturmak için sonlarına [[-ed]] alır: work → [[worked]], clean → [[cleaned]], watch → [[watched]]. Ancak yazım sırasında dikkat etmen gereken üç küçük kural vardır. İlk olarak, fiil zaten -e harfiyle bitiyorsa sonuna yalnızca [[-d]] eklenir: live → [[lived]], like → [[liked]].\n\nİkinci olarak, fiil bir ünsüz harf + y ile bitiyorsa y düşer ve [[-ied]] gelir: study → [[studied]], try → [[tried]]. Buna karşılık ünlü harf + y ile biten fiillerde y korunur: play → [[played]], stay → [[stayed]]. Üçüncü olarak, tek heceli ve tek ünlü + tek ünsüz harfle biten fiillerde son ünsüz çift yazılır: stop → [[stopped]], plan → [[planned]].',
+        metin: 'İngilizcede fiillerin büyük çoğunluğu düzenlidir ve geçmiş hâlini oluşturmak için sonlarına [[-ed]] alır: work → [[worked]], clean → [[cleaned]], watch → [[watched]]. Ancak yazım sırasında dikkat etmen gereken üç küçük kural vardır. İlk olarak, fiil zaten -e harfiyle bitiyorsa sonuna yalnızca [[-d]] eklenir: live → [[lived]], like → [[liked]].\n\nİkinci olarak, fiil bir ünsüz harf + y ile bitiyorsa y düşer ve [[-ied]] gelir: study → [[studied]], try → [[tried]]. Buna karşılık ünlü harf + y ile biten fiillerde y korunur: play → [[played]], stay → [[stayed]]. Üçüncü olarak, tek heceli ve tek ünlü + tek ünsüz harfle biten fiillerde (w, x, y hariç) son ünsüz çift yazılır: stop → [[stopped]], plan → [[planned]].',
         ornekler: [
           { en: 'She [[lived]] in Izmir for two years.', tr: 'İki yıl boyunca İzmir\'de [[yaşadı]].' },
           { en: 'He [[studied]] English all weekend.', tr: 'Tüm hafta sonu İngilizce [[çalıştı]].' },
           { en: 'The bus [[stopped]] in front of the school.', tr: 'Otobüs okulun önünde [[durdu]].' },
           { en: 'We [[stayed]] at a small hotel near the sea.', tr: 'Denize yakın küçük bir otelde [[kaldık]].' },
         ],
-        not: 'Ünlü harf + y ile biten fiillerde y düşmez: [[play → played]], [[enjoy → enjoyed]].',
+        not: 'Ünlü harf + y ile biten düzenli fiillerde y düşmez: [[play → played]], [[enjoy → enjoyed]].',
       },
       {
         baslik: 'Düzensiz fiiller (İkinci hâl)',
@@ -1298,10 +1298,10 @@ export const DETAYLI_DERSLER = {
         baslik: 'Sık yapılan hatalar ve kısa özet',
         metin: 'Öğrencilerin bu konuda en sık yaptığı ilk hata, düzensiz fiillere de [[-ed]] eklemektir: "goed" ya da "buyed" değil, mutlaka [[went]] ve [[bought]] yazmalısın. İkinci yaygın hata ise eylem fiilinin önüne fazladan [[was]] veya [[were]] koymaktır. "I was went" ya da "She was worked" kesinlikle yanlıştır; olumlu geçmiş zamanda eylem fiili tek başına ikinci hâliyle durur.\n\nÜçüncü hata, yazım değişikliklerini atlamaktır: "studyed" yerine [[studied]], "stoped" yerine [[stopped]] yazılır. Özetle: geçmişte tamamlanmış bir olayı olumlu anlatırken tüm öznelerde fiilin ikinci hâlini (düzenliyse [[-ed]], düzensizse [[V2]]) kullan, önüne was/were ekleme ve zaman ifadesini genelde cümle sonuna yerleştir.',
         ornekler: [
-          { en: 'I [[went]] home early. (Yanlış: I was went / I goed)', tr: 'Eve erken [[gittim]].' },
-          { en: 'She [[studied]] hard for the exam. (Yanlış: She studyed)', tr: 'Sınav için çok [[çalıştı]].' },
-          { en: 'They [[came]] to the party together. (Yanlış: They comed)', tr: 'Partiye birlikte [[geldiler]].' },
-          { en: 'He [[watched]] the match last night. (Yanlış: He was watched)', tr: 'Dün gece maçı [[izledi]].' },
+          { en: 'I [[went]] home early.', tr: 'Eve erken [[gittim]].' },
+          { en: 'She [[studied]] hard for the exam.', tr: 'Sınav için çok [[çalıştı]].' },
+          { en: 'They [[came]] to the party together.', tr: 'Partiye birlikte [[geldiler]].' },
+          { en: 'He [[watched]] the match last night.', tr: 'Dün gece maçı [[izledi]].' },
         ],
         not: 'Olumlu geçmiş zaman cümlesinde eylem fiilinin önüne [[was / were]] getirme.',
       },
@@ -1319,11 +1319,11 @@ export const DETAYLI_DERSLER = {
           { en: '[[Did]] you [[call]] your friend?', tr: 'Arkadaşını [[aradın mı]]?' },
           { en: '[[Did]] they [[enjoy]] the trip?', tr: 'Geziden [[keyif aldılar mı]]?' },
         ],
-        not: 'Geçmiş zamanda özneler arasında fark yoktur; he, she, it dâhil tüm öznelerde [[did / didn\'t]] gelir.',
+        not: 'Geçmiş zamanda (be fiili hariç) özneler arasında fark yoktur; he, she, it dâhil tüm öznelerde [[did / didn\'t]] gelir.',
       },
       {
         baslik: 'Olumsuz cümle: didn\'t + yalın fiil',
-        metin: 'Geçmiş zamanda olumsuz cümle kurarken kalıp her zaman aynıdır: Özne + [[didn\'t]] + yalın fiil ([[V1]]). Buradaki en kritik kural şudur: [[didn\'t]] zaten cümleye geçmiş zaman anlamını verir. Bu yüzden asıl fiil bir daha [[-ed]] almaz ve düzensiz ikinci hâliyle yazılmaz; sözlükteki eksiz ilk hâline döner.\n\nÖrneğin olumlu cümlede "I [[went]]" derken olumsuzda "I [[didn\'t go]]" deriz. Benzer biçimde "She [[worked]]" cümlesi olumsuzda "She [[didn\'t work]]" olur. Günlük konuşmada ve standart yazıda [[didn\'t]] çok yaygındır; resmî metinlerde veya güçlü bir vurgu yapmak istediğinde [[did not]] biçimini tercih edebilirsin.',
+        metin: 'Geçmiş zamanda (be fiili hariç) olumsuz cümle kurarken kalıp aynıdır: Özne + [[didn\'t]] + yalın fiil ([[V1]]). Buradaki en kritik kural şudur: [[didn\'t]] zaten cümleye geçmiş zaman anlamını verir. Bu yüzden asıl fiil bir daha [[-ed]] almaz ve düzensiz ikinci hâliyle yazılmaz; sözlükteki eksiz ilk hâline döner.\n\nÖrneğin olumlu cümlede "I [[went]]" derken olumsuzda "I [[didn\'t go]]" deriz. Benzer biçimde "She [[worked]]" cümlesi olumsuzda "She [[didn\'t work]]" olur. Günlük konuşmada ve standart yazıda [[didn\'t]] çok yaygındır; resmî metinlerde veya güçlü bir vurgu yapmak istediğinde [[did not]] biçimini tercih edebilirsin.',
         ornekler: [
           { en: 'We [[didn\'t buy]] anything at the mall.', tr: 'Alışveriş merkezinden hiçbir şey [[almadık]].' },
           { en: 'He [[didn\'t finish]] his homework on time.', tr: 'Ödevini zamanında [[bitirmedi]].' },
@@ -1359,10 +1359,10 @@ export const DETAYLI_DERSLER = {
         baslik: 'Sık yapılan hatalar ve kısa özet',
         metin: 'En yaygın hata, cümlede [[did]] veya [[didn\'t]] varken fiili hâlâ ikinci hâlde bırakmaktır: "I didn\'t went" ya da "Did you watched?" kesinlikle yanlıştır; doğrusu [[didn\'t go]] ve [[Did you watch?]] biçimindedir. İkinci sık hata, geçmiş zaman için yanlışlıkla don\'t / doesn\'t kullanmaktır ("I don\'t see him yesterday" yerine [[I didn\'t see him yesterday]]).\n\nÜçüncü hata ise [[did]] ile [[was / were]] yapılarını karıştırmaktır ("Did you was late?" yerine [[Were you late?]]). Özetle: geçmiş olumsuzda [[didn\'t + V1]], soruda [[Did + özne + V1]] kullan; asıl fiile geçmiş eki koyma ve [[was / were]] cümlelerinde [[did]] kullanma.',
         ornekler: [
-          { en: 'I [[didn\'t know]] the answer. (Yanlış: I didn\'t knew)', tr: 'Cevabı [[bilmiyordum]].' },
-          { en: '[[Did]] you [[see]] the news? (Yanlış: Did you saw?)', tr: 'Haberleri [[gördün mü]]?' },
-          { en: 'He [[wasn\'t]] at the office. (Yanlış: He didn\'t was)', tr: 'Ofiste [[değildi]].' },
-          { en: 'Why [[did]] she [[leave]] early? (Yanlış: Why she left?)', tr: 'Neden erken [[ayrıldı]]?' },
+          { en: 'I [[didn\'t know]] the answer.', tr: 'Cevabı [[bilmiyordum]].' },
+          { en: '[[Did]] you [[see]] the news?', tr: 'Haberleri [[gördün mü]]?' },
+          { en: 'He [[wasn\'t]] at the office.', tr: 'Ofiste [[değildi]].' },
+          { en: 'Why [[did]] she [[leave]] early?', tr: 'Neden erken [[ayrıldı]]?' },
         ],
         not: 'Altın kural: Cümlede [[did]] veya [[didn\'t]] görüyorsan asıl fiil her zaman [[yalın hâlde]] kalır.',
       },
@@ -1384,7 +1384,7 @@ export const DETAYLI_DERSLER = {
       },
       {
         baslik: 'Olumlu, olumsuz ve soru kurulumu',
-        metin: 'Kurulum oldukça düzenlidir. Özne [[I, he, she, it]] ise [[was]]; [[you, we, they]] ise [[were]] seçilir ve ardından sonuna [[-ing]] almış fiil gelir. Olumsuz yapmak için [[wasn\'t]] veya [[weren\'t]] kullanılır. Soru kurarken ise [[Was]] ya da [[Were]] öznenin başına alınır; bu zamanda asla [[did]] kullanılmaz.\n\nFiile [[-ing]] eklerken şimdiki zamandaki yazım kuralları aynen geçerlidir: sonu -e ile biten fiillerde -e düşer (make → [[making]], write → [[writing]]); tek heceli ve tek ünlü + tek ünsüz harfle bitenlerde son harf çift yazılır (run → [[running]], sit → [[sitting]]); -ie ile bitenlerde ise -y gelir (lie → [[lying]]).',
+        metin: 'Kurulum oldukça düzenlidir. Özne [[I, he, she, it]] ise [[was]]; [[you, we, they]] ise [[were]] seçilir ve ardından sonuna [[-ing]] almış fiil gelir. Olumsuz yapmak için [[wasn\'t]] veya [[weren\'t]] kullanılır. Soru kurarken ise [[Was]] ya da [[Were]] öznenin başına alınır; bu zamanda asla [[did]] kullanılmaz.\n\nFiile [[-ing]] eklerken şimdiki zamandaki yazım kuralları aynen geçerlidir: sonu okunmayan -e ile biten fiillerde -e düşer (make → [[making]], write → [[writing]]); tek heceli ve tek ünlü + tek ünsüz harfle bitenlerde (w, x, y hariç) son harf çift yazılır (run → [[running]], sit → [[sitting]]); -ie ile bitenlerde ise -y gelir (lie → [[lying]]).',
         ornekler: [
           { en: 'He [[was writing]] a report at 10 am.', tr: 'Sabah 10\'da bir rapor [[yazıyordu]].' },
           { en: 'I [[wasn\'t reading]] the newspaper.', tr: 'Gazete [[okumuyordum]].' },
@@ -1409,9 +1409,9 @@ export const DETAYLI_DERSLER = {
         baslik: 'İnce nokta: durum fiilleri -ing almaz',
         metin: 'Türkçede "biliyordum", "istiyordum", "seviyordum" derken -yordu ekini rahatça kullanırız. Ancak İngilizcede fiziksel bir hareket değil de duygu, düşünce ya da sahiplik bildiren "durum fiilleri" ([[know, like, love, want, need, understand, believe, have (sahip olmak)]]) genelde [[-ing]] almaz.\n\nBu yüzden "I was knowing" ya da "She was wanting" yerine normal geçmiş zaman kullanılır: [[I knew]], [[She wanted]]. Burada [[have]] fiiline özel dikkat gerekir: "sahip olmak" anlamında -ing almaz ("We [[had]] a small car"), ama "yemek yemek" veya "duş almak" gibi eylem anlamında -ing alabilir ("We [[were having]] dinner at 8 pm").',
         ornekler: [
-          { en: 'I [[wanted]] to buy a new coat. (Yanlış: I was wanting)', tr: 'Yeni bir palto almak [[istiyordum]].' },
-          { en: 'She [[knew]] the address well. (Yanlış: She was knowing)', tr: 'Adresi iyi [[biliyordu]].' },
-          { en: 'They [[had]] a small house by the sea. (Yanlış: were having)', tr: 'Deniz kenarında küçük bir evleri [[vardı]].' },
+          { en: 'I [[wanted]] to buy a new coat.', tr: 'Yeni bir palto almak [[istiyordum]].' },
+          { en: 'She [[knew]] the address well.', tr: 'Adresi iyi [[biliyordu]].' },
+          { en: 'They [[had]] a small house by the sea.', tr: 'Deniz kenarında küçük bir evleri [[vardı]].' },
           { en: 'We [[were having]] dinner when you arrived.', tr: 'Sen geldiğinde akşam yemeği [[yiyorduk]].' },
         ],
         not: '[[know, want, like, need]] gibi durum fiilleriyle [[was / were + -ing]] değil, [[past simple]] kullan.',
@@ -1420,12 +1420,12 @@ export const DETAYLI_DERSLER = {
         baslik: 'Sık yapılan hatalar ve kısa özet',
         metin: 'En sık yapılan hataların başında özne ile yardımcı fiili yanlış eşleştirmek gelir: "you was" veya "they was" değil, mutlaka [[you were]] ve [[they were]] denir. İkinci yaygın hata, [[was / were]] kelimesini unutup yalnız [[-ing]] yazmaktır ("I sleeping at 10" yerine [[I was sleeping at 10]]).\n\nÜçüncü hata ise geçmişte ardı ardına olup biten kısa eylemlerde past continuous kullanmaktır; "Uyandım, kahve yaptım ve çıktım" gibi sıralı eylemler [[past simple]] ister. Özetle: geçmişte belirli bir anda süren eylem için [[was / were + V-ing]] kullan, [[did]] ekleme ve durum fiillerinde sade geçmiş zamana geç.',
         ornekler: [
-          { en: '[[Were]] you [[driving]] home at 6 pm? (Yanlış: Was you driving?)', tr: 'Saat 6\'da eve doğru araba [[sürüyor muydun]]?' },
-          { en: 'He [[wasn\'t sleeping]] yet. (Yanlış: He didn\'t sleeping)', tr: 'Henüz [[uyumuyordu]].' },
-          { en: 'We [[were walking]] in the park. (Yanlış: We walking)', tr: 'Parkta [[yürüyorduk]].' },
+          { en: '[[Were]] you [[driving]] home at 6 pm?', tr: 'Saat 6\'da eve doğru araba [[sürüyor muydun]]?' },
+          { en: 'He [[wasn\'t sleeping]] yet.', tr: 'Henüz [[uyumuyordu]].' },
+          { en: 'We [[were walking]] in the park.', tr: 'Parkta [[yürüyorduk]].' },
           { en: 'I [[woke up]], [[made]] coffee, and [[left]].', tr: '[[Uyandım]], kahve [[yaptım]] ve [[çıktım]].' },
         ],
-        not: '[[you, we, they]] ile her zaman [[were]], tekil öznelerle ([[I, he, she, it]]) [[was]] kullanılır.',
+        not: '[[you, we, they]] ile her zaman [[were]], diğer tekil öznelerle ([[I, he, she, it]]) [[was]] kullanılır.',
       },
     ],
   },
@@ -1449,8 +1449,8 @@ export const DETAYLI_DERSLER = {
         ornekler: [
           { en: 'She [[was reading]] a book [[when]] the lights [[went]] out.', tr: 'Işıklar [[gittiğinde]] kitap [[okuyordu]].' },
           { en: '[[When]] the lights [[went]] out, she [[was reading]] a book.', tr: 'Işıklar [[gittiğinde]], kitap [[okuyordu]].' },
-          { en: '[[While]] he [[was driving]] to work, he [[saw]] an accident.', tr: 'İşe araba [[sürerken]] bir kaza [[gördü]].' },
-          { en: 'He [[saw]] an accident [[while]] he [[was driving]] to work.', tr: 'İşe araba [[sürerken]] bir kaza [[gördü]].' },
+          { en: '[[While]] he [[was driving]] to work, he [[saw]] an accident.', tr: 'İşe arabayla [[giderken]] bir kaza [[gördü]].' },
+          { en: 'He [[saw]] an accident [[while]] he [[was driving]] to work.', tr: 'İşe arabayla [[giderken]] bir kaza [[gördü]].' },
         ],
         not: '[[When]] veya [[while]] cümle başındaysa araya virgül koy; ortadaysa virgül koyma.',
       },
@@ -1461,13 +1461,13 @@ export const DETAYLI_DERSLER = {
           { en: 'I [[dropped]] my cup [[while]] I [[was washing]] the dishes.', tr: 'Bulaşıkları [[yıkarken]] fincanımı [[düşürdüm]].' },
           { en: 'She [[was waiting]] for the train [[when]] she [[saw]] her cousin.', tr: 'Kuzenini [[gördüğünde]] treni [[bekliyordu]].' },
           { en: '[[While]] I [[was cleaning]] the kitchen, he [[was fixing]] the chair.', tr: 'Ben mutfağı [[temizlerken]] o sandalyeyi [[tamir ediyordu]].' },
-          { en: 'They [[were talking]] loudly [[when]] the teacher [[entered]] the room.', tr: 'Öğretmen odaya [[girdiğinde]] yüksek tonda [[konuşuyorlardı]].' },
+          { en: 'They [[were talking]] loudly [[when]] the teacher [[entered]] the room.', tr: 'Öğretmen odaya [[girdiğinde]] yüksek sesle [[konuşuyorlardı]].' },
         ],
         not: 'Aynı anda süren iki uzun eylemde iki fiil de [[was/were + -ing]] olur ve [[while]] kullanılır.',
       },
       {
         baslik: 'İnce noktalar: when ile ardı ardına iki kısa olay',
-        metin: 'Her [[when]] cümlesinde past continuous olmak zorunda değildir. Eğer birbiri ardına gerçekleşen iki kısa olaydan bahsediyorsan — biri diğerini ortasından kesmiyor, biri bitince öteki başlıyorsa — iki tarafta da [[past simple (V2)]] kullanılır. Örneğin "Kapıyı açınca kedi dışarı koştu" cümlesinde iki eylem de kısadır: "When I [[opened]] the door, the cat [[ran]] outside."\n\nİkinci bir ince nokta da şudur: günlük İngilizcede [[when]] bazen uzun eylemin önüne de gelebilir ("When I was walking..."), ancak [[while]] asla ani ve kısa bir eylemin önüne gelmez ("While the phone rang" yanlıştır). Bu yüzden sınavlarda ve yazıda [[while + uzun]], [[when + kısa]] düzenine sadık kalmak en güvenli yoldur.',
+        metin: 'Her [[when]] cümlesinde past continuous olmak zorunda değildir. Eğer birbiri ardına gerçekleşen iki kısa olaydan bahsediyorsan — biri diğerini ortasından kesmiyor, biri bitince öteki başlıyorsa — iki tarafta da [[past simple (V2)]] kullanılır. Örneğin "Kapıyı açınca kedi dışarı koştu" cümlesinde iki eylem de kısadır: "When I [[opened]] the door, the cat [[ran]] outside."\n\nİkinci bir ince nokta da şudur: günlük İngilizcede [[when]] bazen uzun eylemin önüne de gelebilir ("When I was walking..."), ancak zaman bağlacı olarak [[while]] ani ve kısa bir eylemin önüne gelmez ("While the phone rang" yanlıştır). Bu yüzden sınavlarda ve yazıda [[while + uzun]], [[when + kısa]] düzenine sadık kalmak en güvenli yoldur.',
         ornekler: [
           { en: '[[When]] the bell [[rang]], the students [[stood]] up.', tr: 'Zil [[çaldığında]] öğrenciler ayağa [[kalktı]].' },
           { en: '[[When]] I [[opened]] the door, the cat [[ran]] outside.', tr: 'Kapıyı [[açtığımda]] kedi dışarı [[koştu]].' },
@@ -1480,9 +1480,9 @@ export const DETAYLI_DERSLER = {
         baslik: 'Sık yapılan hatalar ve kısa özet',
         metin: 'En sık yapılan hata, [[while]] bağlacını ani ve kısa bir olayın önüne koymaktır: "While the phone rang" yerine [[When the phone rang]] demelisin. İkinci yaygın hata, araya giren kısa eylemi de [[-ing]] ile yazmaktır: "I was cooking when the phone was ringing" yerine kısa olayda [[rang]] kullanmak gerekir.\n\nÜçüncü hata ise [[while]] sonrasında yardımcı fiili unutarak "While I walking" yazmaktır; özne yazdıysan [[was / were]] mutlaka gelmelidir ("While I [[was walking]]"). Özetle: uzun arka plan eylemi [[was/were + -ing]] ve [[while]] ile, araya giren kısa eylem [[V2]] ve [[when]] ile eşleşir.',
         ornekler: [
-          { en: 'I [[was taking]] a shower [[when]] you [[called]]. (Yanlış: while you called)', tr: 'Sen [[aradığında]] duş [[alıyordum]].' },
-          { en: '[[While]] we [[were eating]], the doorbell [[rang]]. (Yanlış: was ringing)', tr: 'Yemek [[yerken]] kapı zili [[çaldı]].' },
-          { en: 'She [[fell]] asleep [[while]] she [[was watching]] the film.', tr: 'Filmi [[izlerken]] uyuya [[kaldı]].' },
+          { en: 'I [[was taking]] a shower [[when]] you [[called]].', tr: 'Sen [[aradığında]] duş [[alıyordum]].' },
+          { en: '[[While]] we [[were eating]], the doorbell [[rang]].', tr: 'Yemek [[yerken]] kapı zili [[çaldı]].' },
+          { en: 'She [[fell]] asleep [[while]] she [[was watching]] the film.', tr: 'Filmi [[izlerken]] [[uyuyakaldı]].' },
           { en: '[[When]] I [[saw]] him, he [[was carrying]] two heavy bags.', tr: 'Onu [[gördüğümde]] iki ağır çanta [[taşıyordu]].' },
         ],
         not: 'Kısa formül: [[while + uzun (-ing)]], [[when + kısa (V2)]].',
@@ -1541,10 +1541,10 @@ export const DETAYLI_DERSLER = {
         baslik: 'Sık yapılan hatalar ve kısa özet',
         metin: 'Bu konuda dört hata öne çıkar. Birincisi, olumsuz ve soruda -d harfini düşürmemektir ("didn\'t used to" yerine [[didn\'t use to]]). İkincisi, [[used to]] kalıbının arkasına [[-ing]] eklemektir ("I used to playing" yerine [[I used to play]]). Üçüncüsü, bugünkü alışkanlıklar için "I use to go to the gym" demektir; doğrusu [[I usually go to the gym]] olmalıdır.\n\nDördüncüsü ise tek seferlik bir geçmiş olayı [[used to]] ile kurmaktır ("Last night I used to eat pizza" yerine [[I ate pizza]]). Özetle: [[used to + V1]] yalnız geçmişte kalmış alışkanlık ve durumları anlatır; olumsuz ve soruda [[didn\'t use to]] ve [[Did ... use to]] biçimine döner.',
         ornekler: [
-          { en: 'I [[didn\'t use to]] read much. (Yanlış: didn\'t used to)', tr: '[[Eskiden]] pek okumazdım.' },
-          { en: '[[Did]] she [[use to]] live here? (Yanlış: Did she used to?)', tr: '[[Eskiden]] burada mı [[yaşardı]]?' },
-          { en: 'We [[used to swim]] in this lake. (Yanlış: used to swimming)', tr: '[[Eskiden]] bu gölde [[yüzerdik]].' },
-          { en: 'He [[usually]] cooks dinner on Sundays. (Yanlış: He uses to cook)', tr: 'Pazarları akşam yemeğini [[genellikle]] o yapar.' },
+          { en: 'I [[didn\'t use to]] read much.', tr: '[[Eskiden]] pek okumazdım.' },
+          { en: '[[Did]] she [[use to]] live here?', tr: '[[Eskiden]] burada mı [[yaşardı]]?' },
+          { en: 'We [[used to swim]] in this lake.', tr: '[[Eskiden]] bu gölde [[yüzerdik]].' },
+          { en: 'He [[usually]] cooks dinner on Sundays.', tr: 'Pazarları akşam yemeğini [[genellikle]] o yapar.' },
         ],
         not: 'Kısa kontrol: Eski alışkanlık → [[used to + V1]]. Bugünkü alışkanlık → [[usually + geniş zaman]].',
       },
@@ -1602,10 +1602,10 @@ export const DETAYLI_DERSLER = {
         baslik: 'Sık yapılan hatalar ve kısa özet',
         metin: 'B2 öğrencilerinin en çok yaptığı ilk hata, [[be / get used to]] sonrasında yalın fiil kullanmaktır: "I\'m used to wake up early" değil, [[I\'m used to waking up early]] yazılmalıdır. İkinci yaygın hata, olumsuzda veya soruda "used" kelimesinin sonundaki -d harfini düşürmektir ("I\'m not use to it" yanlıştır). Unutma: -d harfi yalnız [[didn\'t use to]] ve [[Did ... use to]] kalıplarında düşer; [[be / get used to]] yapısında [[used]] bir sıfat olduğu için -d asla düşmez.\n\nÜçüncü hata ise "I was used to living there" (alışkındım) ile "I used to live there" (eskiden yaşardım) anlamlarını karıştırmaktır. Özetle: alışkın olmak için [[be used to + isim / V-ing]], alışmak için [[get used to + isim / V-ing]] kullan.',
         ornekler: [
-          { en: 'I [[am used to driving]] in heavy traffic. (Yanlış: am used to drive)', tr: 'Yoğun trafikte araba sürmeye [[alışkınım]].' },
-          { en: 'She [[isn\'t used to]] the cold yet. (Yanlış: isn\'t use to)', tr: 'Soğuğa henüz [[alışkın değil]].' },
-          { en: 'We [[got used to working]] remotely. (Yanlış: got used to work)', tr: 'Uzaktan çalışmaya [[alıştık]].' },
-          { en: '[[Are]] you [[used to]] the new system? (Yanlış: Do you used to?)', tr: 'Yeni sisteme [[alışkın mısın]]?' },
+          { en: 'I [[am used to driving]] in heavy traffic.', tr: 'Yoğun trafikte araba sürmeye [[alışkınım]].' },
+          { en: 'She [[isn\'t used to]] the cold yet.', tr: 'Soğuğa henüz [[alışkın değil]].' },
+          { en: 'We [[got used to working]] remotely.', tr: 'Uzaktan çalışmaya [[alıştık]].' },
+          { en: '[[Are]] you [[used to]] the new system?', tr: 'Yeni sisteme [[alışkın mısın]]?' },
         ],
         not: '[[be / get used to]] kalıbında [[used]] kelimesinin sonundaki -d hiçbir zaman düşmez.',
       },
@@ -1635,7 +1635,7 @@ export const DETAYLI_DERSLER = {
           { en: '[[Has]] she [[read]] the message? — Yes, she [[has]].', tr: 'Mesajı [[okudu mu]]? — Evet, [[okudu]].' },
           { en: 'We [[have eaten]] all the fruit.', tr: 'Bütün meyveyi [[yedik]].' },
         ],
-        not: '[[he\'s]] veya [[she\'s]] ardından V3 geliyorsa bu kısaltma "is" değil, [[has]] demektir.',
+        not: '[[he\'s]] veya [[she\'s]] ardından V3 geliyorsa bu kısaltma çoğu zaman "is" değil, [[has]] demektir.',
       },
       {
         baslik: 'Hayat deneyimleri: ever ve never',
@@ -1650,7 +1650,7 @@ export const DETAYLI_DERSLER = {
       },
       {
         baslik: 'İnce nokta: been to mu, gone to mu?',
-        metin: 'Bir yere gitmekten bahsederken [[go]] fiilinin present perfect içinde iki farklı biçimi karşımıza çıkar: [[been to]] ve [[gone to]]. Aralarındaki fark çok nettir ama anlamı tamamen değiştirir. [[been to]], bir yere gidip geri döndüğünü anlatır; yani artık orada değilsin, bu bir deneyimdir: "She [[has been to]] Paris" (Hayatında Paris\'te bulundu, şu an burada).\n\n[[gone to]] ise bir yere gittiğini ve hâlâ orada olduğunu (ya da yolda olduğunu) söyler: "She [[has gone to]] Paris" (Paris\'e gitti, şu an burada değil). İşte bu yüzden "Hiç ... gittin mi?" sorularında her zaman [[Have you ever been to...?]] denir; "gone to" kullanılmaz.',
+        metin: 'Bir yere gitmekten bahsederken [[go]] fiilinin present perfect içinde iki farklı biçimi karşımıza çıkar: [[been to]] ve [[gone to]]. Aralarındaki fark çok nettir ama anlamı tamamen değiştirir. [[been to]], bir yere gidip geri döndüğünü anlatır; yani artık orada değilsin, bu bir deneyimdir: "She [[has been to]] Paris" (Hayatında Paris\'te bulundu, şu an burada).\n\n[[gone to]] ise bir yere gittiğini ve hâlâ orada olduğunu (ya da yolda olduğunu) söyler: "She [[has gone to]] Paris" (Paris\'e gitti, şu an burada değil). İşte bu yüzden "Hiç ... gittin mi?" diye deneyim sorarken [[Have you ever been to...?]] denir; "gone to" yerine [[been to]] kullanılır.',
         ornekler: [
           { en: 'I [[have been to]] Spain three times.', tr: 'İspanya\'ya üç kez [[gittim]] (gittim ve döndüm).' },
           { en: 'My brother [[has gone to]] the bank. He\'ll be back soon.', tr: 'Kardeşim bankaya [[gitti]] (şu an orada). Yakında döner.' },
@@ -1663,8 +1663,8 @@ export const DETAYLI_DERSLER = {
         baslik: 'Sık yapılan hatalar ve kısa özet',
         metin: 'Öğrencilerin en sık yaptığı ilk hata, [[have / has]] sonrasında V3 yerine ikinci hâli (V2) kullanmaktır: "I have saw" değil [[I have seen]], "She has broke" değil [[She has broken]] olmalıdır. İkinci yaygın hata, present perfect cümlesine dün ya da geçen yıl gibi bitmiş bir zaman eklemektir: "I have lost my keys yesterday" yanlıştır; belirli geçmiş zaman varsa [[past simple]] (I lost my keys yesterday) kullanılır.\n\nÜçüncü hata ise [[ever / never]] konumunu karıştırmak veya "Have you ever gone to...?" demektir. Özetle: deneyim ve şimdiki sonuç için [[have / has + V3]] kullan, soruda [[ever]], olumsuz anlamda [[never]] koy ve gidip dönülen yerlerde [[been to]] seç.',
         ornekler: [
-          { en: 'I [[have seen]] that film before. (Yanlış: I have saw)', tr: 'O filmi daha önce [[gördüm]].' },
-          { en: 'She [[has never been]] to London. (Yanlış: hasn\'t never gone)', tr: 'Londra\'ya [[hiç gitmedi]].' },
+          { en: 'I [[have seen]] that film before.', tr: 'O filmi daha önce [[gördüm]].' },
+          { en: 'She [[has never been]] to London.', tr: 'Londra\'ya [[hiç gitmedi]].' },
           { en: 'I [[lost]] my phone [[yesterday]]. (Belirli zaman: past simple)', tr: '[[Dün]] telefonumu [[kaybettim]].' },
           { en: 'I[[\'ve lost]] my phone. Can you call it? (Sonuç şimdi)', tr: 'Telefonumu [[kaybettim]]. Çaldırabilir misin?' },
         ],
@@ -1725,10 +1725,10 @@ export const DETAYLI_DERSLER = {
         baslik: 'Sık yapılan hatalar ve kısa özet',
         metin: 'Bu konuda en sık yapılan hata, [[for / since]] ile birlikte şimdiki veya geniş zaman kullanmaktır: "I live here since 2020" yerine mutlaka [[I have lived here since 2020]] demelisin. İkinci yaygın hata [[for]] ile [[since]] kelimelerini karıştırmaktır: "since three years" değil [[for three years]], "for 2020" değil [[since 2020]] yazılır.\n\nÜçüncü hata ise [[yet]] kelimesini olumlu cümlede kullanmaktır ("I have finished yet" yerine [[I have already finished]]). Özetle: toplam süre için [[for]], başlangıç noktası için [[since]]; V3\'ten önce [[just]] ve [[already]], olumsuz ve soru cümlelerinin sonunda [[yet]] kullanılır.',
         ornekler: [
-          { en: 'I [[have known]] him [[for five years]]. (Yanlış: I know him since five years)', tr: 'Onu [[beş yıldır]] [[tanıyorum]].' },
-          { en: 'She [[has worked]] here [[since January]]. (Yanlış: for January)', tr: '[[Ocaktan beri]] burada [[çalışıyor]].' },
-          { en: 'We [[haven\'t decided]] [[yet]]. (Yanlış: We have decided yet)', tr: '[[Henüz]] karar [[vermedik]].' },
-          { en: 'He [[has already seen]] this video. (Yanlış: He already has saw)', tr: 'Bu videoyu [[çoktan izledi]].' },
+          { en: 'I [[have known]] him [[for five years]].', tr: 'Onu [[beş yıldır]] [[tanıyorum]].' },
+          { en: 'She [[has worked]] here [[since January]].', tr: '[[Ocaktan beri]] burada [[çalışıyor]].' },
+          { en: 'We [[haven\'t decided]] [[yet]].', tr: '[[Henüz]] karar [[vermedik]].' },
+          { en: 'He [[has already seen]] this video.', tr: 'Bu videoyu [[çoktan izledi]].' },
         ],
         not: 'Rakamla toplam süre veriyorsan (two days, five years) mutlaka [[for]] seç; [[since]] koyma.',
       },
@@ -1786,10 +1786,10 @@ export const DETAYLI_DERSLER = {
         baslik: 'Sık yapılan hatalar ve kısa özet',
         metin: 'En yaygın hata, [[present perfect]] cümlesine bitmiş bir geçmiş zaman ifadesi eklemektir: "I have finished it last night" yanlıştır, [[I finished it last night]] olmalıdır. İkinci sık hata "When have you arrived?" gibi [[When]] ile present perfect kurmaktır; doğrusu [[When did you arrive?]] biçimindedir.\n\nÜçüncü hata, artık hayatta olmayan kişiler veya tamamlanmış tarihî olaylar için present perfect kullanmaktır: "Shakespeare has written Hamlet" değil, [[Shakespeare wrote Hamlet]] denir. Özetle: zaman kapandıysa veya net tarih varsa [[past simple]], zaman açıksa ya da odak bugündeki sonuçsa [[present perfect]] seç.',
         ornekler: [
-          { en: 'I [[finished]] the project [[last night]]. (Yanlış: I have finished last night)', tr: 'Projeyi [[dün gece]] [[bitirdim]].' },
-          { en: 'When [[did]] you [[start]] learning English? (Yanlış: When have you started?)', tr: 'İngilizce öğrenmeye ne zaman [[başladın]]?' },
-          { en: 'She [[has been]] a doctor [[since 2019]]. (Yanlış: She was since 2019)', tr: '[[2019\'dan beri]] doktorluk [[yapıyor]].' },
-          { en: 'Atatürk [[founded]] the Republic in 1923. (Yanlış: has founded)', tr: 'Atatürk 1923\'te Cumhuriyeti [[kurdu]].' },
+          { en: 'I [[finished]] the project [[last night]].', tr: 'Projeyi [[dün gece]] [[bitirdim]].' },
+          { en: 'When [[did]] you [[start]] learning English?', tr: 'İngilizce öğrenmeye ne zaman [[başladın]]?' },
+          { en: 'She [[has been]] a doctor [[since 2019]].', tr: '[[2019\'dan beri]] doktorluk [[yapıyor]].' },
+          { en: 'Atatürk [[founded]] the Republic in 1923.', tr: 'Atatürk 1923\'te Cumhuriyeti [[kurdu]].' },
         ],
         not: '[[yesterday]], [[ago]], [[last]] veya geçmiş bir yıl görüyorsan mutlaka [[past simple]] seç.',
       },
@@ -1848,9 +1848,9 @@ export const DETAYLI_DERSLER = {
         baslik: 'Sık yapılan hatalar ve kısa özet',
         metin: 'En yaygın ilk hata, [[for / since]] içeren süren eylemlerde şimdiki zaman kullanmaktır: "I am waiting here since 2 pm" yerine mutlaka [[I have been waiting here since 2 pm]] demelisin. İkinci sık hata ise ortadaki [[been]] kelimesini unutmaktır ("I have waiting" değil [[I have been waiting]]).\n\nÜçüncü hata, [[know]], [[have (sahip olmak)]] gibi durum fiillerine veya kesin sayı bildiren cümlelere [[-ing]] getirmektir ("I\'ve been drinking three cups of coffee" yerine [[I\'ve drunk three cups of coffee]]). Özetle: geçmişten bugüne süren ya da taze iz bırakan eylemde [[have / has been + V-ing]], durum fiilleri ve tamamlanan sayılarda sade [[have / has + V3]] kullanılır.',
         ornekler: [
-          { en: 'I [[have been waiting]] for twenty minutes. (Yanlış: I am waiting / I have waiting)', tr: 'Yirmi dakikadır [[bekliyorum]].' },
-          { en: 'She [[has known]] the truth for a week. (Yanlış: has been knowing)', tr: 'Gerçeği bir haftadır [[biliyor]].' },
-          { en: 'They [[have visited]] four cities this month. (Yanlış: have been visiting four cities)', tr: 'Bu ay dört şehir [[ziyaret ettiler]].' },
+          { en: 'I [[have been waiting]] for twenty minutes.', tr: 'Yirmi dakikadır [[bekliyorum]].' },
+          { en: 'She [[has known]] the truth for a week.', tr: 'Gerçeği bir haftadır [[biliyor]].' },
+          { en: 'They [[have visited]] four cities this month.', tr: 'Bu ay dört şehir [[ziyaret ettiler]].' },
           { en: '[[How long]] [[have]] you [[been studying]] today?', tr: 'Bugün [[ne zamandır]] ders [[çalışıyorsun]]?' },
         ],
         not: 'Kısa kontrol: Süreç ve "ne kadar süredir" → [[have / has been + V-ing]]; sayı veya durum fiili → [[have / has + V3]].',
@@ -2024,7 +2024,7 @@ export const DETAYLI_DERSLER = {
       },
       {
         baslik: 'Sık yapılan hatalar ve ince noktalar',
-        metin: 'Yeni başlayanların en sık yaptığı hata, [[am / is / are]] parçasını unutmaktır. [[I going to study]] ya da [[She going to call]] eksik cümlelerdir; [[be]] fiili mutlaka bulunmalıdır. İkinci yaygın hata ise [[to]] kelimesini atlamaktır: [[We are going visit]] yerine [[We are going to visit]] yazılmalıdır.\n\nÜçüncü hata, [[going to]] sonrasındaki fiile [[-s]] ya da [[-ing]] eklemektir; [[He is going to plays]] yanlıştır, doğrusu [[He is going to play]] olur. İnce bir nokta olarak, asıl fiil "gitmek" ([[go]]) olduğunda [[I\'m going to go to the park]] demek doğrudur ama insanlar kısaca [[I\'m going to the park]] demeyi de çok sever. Ayrıca çok samimi konuşmalarda [[going to]] bazen [[gonna]] gibi kısalabilir; ancak yazarken her zaman [[going to]] yazmalısın.',
+        metin: 'Yeni başlayanların en sık yaptığı hata, [[am / is / are]] parçasını unutmaktır. [[I going to study]] ya da [[She going to call]] eksik cümlelerdir; [[be]] fiili mutlaka bulunmalıdır. İkinci yaygın hata ise [[to]] kelimesini atlamaktır: [[We are going visit]] yerine [[We are going to visit]] yazılmalıdır.\n\nÜçüncü hata, [[going to]] sonrasındaki fiile [[-s]] ya da [[-ing]] eklemektir; [[He is going to plays]] yanlıştır, doğrusu [[He is going to play]] olur. İnce bir nokta olarak, asıl fiil "gitmek" ([[go]]) olduğunda [[I\'m going to go to the park]] demek doğrudur ama insanlar kısaca [[I\'m going to the park]] demeyi de çok sever. Ayrıca çok samimi konuşmalarda [[going to]] bazen [[gonna]] gibi kısalabilir; ancak yazarken [[going to]] yazmalısın.',
         ornekler: [
           { en: 'I [[am going to study]] tonight. (I going to değil)', tr: 'Bu akşam [[ders çalışacağım]].' },
           { en: 'She [[is going to make]] a cake. (going make değil)', tr: 'Bir kek [[yapacak]].' },
@@ -2035,7 +2035,7 @@ export const DETAYLI_DERSLER = {
       },
       {
         baslik: 'Kısa özet',
-        metin: '[[Be going to]] kalıbı, önceden karar verdiğin planları ve şu an gördüğün kanıtlara dayanan tahminleri anlatmak için kullanılır. Kurulumu her zaman aynı sırayı izler: [[özne + am / is / are + going to + yalın fiil]]. Özne değiştikçe sadece [[am / is / are]] değişir; [[going to]] ve ana fiil sabit kalır.\n\nOlumsuzda [[am not / isn\'t / aren\'t]], soruda ise başa geçen [[Am / Is / Are]] kullanılır. Cümle kurarken [[am / is / are]] parçasını ve [[to]] kelimesini unutmadığın sürece gelecek planlarını kolayca ve doğru biçimde ifade edebilirsin.',
+        metin: '[[Be going to]] kalıbı, önceden karar verdiğin planları ve şu an gördüğün kanıtlara dayanan tahminleri anlatmak için kullanılır. Olumlu cümlede kurulumu şu sırayı izler: [[özne + am / is / are + going to + yalın fiil]]. Özne değiştikçe sadece [[am / is / are]] değişir; [[going to]] ve ana fiil sabit kalır.\n\nOlumsuzda [[am not / isn\'t / aren\'t]], soruda ise başa geçen [[Am / Is / Are]] kullanılır. Cümle kurarken [[am / is / are]] parçasını ve [[to]] kelimesini unutmadığın sürece gelecek planlarını kolayca ve doğru biçimde ifade edebilirsin.',
         ornekler: [
           { en: 'I[[\'m going to call]] my parents this evening.', tr: 'Bu akşam annemle babamı [[arayacağım]].' },
           { en: 'It [[isn\'t going to snow]] today.', tr: 'Bugün kar [[yağmayacak]].' },
@@ -2065,7 +2065,7 @@ export const DETAYLI_DERSLER = {
         ornekler: [
           { en: 'I[[\'ll send]] you the address right now.', tr: 'Sana adresi hemen [[göndereceğim]].' },
           { en: 'Don\'t worry, I [[won\'t forget]] your birthday.', tr: 'Merak etme, doğum gününü [[unutmayacağım]].' },
-          { en: '[[Will]] the shop [[be]] open on Sunday?', tr: 'Dükkan pazar günü açık [[olacak mı]]?' },
+          { en: '[[Will]] the shop [[be]] open on Sunday?', tr: 'Dükkân pazar günü açık [[olacak mı]]?' },
           { en: '[[Will]] you [[join]] us? — Yes, I [[will]]. / No, I [[won\'t]].', tr: 'Bize [[katılacak mısın]]? — Evet. / Hayır.' },
         ],
         not: 'Olumlu kısa cevapta asla kısaltma yapma: [[Yes, I\'ll]] yanlıştır, doğrusu [[Yes, I will]] olur.',
@@ -2083,7 +2083,7 @@ export const DETAYLI_DERSLER = {
       },
       {
         baslik: 'Sık yapılan hatalar ve ince noktalar',
-        metin: 'En sık yapılan hata, [[will]] sonrasında [[to]] koymaktır: [[I will to go]] yanlıştır, doğrusu [[I will go]] olur. İkinci yaygın hata, [[he / she / it]] öznelerinde fiile [[-s]] eklemektir: [[She will comes]] değil, [[She will come]] denmelidir. Olumsuzda [[I don\'t will go]] demek de sık görülür ama yanlıştır; her zaman [[I won\'t go]] kullanılır.\n\nİnce ve çok doğal bir İngilizce kuralı da [[I think]] ile olumsuz tahmin yaparken ortaya çıkar. Türkçede "Sanırım yağmur yağmayacak" deriz ve olumsuzluğu ikinci fiile koyarız. İngilizcede ise [[I think it won\'t rain]] yerine olumsuzluğu [[think]] fiiline koymak çok daha doğaldır: [[I don\'t think it will rain]].',
+        metin: 'En sık yapılan hata, [[will]] sonrasında [[to]] koymaktır: [[I will to go]] yanlıştır, doğrusu [[I will go]] olur. İkinci yaygın hata, [[he / she / it]] öznelerinde fiile [[-s]] eklemektir: [[She will comes]] değil, [[She will come]] denmelidir. Olumsuzda [[I don\'t will go]] demek de sık görülür ama yanlıştır; [[I won\'t go]] (veya [[I will not go]]) kullanılır.\n\nİnce ve çok doğal bir İngilizce kuralı da [[I think]] ile olumsuz tahmin yaparken ortaya çıkar. Türkçede "Sanırım yağmur yağmayacak" deriz ve olumsuzluğu ikinci fiile koyarız. İngilizcede ise [[I think it won\'t rain]] yerine olumsuzluğu [[think]] fiiline koymak çok daha doğaldır: [[I don\'t think it will rain]].',
         ornekler: [
           { en: 'He [[will finish]] early today. (will finishes değil)', tr: 'Bugün erken [[bitirecek]].' },
           { en: 'We [[won\'t be]] late. (don\'t will be değil)', tr: 'Geç [[kalmayacağız]].' },
@@ -2216,7 +2216,7 @@ export const DETAYLI_DERSLER = {
         metin: 'En yaygın yapısal hata, [[be]] kelimesini unutarak [[I\'ll working]] yazmaktır; [[-ing]] ekli bir fiil tek başına [[will]] ile birleşemez, araya mutlaka [[be]] gerekir. İkinci önemli hata ise [[durum fiillerini]] (stative verbs) bu zamanla kullanmaktır. [[know, believe, own, need, understand, prefer]] gibi fiiller sürekli zaman almaz; [[By next month I\'ll be knowing the truth]] yanlıştır, doğrusu [[I\'ll know the truth]] olur.\n\nÜçüncü kritik kural zaman yan cümleleriyle ilgilidir. [[When, while, before, after, as soon as]] bağlaçlarından sonra gelen yan cümlede [[will]] kullanılmaz. Örneğin [[When I will be driving]] yerine [[While I\'m driving]] ya da [[When I arrive]] demelisin; [[future continuous]] ana cümlede yer alır.',
         ornekler: [
           { en: 'At ten o\'clock I[[\'ll be sleeping]]. (I\'ll sleeping değil)', tr: 'Saat onda [[uyuyor olacağım]].' },
-          { en: 'Next week we[[\'ll know]] the final results. (will be knowing değil)', tr: 'Gelecek hafta kesin sonuçları [[biliyor olacağız]].' },
+          { en: 'Next week we[[\'ll know]] the final results. (will be knowing değil)', tr: 'Gelecek hafta kesin sonuçları [[öğreneceğiz]].' },
           { en: 'When you [[arrive]], I[[\'ll be cooking]] dinner. (when you will arrive değil)', tr: 'Sen [[vardığında]] ben akşam yemeğini [[pişiriyor olacağım]].' },
           { en: 'While you[[\'re sleeping]], the team [[will be working]] on the release.', tr: 'Sen [[uyurken]] ekip sürüm üzerinde [[çalışıyor olacak]].' },
         ],
@@ -2309,7 +2309,7 @@ export const DETAYLI_DERSLER = {
     bolumler: [
       {
         baslik: 'Can ve could ne işe yarar?',
-        metin: 'Türkçede bir işi yapabildiğimizi ya da bir şeye iznimiz olduğunu anlatmak için fiilin sonuna [[-ebil- / -abil-]] eki ekleriz: "Yüzebilirim", "İçeri girebilir miyim?". İngilizcede fiilin sonuna böyle bir ek eklenmez. Bunun yerine fiilin önüne [[can]] kelimesini getiririz ve asıl fiil hiç değişmeden kalır.\n\n[[Could]] ise [[can]] kelimesinin iki özel görevi üstlenen kardeşidir: geçmişte yapabildiğimiz yetenekleri anlatır ("Beş yaşındayken yüzebiliyordum") ve birinden [[kibarca bir şey isterken]] kullanılır ("Bana yardım edebilir misiniz?"). Günlük İngilizcede en çok kullanılan iki temel yardımcı fiildir.',
+        metin: 'Türkçede bir işi yapabildiğimizi ya da bir şeye iznimiz olduğunu anlatmak için fiilin sonuna [[-ebil- / -abil-]] eki ekleriz: "Yüzebilirim", "İçeri girebilir miyim?". İngilizcede fiilin sonuna böyle bir ek eklenmez. Bunun yerine fiilin önüne [[can]] kelimesini getiririz ve asıl fiil hiç değişmeden kalır.\n\n[[Could]] ise [[can]] kelimesinin iki özel görevi üstlenen kardeşidir: geçmişteki yeteneklerimizi anlatır ("Beş yaşındayken yüzebiliyordum") ve birinden [[kibarca bir şey isterken]] kullanılır ("Bana yardım edebilir misiniz?"). Günlük İngilizcede en çok kullanılan iki temel yardımcı fiildir.',
         ornekler: [
           { en: 'I [[can swim]] very well.', tr: 'Çok iyi [[yüzebilirim]].' },
           { en: 'She [[can speak]] English and Turkish.', tr: 'İngilizce ve Türkçe [[konuşabilir]].' },
@@ -2338,7 +2338,7 @@ export const DETAYLI_DERSLER = {
           { en: '[[Could]] I [[have]] a glass of water, please?', tr: 'Bir bardak su [[alabilir miyim]], lütfen?' },
           { en: 'When he was young, he [[could run]] ten kilometres.', tr: 'Gençken on kilometre [[koşabiliyordu]].' },
         ],
-        not: '[[Could you...?]] cümlesinde geçmiş zaman anlamı yoktur; sadece [[Can you...?]] ifadesinden daha kibardır.',
+        not: 'Kibar rica olan [[Could you...?]] cümlesinde geçmiş zaman anlamı yoktur; sadece [[Can you...?]] ifadesinden daha kibardır.',
       },
       {
         baslik: 'Sık yapılan hatalar ve ince noktalar',
@@ -2359,7 +2359,7 @@ export const DETAYLI_DERSLER = {
           { en: 'She [[couldn\'t come]] to the party yesterday.', tr: 'Dün partiye [[gelemedi]].' },
           { en: '[[Could]] you [[tell]] me the way to the station?', tr: 'Bana istasyona giden yolu [[söyleyebilir misiniz]]?' },
         ],
-        not: 'Özet: [[can]] = şimdi yetenek/izin | [[could]] = geçmiş yetenek veya kibar rica.',
+        not: 'Özet: [[can]] = şimdiki yetenek/izin | [[could]] = geçmiş yetenek veya kibar rica.',
       },
     ],
   },
@@ -2375,7 +2375,7 @@ export const DETAYLI_DERSLER = {
           { en: 'She[[\'d like]] to visit Japan one day.', tr: 'Bir gün Japonya\'yı ziyaret etmek [[istiyor]].' },
           { en: 'I[[\'d like]] some water, please.', tr: 'Biraz su [[rica ediyorum]], lütfen.' },
         ],
-        not: 'Kafede, restoranda ve mağazada [[I want]] yerine her zaman [[I\'d like..., please]] kullan.',
+        not: 'Kafede, restoranda ve mağazada [[I want]] yerine [[I\'d like..., please]] kullan.',
       },
       {
         baslik: 'İsimle ve fiille kurulum',
@@ -2405,7 +2405,7 @@ export const DETAYLI_DERSLER = {
         ornekler: [
           { en: 'I [[like]] chocolate. (genel sevgi)', tr: 'Çikolatayı [[severim]].' },
           { en: 'I[[\'d like]] some chocolate, please. (şimdiki istek)', tr: 'Biraz çikolata [[isterim]], lütfen.' },
-          { en: 'She[[\'d like to learn]] French. (like learning / like learn değil)', tr: 'Fransızca [[öğrenmek istiyor]].' },
+          { en: 'She[[\'d like to learn]] French. (\'d like learning / \'d like learn değil)', tr: 'Fransızca [[öğrenmek istiyor]].' },
           { en: '[[Would you like]] a glass of juice? (Do you would like değil)', tr: 'Bir bardak meyve suyu [[ister misiniz]]?' },
         ],
         not: '[[like]] = genel olarak sevmek; [[would like]] = kibarca istemek. Bu ikisini hiç karıştırma.',
@@ -2449,7 +2449,7 @@ export const DETAYLI_DERSLER = {
       },
       {
         baslik: 'Olumlu cümlede ince anlam farkı',
-        metin: 'Olumlu cümlelerde [[must]] ile [[have to]] arasında faydalı bir anlam farkı vardır. [[Must]] genellikle konuşmacının [[kendi kendine koyduğu iç zorunluluğu]] ("Annemi mutlaka aramalıyım") ya da yazılı, güçlü resmi kuralları ("Yolcular emniyet kemeri takmalıdır") anlatırken öne çıkar.\n\n[[Have to]] ise çoğu zaman [[dışarıdan gelen bir kural, yasa, iş düzeni ya da durum gereği]] ortaya çıkan zorunluluklarda kullanılır: "İşyerinde baret takmak zorundayız", "Otobüsü kaçırdım, yürümek zorundayım." Günlük konuşmada bu ayrım bazen yumuşasa da, dış kurallarda [[have to]] seçmek neredeyse her zaman en doğal sonucu verir.',
+        metin: 'Olumlu cümlelerde [[must]] ile [[have to]] arasında faydalı bir anlam farkı vardır. [[Must]] genellikle konuşmacının [[kendi kendine koyduğu iç zorunluluğu]] ("Annemi mutlaka aramalıyım") ya da yazılı, güçlü resmî kuralları ("Yolcular emniyet kemeri takmalıdır") anlatırken öne çıkar.\n\n[[Have to]] ise çoğu zaman [[dışarıdan gelen bir kural, yasa, iş düzeni ya da durum gereği]] ortaya çıkan zorunluluklarda kullanılır: "İş yerinde baret takmak zorundayız", "Otobüsü kaçırdım, yürümek zorundayım." Günlük konuşmada bu ayrım bazen yumuşasa da, dış kurallarda [[have to]] seçmek neredeyse her zaman en doğal sonucu verir.',
         ornekler: [
           { en: 'I [[must remember]] to buy Mum a birthday gift. (kişisel his)', tr: 'Anneme doğum günü hediyesi almayı [[unutmamalıyım]].' },
           { en: 'Drivers [[have to stop]] at a red light. (dış kural)', tr: 'Sürücüler kırmızı ışıkta durmak [[zorundadır]].' },
@@ -2471,7 +2471,7 @@ export const DETAYLI_DERSLER = {
       },
       {
         baslik: 'Sık yapılan hatalar, geçmiş ve gelecek zaman',
-        metin: 'İlk büyük hata, [[must]] sonrasında [[to]] eklemektir: [[I must to go]] yanlıştır, doğrusu [[I must go]] olur. İkinci yaygın hata, [[have to]] olumsuzunda [[I haven\'t to go]] yazmaktır; zorunluluk anlamında her zaman [[I don\'t have to go]] kullanılır. Üçüncü ve en tehlikeli hata ise "gerek yok" demek isterken [[mustn\'t]] seçmektir.\n\nAyrıca önemli bir zaman kuralı vardır: [[must]] kelimesinin geçmiş ya da gelecek zaman biçimi yoktur. Dün bir şey yapmak zorunda kaldığını söylemek için [[had to]] (olumsuzu [[didn\'t have to]]), gelecekte zorunda kalacağını söylemek içinse [[will have to]] kullanılır.',
+        metin: 'İlk büyük hata, [[must]] sonrasında [[to]] eklemektir: [[I must to go]] yanlıştır, doğrusu [[I must go]] olur. İkinci yaygın hata, [[have to]] olumsuzunda [[I haven\'t to go]] yazmaktır; zorunluluk anlamında [[I don\'t have to go]] (veya [[I do not have to go]]) kullanılır. Üçüncü ve en tehlikeli hata ise "gerek yok" demek isterken [[mustn\'t]] seçmektir.\n\nAyrıca önemli bir zaman kuralı vardır: [[must]] kelimesinin geçmiş ya da gelecek zaman biçimi yoktur. Dün bir şey yapmak zorunda kaldığını söylemek için [[had to]] (olumsuzu [[didn\'t have to]]), gelecekte zorunda kalacağını söylemek içinse [[will have to]] kullanılır.',
         ornekler: [
           { en: 'I [[must leave]] now. (must to leave değil)', tr: 'Şimdi [[ayrılmalıyım]].' },
           { en: 'Yesterday I [[had to work]] late. (musted değil)', tr: 'Dün geç saatlere kadar çalışmak [[zorunda kaldım]].' },
@@ -2501,7 +2501,7 @@ export const DETAYLI_DERSLER = {
         ornekler: [
           { en: 'You [[should]] see a doctor.', tr: 'Bir doktora [[görünmelisin]].' },
           { en: 'We [[should]] leave early to avoid traffic.', tr: 'Trafiğe kalmamak için erken [[çıkmalıyız]].' },
-          { en: 'You [[should]] try this soup, it\'s delicious.', tr: 'Bu çorbayı [[denemelisin]], çok lezzetli.' },
+          { en: 'You [[should]] try this soup; it\'s delicious.', tr: 'Bu çorbayı [[denemelisin]], çok lezzetli.' },
           { en: 'He [[should]] get more sleep before the exam.', tr: 'Sınavdan önce daha çok [[uyusa iyi olur]].' },
         ],
         not: '[[should]] zorunluluk değil, iyi bir fikir ve tavsiye anlatır.',
@@ -2532,10 +2532,10 @@ export const DETAYLI_DERSLER = {
         baslik: 'Sık yapılan hatalar',
         metin: '[[should]] kullanırken en sık yapılan ilk hata, arkasından gelen fiilin önüne [[to]] koymaktır. "You should to go" ya da "He should to study" gibi cümleler yanlıştır; fiil doğrudan ve ek almadan gelmelidir. İkinci yaygın hata, [[he / she / it]] öznelerinde fiile ya da [[should]] kelimesine [[-s]] eklemektir. "She shoulds rest" veya "She should rests" doğru değildir.\n\nÜçüncü sık hata ise olumsuz ve soru cümlelerinde [[do / does]] kullanmaktır. "You don\'t should smoke" ya da "Do I should wait?" yerine doğrudan [[You shouldn\'t smoke]] ve [[Should I wait?]] denir. Son olarak, yasak bildiren [[mustn\'t]] ile tavsiye bildiren [[shouldn\'t]] karıştırılmamalıdır.',
         ornekler: [
-          { en: 'You [[should go]] home now. (Yanlış: should to go)', tr: 'Şimdi eve [[gitmelisin]].' },
-          { en: 'He [[should study]] harder. (Yanlış: should studies)', tr: 'Daha sıkı [[çalışmalı]].' },
-          { en: 'You [[shouldn\'t worry]] about it. (Yanlış: don\'t should)', tr: 'Bunun için [[endişelenmemelisin]].' },
-          { en: '[[Should I tell]] her the truth? (Yanlış: Do I should)', tr: 'Ona gerçeği [[söylemeli miyim]]?' },
+          { en: 'You [[should go]] home now.', tr: 'Şimdi eve [[gitmelisin]].' },
+          { en: 'He [[should study]] harder.', tr: 'Daha sıkı [[çalışmalı]].' },
+          { en: 'You [[shouldn\'t worry]] about it.', tr: 'Bunun için [[endişelenmemelisin]].' },
+          { en: '[[Should I tell]] her the truth?', tr: 'Ona gerçeği [[söylemeli miyim]]?' },
         ],
         not: '[[should]] sonrasında asla [[to]] gelmez ve soru-olumsuzda [[do / does]] kullanılmaz.',
       },
@@ -2594,8 +2594,8 @@ export const DETAYLI_DERSLER = {
         ornekler: [
           { en: '[[Maybe]] he is busy. (Doğru: zarf)', tr: '[[Belki]] meşguldür.' },
           { en: 'He [[may be]] busy. (Doğru: modal + fiil)', tr: 'Meşgul [[olabilir]].' },
-          { en: 'She [[might come]] later. (Yanlış: Maybe she might come)', tr: 'Daha sonra [[gelebilir]].' },
-          { en: 'He [[might not pass]] the test. (Yanlış: couldn\'t pass - olasılık için)', tr: 'Testi [[geçemeyebilir]].' },
+          { en: 'She [[might come]] later.', tr: 'Daha sonra [[gelebilir]].' },
+          { en: 'He [[might not pass]] the test.', tr: 'Testi [[geçemeyebilir]].' },
         ],
         not: '[[maybe]] (bitişik) = belki; [[may be]] (ayrı) = olabilir.',
       },
@@ -2641,7 +2641,7 @@ export const DETAYLI_DERSLER = {
         baslik: 'Neden "mustn\'t" değil de "can\'t"?',
         metin: 'Türkçe konuşan öğrencilerin bu konuda en çok takıldığı nokta olumsuz çıkarımdır. Olumlu çıkarımda [[must]] kullanıldığını görünce, olumsuzda da [[mustn\'t]] kullanılacağı düşünülür. Oysa İngilizcede [[mustn\'t]] neredeyse her zaman [[yasak]] bildirir ("yapmamalısın, yasak") ve kesin çıkarım için kullanılmaz.\n\nBir şeyin mantıken imkânsız olduğunu, eldeki ipuçlarına göre doğru olamayacağını söylerken her zaman [[can\'t]] seçilir. "He mustn\'t be at home" cümlesi "Evde olamaz" değil, "Evde olmaması gerekir (yasak)" gibi bambaşka bir anlam çağrıştırır. Doğrusu mutlaka [[He can\'t be at home]] biçimindedir. Bu çifti baştan [[must ↔ can\'t]] olarak eşleştirerek öğrenmek büyük kolaylık sağlar.',
         ornekler: [
-          { en: 'That [[can\'t be]] true! (Yanlış: mustn\'t be)', tr: 'Bu doğru [[olamaz]]!' },
+          { en: 'That [[can\'t be]] true!', tr: 'Bu doğru [[olamaz]]!' },
           { en: 'She [[can\'t know]] my number; I never gave it to her.', tr: 'Numaramı [[biliyor olamaz]]; ona hiç vermedim.' },
           { en: 'You [[mustn\'t]] touch this wire. (Yasak)', tr: 'Bu kabloya [[dokunmamalısın]].' },
           { en: 'He [[can\'t be]] forty; he looks much younger.', tr: 'Kırk yaşında [[olamaz]]; çok daha genç görünüyor.' },
@@ -2652,10 +2652,10 @@ export const DETAYLI_DERSLER = {
         baslik: 'Sık yapılan hatalar',
         metin: '[[mustn\'t]] hatasından sonra en sık karşılaşılan yanlış, [[be]] fiilini özneye göre çekimlemektir. "She must is tired" ya da "They can\'t are here" yanlıştır; çünkü modal fiillerden sonra [[am / is / are]] değil her zaman yalın [[be]] kullanılır.\n\nİkinci bir hata da [[be]] fiilini gereksiz yere başka bir yalın fiilin önüne koymaktır. "He must be work now" yanlıştır; ya [[He must be working now]] ("Şu an çalışıyor olmalı") ya da durum/alışkanlık için [[He must work very hard]] ("Çok sıkı çalışıyor olmalı") denir. Ayrıca [[must]] sonrasında [[to]] eklemekten de kaçınılmalıdır.',
         ornekler: [
-          { en: 'She [[must be]] very happy. (Yanlış: must is)', tr: 'Çok mutlu [[olmalı]].' },
-          { en: 'They [[can\'t be]] at the office. (Yanlış: can\'t are)', tr: 'Ofiste [[olamazlar]].' },
-          { en: 'He [[must be working]] late today. (Yanlış: must be work)', tr: 'Bugün geç saate kadar [[çalışıyor olmalı]].' },
-          { en: 'It [[must cost]] a fortune. (Yanlış: must to cost)', tr: 'Bir servete [[mal oluyor olmalı]].' },
+          { en: 'She [[must be]] very happy.', tr: 'Çok mutlu [[olmalı]].' },
+          { en: 'They [[can\'t be]] at the office.', tr: 'Ofiste [[olamazlar]].' },
+          { en: 'He [[must be working]] late today.', tr: 'Bugün geç saate kadar [[çalışıyor olmalı]].' },
+          { en: 'It [[must cost]] a fortune.', tr: 'Bir servete [[mal oluyor olmalı]].' },
         ],
         not: '[[must]] ve [[can\'t]] sonrasında [[am / is / are]] değil her zaman yalın [[be]] gelir.',
       },
@@ -2712,9 +2712,9 @@ export const DETAYLI_DERSLER = {
         baslik: 'Sık yapılan hatalar',
         metin: 'Bu konuda en sık yapılan ilk hata, [[he / she / it]] öznelerinde [[have]] yerine [[has]] yazmaktır. "He must has forgotten" kesinlikle yanlıştır; modal fiilden sonra her öznede daima yalın [[have]] gelir. İkinci büyük hata, olumsuz kesin tahminde [[mustn\'t have]] kullanmaktır. "She mustn\'t have taken it" yerine her zaman [[She can\'t have taken it]] denmelidir.\n\nÜçüncü yaygın hata, düzensiz fiillerde üçüncü hâl ([[V3]]) yerine ikinci hâl ([[V2]]) yazmaktır. "He must have went" değil [[He must have gone]], "She might have saw" değil [[She might have seen]] doğrudur. Son olarak, geçmiş tahmin olan [[must have + V3]] ile geçmiş eleştiri olan [[should have + V3]] birbirine karıştırılmamalıdır.',
         ornekler: [
-          { en: 'He [[must have gone]] home. (Yanlış: must has went)', tr: 'Eve [[gitmiş olmalı]].' },
-          { en: 'She [[can\'t have written]] this. (Yanlış: mustn\'t have written)', tr: 'Bunu o [[yazmış olamaz]].' },
-          { en: 'They [[might have taken]] a taxi. (Yanlış: might have took)', tr: 'Taksiye [[binmiş olabilirler]].' },
+          { en: 'He [[must have gone]] home.', tr: 'Eve [[gitmiş olmalı]].' },
+          { en: 'She [[can\'t have written]] this.', tr: 'Bunu o [[yazmış olamaz]].' },
+          { en: 'They [[might have taken]] a taxi.', tr: 'Taksiye [[binmiş olabilirler]].' },
           { en: 'It [[can\'t have been]] easy for them.', tr: 'Onlar için kolay [[olmuş olamaz]].' },
         ],
         not: 'Özne [[he / she / it]] olsa bile daima [[have + V3]] kullanılır; [[has]] asla gelmez.',
@@ -2772,9 +2772,9 @@ export const DETAYLI_DERSLER = {
         baslik: 'Sık yapılan hatalar',
         metin: 'Öğrencilerin en sık yaptığı ilk hata [[have]] kelimesini unutup doğrudan fiilin ikinci hâlini yazmaktır. "You should told me" yanlıştır; geçmiş anlamı veren [[have]] mutlaka orada olmalıdır: [[You should have told me]]. İkinci hata, [[he / she]] öznelerinde [[has]] kullanmaktır. "She should has called" yerine [[She should have called]] denmelidir.\n\nÜçüncü sık hata [[V3]] yerine [[V2]] kullanmaktır ("I should have went" değil [[I should have gone]]). Dördüncü önemli hata ise [[should have + V3]] ile [[must have + V3]] anlamını karıştırmaktır. [[He must have studied]] "Kesin çalışmıştır" (tahmin) demektir; [[He should have studied]] ise "Çalışmalıydı ama çalışmadı" (eleştiri) demektir.',
         ornekler: [
-          { en: 'You [[should have called]] me. (Yanlış: should called)', tr: 'Beni [[aramalıydın]].' },
-          { en: 'He [[should have taken]] the train. (Yanlış: should has took)', tr: 'Trene [[binmeliydi]].' },
-          { en: 'I [[should have gone]] to bed earlier. (Yanlış: should have went)', tr: 'Daha erken [[yatmalıydım]].' },
+          { en: 'You [[should have called]] me.', tr: 'Beni [[aramalıydın]].' },
+          { en: 'He [[should have taken]] the train.', tr: 'Trene [[binmeliydi]].' },
+          { en: 'I [[should have gone]] to bed earlier.', tr: 'Daha erken [[yatmalıydım]].' },
           { en: 'She [[should have studied]] more, so she failed.', tr: 'Daha çok [[çalışmalıydı]], bu yüzden kaldı.' },
         ],
         not: '[[must have V3]] = tahmin; [[should have V3]] = pişmanlık veya eleştiri.',
@@ -2797,7 +2797,7 @@ export const DETAYLI_DERSLER = {
     bolumler: [
       {
         baslik: 'İngilizcede "a" ve "an" neden şart?',
-        metin: 'Türkçede "Ben öğrenciyim", "O doktor" ya da "Evde köpek var" derken çoğu zaman "bir" kelimesini söylemeyiz. İngilizcede ise durum çok farklıdır: tekil ve sayılabilir bir isim cümlede neredeyse hiçbir zaman tek başına çıplak bırakılmaz. Önünde [[my]], [[this]], [[the]] gibi bir belirleyici yoksa mutlaka [[a]] ya da [[an]] gelmelidir.\n\nÖzellikle birinin mesleğini, görevini ya da ne olduğunu söylerken [[a]] veya [[an]] kullanmak zorunludur. İkisi de "herhangi bir, bir tane" anlamına gelir ve yalnızca tekil sayılabilir isimlerle kullanılır. Yani Türkçede söylemediğimiz o "bir" kelimesini İngilizcede alışkanlık hâline getirmemiz gerekir.',
+        metin: 'Türkçede "Ben öğrenciyim", "O doktor" ya da "Evde köpek var" derken çoğu zaman "bir" kelimesini söylemeyiz. İngilizcede ise durum çok farklıdır: tekil ve sayılabilir bir isim cümlede neredeyse hiçbir zaman tek başına çıplak bırakılmaz. Önünde [[my]], [[this]], [[the]] gibi bir belirleyici yoksa genellikle [[a]] ya da [[an]] gelir.\n\nÖzellikle birinin mesleğini, görevini ya da ne olduğunu söylerken [[a]] veya [[an]] kullanmak zorunludur. İkisi de "herhangi bir, bir tane" anlamına gelir ve yalnızca tekil sayılabilir isimlerle kullanılır. Yani Türkçede söylemediğimiz o "bir" kelimesini İngilizcede alışkanlık hâline getirmemiz gerekir.',
         ornekler: [
           { en: 'I am [[a]] student.', tr: 'Ben [[öğrenciyim]].' },
           { en: 'She is [[an]] engineer.', tr: 'O [[mühendis]].' },
@@ -2819,7 +2819,7 @@ export const DETAYLI_DERSLER = {
       },
       {
         baslik: 'Yazılışa değil, okunuşa bak!',
-        metin: 'İngilizcede bazı kelimeler yazıldığı harfle okunmaz. [[a]] ve [[an]] kuralı kelimenin ilk yazılı harfine değil, okunurken ağızdan çıkan [[ilk başlangıca]] bakar. Örneğin [[hour]] ("saat") ve [[honest]] ("dürüst") kelimeleri yazıda [[h]] harfiyle başlar, ama baştaki [[h]] okunmaz. Kelime ünlüyle okunduğu için [[an hour]] ve [[an honest person]] deriz.\n\nBunun tam tersi de geçerlidir. [[university]], [[useful]] ve [[European]] kelimeleri yazıda [[u]] veya [[e]] ünlü harfiyle başlar, ama okunuşları Türkçedeki [[y]] ünsüzüyle ("yu...") başlar. Bu yüzden [[a university]], [[a useful book]] ve [[a European city]] denir. Aynı şekilde [[one]] kelimesi "van" gibi ünsüzle okunduğu için [[a one-way ticket]] olur.',
+        metin: 'İngilizcede bazı kelimeler yazıldığı harfle okunmaz. [[a]] ve [[an]] kuralı kelimenin ilk yazılı harfine değil, okunurken ağızdan çıkan [[ilk sese]] bakar. Örneğin [[hour]] ("saat") ve [[honest]] ("dürüst") kelimeleri yazıda [[h]] harfiyle başlar, ama baştaki [[h]] okunmaz. Kelime ünlüyle okunduğu için [[an hour]] ve [[an honest person]] deriz.\n\nBunun tam tersi de geçerlidir. [[university]], [[useful]] ve [[European]] kelimeleri yazıda [[u]] veya [[e]] ünlü harfiyle başlar, ama okunuşları Türkçedeki [[y]] ünsüzüyle ("yu...") başlar. Bu yüzden [[a university]], [[a useful book]] ve [[a European city]] denir. Aynı şekilde [[one]] kelimesi "van" gibi ünsüzle okunduğu için [[a one-way ticket]] olur.',
         ornekler: [
           { en: 'The flight takes [[an]] hour.', tr: 'Uçuş [[bir]] saat sürüyor.' },
           { en: 'She is [[an]] honest friend.', tr: 'O dürüst [[bir]] arkadaş.' },
@@ -2830,11 +2830,11 @@ export const DETAYLI_DERSLER = {
       },
       {
         baslik: 'Ne zaman "a / an" kullanılmaz?',
-        metin: '[[a]] ve [[an]] sadece "bir tane" sayılabilen tekil isimlerle kullanılır. Dolayısıyla iki büyük durumda asla kullanılmazlar. Birincisi [[çoğul isimlerdir]]: "a books" ya da "an apples" kesinlikle yanlıştır. Çoğul isimlerde [[a / an]] kaldırılır ya da gerekirse [[some]], [[two]] gibi miktar ifadeleri getirilir.\n\nİkincisi ise [[sayılamaz isimlerdir]]. Su ([[water]]), süt ([[milk]]), müzik ([[music]]), bilgi ([[information]]) ve tavsiye ([[advice]]) gibi "bir, iki, üç" diye tek tek sayamadığımız isimlerin önüne [[a / an]] gelmez. Sayılamaz bir şeyden tek bir birim olarak söz etmek istersen [[a glass of water]] ("bir bardak su") gibi bir ölçü birimi kullanırsın.',
+        metin: '[[a]] ve [[an]] sadece "bir tane" sayılabilen tekil isimlerle kullanılır. Dolayısıyla iki büyük durumda kullanılmazlar. Birincisi [[çoğul isimlerdir]]: "a books" ya da "an apples" kesinlikle yanlıştır. Çoğul isimlerde [[a / an]] kaldırılır ya da gerekirse [[some]], [[two]] gibi miktar ifadeleri getirilir.\n\nİkincisi ise [[sayılamaz isimlerdir]]. Su ([[water]]), süt ([[milk]]), müzik ([[music]]), bilgi ([[information]]) ve tavsiye ([[advice]]) gibi "bir, iki, üç" diye tek tek sayamadığımız isimlerin önüne [[a / an]] gelmez. Sayılamaz bir şeyden tek bir birim olarak söz etmek istersen [[a glass of water]] ("bir bardak su") gibi bir ölçü birimi kullanırsın.',
         ornekler: [
-          { en: 'I need [[water]]. (Yanlış: a water)', tr: '[[Suya]] ihtiyacım var.' },
-          { en: 'She gave me [[good advice]]. (Yanlış: a good advice)', tr: 'Bana [[iyi bir tavsiye]] verdi.' },
-          { en: 'They have [[two dogs]]. (Yanlış: a dogs)', tr: 'Onların [[iki köpeği]] var.' },
+          { en: 'I need [[water]].', tr: '[[Suya]] ihtiyacım var.' },
+          { en: 'She gave me [[good advice]].', tr: 'Bana [[iyi bir tavsiye]] verdi.' },
+          { en: 'They have [[two dogs]].', tr: 'Onların [[iki köpeği]] var.' },
           { en: 'Can I have [[a cup of]] coffee?', tr: '[[Bir fincan]] kahve alabilir miyim?' },
         ],
         not: 'Çoğul isimlerde ve [[water, advice, information]] gibi sayılamaz isimlerde [[a / an]] kullanılmaz.',
@@ -2843,10 +2843,10 @@ export const DETAYLI_DERSLER = {
         baslik: 'Sık yapılan hatalar ve kısa özet',
         metin: 'A1 düzeyinde yapılan en yaygın hata, Türkçedeki alışkanlıkla mesleklerde ve tekil isimlerde [[a / an]] kullanmayı unutmaktır. "I am teacher" yerine [[I am a teacher]], "She has car" yerine [[She has a car]] demeyi alışkanlık hâline getir. Bir diğer sık hata, sıfat eklendiğinde eski artikeli değiştirmeyi unutmaktır: [[an egg]] ama [[a fresh egg]].\n\nKısa özetle üç soruyu kontrol etmen yeterlidir: İsim tekil ve sayılabilir mi? Evetse [[a]] ya da [[an]] gerekir. Arkasından gelen kelime ünlüyle mi okunuyor? Evetse [[an]], ünsüzle mi okunuyor? Evetse [[a]] yaz. Bu üç adımı izlediğinde neredeyse hiç hata yapmazsın.',
         ornekler: [
-          { en: 'My sister is [[a]] nurse. (Yanlış: is nurse)', tr: 'Kız kardeşim [[hemşire]].' },
+          { en: 'My sister is [[a]] nurse.', tr: 'Kız kardeşim [[hemşire]].' },
           { en: 'I ate [[an]] egg and [[a]] banana.', tr: '[[Bir]] yumurta ve [[bir]] muz yedim.' },
-          { en: 'It\'s [[a]] nice umbrella. (Yanlış: an nice umbrella)', tr: 'Bu güzel [[bir]] şemsiye.' },
-          { en: 'We waited for [[an]] hour. (Yanlış: a hour)', tr: '[[Bir]] saat bekledik.' },
+          { en: 'It\'s [[a]] nice umbrella.', tr: 'Bu güzel [[bir]] şemsiye.' },
+          { en: 'We waited for [[an]] hour.', tr: '[[Bir]] saat bekledik.' },
         ],
         not: 'Tekil + sayılabilir isim mi? Evetse ünsüz okunuşta [[a]], ünlü okunuşta [[an]] seç.',
       },
@@ -2868,10 +2868,10 @@ export const DETAYLI_DERSLER = {
       },
       {
         baslik: '"the" ne zaman kullanılır? Üç ana durum',
-        metin: 'Bir ismin başına [[the]] gelmesi gereken durumlar temelde üç grupta toplanır. Birincisi [[daha önce sözü geçen]] şeylerdir: bir nesneden ilk kez bahsederken [[a / an]], ikinci kez bahsederken artık bilindiği için [[the]] kullanırız. İkincisi [[ortamdan dolayı belli olan]] şeylerdir: aynı odadayken "kapı", "ışık", "mutfak" ya da aynı şehirdeyken "istasyon", "havaalanı" dediğinde herkes hangisini kastettiğini bilir.\n\nÜçüncüsü ise dünyada ya da içinde bulunduğumuz bağlamda [[tek olan]] şeylerdir. Güneş, ay, gökyüzü, internet ya da bir ülkenin başkenti tek olduğu için her zaman [[the]] ile kullanılır.',
+        metin: 'Bir ismin başına [[the]] gelmesi gereken durumlar temelde üç grupta toplanır. Birincisi [[daha önce sözü geçen]] şeylerdir: bir nesneden ilk kez bahsederken [[a / an]], ikinci kez bahsederken artık bilindiği için [[the]] kullanırız. İkincisi [[ortamdan dolayı belli olan]] şeylerdir: aynı odadayken "kapı", "ışık", "mutfak" ya da aynı şehirdeyken "istasyon", "havaalanı" dediğinde herkes hangisini kastettiğini bilir.\n\nÜçüncüsü ise dünyada ya da içinde bulunduğumuz bağlamda [[tek olan]] şeylerdir. Güneş, ay, gökyüzü, internet ya da bir ülkenin başkenti tek olduğu için genellikle [[the]] ile kullanılır.',
         ornekler: [
           { en: 'I saw a cat outside. [[The cat]] was very friendly.', tr: 'Dışarıda bir kedi gördüm. [[Kedi]] çok cana yakındı.' },
-          { en: 'She is in [[the kitchen]] making tea.', tr: 'Çay demlemek için [[mutfakta]].' },
+          { en: 'She is in [[the kitchen]] making tea.', tr: '[[Mutfakta]] çay demliyor.' },
           { en: '[[The sun]] is shining brightly today.', tr: 'Bugün [[güneş]] parlak bir şekilde parlıyor.' },
           { en: 'Ankara is [[the capital]] of Turkey.', tr: 'Ankara Türkiye\'nin [[başkentidir]].' },
         ],
@@ -2897,7 +2897,7 @@ export const DETAYLI_DERSLER = {
           { en: 'She can play [[the piano]] very well.', tr: 'Çok iyi [[piyano]] çalabiliyor.' },
           { en: 'They travelled to [[the United States]] and France.', tr: '[[Amerika Birleşik Devletleri]]\'ne ve Fransa\'ya seyahat ettiler.' },
         ],
-        not: '[[the best]], [[the first]] gibi yapılarda [[the]] gerekir; tekil ülke ve şehir adlarında gelmez.',
+        not: '[[the best]], [[the first]] gibi yapılarda [[the]] gerekir; çoğu ülke ve şehir adında gelmez.',
       },
       {
         baslik: 'Kısa özet',
@@ -2919,7 +2919,7 @@ export const DETAYLI_DERSLER = {
         baslik: 'Türkçeden gelen tuzak: genel anlamda artikel yok',
         metin: 'Türkçede "Müziği çok severim", "Kahveyi şekersiz içerim" ya da "Kedileri severim" dediğimizde ismin sonuna [[-i]] eki koyarız. Türkçe konuşanlar bu eki İngilizceye taşırken neredeyse refleks olarak ismin başına [[the]] ekler ve "I love the music" gibi cümleler kurar.\n\nOysa İngilizcede kural çok nettir: bir türden, maddeden ya da kavramdan [[genel olarak]] bahsederken ismin başına hiçbir artikel ([[a]], [[an]], [[the]]) gelmez. Buna [[artikelsiz kullanım]] (zero article) denir. Yani "genel olarak müzik", "genel olarak bütün kediler" ya da "genel olarak kahve" derken isim tamamen artikelsiz yazılır.',
         ornekler: [
-          { en: 'I love [[music]]. (Yanlış: the music)', tr: '[[Müziği]] severim.' },
+          { en: 'I love [[music]].', tr: '[[Müziği]] severim.' },
           { en: '[[Cats]] are very independent animals.', tr: '[[Kediler]] çok bağımsız hayvanlardır.' },
           { en: '[[Coffee]] helps me wake up in the morning.', tr: '[[Kahve]] sabah uyanmama yardımcı olur.' },
           { en: '[[Life]] is full of surprises.', tr: '[[Hayat]] sürprizlerle doludur.' },
@@ -2963,9 +2963,9 @@ export const DETAYLI_DERSLER = {
         baslik: 'Sık yapılan hatalar ve kısa özet',
         metin: 'B1 düzeyinde bile en sık görülen hata, soyut kavramların ve genel ifadelerin önüne [[the]] koymaktır: "The life is short", "I like the chocolate", "The technology develops fast" gibi cümleler yerine [[Life is short]], [[I like chocolate]] ve [[Technology develops fast]] denmelidir. İkinci yaygın hata ise ulaşım ve öğün ifadelerine gereksiz [[the]] eklemektir: "by the train" değil [[by train]], "have the dinner" değil [[have dinner]].\n\nKısa özet: Çoğul ya da sayılamaz bir isimle genel konuşuyorsan artikel koyma. Onu belirli bir yer, zaman ya da kişiyle sınırlandırdığın anda [[the]] ekle. Bu iki adımı uygularsan artikel seçimlerin çok daha doğal olacaktır.',
         ornekler: [
-          { en: '[[Time]] is more valuable than [[money]]. (Yanlış: The time... the money)', tr: '[[Zaman]] [[paradan]] daha değerlidir.' },
-          { en: 'I went there [[by train]]. (Yanlış: by the train)', tr: 'Oraya [[trenle]] gittim.' },
-          { en: 'We had [[dinner]] at seven. (Yanlış: had the dinner)', tr: 'Saat yedide [[akşam yemeği]] yedik.' },
+          { en: '[[Time]] is more valuable than [[money]].', tr: '[[Zaman]] [[paradan]] daha değerlidir.' },
+          { en: 'I went there [[by train]].', tr: 'Oraya [[trenle]] gittim.' },
+          { en: 'We had [[dinner]] at seven.', tr: 'Saat yedide [[akşam yemeği]] yedik.' },
           { en: '[[The dinner]] we had last night was amazing. (Belirli yemek)', tr: 'Dün gece yediğimiz [[akşam yemeği]] harikaydı.' },
         ],
         not: 'Genel kavram = artikel yok; sınırlandırılmış belirli örnek = [[the]].',
@@ -2999,7 +2999,7 @@ export const DETAYLI_DERSLER = {
       },
       {
         baslik: '"How many?" ve "How much?" ile soru sormak',
-        metin: 'Bir şeyin sayısını ya da miktarını sorarken de aynı ayrımı uygularız. Sayılabilen nesneler için "Kaç tane?" anlamında [[How many + çoğul isim]] kalıbı kullanılır. Sayılamayan maddeler ve kavramlar için ise "Ne kadar?" anlamında [[How much + sayılamaz isim]] seçilir.\n\nGünlük hayatta en sık kullanacağın kalıplardan biri fiyat sormaktır. Para İngilizcede sayılamaz bir kavram olduğu için bir ürünün fiyatını sorarken her zaman [[How much]] kullanılır. Tekil bir ürün için [[How much is this?]], çoğul ürünler için [[How much are these?]] ya da genel olarak [[How much does it cost?]] denir.',
+        metin: 'Bir şeyin sayısını ya da miktarını sorarken de aynı ayrımı uygularız. Sayılabilen nesneler için "Kaç tane?" anlamında [[How many + çoğul isim]] kalıbı kullanılır. Sayılamayan maddeler ve kavramlar için ise "Ne kadar?" anlamında [[How much + sayılamaz isim]] seçilir.\n\nGünlük hayatta en sık kullanacağın kalıplardan biri fiyat sormaktır. Para İngilizcede sayılamaz bir kavram olduğu için bir ürünün fiyatını sorarken genellikle [[How much]] kullanılır. Tekil bir ürün için [[How much is this?]], çoğul ürünler için [[How much are these?]] ya da genel olarak [[How much does it cost?]] denir.',
         ornekler: [
           { en: '[[How many]] languages do you speak?', tr: '[[Kaç]] dil konuşuyorsun?' },
           { en: '[[How much]] sugar do you take in your tea?', tr: 'Çayına [[ne kadar]] şeker atarsın?' },
@@ -3023,8 +3023,8 @@ export const DETAYLI_DERSLER = {
         baslik: 'Sık yapılan hatalar ve kısa özet',
         metin: 'En yaygın hata, Türkçede sayabildiğimiz ama İngilizcede sayılamaz olan kelimeleri çoğul yapıp [[many]] ile kullanmaktır. "many moneys", "How many homework?" ya da "many informations" yanlıştır; doğrusu [[much money]], [[How much homework?]] ve [[much information]] biçimindedir. Bir diğer sık hata, [[How many]] sonrasında ismi tekil bırakmaktır: "How many book?" değil [[How many books?]] denmelidir.\n\nKısa özet: Sayabiliyorsan [[many]] + çoğul isim ([[How many books?]]). Sayamıyorsan [[much]] + tekil sayılamaz isim ([[How much water?]]). Olumlu düz cümlelerde ise emin değilsen her iki grupla da çalışan [[a lot of]] kurtarıcı seçimindir.',
         ornekler: [
-          { en: 'How [[many books]] did you read? (Yanlış: many book)', tr: '[[Kaç kitap]] okudun?' },
-          { en: 'I don\'t have [[much money]]. (Yanlış: many moneys)', tr: '[[Çok param]] yok.' },
+          { en: 'How [[many books]] did you read?', tr: '[[Kaç kitap]] okudun?' },
+          { en: 'I don\'t have [[much money]].', tr: '[[Çok param]] yok.' },
           { en: 'How [[much time]] do we have left?', tr: '[[Ne kadar zamanımız]] kaldı?' },
           { en: 'They have [[a lot of]] free time on Sundays.', tr: 'Pazar günleri [[çok]] boş zamanları oluyor.' },
         ],
@@ -3048,20 +3048,20 @@ export const DETAYLI_DERSLER = {
       },
       {
         baslik: 'Hem sayılabilir çoğul hem sayılamaz isimlerle kullanım',
-        metin: '[[some]], [[any]] ve [[a lot of]] kullanırken büyük bir rahatlık vardır: üçü de hem [[sayılabilir çoğul]] isimlerle hem de [[sayılamaz]] isimlerle kullanılabilir. Yani [[much / many]] konusunda olduğu gibi her seferinde ayrı kelime seçmen gerekmez. [[some milk]] (sayılamaz) da doğrudur, [[some eggs]] (sayılabilir çoğul) da doğrudur.\n\nTek dikkat etmen gereken nokta şudur: [[some]], [[any]] ve [[a lot of]] sayılabilir bir isimle kullanıldığında o isim mutlaka [[çoğul]] olmalıdır. "I have some apple" ya da "There isn\'t any chair" yerine [[some apples]] ve [[any chairs]] denir. Tek bir sayılabilir nesne için zaten [[a / an]] kullanılır.',
+        metin: '[[some]], [[any]] ve [[a lot of]] kullanırken büyük bir rahatlık vardır: üçü de hem [[sayılabilir çoğul]] isimlerle hem de [[sayılamaz]] isimlerle kullanılabilir. Yani [[much / many]] konusunda olduğu gibi her seferinde ayrı kelime seçmen gerekmez. [[some milk]] (sayılamaz) da doğrudur, [[some eggs]] (sayılabilir çoğul) da doğrudur.\n\nTek dikkat etmen gereken nokta şudur: [[some]], [[any]] ve [[a lot of]] sayılabilir bir isimle kullanıldığında o isim genellikle [[çoğul]] olur. "I have some apple" ya da "There isn\'t any chair" yerine [[some apples]] ve [[any chairs]] denir. Tek bir sayılabilir nesne için zaten [[a / an]] kullanılır.',
         ornekler: [
           { en: 'We need [[some]] sugar and [[some]] lemons.', tr: '[[Biraz]] şekere ve [[birkaç]] limona ihtiyacımız var.' },
           { en: 'Are there [[any]] empty seats on the bus?', tr: 'Otobüste [[hiç]] boş koltuk var mı?' },
           { en: 'She doesn\'t have [[any]] free time this week.', tr: 'Bu hafta [[hiç]] boş zamanı yok.' },
           { en: 'There are [[a lot of]] tourists here in summer.', tr: 'Yazın burada [[çok]] turist oluyor.' },
         ],
-        not: '[[some]], [[any]] ve [[a lot of]] sayılamaz isimle tekil, sayılabilir isimle mutlaka [[çoğul]] kullanılır.',
+        not: '[[some]], [[any]] ve [[a lot of]] sayılamaz isimle tekil, sayılabilir isimle genellikle [[çoğul]] kullanılır.',
       },
       {
         baslik: 'Büyük istisna: teklif ve ricalarda "some"',
-        metin: 'Soru cümlelerinde normalde [[any]] kullandığımızı gördük. Örneğin bilgi almak için "Evde hiç kahve var mı?" derken [[Is there any coffee at home?]] sorarız; çünkü cevabın evet mi hayır mı olacağını bilmeyiz.\n\nFakat iki özel soru türünde [[any]] yerine [[some]] kullanılır: birine bir şey [[ikram (teklif)]] ederken ve birinden bir şey [[rica]] ederken. Çünkü bu sorularda aklımızda belirli bir şey vardır ve karşı taraftan "evet" cevabı bekleriz. [[Would you like some tea?]] ("Biraz çay ister misiniz?") ve [[Can I have some water?]] ("Biraz su alabilir miyim?") bu istisnanın en sık kullanılan örnekleridir.',
+        metin: 'Soru cümlelerinde normalde [[any]] kullandığımızı gördük. Örneğin bilgi almak için "Evde hiç kahve var mı?" derken [[Is there any coffee at home?]] sorarız; çünkü cevabın evet mi hayır mı olacağını bilmeyiz.\n\nFakat iki özel soru türünde [[any]] yerine [[some]] kullanılır: birine bir şey [[ikram (teklif)]] ederken ve birinden bir şey [[rica]] ederken. Çünkü bu sorularda aklımızda belirli bir şey vardır ve karşı taraftan "evet" cevabı bekleriz. [[Would you like some tea?]] ("Biraz çay ister misin?") ve [[Can I have some water?]] ("Biraz su alabilir miyim?") bu istisnanın en sık kullanılan örnekleridir.',
         ornekler: [
-          { en: 'Would you like [[some]] coffee?', tr: '[[Biraz]] kahve ister misiniz? (Teklif)' },
+          { en: 'Would you like [[some]] coffee?', tr: '[[Biraz]] kahve ister misin? (Teklif)' },
           { en: 'Can I have [[some]] more soup, please?', tr: '[[Biraz]] daha çorba alabilir miyim lütfen? (Rica)' },
           { en: 'Could you lend me [[some]] money until Friday?', tr: 'Cumaya kadar bana [[biraz]] borç para verebilir misin? (Rica)' },
           { en: 'Do you want [[some]] help with those bags?', tr: 'O çantalar için [[biraz]] yardım ister misin? (Teklif)' },
@@ -3083,8 +3083,8 @@ export const DETAYLI_DERSLER = {
         baslik: 'Sık yapılan hatalar ve kısa özet',
         metin: 'Bu konuda en sık karşılaşılan dört hata şunlardır: olumsuz cümlede [[some]] kullanmak ("I don\'t have some time"), çift olumsuzluk kurmak ("There isn\'t no milk"), teklif ve ricalarda [[any]] kullanmak ("Would you like any tea?") ve sayılabilir ismi tekil bırakmak ("I bought some book"). Bu dört noktayı bildiğinde hata payın büyük ölçüde ortadan kalkar.\n\nKısa özet: Olumlu cümlede [[some]], olumsuzda ve normal soruda [[any]] kullan. Birine ikramda bulunurken ya da bir şey rica ederken soruda [[some]] seç. Çok miktardan söz ederken ise hem çoğul hem sayılamaz isimlerle çalışan [[a lot of]] kalıbını rahatlıkla kullanabilirsin.',
         ornekler: [
-          { en: 'I don\'t have [[any]] brothers. (Yanlış: some / no)', tr: '[[Hiç]] erkek kardeşim yok.' },
-          { en: 'She bought [[some]] flowers. (Yanlış: some flower)', tr: '[[Birkaç]] çiçek aldı.' },
+          { en: 'I don\'t have [[any]] brothers.', tr: '[[Hiç]] erkek kardeşim yok.' },
+          { en: 'She bought [[some]] flowers.', tr: '[[Birkaç]] çiçek aldı.' },
           { en: 'Could I have [[some]] salt, please? (Rica)', tr: '[[Biraz]] tuz alabilir miyim lütfen?' },
           { en: 'We still have [[a lot of]] work to do.', tr: 'Hâlâ yapacak [[çok]] işimiz var.' },
         ],
@@ -3157,18 +3157,18 @@ export const DETAYLI_DERSLER = {
     bolumler: [
       {
         baslik: 'Türkçede Tek "Daha", İngilizcede İki Yol',
-        metin: 'İki kişiyi, iki şehri ya da iki ürünü kıyaslamak günlük konuşmanın en temel parçalarından biridir. Türkçede işimiz çok rahattır; sıfat kısa da olsa uzun da olsa önüne sadece "daha" yazarız: "daha ucuz", "daha pahalı", "daha soğuk", "daha rahat".\n\nİngilizcede ise tüm sıfatların başına gelen tek bir "daha" kelimesi yoktur. Seçeceğiniz yol sıfatın uzunluğuna, yani hece sayısına bağlıdır. Kısa sıfatların sonuna [[-er]] eki gelir; uzun sıfatların ise önüne [[more]] kelimesi konur. İki şeyi birbirine bağlarken Türkçedeki "-den / -dan" anlamını vermek için [[than]] kelimesini kullanırız.',
+        metin: 'İki kişiyi, iki şehri ya da iki ürünü kıyaslamak günlük konuşmanın en temel parçalarından biridir. Türkçede işimiz çok rahattır; sıfat kısa da olsa uzun da olsa önüne sadece "daha" yazarız: "daha ucuz", "daha pahalı", "daha soğuk", "daha rahat".\n\nİngilizcede ise tüm sıfatların başına gelen tek bir "daha" kelimesi yoktur. Seçeceğin yol sıfatın uzunluğuna, yani hece sayısına bağlıdır. Kısa sıfatların sonuna [[-er]] eki gelir; uzun sıfatların ise önüne [[more]] kelimesi konur. İki şeyi birbirine bağlarken Türkçedeki "-den / -dan" anlamını vermek için [[than]] kelimesini kullanırız.',
         ornekler: [
           { en: 'This café is [[cheaper than]] the one near the station.', tr: 'Bu kafe istasyonun yanındakinden [[daha ucuz]].' },
           { en: 'The red jacket is [[more expensive than]] the blue one.', tr: 'Kırmızı ceket mavi olandan [[daha pahalı]].' },
           { en: 'Today is [[colder than]] yesterday.', tr: 'Bugün dünden [[daha soğuk]].' },
           { en: 'Reading a book is [[more relaxing than]] watching the news.', tr: 'Kitap okumak haber izlemekten [[daha dinlendirici]].' },
         ],
-        not: 'Kıyaslama yaparken iki tarafı bağlayan kelime her zaman [[than]] olur; [[from]] ya da [[that]] kullanılmaz.',
+        not: 'Bu karşılaştırmada iki tarafı bağlayan kelime [[than]] olur; [[from]] ya da [[that]] kullanılmaz.',
       },
       {
         baslik: 'Kısa Sıfat mı, Uzun Sıfat mı?',
-        metin: 'Hangi sıfata [[-er]], hangisine [[more]] geleceğini anlamak için sıfatın hece sayısına bakılır. Tek heceli tüm düzenli sıfatlar sonuna [[-er]] alır: [[tall → taller]], [[fast → faster]], [[short → shorter]].\n\nİki heceli olup sonu [[-y]] harfiyle biten sıfatlar da kısa sıfat gibi davranır; sondaki [[y]] düşer ve yerine [[-ier]] gelir: [[happy → happier]], [[easy → easier]], [[heavy → heavier]]. Bunun dışındaki iki heceli sıfatların çoğu ("modern", "careful", "boring") ve üç ya da daha fazla heceli tüm sıfatlar ("beautiful", "comfortable", "interesting") değişmez; sadece önlerine [[more]] alırlar.',
+        metin: 'Hangi sıfata [[-er]], hangisine [[more]] geleceğini anlamak için sıfatın hece sayısına bakılır. Tek heceli düzenli sıfatların çoğu sonuna [[-er]] alır: [[tall → taller]], [[fast → faster]], [[short → shorter]].\n\nİki heceli olup sonu [[-y]] harfiyle biten sıfatlar da kısa sıfat gibi davranır; sondaki [[y]] düşer ve yerine [[-ier]] gelir: [[happy → happier]], [[easy → easier]], [[heavy → heavier]]. Bunun dışındaki iki heceli sıfatların çoğu ("modern", "careful", "boring") ve üç ya da daha fazla heceli sıfatlar ("beautiful", "comfortable", "interesting") genellikle değişmez; önlerine [[more]] alırlar.',
         ornekler: [
           { en: 'My new phone is [[faster than]] my old one.', tr: 'Yeni telefonum eskisinden [[daha hızlı]].' },
           { en: 'This exercise is [[easier than]] the first one.', tr: 'Bu alıştırma ilk alıştırmadan [[daha kolay]].' },
@@ -3179,7 +3179,7 @@ export const DETAYLI_DERSLER = {
       },
       {
         baslik: 'Yazım Kuralları ve Düzensiz Sıfatlar',
-        metin: 'Kısa sıfatlara [[-er]] eklerken üç küçük yazım kuralı devreye girer. Birincisi, sıfat zaten [[-e]] ile bitiyorsa yalnızca [[-r]] eklenir: [[nice → nicer]], [[large → larger]]. İkincisi, tek heceli bir sıfat "tek sesli + tek sessiz" harfle bitiyorsa sondaki sessiz harf iki kez yazılır: [[big → bigger]], [[hot → hotter]], [[thin → thinner]]. Ancak sonu [[w]], [[x]] veya [[y]] ile bitenlerde harf ikilenmez ("new → newer").\n\nAyrıca İngilizcede çok sık kullanılan üç sıfat bu kuralların hiçbirine uymaz ve şekil değiştirir: [[good → better]] (daha iyi), [[bad → worse]] (daha kötü) ve [[far → farther / further]] (daha uzak). Bu üçlüyü kalıp olarak ezberlemek gerekir.',
+        metin: 'Kısa sıfatlara [[-er]] eklerken iki küçük yazım kuralı devreye girer. Birincisi, sıfat zaten [[-e]] ile bitiyorsa yalnızca [[-r]] eklenir: [[nice → nicer]], [[large → larger]]. İkincisi, tek heceli bir sıfat "tek sesli + tek sessiz" harfle bitiyorsa sondaki sessiz harf iki kez yazılır: [[big → bigger]], [[hot → hotter]], [[thin → thinner]]. Ancak sonu [[w]], [[x]] veya [[y]] ile bitenlerde harf ikilenmez ("new → newer").\n\nAyrıca İngilizcede çok sık kullanılan üç sıfat bu kuralların hiçbirine uymaz ve şekil değiştirir: [[good → better]] (daha iyi), [[bad → worse]] (daha kötü) ve [[far → farther / further]] (daha uzak). Bu üçlüyü kalıp olarak ezberlemek gerekir.',
         ornekler: [
           { en: 'August is usually [[hotter than]] June here.', tr: 'Burada ağustos genellikle hazirandan [[daha sıcak]] olur.' },
           { en: 'Her new flat is much [[nicer than]] the old one.', tr: 'Yeni dairesi eskisinden çok [[daha güzel]].' },
@@ -3201,7 +3201,7 @@ export const DETAYLI_DERSLER = {
       },
       {
         baslik: 'İnce Noktalar ve Kısa Özet',
-        metin: 'Karşılaştırma yaparken farkın ne kadar büyük ya da küçük olduğunu da kolayca belirtebilirsiniz. Büyük bir fark için sıfatın önüne [[much]] veya [[a lot]] (çok daha), küçük bir fark için [[a bit]] veya [[a little]] (biraz daha) eklenir: [[much cheaper]] (çok daha ucuz), [[a bit warmer]] (biraz daha ılık). Burada [[very]] kullanılmaz; "very bigger" yanlıştır.\n\nAyrıca neyle kıyasladığınız konuşmadan zaten anlaşılıyorsa [[than]] bölümünü söylemek zorunda değilsiniz: "This coat is warmer." Özetle: tek heceliler ve [[-y]] ile biten iki heceliler [[-er / -ier]], diğer uzun sıfatlar [[more]], düzensizler ise kendi özel biçimini alır.',
+        metin: 'Karşılaştırma yaparken farkın ne kadar büyük ya da küçük olduğunu da kolayca belirtebilirsin. Büyük bir fark için sıfatın önüne [[much]] veya [[a lot]] (çok daha), küçük bir fark için [[a bit]] veya [[a little]] (biraz daha) eklenir: [[much cheaper]] (çok daha ucuz), [[a bit warmer]] (biraz daha ılık). Burada [[very]] kullanılmaz; "very bigger" yanlıştır.\n\nAyrıca neyle kıyasladığın konuşmadan zaten anlaşılıyorsa [[than]] bölümünü söylemek zorunda değilsin: "This coat is warmer." Özetle: tek heceliler ve [[-y]] ile biten iki heceliler [[-er / -ier]], diğer uzun sıfatlar [[more]], düzensizler ise kendi özel biçimini alır.',
         ornekler: [
           { en: 'The train is [[much faster than]] the bus.', tr: 'Tren otobüsten [[çok daha hızlı]].' },
           { en: 'Today feels [[a bit warmer than]] yesterday.', tr: 'Bugün dünden [[biraz daha ılık]] hissettiriyor.' },
@@ -3239,7 +3239,7 @@ export const DETAYLI_DERSLER = {
       },
       {
         baslik: 'Düzensiz Sıfatlar ve Grup Bildiren Edatlar',
-        metin: 'Üç temel sıfat yine düzenli kurala uymaz ve tamamen farklı biçim alır: [[good → the best]] (en iyi), [[bad → the worst]] (en kötü) ve [[far → the farthest / the furthest]] (en uzak). Bunlar günlük İngilizcede son derece sık geçtiği için hemen oturur.\n\nÜstünlük cümlesinde hangi grup içinde "en" olduğunu söylerken edat seçimine dikkat edin. Yer, kurum veya insan grubu adlarından önce [[in]] kullanılır: [[in the world]], [[in my class]], [[in the family]], [[in Turkey]]. Zaman dilimleri ve çoğul ifadelerle ise genellikle [[of]] kullanılır: [[of the year]], [[of all]], [[of the three]].',
+        metin: 'Üç temel sıfat yine düzenli kurala uymaz ve tamamen farklı biçim alır: [[good → the best]] (en iyi), [[bad → the worst]] (en kötü) ve [[far → the farthest / the furthest]] (en uzak). Bunlar günlük İngilizcede son derece sık geçtiği için hemen oturur.\n\nÜstünlük cümlesinde hangi grup içinde "en" olduğunu söylerken edat seçimine dikkat et. Yer, kurum veya insan grubu adlarından önce [[in]] kullanılır: [[in the world]], [[in my class]], [[in the family]], [[in Turkey]]. Zaman dilimleri ve çoğul ifadelerle ise genellikle [[of]] kullanılır: [[of the year]], [[of all]], [[of the three]].',
         ornekler: [
           { en: 'It is [[the best]] film I have ever seen.', tr: 'Şimdiye kadar izlediğim [[en iyi]] film.' },
           { en: 'That was [[the worst]] meal of my life.', tr: 'Hayatımın [[en kötü]] yemeğiydi.' },
@@ -3288,14 +3288,14 @@ export const DETAYLI_DERSLER = {
       },
       {
         baslik: 'Temel Kural: Sıfatlar ve Zarflarla Kullanım',
-        metin: '[[as ... as]] kalıbında ilk [[as]] "o kadar", ikinci [[as]] ise "kadar" işlevi görür; ikisi birlikte Türkçedeki tek "kadar" anlamını karşılar. Aradaki kelime bir sıfat olabilir ("as cold as", "as comfortable as") ya da bir eylemin nasıl yapıldığını anlatan zarf olabilir ("as carefully as", "as well as").\n\nOlumsuz cümlelerde standart ve en yaygın biçim [[not as ... as]] şeklindedir. Kimi zaman olumsuz cümlelerde ilk [[as]] yerine [[so]] kullanıldığını da görebilirsiniz: [[not so ... as]]. Ancak [[as ... as]] hem olumlu hem olumsuz bağlamlarda geçerlidir; olumsuzda en yaygın biçim [[not as ... as]] biçimidir ve günlük İngilizcede çok daha yaygındır; olumlu cümlede ise asla [[so ... as]] kullanılmaz.',
+        metin: '[[as ... as]] kalıbında ilk [[as]] "o kadar", ikinci [[as]] ise "kadar" işlevi görür; ikisi birlikte Türkçedeki tek "kadar" anlamını karşılar. Aradaki kelime bir sıfat olabilir ("as cold as", "as comfortable as") ya da bir eylemin nasıl yapıldığını anlatan zarf olabilir ("as carefully as", "as well as").\n\nOlumsuz cümlelerde standart ve en yaygın biçim [[not as ... as]] şeklindedir. Kimi zaman olumsuz cümlelerde ilk [[as]] yerine [[so]] kullanıldığını da görebilirsiniz: [[not so ... as]]. Ancak [[as ... as]] hem olumlu hem olumsuz bağlamlarda geçerlidir; olumsuzda en yaygın biçim [[not as ... as]] biçimidir ve günlük İngilizcede çok daha yaygındır; olumlu cümlede ise [[so ... as]] kullanılmaz (eski ve nadir bir biçimdir).',
         ornekler: [
           { en: 'This café is [[as popular as]] the one downtown.', tr: 'Bu kafe şehir merkezindeki [[kadar popüler]].' },
           { en: 'She drives [[as carefully as]] her instructor.', tr: 'Eğitmeni [[kadar dikkatli]] araba kullanıyor.' },
           { en: 'The film wasn\'t [[as exciting as]] the book.', tr: 'Film kitap [[kadar heyecanlı değildi]].' },
           { en: 'Today isn\'t [[as cold as]] yesterday.', tr: 'Bugün dün [[kadar soğuk değil]].' },
         ],
-        not: 'Olumlu cümlede daima [[as ... as]] kullan; [[not so ... as]] sadece olumsuz cümlelerde alternatif olarak kullanılır.',
+        not: 'Olumlu cümlede [[as ... as]] kullan; [[not so ... as]] sadece olumsuz cümlelerde alternatif olarak kullanılır.',
       },
       {
         baslik: 'Karşılaştırma ile İlişkisi ve Miktar Kalıpları',
@@ -3397,7 +3397,7 @@ export const DETAYLI_DERSLER = {
     bolumler: [
       {
         baslik: 'Türkçede Tek Ek, İngilizcede Üç Yer Edatı',
-        metin: 'Türkçede bir şeyin ya da bir kişinin nerede olduğunu söylemek çok kolaydır. Kelimenin sonuna sadece [[-de / -da]] eki getiririz: "kutuda", "masada", "durakta", "Ankara\'da". Hepsinde aynı eki kullanırız ve yerin şeklini düşünmeyiz.\n\nİngilizcede ise tek bir ek yoktur; yerin biçimine göre üç farklı edattan birini seçeriz: [[in]], [[on]] ve [[at]]. Bunu gözünüzde canlandırmak çok kolaydır: bir şeyin [[içindeyse]] (üç boyutlu veya sınırları olan bir alan) [[in]], düz bir [[yüzeyin üstündeyse]] [[on]], haritada tek bir [[noktadaysa]] [[at]] kullanılır. Bu üç resmi zihninize yerleştirdiğinizde seçim yapmak hızla kolaylaşır.',
+        metin: 'Türkçede bir şeyin ya da bir kişinin nerede olduğunu söylemek çok kolaydır. Kelimenin sonuna sadece [[-de / -da]] eki getiririz: "kutuda", "masada", "durakta", "Ankara\'da". Hepsinde aynı eki kullanırız ve yerin şeklini düşünmeyiz.\n\nİngilizcede ise tek bir ek yoktur; yerin biçimine göre üç farklı edattan birini seçeriz: [[in]], [[on]] ve [[at]]. Bunu gözünde canlandırmak çok kolaydır: bir şeyin [[içindeyse]] (üç boyutlu veya sınırları olan bir alan) [[in]], düz bir [[yüzeyin üstündeyse]] [[on]], haritada tek bir [[noktadaysa]] [[at]] kullanılır. Bu üç resmi zihnine yerleştirdiğinde seçim yapmak hızla kolaylaşır.',
         ornekler: [
           { en: 'The keys are [[in]] my bag.', tr: 'Anahtarlar çantamın [[içinde]].' },
           { en: 'Your phone is [[on]] the table.', tr: 'Telefonun masanın [[üstünde]].' },
@@ -3412,14 +3412,14 @@ export const DETAYLI_DERSLER = {
         ornekler: [
           { en: 'There is a nice painting [[on]] the wall.', tr: 'Duvarda güzel bir tablo var ([[yüzey]]).' },
           { en: 'My office is [[on]] the third floor.', tr: 'Ofisim üçüncü katta ([[kat yüzeyi]]).' },
-          { en: 'Someone is knocking [[at]] the door.', tr: 'Biri kapıda kapıyı çalıyor ([[nokta]]).' },
+          { en: 'Someone is knocking [[at]] the door.', tr: 'Biri kapıyı çalıyor ([[nokta]]).' },
           { en: 'The children are playing [[in]] the garden.', tr: 'Çocuklar bahçede oynuyor ([[alan içi]]).' },
         ],
-        not: 'Duvar yatay olmasa da bir yüzeydir; bu yüzden "duvarda" her zaman [[on the wall]] olur.',
+        not: 'Duvar yatay olmasa da bir yüzeydir; bu yüzden "duvarda" genellikle [[on the wall]] olur.',
       },
       {
         baslik: 'Günlük Yerler ve Ulaşım Araçları',
-        metin: 'Günlük hayatta en sık gittiğimiz üç temel yer olan ev, okul ve iş için genellikle [[at]] kullanılır ve bu kalıplarda araya [[the]] konmaz: [[at home]] (evde), [[at school]] (okulda), [[at work]] (işte). Aynı şekilde konser, parti ya da toplantı gibi etkinliklerde bulunduğunuzu söylerken de [[at]] seçilir: [[at a party]], [[at the cinema]].\n\nUlaşım araçlarında ise aracın büyüklüğüne bakmak güzel bir ipucudur. İçine eğilip oturduğunuz küçük araçlarda [[in]] kullanılır: [[in a car]], [[in a taxi]]. İçinde ayağa kalkıp yürüyebildiğiniz büyük toplu taşıma araçlarında ise [[on]] kullanılır: [[on a bus]], [[on a train]], [[on a plane]].',
+        metin: 'Günlük hayatta en sık gittiğimiz üç temel yer olan ev, okul ve iş için genellikle [[at]] kullanılır ve bu kalıplarda araya [[the]] konmaz: [[at home]] (evde), [[at school]] (okulda), [[at work]] (işte). Aynı şekilde konser, parti ya da toplantı gibi etkinliklerde bulunduğunu söylerken de [[at]] seçilir: [[at a party]], [[at the cinema]].\n\nUlaşım araçlarında ise aracın büyüklüğüne bakmak güzel bir ipucudur. İçine eğilip oturduğun küçük araçlarda [[in]] kullanılır: [[in a car]], [[in a taxi]]. İçinde ayağa kalkıp yürüyebildiğin büyük toplu taşıma araçlarında ise [[on]] kullanılır: [[on a bus]], [[on a train]], [[on a plane]].',
         ornekler: [
           { en: 'My parents are [[at home]] this evening.', tr: 'Annemle babam bu akşam [[evde]].' },
           { en: 'She is [[at work]] until six o\'clock.', tr: 'Saat altıya kadar [[işte]].' },
@@ -3430,18 +3430,18 @@ export const DETAYLI_DERSLER = {
       },
       {
         baslik: 'Sık Yapılan Hatalar',
-        metin: 'A1 seviyesinde en sık karşılaşılan hata, şehir ve ülke adlarıyla [[at]] kullanmaktır. Türkçedeki "-de" sesi bazen [[at]] gibi algılansa da şehirler, mahalleler ve ülkeler büyük alanlardır; bu yüzden daima [[in]] alır: "at Istanbul" değil, [[in Istanbul]].\n\nİkinci yaygın hata, [[at home]] veya [[at work]] kalıplarına gereksiz yere [[the]] eklemektir ("at the home" yanlıştır). Üçüncü hata ise masanın, duvarın ya da sayfanın üstündeki şeyler için [[in]] kullanmaktır. Kitabın içindeki bir bilgiden söz ederken [[in the book]] deriz, ama belirli bir sayfa için [[on page 10]] (sayfa yüzeyinde) deriz.',
+        metin: 'A1 seviyesinde en sık karşılaşılan hata, şehir ve ülke adlarıyla [[at]] kullanmaktır. Türkçedeki "-de" sesi bazen [[at]] gibi algılansa da şehirler, mahalleler ve ülkeler büyük alanlardır; bu yüzden genellikle [[in]] alır: "at Istanbul" değil, [[in Istanbul]].\n\nİkinci yaygın hata, [[at home]] veya [[at work]] kalıplarına gereksiz yere [[the]] eklemektir ("at the home" yanlıştır). Üçüncü hata ise masanın, duvarın ya da sayfanın üstündeki şeyler için [[in]] kullanmaktır. Kitabın içindeki bir bilgiden söz ederken [[in the book]] deriz, ama belirli bir sayfa için [[on page 10]] (sayfa yüzeyinde) deriz.',
         ornekler: [
           { en: 'Wrong: I live at Ankara. → Right: I live [[in Ankara]].', tr: 'Yanlış yerine: [[Ankara\'da]] yaşıyorum.' },
           { en: 'Wrong: She is at the home now. → Right: She is [[at home]] now.', tr: 'Yanlış yerine: Şimdi [[evde]].' },
           { en: 'Wrong: The cup is in the table. → Right: The cup is [[on the table]].', tr: 'Yanlış yerine: Fincan [[masanın üstünde]].' },
           { en: 'Wrong: I am in the bus. → Right: I am [[on the bus]].', tr: 'Yanlış yerine: [[Otobüsteyim]].' },
         ],
-        not: 'Ülkeler ve şehirler her zaman [[in]] alır: [[in Turkey]], [[in London]], [[in Adana]].',
+        not: 'Ülkeler ve şehirler genellikle [[in]] alır: [[in Turkey]], [[in London]], [[in Adana]].',
       },
       {
         baslik: 'İnce Noktalar ve Kısa Özet',
-        metin: 'Bazı yerler cümlenin bakış açısına göre hem [[in]] hem [[at]] alabilir. Örneğin bir arkadaşınızla buluşma noktası olarak [[at the café]] (kafede) dersiniz; ama dışarıda yağmur yağarken binanın içinde olduğunuzu vurgulamak için [[in the café]] (kafenin içinde) diyebilirsiniz. Aynı durum [[at the airport]] (havalimanında) ve [[in the building]] (binanın içinde) için de geçerlidir.\n\nYön tarif ederken "solda" ve "sağda" ifadeleri de [[on]] alır: [[on the left]], [[on the right]]. Özetle: kapalı alanlar, şehirler ve küçük araçlar için [[in]]; yüzeyler, katlar ve büyük araçlar için [[on]]; kesin noktalar, adresler ve [[home / work / school]] için [[at]] kullanın.',
+        metin: 'Bazı yerler cümlenin bakış açısına göre hem [[in]] hem [[at]] alabilir. Örneğin bir arkadaşınla buluşma noktası olarak [[at the café]] (kafede) dersin; ama dışarıda yağmur yağarken binanın içinde olduğunu vurgulamak için [[in the café]] (kafenin içinde) diyebilirsin. Aynı durum [[at the airport]] (havalimanında) ve [[in the airport]] (havalimanının içinde) için de geçerlidir.\n\nYön tarif ederken "solda" ve "sağda" ifadeleri de [[on]] alır: [[on the left]], [[on the right]]. Özetle: kapalı alanlar, şehirler ve küçük araçlar için [[in]]; yüzeyler, katlar ve büyük araçlar için [[on]]; kesin noktalar, adresler ve [[home / work / school]] için [[at]] kullan.',
         ornekler: [
           { en: 'Let\'s meet [[at]] the station at five.', tr: 'Saat beşte istasyonda buluşalım ([[buluşma noktası]]).' },
           { en: 'It\'s very warm [[in]] the café today.', tr: 'Bugün kafenin [[içi]] çok sıcak.' },
@@ -3457,18 +3457,18 @@ export const DETAYLI_DERSLER = {
     bolumler: [
       {
         baslik: 'Aynı Üç Edat, Bu Kez Zaman Ölçeğiyle',
-        metin: 'Yer anlatırken kullandığımız [[at]], [[on]] ve [[in]] edatları İngilizcede zamanı anlatmak için de kullanılır. Türkçede zamanı söylerken ya [[-de / -da]] eki koyarız ("saat beşte", "Mayısta") ya da hiç ek kullanmayız ("Pazartesi geliyorum", "yazın gidiyoruz").\n\nİngilizcede ise zamanın büyüklüğüne bakarak bu üç edattan birini mutlaka seçeriz. Bunu bir piramit ya da küçükten büyüğe bir merdiven gibi düşünebilirsiniz: en dar ve kesin zaman olan [[saatler]] için [[at]], orta ölçekteki [[günler ve tarihler]] için [[on]], daha uzun zaman dilimleri olan [[aylar, mevsimler ve yıllar]] için [[in]] kullanılır.',
+        metin: 'Yer anlatırken kullandığımız [[at]], [[on]] ve [[in]] edatları İngilizcede zamanı anlatmak için de kullanılır. Türkçede zamanı söylerken ya [[-de / -da]] eki koyarız ("saat beşte", "mayısta") ya da hiç ek kullanmayız ("pazartesi geliyorum", "yazın gidiyoruz").\n\nİngilizcede ise zamanın büyüklüğüne bakarak genellikle bu üç edattan birini seçeriz. Bunu bir piramit ya da küçükten büyüğe bir merdiven gibi düşünebilirsin: en dar ve kesin zaman olan [[saatler]] için [[at]], orta ölçekteki [[günler ve tarihler]] için [[on]], daha uzun zaman dilimleri olan [[aylar, mevsimler ve yıllar]] için [[in]] kullanılır.',
         ornekler: [
           { en: 'The lesson starts [[at]] nine o\'clock.', tr: 'Ders saat dokuzda başlıyor ([[saat]]).' },
           { en: 'We have a meeting [[on]] Monday.', tr: 'Pazartesi günü toplantımız var ([[gün]]).' },
-          { en: 'My birthday is [[in]] May.', tr: 'Doğum günüm Mayısta ([[ay]]).' },
+          { en: 'My birthday is [[in]] May.', tr: 'Doğum günüm mayısta ([[ay]]).' },
           { en: 'They moved to this city [[in]] 2022.', tr: 'Bu şehre 2022\'de taşındılar ([[yıl]]).' },
         ],
         not: 'Küçükten büyüğe sırayı ezberle: [[at]] (saat) → [[on]] (gün/tarih) → [[in]] (ay/mevsim/yıl).',
       },
       {
         baslik: 'Küçükten Büyüğe Ayrıntılı Kural',
-        metin: '[[at]] kesin bir anı gösterir. Tüm saatler ([[at 7:30]], [[at 5 o\'clock]]), günün tam sınır anları ([[at noon]], [[at midnight]]) ve yemek saatleri ([[at lunchtime]]) [[at]] ile kullanılır.\n\n[[on]] tek bir günü veya belirli bir takvim tarihini gösterir. Haftanın günleri ([[on Tuesday]], [[on Fridays]]), tam tarihler ([[on 15 May]], [[on 29 October]]) ve özel gün adları ([[on my birthday]], [[on New Year\'s Day]]) daima [[on]] alır. [[in]] ise bir günden uzun tüm dönemlerde devreye girer: aylar ([[in April]]), mevsimler ([[in winter]]), yıllar ([[in 1998]]), onyıllar ([[in the 1990s]]) ve yüzyıllar ([[in the 21st century]]).',
+        metin: '[[at]] kesin bir anı gösterir. Tüm saatler ([[at 7:30]], [[at 5 o\'clock]]), günün tam sınır anları ([[at noon]], [[at midnight]]) ve yemek saatleri ([[at lunchtime]]) [[at]] ile kullanılır.\n\n[[on]] tek bir günü veya belirli bir takvim tarihini gösterir. Haftanın günleri ([[on Tuesday]], [[on Fridays]]), tam tarihler ([[on 15 May]], [[on 29 October]]) ve özel gün adları ([[on my birthday]], [[on New Year\'s Day]]) [[on]] alır. [[in]] ise bir günden uzun çoğu dönemde devreye girer: aylar ([[in April]]), mevsimler ([[in winter]]), yıllar ([[in 1998]]), on yıllar ([[in the 1990s]]) ve yüzyıllar ([[in the 21st century]]).',
         ornekler: [
           { en: 'I usually have a short break [[at]] noon.', tr: 'Genellikle [[öğlen]] kısa bir mola veririm.' },
           { en: 'The concert is [[on]] 14 June.', tr: 'Konser [[14 Haziran\'da]].' },
@@ -3479,20 +3479,20 @@ export const DETAYLI_DERSLER = {
       },
       {
         baslik: 'Günün Bölümleri ve Önemli İstisnalar',
-        metin: 'Günün üç büyük bölümü [[in]] ile kullanılır: [[in the morning]] (sabah), [[in the afternoon]] (öğleden sonra) ve [[in the evening]] (akşam). Ancak burada çok önemli bir istisna vardır: "gece" derken "in the night" değil, [[at night]] denir. Aynı şekilde "gece yarısı" da [[at midnight]] şeklindedir.\n\nİkinci önemli kural ise gün adı ile günün bölümü birleştiğinde ortaya çıkar. Tek başına [[in the morning]] deriz ama hangi günün sabahı olduğunu söylersek gün kuralı baskın gelir ve edat [[on]] olur: [[on Monday morning]], [[on Friday night]], [[on Sunday afternoon]]. "Hafta sonu" için ise Britanya İngilizcesinde [[at the weekend]], Amerikan İngilizcesinde [[on the weekend]] kullanılır; ikisi de doğrudur.',
+        metin: 'Günün üç büyük bölümü [[in]] ile kullanılır: [[in the morning]] (sabah), [[in the afternoon]] (öğleden sonra) ve [[in the evening]] (akşam). Ancak burada çok önemli bir istisna vardır: genel olarak "gece" derken "in the night" değil, [[at night]] denir. Aynı şekilde "gece yarısı" da [[at midnight]] şeklindedir.\n\nİkinci önemli kural ise gün adı ile günün bölümü birleştiğinde ortaya çıkar. Tek başına [[in the morning]] deriz ama hangi günün sabahı olduğunu söylersek gün kuralı baskın gelir ve edat [[on]] olur: [[on Monday morning]], [[on Friday night]], [[on Sunday afternoon]]. "Hafta sonu" için ise Britanya İngilizcesinde [[at the weekend]], Amerikan İngilizcesinde [[on the weekend]] kullanılır; ikisi de doğrudur.',
         ornekler: [
           { en: 'I drink a cup of coffee [[in the morning]].', tr: '[[Sabahları]] bir fincan kahve içerim.' },
           { en: 'The streets are very quiet [[at night]].', tr: 'Sokaklar [[gece]] çok sessiz oluyor.' },
           { en: 'We are flying to Izmir [[on Friday morning]].', tr: '[[Cuma sabahı]] İzmir\'e uçuyoruz.' },
           { en: 'What do you usually do [[at the weekend]]?', tr: '[[Hafta sonu]] genellikle ne yaparsın?' },
         ],
-        not: '[[in the morning]], ama gün eklenince [[on Monday morning]]; tek başına gece ise her zaman [[at night]].',
+        not: '[[in the morning]], ama gün eklenince [[on Monday morning]]; tek başına gece ise genel anlamda [[at night]].',
       },
       {
         baslik: 'Sık Yapılan Hatalar',
-        metin: 'Bu konudaki en büyük tuzak, önüne [[this]], [[next]], [[last]] veya [[every]] gelen zaman ifadelerine hâlâ [[in / on / at]] eklemektir. Türkçede "gelecek Pazartesi" ya da "geçen yaz" deriz ama İngilizcede öğrenci alışkanlıkla "on next Monday" ya da "in last summer" yazabiliyor. Kural kesindir: [[this]], [[next]], [[last]] ve [[every]] kelimelerinden önce [[asla]] zaman edatı gelmez!\n\nAyrıca [[today]], [[tomorrow]] ve [[yesterday]] kelimeleri de önlerine edat almaz. Diğer sık hatalar ise günlerin önüne [[in]] koymak ("in Monday") ve "gece" için [[in night]] demektir.',
+        metin: 'Bu konudaki en büyük tuzak, önüne [[this]], [[next]], [[last]] veya [[every]] gelen zaman ifadelerine hâlâ [[in / on / at]] eklemektir. Türkçede "gelecek pazartesi" ya da "geçen yaz" deriz ama İngilizcede öğrenci alışkanlıkla "on next Monday" ya da "in last summer" yazabiliyor. [[this]], [[next]], [[last]] ve [[every]] ile kurulan bu zaman ifadelerinden önce [[in / on / at]] gelmez!\n\nAyrıca [[today]], [[tomorrow]] ve [[yesterday]] kelimeleri de önlerine [[in / on / at]] almaz. Diğer sık hatalar ise günlerin önüne [[in]] koymak ("in Monday") ve "gece" için [[in night]] demektir.',
         ornekler: [
-          { en: 'Wrong: See you on next Friday. → Right: See you [[next Friday]].', tr: 'Yanlış yerine: [[Gelecek Cuma]] görüşürüz.' },
+          { en: 'Wrong: See you on next Friday. → Right: See you [[next Friday]].', tr: 'Yanlış yerine: [[Gelecek cuma]] görüşürüz.' },
           { en: 'Wrong: We met in last summer. → Right: We met [[last summer]].', tr: 'Yanlış yerine: [[Geçen yaz]] tanıştık.' },
           { en: 'Wrong: I run in every morning. → Right: I run [[every morning]].', tr: 'Yanlış yerine: [[Her sabah]] koşarım.' },
           { en: 'Wrong: He works in night. → Right: He works [[at night]].', tr: 'Yanlış yerine: [[Gece]] çalışıyor.' },
@@ -3501,12 +3501,12 @@ export const DETAYLI_DERSLER = {
       },
       {
         baslik: 'İnce Noktalar ve Kısa Özet',
-        metin: '[[in]] edatının çok kullanışlı bir anlamı daha vardır: [[in + süre]] kalıbı, şimdiden itibaren o kadar zaman sonra demektir. Örneğin [[in ten minutes]] "on dakika sonra / içinde", [[in two weeks]] ise "iki hafta sonra" anlamı verir. Bu yapı gelecek planlarını anlatırken çok işe yarar.\n\nAyrıca bayram dönemlerinin geneli için [[at]] ([[at New Year]]), o bayramın tam günü için [[on]] ([[on New Year\'s Day]]) kullanılır. Özetle: saatler ve [[night]] için [[at]]; günler, tarihler ve "gün + sabah/akşam" için [[on]]; aylar, mevsimler, yıllar ve "ne kadar süre sonra" için [[in]]; [[this / next / last / every]] ile ise hiç edat yok.',
+        metin: '[[in]] edatının çok kullanışlı bir anlamı daha vardır: [[in + süre]] kalıbı, şimdiden itibaren o kadar zaman sonra demektir. Örneğin [[in ten minutes]] "on dakika sonra / içinde", [[in two weeks]] ise "iki hafta sonra" anlamı verir. Bu yapı gelecek planlarını anlatırken çok işe yarar.\n\nAyrıca bayram dönemlerinin geneli için [[at]] ([[at New Year]]), o bayramın tam günü için [[on]] ([[on New Year\'s Day]]) kullanılır. Özetle: saatler ve [[night]] için [[at]]; günler, tarihler ve "gün + sabah/akşam" için [[on]]; aylar, mevsimler, yıllar ve "ne kadar süre sonra" için [[in]]; [[this / next / last / every]] ile ise bu edatlar yok.',
         ornekler: [
           { en: 'The train will arrive [[in ten minutes]].', tr: 'Tren [[on dakika sonra]] varacak.' },
           { en: 'I\'ll finish this project [[in two days]].', tr: 'Bu projeyi [[iki gün içinde]] bitireceğim.' },
           { en: 'Families often visit each other [[at New Year]].', tr: 'Aileler [[yılbaşı döneminde]] sık sık birbirini ziyaret eder.' },
-          { en: 'The shops are closed [[on New Year\'s Day]].', tr: 'Dükkanlar [[Yılbaşı Günü]] kapalı.' },
+          { en: 'The shops are closed [[on New Year\'s Day]].', tr: 'Dükkânlar [[Yılbaşı Günü]] kapalı.' },
         ],
         not: '[[in + süre]] gelecekte bir noktayı gösterir: [[in an hour]] = bir saat sonra.',
       },
@@ -3577,7 +3577,7 @@ export const DETAYLI_DERSLER = {
     bolumler: [
       {
         baslik: 'Kısa Cümleleri Anlamla Bağlamak',
-        metin: 'Yeni bir dil öğrenirken ilk başta kısa kısa cümleler kurarız: "Yağmur yağdı. Evde kaldım. Film izledim." Bu cümleler doğru olsa da kopuk duyulur. Düşüncelerimiz arasındaki sebep, sonuç ve zıtlık ilişkilerini göstermek için bağlaçlara ihtiyaç duyarız.\n\nTürkçede bunun için en çok "çünkü", "bu yüzden" ve "ama" kelimelerini kullanırız. İngilizcede bunların doğrudan karşılığı üç temel bağlaçtır: [[because]] (çünkü), [[so]] (bu yüzden) ve [[but]] (ama / fakat). Bu üç kelimeyi doğru yerde kullanmaya başladığınızda konuşmanız ve yazınız bir anda daha akıcı, bağlantılı ve anlaşılır hâle gelir.',
+        metin: 'Yeni bir dil öğrenirken ilk başta kısa kısa cümleler kurarız: "Yağmur yağdı. Evde kaldım. Film izledim." Bu cümleler doğru olsa da kopuk duyulur. Düşüncelerimiz arasındaki sebep, sonuç ve zıtlık ilişkilerini göstermek için bağlaçlara ihtiyaç duyarız.\n\nTürkçede bunun için en çok "çünkü", "bu yüzden" ve "ama" kelimelerini kullanırız. İngilizcede bunların doğrudan karşılığı üç temel bağlaçtır: [[because]] (çünkü), [[so]] (bu yüzden) ve [[but]] (ama / fakat). Bu üç kelimeyi doğru yerde kullanmaya başladığında konuşman ve yazın bir anda daha akıcı, bağlantılı ve anlaşılır hâle gelir.',
         ornekler: [
           { en: 'I stayed home [[because]] I had a bad cold.', tr: 'Evde kaldım [[çünkü]] ağır bir soğuk algınlığım vardı.' },
           { en: 'I had a bad cold, [[so]] I stayed home.', tr: 'Ağır bir soğuk algınlığım vardı, [[bu yüzden]] evde kaldım.' },
@@ -3599,7 +3599,7 @@ export const DETAYLI_DERSLER = {
       },
       {
         baslik: 'because ve so Yönü ile Cümle Başında Kullanım',
-        metin: '[[because]] ve [[so]] aslında aynı olayın iki farklı yönüdür. Önce sonucu sonra sebebi söylüyorsanız [[because]] kullanırsınız: "I missed the bus because I woke up late." Önce sebebi sonra sonucu söylüyorsanız [[so]] kullanırsınız: "I woke up late, so I missed the bus." İki cümle anlam olarak tamamen aynıdır, sadece vurgu sırası değişir.\n\nAyrıca [[because]] cümlenin [[başında]] da kullanılabilir; bu durumda Türkçedeki "-dığı için" anlamını verir ve iki cümle arasına virgül konur: [[Because I woke up late, I missed the bus.]] [[so]] ve [[but]] ise iki cümlenin ortasında yer alır; iki tam cümleyi birleştirirken önlerine genellikle virgül konur.',
+        metin: '[[because]] ve [[so]] aslında aynı olayın iki farklı yönüdür. Önce sonucu sonra sebebi söylüyorsan [[because]] kullanırsın: "I missed the bus because I woke up late." Önce sebebi sonra sonucu söylüyorsan [[so]] kullanırsın: "I woke up late, so I missed the bus." İki cümle anlam olarak tamamen aynıdır, sadece vurgu sırası değişir.\n\nAyrıca [[because]] cümlenin [[başında]] da kullanılabilir; bu durumda Türkçedeki "-dığı için" anlamını verir ve iki cümle arasına virgül konur: [[Because I woke up late, I missed the bus.]] [[so]] ve [[but]] ise iki cümlenin ortasında yer alır; iki tam cümleyi birleştirirken önlerine genellikle virgül konur.',
         ornekler: [
           { en: '[[Because]] the road was icy, we drove very slowly.', tr: 'Yol buzlu [[olduğu için]] çok yavaş sürdük.' },
           { en: 'We drove very slowly [[because]] the road was icy.', tr: 'Çok yavaş sürdük [[çünkü]] yol buzlu idi.' },
@@ -3610,18 +3610,18 @@ export const DETAYLI_DERSLER = {
       },
       {
         baslik: 'Sık Yapılan Hatalar',
-        metin: 'Türkçe konuşanların yaptığı en klasik hata, [[because]] ile [[so]] bağlaçlarını aynı cümlede birlikte kullanmaktır. Türkçede "Yorgun olduğum için bu yüzden erken yattım" demediğimiz gibi, İngilizcede de "Because I was tired, so I went to bed" kesinlikle yanlıştır; iki bağlaçtan [[yalnızca biri]] seçilir.\n\nİkinci sık hata, sebep ile sonucun yerini ters çevirmektir ("It was cold because I wore a coat" yerine [[so I wore a coat]]). Üçüncü hata ise [[because]] ve [[so]] sonrasında özneyi unutmaktır. Türkçede fiil çekiminden özne anlaşılır ama İngilizcede ikinci cümlede özne mutlaka yeniden yazılır: "so made coffee" değil, [[so I made coffee]].',
+        metin: 'Türkçe konuşanların yaptığı en klasik hata, [[because]] ile [[so]] bağlaçlarını aynı iki cümleyi bağlarken birlikte kullanmaktır. Türkçede "Yorgun olduğum için bu yüzden erken yattım" demediğimiz gibi, İngilizcede de "Because I was tired, so I went to bed" kesinlikle yanlıştır; iki bağlaçtan [[yalnızca biri]] seçilir.\n\nİkinci sık hata, sebep ile sonucun yerini ters çevirmektir ("It was cold because I wore a coat" yerine [[so I wore a coat]]). Üçüncü hata ise [[because]] ve [[so]] sonrasında özneyi unutmaktır. Türkçede fiil çekiminden özne anlaşılır ama İngilizcede ikinci cümlede de özne yazılır: "so made coffee" değil, [[so I made coffee]].',
         ornekler: [
           { en: 'Wrong: Because it rained, so we stayed in. → Right: [[Because]] it rained, we stayed in.', tr: 'Yanlış yerine: Yağmur [[yağdığı için]] içeride kaldık.' },
           { en: 'Wrong: I was hungry because I made a sandwich. → Right: I was hungry, [[so]] I made a sandwich.', tr: 'Yanlış yerine: Açtım, [[bu yüzden]] bir sandviç yaptım.' },
           { en: 'Wrong: She was busy, so didn\'t come. → Right: She was busy, [[so she]] didn\'t come.', tr: 'Yanlış yerine: Meşguldü, [[bu yüzden]] gelmedi.' },
           { en: 'Wrong: I like coffee, because I prefer tea. → Right: I like coffee, [[but]] I prefer tea.', tr: 'Yanlış yerine: Kahveyi severim [[ama]] çayı tercih ederim.' },
         ],
-        not: 'Bir cümlede ya [[because]] ya da [[so]] bulunur; ikisi asla aynı iki cümleyi birlikte bağlamaz.',
+        not: 'Aynı iki yargıyı bağlarken ya [[because]] ya da [[so]] kullanılır; ikisi asla aynı iki cümleyi birlikte bağlamaz.',
       },
       {
         baslik: 'İnce Noktalar ve Kısa Özet',
-        metin: 'Günlük konuşmada "Why?" (Neden?) sorusuna kısa cevap verirken [[Because...]] ile tek parça cevap verebilirsiniz: "Why are you smiling? — Because I passed the exam!" Ayrıca [[because]] ile [[because of]] arasındaki küçük farkı da bilmek işinizi kolaylaştırır: [[because]] arkasından tam cümle (özne + fiil), [[because of]] ise arkasından sadece isim ister: [[because it rained]] ama [[because of the rain]] (yağmur yüzünden).\n\nÖzetle: sebep açıklarken [[because]], sonuç bildirirken [[so]], zıtlık kurarken [[but]] kullanın. İkinci bölümde özneyi unutmayın ve [[because]] ile [[so]] kelimelerini aynı cümlede yan yana getirmeyin.',
+        metin: 'Günlük konuşmada "Why?" (Neden?) sorusuna kısa cevap verirken [[Because...]] ile tek parça cevap verebilirsin: "Why are you smiling? — Because I passed the exam!" Ayrıca [[because]] ile [[because of]] arasındaki küçük farkı da bilmek işini kolaylaştırır: [[because]] arkasından tam cümle (özne + fiil), [[because of]] ise arkasından sadece isim ister: [[because it rained]] ama [[because of the rain]] (yağmur yüzünden).\n\nÖzetle: sebep açıklarken [[because]], sonuç bildirirken [[so]], zıtlık kurarken [[but]] kullan. İkinci bölümde özneyi unutma ve [[because]] ile [[so]] kelimelerini aynı iki cümleyi bağlamak için birlikte kullanma.',
         ornekler: [
           { en: 'The flight was delayed [[because]] the weather was bad.', tr: 'Uçuş ertelendi [[çünkü]] hava kötüydü.' },
           { en: 'The flight was delayed [[because of]] the bad weather.', tr: 'Uçuş kötü hava [[yüzünden]] ertelendi.' },
@@ -3778,7 +3778,7 @@ export const DETAYLI_DERSLER = {
         not: '[[enjoy]], [[finish]], [[avoid]], [[mind]], [[suggest]] ve [[keep]] arkasına hep [[-ing]] alır.',
       },
       {
-        baslik: 'Edatlardan sonra fiil her zaman -ing alır',
+        baslik: 'Edatlardan sonra fiil -ing alır',
         metin: 'İngilizcenin en düzenli ve güvenilir kurallarından biri şudur: Bir [[edattan]] (in, on, at, about, of, for, from, before, after, without, instead of) sonra bir fiil geliyorsa o fiil mutlaka [[-ing]] alır. Türkçede "çizimde iyiyim" ya da "kahvaltı yapmadan" dediğimiz bu ifadeler İngilizcede doğrudan edat + [[-ing]] kalıbıyla kurulur.\n\nÖzellikle sıfat + edat kalıplarını bir bütün olarak öğrenmek çok işine yarar: [[good at]] (bir konuda iyi), [[interested in]] (ilgili), [[afraid of]] (korkan), [[tired of]] (bıkmış) gibi. Ayrıca "Thank you for helping me" veya "Before leaving the house" gibi günlük cümlelerin tamamı aynı kurala dayanır.',
         ornekler: [
           { en: 'She is very [[good at]] [[drawing]] portraits.', tr: 'Portre [[çizmekte]] çok iyidir.' },
@@ -3790,9 +3790,9 @@ export const DETAYLI_DERSLER = {
       },
       {
         baslik: 'Sık yapılan hatalar ve yazım incelikleri',
-        metin: 'Türkçe konuşanların en sık yaptığı hata [[enjoy]] ya da [[finish]] gibi fiillerden sonra "to" kullanmaktır. "I enjoy to swim" yanlıştır; doğrusu "I enjoy swimming" olmalıdır. İkinci yaygın hata ise edattan sonra fiili yalın bırakmaktır: "good at draw" değil, "good at drawing" denir.\n\n[[-ing]] eklerken üç basit yazım kuralını da aklında tut: Sonu tek "-e" ile biten fiillerde "e" düşer ([[make → making]]). Tek heceli ve kısa sesli + tek ünsüzle biten fiillerde son harf çift yazılır ([[swim → swimming]], [[run → running]]). Olumsuz bir isim-fiil kurarken [[-ing]] alan fiilin önüne sadece [[not]] konur: "not waking up", "not smoking" gibi.',
+        metin: 'Türkçe konuşanların en sık yaptığı hata [[enjoy]] ya da [[finish]] gibi fiillerden sonra "to" kullanmaktır. "I enjoy to swim" yanlıştır; doğrusu "I enjoy swimming" olmalıdır. İkinci yaygın hata ise edattan sonra fiili yalın bırakmaktır: "good at draw" değil, "good at drawing" denir.\n\n[[-ing]] eklerken üç basit kuralı da aklında tut: Sonu tek "-e" ile biten fiillerde "e" düşer ([[make → making]]). Tek heceli ve kısa sesli + tek ünsüzle biten fiillerde son harf çift yazılır ([[swim → swimming]], [[run → running]]). Olumsuz bir isim-fiil kurarken [[-ing]] alan fiilin önüne sadece [[not]] konur: "not waking up", "not smoking" gibi.',
         ornekler: [
-          { en: 'I enjoy [[playing]] chess, not to play chess.', tr: 'Satranç [[oynamaktan]] keyif alırım.' },
+          { en: 'I enjoy [[playing]] chess.', tr: 'Satranç [[oynamaktan]] keyif alırım.' },
           { en: 'She is afraid of [[making]] mistakes.', tr: 'Hata [[yapmaktan]] korkuyor.' },
           { en: 'Thank you for [[not smoking]] inside.', tr: 'İçeride [[sigara içmediğiniz için]] teşekkürler.' },
           { en: 'We decided to walk instead of [[taking]] a taxi.', tr: 'Taksiye [[binmek]] yerine yürümeye karar verdik.' },
@@ -3801,9 +3801,9 @@ export const DETAYLI_DERSLER = {
       },
       {
         baslik: 'Kısa özet ve hatırlama ipucu',
-        metin: 'İngilizcede bir fiilden sonra gelen ikinci fiilin ne alacağı, baştaki fiile veya önündeki edata bağlıdır. Bu derste gördüğümüz gibi [[enjoy]], [[finish]], [[avoid]], [[mind]], [[suggest]] ve [[keep]] fiilleri arkalarından her zaman [[-ing]] ister. Bu altı fiili kendi hayatından birer cümleyle eşleştirirsen kalıcı olarak aklında kalır.\n\nİkinci büyük kural ise tüm edatları kapsar: [[at]], [[in]], [[about]], [[of]], [[for]], [[before]], [[after]], [[without]] gibi edatlardan sonra fiil gelirse kesinlikle [[-ing]] eklenir. Nadir bir istisna olan "but / except" sonrası yalın fiil ("He did nothing but wait") dışında bu kural seni hiç yarı yolda bırakmaz.',
+        metin: 'İngilizcede bir fiilden sonra gelen ikinci fiilin ne alacağı, baştaki fiile veya önündeki edata bağlıdır. Bu derste gördüğümüz gibi [[enjoy]], [[finish]], [[avoid]], [[mind]], [[suggest]] ve [[keep]] fiilleri arkalarından her zaman [[-ing]] ister. Bu altı fiili kendi hayatından birer cümleyle eşleştirirsen kalıcı olarak aklında kalır.\n\nİkinci büyük kural ise neredeyse tüm edatları kapsar: [[at]], [[in]], [[about]], [[of]], [[for]], [[before]], [[after]], [[without]] gibi edatlardan sonra fiil gelirse kesinlikle [[-ing]] eklenir. Nadir bir istisna olan "but / except" sonrası yalın fiil ("He did nothing but wait") dışında bu kural seni hiç yarı yolda bırakmaz.',
         ornekler: [
-          { en: 'Do you [[mind]] [[closing]] the door?', tr: 'Kapıyı [[kapatmanızda]] sakınca var mı?' },
+          { en: 'Do you [[mind]] [[closing]] the door?', tr: 'Kapıyı [[kapatmanda]] sakınca var mı?' },
           { en: 'Wash your hands [[before]] [[eating]].', tr: '[[Yemek yemeden]] önce ellerini yıka.' },
           { en: 'She [[finished]] [[writing]] her report early.', tr: 'Raporunu [[yazmayı]] erken bitirdi.' },
           { en: 'I am thinking [[about]] [[moving]] to another city.', tr: 'Başka bir şehre [[taşınmayı]] düşünüyorum.' },
@@ -3832,7 +3832,7 @@ export const DETAYLI_DERSLER = {
         ornekler: [
           { en: 'You [[need]] [[to rest]] after such a long trip.', tr: 'Bu kadar uzun bir yolculuktan sonra [[dinlenmeye]] ihtiyacın var.' },
           { en: 'He [[refused]] [[to sign]] the document.', tr: 'Belgeyi [[imzalamayı]] reddetti.' },
-          { en: 'I [[promise]] [[to call]] you tonight.', tr: 'Seni bu gece [[aramaya]] söz veriyorum.' },
+          { en: 'I [[promise]] [[to call]] you tonight.', tr: 'Seni bu gece [[arayacağıma]] söz veriyorum.' },
           { en: 'We would [[like]] [[to book]] a table for two.', tr: 'İki kişilik bir masa [[ayırtmak]] isteriz.' },
         ],
         not: 'İstek, karar, plan ve umut bildiren fiiller genellikle [[to + fiil]] ister.',
@@ -3855,7 +3855,7 @@ export const DETAYLI_DERSLER = {
           { en: 'He wants [[to travel]] abroad this year.', tr: 'Bu yıl yurt dışına [[seyahat etmek]] istiyor.' },
           { en: 'I decided [[not to buy]] that coat.', tr: 'O paltoyu [[almamaya]] karar verdim.' },
           { en: 'She promised [[not to be]] late again.', tr: 'Bir daha geç [[kalmamaya]] söz verdi.' },
-          { en: 'I want [[you to help]] me with this box.', tr: 'Bu kutuda [[bana yardım etmeni]] istiyorum.' },
+          { en: 'I want [[you to help]] me with this box.', tr: 'Bu kutu konusunda [[bana yardım etmeni]] istiyorum.' },
         ],
         not: 'Olumsuz mastarda sıra [[not to + fiil]] şeklindedir: [[decided not to go]].',
       },
@@ -3868,7 +3868,7 @@ export const DETAYLI_DERSLER = {
           { en: 'They chose [[not to wait]] in the long queue.', tr: 'Uzun kuyrukta [[beklememeyi]] seçtiler.' },
           { en: 'I hope [[to see]] you again soon.', tr: 'Seni yakında tekrar [[görmeyi]] umuyorum.' },
         ],
-        not: 'Çekim hep [[ilk fiilde]] yapılır; [[to]] sonrası her zaman yalın kalır.',
+        not: 'Çekim hep [[ilk fiilde]] yapılır; bu yapıda [[to]] sonrası her zaman yalın kalır.',
       },
     ],
   },
@@ -3977,7 +3977,7 @@ export const DETAYLI_DERSLER = {
           { en: 'If you don\'t wear a coat, you [[might]] [[catch]] a cold.', tr: 'Palto giymezsen, üşütüp [[hastalanabilirsin]].' },
           { en: 'If she [[calls]] later, I\'ll [[let]] you know.', tr: 'Daha sonra [[ararsa]], sana [[haber veririm]].' },
         ],
-        not: '[[If]] tarafına asla [[will]] koyma; gelecek anlamı sonuç tarafındaki [[will]] taşır.',
+        not: '1. tipte [[if]] tarafında gelecek zaman için [[will]] kullanma; gelecek anlamını sonuç tarafındaki [[will]] taşır.',
       },
       {
         baslik: 'Kısa özet: 0. tip mi, 1. tip mi?',
@@ -4332,10 +4332,10 @@ export const DETAYLI_DERSLER = {
         baslik: 'Sık yapılan hatalar',
         metin: 'Öğrencilerin en sık yaptığı hata, geçmişe yönelik bir pişmanlık anlatırken [[had + V3]] yerine Past Simple kullanmaktır. Örneğin "I wish I didn\'t say that" cümlesi dilbilgisi açısından yanlıştır; çünkü söz geçmişte söylenip bitmiştir ve doğrusu [[I wish I hadn\'t said that]] olmalıdır. İkinci büyük hata ise [[had]] sonrasında fiilin ikinci halini yazmaktır ("had went" yerine mutlaka [[had gone]] denir).\n\n[[wish + would]] yapısında ise iki yaygın yanlış göze çarpar. İlki, kalıcı bir durum için [[would]] kullanmaktır: "I wish he would be taller" yanlıştır, çünkü boy değişen bir davranış değildir; doğrusu [[I wish he were taller]] olur. İkincisi, kendi öznenle [[would]] kullanmaktır: "I wish I would have more free time" yerine [[I wish I had more free time]] demelisin.',
         ornekler: [
-          { en: 'I wish I [[had gone]] to bed earlier. (Yanlış: had went)', tr: 'Keşke daha erken [[yatsaydım]].' },
-          { en: 'I wish I [[hadn\'t told]] him the secret. (Yanlış: didn\'t tell)', tr: 'Keşke ona sırrı [[söylemeseydim]].' },
-          { en: 'I wish the flat [[were]] bigger. (Yanlış: would be)', tr: 'Keşke daire daha büyük [[olsa]].' },
-          { en: 'I wish I [[could]] speak Spanish. (Yanlış: would speak)', tr: 'Keşke İspanyolca [[konuşabilsem]].' },
+          { en: 'I wish I [[had gone]] to bed earlier.', tr: 'Keşke daha erken [[yatsaydım]].' },
+          { en: 'I wish I [[hadn\'t told]] him the secret.', tr: 'Keşke ona sırrı [[söylemeseydim]].' },
+          { en: 'I wish the flat [[were]] bigger.', tr: 'Keşke daire daha büyük [[olsa]].' },
+          { en: 'I wish I [[could]] speak Spanish.', tr: 'Keşke İspanyolca [[konuşabilsem]].' },
         ],
         not: 'Kendine şu soruyu sor: Olay geçmişte bitmiş mi? Evetse [[had + V3]]. Rahatsız eden bir davranış mı? Evetse [[would + V1]].',
       },
@@ -4392,10 +4392,10 @@ export const DETAYLI_DERSLER = {
         baslik: 'Sık yapılan hatalar',
         metin: 'Bu konuda en sık yapılan hata, bağlayıcı kelimeden sonra cümleye fazladan bir özne zamiri ([[he]], [[she]], [[it]], [[they]]) eklemektir. "The man who he lives next door" cümlesi yanlıştır; çünkü [[who]] zaten "he" zamirinin görevini üstlenmiştir. İkisini birden yazmak aynı özneyi iki kez tekrarlamak demektir.\n\nİkinci yaygın hata, isimden sonra [[which]] ya da [[that]] yerine [[what]] kullanmaktır. "The phone what works well" yanlıştır; bir ismi nitelemek için asla [[what]] gelmez. Üçüncü hata ise özne konumundaki bağlayıcı kelimeyi düşürmektir: "I know a man speaks five languages" cümlesinde [[who]] eksik olduğu için cümle bozulur; doğrusu [[I know a man who speaks five languages]] olmalıdır.',
         ornekler: [
-          { en: 'The woman [[who called]] you is my aunt. (Yanlış: who she called)', tr: 'Seni [[arayan]] kadın teyzemdir.' },
-          { en: 'Give me the folder [[that is]] on the desk. (Yanlış: what is)', tr: 'Masanın üstünde [[duran]] dosyayı bana ver.' },
-          { en: 'I know someone [[who plays]] the violin. (Yanlış: someone plays)', tr: 'Keman [[çalan]] birini tanıyorum.' },
-          { en: 'The cars [[which are parked]] outside belong to guests. (Yanlış: which they are)', tr: 'Dışarıda [[park edilmiş olan]] arabalar misafirlere ait.' },
+          { en: 'The woman [[who called]] you is my aunt.', tr: 'Seni [[arayan]] kadın teyzemdir.' },
+          { en: 'Give me the folder [[that is]] on the desk.', tr: 'Masanın üstünde [[duran]] dosyayı bana ver.' },
+          { en: 'I know someone [[who plays]] the violin.', tr: 'Keman [[çalan]] birini tanıyorum.' },
+          { en: 'The cars [[which are parked]] outside belong to guests.', tr: 'Dışarıda [[park edilmiş olan]] arabalar misafirlere ait.' },
         ],
         not: '[[who]], [[which]] ve [[that]] kelimelerinden hemen sonra fiil geliyorsa araya asla [[he / she / it / they]] koyma.',
       },
@@ -4452,10 +4452,10 @@ export const DETAYLI_DERSLER = {
         baslik: 'Sık yapılan hatalar: Sonda zamir bırakmak',
         metin: 'Nesne relative clause kurarken Türkçeden ya da tekil cümle alışkanlığından kaynaklanan en yaygın hata, fiilin sonuna tekrar [[it]], [[him]], [[her]] ya da [[them]] koymaktır. "The film we watched it was boring" cümlesi yanlıştır. Çünkü "the film" zaten izlenen nesnedir ve cümlenin başına alınmıştır; sona bir de [[it]] eklemek aynı nesneyi iki kez yazmak olur.\n\nAynı kural insanlar ve çoğul nesneler için de geçerlidir. "The friend I invited him didn\'t come" yerine [[The friend I invited didn\'t come]] demelisin. İkinci bir hata ise özneyi ve fiili ters yazmaktır: "The book read I" yanlıştır, doğrusu [[The book I read]] olur. Cümleyi bitirdikten sonra fiilin arkasında unutulmuş fazladan bir zamir olup olmadığını mutlaka kontrol et.',
         ornekler: [
-          { en: 'The movie [[we watched]] was funny. (Yanlış: we watched it)', tr: '[[İzlediğimiz]] film komikti.' },
-          { en: 'The girl [[I met]] at the course is from Bursa. (Yanlış: I met her)', tr: 'Kursta [[tanıştığım]] kız Bursalı.' },
-          { en: 'The photos [[you took]] look wonderful. (Yanlış: you took them)', tr: '[[Çektiğin]] fotoğraflar harika görünüyor.' },
-          { en: 'The sandwich [[I ate]] for lunch was fresh. (Yanlış: ate I)', tr: 'Öğlen [[yediğim]] sandviç tazeydi.' },
+          { en: 'The movie [[we watched]] was funny.', tr: '[[İzlediğimiz]] film komikti.' },
+          { en: 'The girl [[I met]] at the course is from Bursa.', tr: 'Kursta [[tanıştığım]] kız Bursalı.' },
+          { en: 'The photos [[you took]] look wonderful.', tr: '[[Çektiğin]] fotoğraflar harika görünüyor.' },
+          { en: 'The sandwich [[I ate]] for lunch was fresh.', tr: 'Öğlen [[yediğim]] sandviç tazeydi.' },
         ],
         not: 'Nesne en baştaki isimde saklıdır; bu yüzden fiilin sonuna [[it / him / her / them]] ekleme.',
       },
@@ -4477,7 +4477,7 @@ export const DETAYLI_DERSLER = {
     bolumler: [
       {
         baslik: 'where ve whose ne zaman gerekir?',
-        metin: 'Relative clause yapısında sadece kişileri ve nesneleri değil, olayların geçtiği yerleri ve birine ait olan şeyleri de tanımlamak isteriz. Türkçede "Büyüdüğüm mahalle" ya da "İlk tanıştığımız kafe" derken o yerin içinde yaşanan bir olayı anlatırız. İngilizcede yer bildiren bu bağlantıyı [[where]] ile kurarız.\n\nBenzer şekilde Türkçede "Çantası çalınan kız" ya da "Babası pilot olan arkadaşım" gibi sahiplik içeren tamlamalar çok sık kullanılır. İngilizcede [[who]] ya da [[which]] sahiplik anlamı vermez; birinin sahip olduğu bir şeyi isme bağlamak için mutlaka [[whose]] kullanmamız gerekir. Bu iki kelimeyi doğru kullanmak anlatımını çok daha doğal ve zengin hale getirir.',
+        metin: 'Relative clause yapısında sadece kişileri ve nesneleri değil, olayların geçtiği yerleri ve birine ait olan şeyleri de tanımlamak isteriz. Türkçede "Büyüdüğüm mahalle" ya da "İlk tanıştığımız kafe" derken o yerin içinde yaşanan bir olayı anlatırız. İngilizcede yer bildiren bu bağlantıyı [[where]] ile kurarız.\n\nBenzer şekilde Türkçede "Çantası çalınan kız" ya da "Babası pilot olan arkadaşım" gibi sahiplik içeren tamlamalar çok sık kullanılır. İngilizcede [[who]] ya da [[which]] sahiplik anlamı vermez; birinin sahip olduğu bir şeyi isme bağlamak için [[whose]] kullanırız. Bu iki kelimeyi doğru kullanmak anlatımını çok daha doğal ve zengin hale getirir.',
         ornekler: [
           { en: 'This is the village [[where]] I grew up.', tr: 'Burası [[büyüdüğüm]] köy.' },
           { en: 'The café [[where]] we first met is still open.', tr: 'İlk [[tanıştığımız]] kafe hâlâ açık.' },
@@ -4510,12 +4510,12 @@ export const DETAYLI_DERSLER = {
       },
       {
         baslik: 'Sık yapılan hatalar',
-        metin: 'Bu konuda üç çok yaygın hata vardır. İlki, [[where]] kullandıktan sonra cümlenin sonuna bir de [[in]], [[at]] ya da [[there]] eklemektir. "The house where I live in" cümlesi yanlıştır, çünkü [[where]] zaten "in which" anlamını taşır. Ya sadece [[The house where I live]] ya da [[The house which I live in]] demelisin.\n\nİkinci hata, [[whose]] ile [[who\'s]] kelimelerini karıştırmaktır. Yazılışları farklı olsa da okunuşları aynıdır; [[whose]] sahiplik bildirir, [[who\'s]] ise [[who is]] ya da [[who has]] kısaltmasıdır. Üçüncü hata ise [[whose]] kelimesinden sonra fazladan [[the]] ya da zamir yazmaktır: "The boy whose the bike was stolen" yerine mutlaka [[The boy whose bike was stolen]] denmelidir.',
+        metin: 'Bu konuda üç çok yaygın hata vardır. İlki, [[where]] kullandıktan sonra cümlenin sonuna bir de [[in]], [[at]] ya da [[there]] eklemektir. "The house where I live in" cümlesi yanlıştır, çünkü [[where]] zaten "in which" anlamını taşır. Ya sadece [[The house where I live]] ya da [[The house which I live in]] demelisin.\n\nİkinci hata, [[whose]] ile [[who\'s]] kelimelerini karıştırmaktır. Yazılışları farklı olsa da okunuşları aynıdır; [[whose]] sahiplik bildirir, [[who\'s]] ise [[who is]] ya da [[who has]] kısaltmasıdır. Üçüncü hata ise [[whose]] kelimesinden sonra fazladan [[the]] ya da zamir yazmaktır: "The boy whose the bike was stolen" yerine [[The boy whose bike was stolen]] denmelidir.',
         ornekler: [
-          { en: 'This is the town [[where]] I was born. (Yanlış: where I was born in)', tr: '[[Doğduğum]] kasaba burası.' },
+          { en: 'This is the town [[where]] I was born.', tr: '[[Doğduğum]] kasaba burası.' },
           { en: 'This is the town [[that]] I was born [[in]]. (Doğru alternatif)', tr: '[[Doğduğum]] kasaba burası.' },
-          { en: 'The man [[whose]] car broke down asked for help. (Yanlış: who\'s car)', tr: '[[Arabası]] bozulan adam yardım istedi.' },
-          { en: 'The hotel [[which]] we visited was huge. (Yanlış: where we visited)', tr: '[[Ziyaret ettiğimiz]] otel çok büyüktü.' },
+          { en: 'The man [[whose]] car broke down asked for help.', tr: '[[Arabası]] bozulan adam yardım istedi.' },
+          { en: 'The hotel [[which]] we visited was huge.', tr: '[[Ziyaret ettiğimiz]] otel çok büyüktü.' },
         ],
         not: '[[where]] kelimesinin içinde edat zaten saklıdır; bu yüzden [[where]] varken sonda [[in / at / there]] bırakma.',
       },
@@ -4572,7 +4572,7 @@ export const DETAYLI_DERSLER = {
         baslik: 'Sık yapılan hatalar',
         metin: 'Virgüllü relative clause yazarken öğrencilerin en çok düştüğü tuzak, virgülden sonra alışkanlıkla [[that]] koymaktır. "My car, that is ten years old, runs smoothly" yanlıştır; doğrusu [[My car, which is ten years old, runs smoothly]] olmalıdır. İkinci yaygın hata, ek bilgi cümlenin ortasındayken ikinci virgülü unutmak ve tek virgülle bırakmaktır.\n\nEk bilgi cümlenin ortasındaysa mutlaka [[iki virgül]] arasına alınır; birincisi açar, ikincisi kapatır ("My boss[[,]] who is very fair[[,]] listened to us"). Ek bilgi cümlenin en sonundaysa önüne tek bir virgül koyulur ve cümle noktayla biter. Üçüncü hata ise nesne konumundaki [[which]] ya da [[who]] kelimesini silmektir: "My watch, I got from my dad, stopped" yanlıştır; [[which]] eklenmelidir.',
         ornekler: [
-          { en: 'My bike[[, which]] I bought online[[,]] broke down. (Yanlış: , that)', tr: 'İnternetten aldığım bisikletim bozuldu.' },
+          { en: 'My bike[[, which]] I bought online[[,]] broke down.', tr: 'İnternetten aldığım bisikletim bozuldu.' },
           { en: 'Ece[[, who]] lives across the street[[,]] is a pilot. (İki virgül şart)', tr: 'Karşı sokakta oturan Ece bir pilot.' },
           { en: 'This book[[, which]] I finished yesterday[[,]] was thrilling. (which düşmez)', tr: 'Dün bitirdiğim bu kitap çok heyecanlıydı.' },
           { en: 'We climbed Mount Uludağ[[, which]] was covered in snow. (Sonda tek virgül)', tr: 'Karlarla kaplı olan Uludağ\'a tırmandık.' },
@@ -4621,7 +4621,7 @@ export const DETAYLI_DERSLER = {
         baslik: 'Olumsuz cümle, soru cümlesi ve by kullanımı',
         metin: 'Edilgen cümlelerde [[am / is / are / was / were]] zaten yardımcı fiil görevi görür. Bu yüzden olumsuz yaparken doğrudan [[be]] fiiline [[not]] ekleriz ([[isn\'t]], [[aren\'t]], [[wasn\'t]], [[weren\'t]]). Soru yaparken de yine [[be]] fiilini öznenin önüne alırız. Edilgen cümlelerde asla [[do]], [[does]] ya da [[did]] kullanılmaz.\n\nPeki işi yapan kişi yine de önemliyse ne yaparız? Örneğin bir kitabın yazarını, bir tablonun ressamını ya da bir icadı yapan kişiyi belirtmek istediğimizde cümlenin sonuna [[by + yapan kişi]] ekleriz. Ancak yapan kişi belirsizse ("someone", "people", "they") [[by]] kullanmaya hiç gerek yoktur; "My wallet was stolen by someone" kulağa gereksiz ve doğal olmayan bir tekrar gibi gelir.',
         ornekler: [
-          { en: 'This museum [[isn\'t opened]] on Mondays.', tr: 'Bu müze pazartesileri [[açılmaz]].' },
+          { en: 'These rooms [[aren\'t cleaned]] on Sundays.', tr: 'Bu odalar pazar günleri [[temizlenmez]].' },
           { en: '[[Was]] this photograph [[taken]] in Cappadocia?', tr: 'Bu fotoğraf Kapadokya\'da mı [[çekildi]]?' },
           { en: 'The Mona Lisa [[was painted by]] Leonardo da Vinci.', tr: 'Mona Lisa, Leonardo da Vinci [[tarafından yapıldı]].' },
           { en: 'Where [[are]] these carpets [[made]]?', tr: 'Bu halılar nerede [[üretiliyor]]?' },
@@ -4632,10 +4632,10 @@ export const DETAYLI_DERSLER = {
         baslik: 'Sık yapılan hatalar',
         metin: 'Basit edilgen cümlelerde en sık yapılan ilk hata, soru ya da olumsuz cümlede alışkanlıkla [[did]] ya da [[does]] kullanmaktır. "Did this bridge built in 1988?" cümlesi yanlıştır; doğrusu [[Was this bridge built in 1988?]] olmalıdır. İkinci hata ise baştaki [[be]] fiilini unutmak ve cümleyi etken gibi yazmaktır: "This book written in 1995" eksik ve yanlıştır; [[was written]] demelisin.\n\nÜçüncü yaygın hata, düzensiz fiillerde üçüncü hal ([[V3]]) yerine ikinci hali ([[V2]]) ya da yalın hali yazmaktır ("was broke" yerine [[was broken]], "is speak" yerine [[is spoken]]). Son olarak çoğul öznelerle tekil [[be]] kullanmamaya dikkat et: "These cars was made in Japan" değil, [[These cars were made in Japan]] olmalıdır.',
         ornekler: [
-          { en: 'The letter [[was written]] yesterday. (Yanlış: written / was wrote)', tr: 'Mektup dün [[yazıldı]].' },
-          { en: '[[Were]] you [[invited]] to the wedding? (Yanlış: Did you invited)', tr: 'Düğüne [[davet edildin mi]]?' },
-          { en: 'These jackets [[aren\'t sold]] online. (Yanlış: don\'t sold)', tr: 'Bu ceketler çevrimiçi [[satılmaz]].' },
-          { en: 'The glass [[was broken]] by the wind. (Yanlış: was broke)', tr: 'Cam rüzgâr yüzünden [[kırıldı]].' },
+          { en: 'The letter [[was written]] yesterday.', tr: 'Mektup dün [[yazıldı]].' },
+          { en: '[[Were]] you [[invited]] to the wedding?', tr: 'Düğüne [[davet edildin mi]]?' },
+          { en: 'These jackets [[aren\'t sold]] online.', tr: 'Bu ceketler çevrimiçi [[satılmaz]].' },
+          { en: 'The glass [[was broken]] by the wind.', tr: 'Cam rüzgâr yüzünden [[kırıldı]].' },
         ],
         not: 'Düzensiz fiillerin [[V3]] hallerini özellikle kontrol et: write → [[written]], break → [[broken]], steal → [[stolen]], build → [[built]].',
       },
@@ -4643,10 +4643,10 @@ export const DETAYLI_DERSLER = {
         baslik: 'İnce noktalar ve kısa özet',
         metin: 'İngilizcede her fiil edilgen yapılamaz. Nesne almayan fiillere (geçişsiz fiiller: [[happen]], [[arrive]], [[die]], [[sleep]], [[appear]]) edilgen yapı uygulanamaz. Özellikle Türkçedeki "meydana geldi" ifadesinden etkilenip "The accident was happened" demek çok sık yapılan bir hatadır; doğrusu her zaman [[The accident happened]] olur.\n\nAyrıca [[born]] (doğmak) kelimesi İngilizcede hep edilgen kalıpla kullanılır: "I [[was born]] in 1998" (asla "I born" denmez). Kısaca özetlersek: Basit edilgen [[am/is/are + V3]] (genel/şimdi) ve [[was/were + V3]] (geçmiş) ile kurulur. Soru ve olumsuzda yalnız [[be]] fiili kullanılır, yapan önemliyse sona [[by]] ile eklenir ve nesne almayan fiiller edilgen yapılmaz.',
         ornekler: [
-          { en: 'The accident [[happened]] near the tunnel. (Yanlış: was happened)', tr: 'Kaza tünelin yakınında [[meydana geldi]].' },
+          { en: 'The accident [[happened]] near the tunnel.', tr: 'Kaza tünelin yakınında [[meydana geldi]].' },
           { en: 'My grandfather [[was born]] in Trabzon in 1945.', tr: 'Dedem 1945\'te Trabzon\'da [[doğdu]].' },
           { en: 'This table [[is made of]] wood.', tr: 'Bu masa ahşaptan [[yapılmıştır]].' },
-          { en: 'The parcels [[arrived]] early today. (Yanlış: were arrived)', tr: 'Paketler bugün erken [[ulaştı]].' },
+          { en: 'The parcels [[arrived]] early today.', tr: 'Paketler bugün erken [[ulaştı]].' },
         ],
         not: '[[happen]], [[arrive]] ve [[die]] gibi nesne almayan fiiller asla edilgen ([[was happened]] gibi) kullanılmaz.',
       },
@@ -4692,10 +4692,10 @@ export const DETAYLI_DERSLER = {
         baslik: 'Sık yapılan hatalar',
         metin: 'B2 seviyesindeki öğrencilerin en sık yaptığı hata, [[being]] ile [[been]] kelimelerini birbirinin yerine yazmaktır. "The report has being finished" yanlıştır, çünkü [[has]] sonrasında [[been]] gerekir ([[has been finished]]). Tersi de yanlıştır: "The street is been cleaned now" yerine [[is being cleaned]] denmelidir.\n\nİkinci büyük hata, [[will]] ya da bir modaldan sonra [[be]] kelimesini unutmak ya da çekimlemektir. "The work must finished today" ve "The work must is finished" cümlelerinin ikisi de yanlıştır; doğrusu [[The work must be finished today]] olmalıdır. Üçüncü hata ise çoğul öznelerde [[has been]] kullanmaktır: "The files has been deleted" yerine [[The files have been deleted]] yazmalısın.',
         ornekler: [
-          { en: 'The emails [[have been sent]]. (Yanlış: have being sent)', tr: 'E-postalar [[gönderildi]].' },
-          { en: 'Your room [[is being painted]] today. (Yanlış: is been painted)', tr: 'Odan bugün [[boyanıyor]].' },
-          { en: 'The rules [[must be followed]]. (Yanlış: must followed)', tr: 'Kurallara [[uyulmalı]].' },
-          { en: 'The results [[will be shared]] soon. (Yanlış: will shared)', tr: 'Sonuçlar yakında [[paylaşılacak]].' },
+          { en: 'The emails [[have been sent]].', tr: 'E-postalar [[gönderildi]].' },
+          { en: 'Your room [[is being painted]] today.', tr: 'Odan bugün [[boyanıyor]].' },
+          { en: 'The rules [[must be followed]].', tr: 'Kurallara [[uyulmalı]].' },
+          { en: 'The results [[will be shared]] soon.', tr: 'Sonuçlar yakında [[paylaşılacak]].' },
         ],
         not: 'Üçlü kontrol yap: Doğru yardımcı fiil + doğru [[be]] biçimi ([[be / being / been]]) + mutlaka [[V3]].',
       },
@@ -4752,10 +4752,10 @@ export const DETAYLI_DERSLER = {
         baslik: 'Sık yapılan hatalar: Kelime sırası tuzağı',
         metin: 'Bu konudaki en büyük ve en tehlikeli hata, nesne ile [[V3]] kelimesinin yerini karıştırmaktır. Şu iki cümleye çok dikkatli bak: "I [[had repaired]] my car" (Past Perfect) cümlesi "Arabamı kendim tamir etmiştim" anlamına gelir. Oysa "I [[had my car repaired]]" (Causative) cümlesi "Arabamı başkasına tamir ettirdim" demektir. Nesnenin [[had]] ile [[V3]] arasında durması anlamı tamamen değiştirir.\n\nİkinci yaygın hata, sonda [[V3]] yerine yalın fiil ([[V1]]) kullanmaktır: "I had my phone repair" yanlıştır, doğrusu [[repaired]] olmalıdır. Üçüncü hata ise işi yapanı gereksiz yere yanlış biçimde eklemektir; işi yapan kişiyi belirtmek istersen edilgendeki gibi cümlenin sonuna [[by]] ile ekleyebilirsin.',
         ornekler: [
-          { en: 'I [[had my watch fixed]] yesterday. (Yanlış: had fixed my watch)', tr: 'Dün saatimi [[tamir ettirdim]].' },
-          { en: 'She [[got her nails done]] before the wedding. (Yanlış: got her nails do)', tr: 'Düğünden önce tırnaklarını [[yaptırdı]].' },
+          { en: 'I [[had my watch fixed]] yesterday.', tr: 'Dün saatimi [[tamir ettirdim]].' },
+          { en: 'She [[got her nails done]] before the wedding.', tr: 'Düğünden önce tırnaklarını [[yaptırdı]].' },
           { en: 'We [[had the house designed by]] a local architect.', tr: 'Evi yerel bir mimara [[tasarlattık]].' },
-          { en: 'He [[had his glasses mended]] at the shop. (Yanlış: had his glasses mend)', tr: 'Gözlüğünü dükkânda [[tamir ettirdi]].' },
+          { en: 'He [[had his glasses mended]] at the shop.', tr: 'Gözlüğünü dükkânda [[tamir ettirdi]].' },
         ],
         not: '[[had + V3 + nesne]] = kendin yapmıştın (Past Perfect). [[had + nesne + V3]] = başkasına yaptırdın (Causative).',
       },
@@ -4812,10 +4812,10 @@ export const DETAYLI_DERSLER = {
         baslik: 'Sık yapılan hatalar',
         metin: 'Öğrencilerin bu konuda yaptığı ilk hata, baştaki [[be]] fiilini unutup cümleyi etken yazmaktır. "It says that he is rich" cümlesi "Söyleniyor" anlamına gelmez ([[It says]] sadece bir metinde ya da tabelada ne yazdığını anlatırken kullanılır); genel söylenti için mutlaka [[It is said that]] demelisin. İkinci hata ise [[is]] sonrasında fiilin üçüncü halini ([[V3]]) yazmamaktır ("It is know that" yerine [[It is known that]]).\n\nÜçüncü sık hata, [[that]] sonrasında özneyi unutmak ya da cümleyi yarım bırakmaktır: "It is said that is very expensive" yanlıştır, [[that it is very expensive]] olmalıdır. Son olarak, bu yapıyı bir sonraki dersteki [[He is said to]] yapısıyla karıştırmamaya dikkat et: "It is said him to be rich" diye bir kalıp İngilizcede yoktur.',
         ornekler: [
-          { en: '[[It is said that]] the cafe is closing. (Yanlış: It says that)', tr: 'Kafenin kapandığı [[söyleniyor]].' },
-          { en: '[[It is known that]] coffee keeps you awake. (Yanlış: It is know)', tr: 'Kahvenin seni uyanık tuttuğu [[biliniyor]].' },
-          { en: '[[It is believed that]] [[he]] left the country. (Yanlış: that left)', tr: 'Ülkeden ayrıldığına [[inanılıyor]].' },
-          { en: '[[It was reported that]] the match was postponed. (Yanlış: It was reported the match to be)', tr: 'Maçın ertelendiği [[bildirildi]].' },
+          { en: '[[It is said that]] the cafe is closing.', tr: 'Kafenin kapandığı [[söyleniyor]].' },
+          { en: '[[It is known that]] coffee keeps you awake.', tr: 'Kahvenin seni uyanık tuttuğu [[biliniyor]].' },
+          { en: '[[It is believed that]] [[he]] left the country.', tr: 'Ülkeden ayrıldığına [[inanılıyor]].' },
+          { en: '[[It was reported that]] the match was postponed.', tr: 'Maçın ertelendiği [[bildirildi]].' },
         ],
         not: 'Başı [[It]] ile açtıysan devamı mutlaka [[be + V3 + that + tam cümle]] biçiminde gelmelidir.',
       },
@@ -4872,10 +4872,10 @@ export const DETAYLI_DERSLER = {
         baslik: 'Sık yapılan hatalar',
         metin: 'C1 adaylarının bile zaman baskısıyla yaptığı en yaygın hata, iki kalıbı birbirine karıştırıp kişisel özneyle [[that]] kullanmaktır. "He is said that he lives in Paris" kesinlikle yanlıştır; ya [[It is said that he lives in Paris]] ya da [[He is said to live in Paris]] demelisin. İkinci büyük hata, geçmiş bir olay için [[to + V1]] ya da [[to + V2]] yazmaktır: "He is believed to left" ya da "He is believed to leave in 1998" yanlıştır; doğrusu [[to have left]] olmalıdır.\n\nÜçüncü hata ise özne değiştiğinde fiil uyumunu unutmaktır ("The paintings is said to be priceless" yerine [[The paintings are said to be priceless]]). Dördüncü hata da olumsuz cümlede [[not]] kelimesinin yerini şaşırmaktır: [[not]] her zaman [[to]] kelimesinden önce gelir ([[not to know]], [[not to have arrived]]).',
         ornekler: [
-          { en: 'He is said [[to have lived]] in Rome in the 1990s. (Yanlış: to lived / to live)', tr: '1990\'larda Roma\'da [[yaşadığı]] söyleniyor.' },
-          { en: 'The twins [[are]] believed to speak four languages. (Yanlış: is believed)', tr: 'İkizlerin dört dil konuştuğuna [[inanılıyor]].' },
-          { en: 'She is thought [[not to have seen]] the message. (Yanlış: to have not seen)', tr: 'Mesajı [[görmediği]] düşünülüyor.' },
-          { en: 'He is reported [[to be]] recovering well. (Yanlış: He is reported that he is)', tr: 'İyiye [[gitmekte olduğu]] bildiriliyor.' },
+          { en: 'He is said [[to have lived]] in Rome in the 1990s.', tr: '1990\'larda Roma\'da [[yaşadığı]] söyleniyor.' },
+          { en: 'The twins [[are]] believed to speak four languages.', tr: 'İkizlerin dört dil konuştuğuna [[inanılıyor]].' },
+          { en: 'She is thought [[not to have seen]] the message.', tr: 'Mesajı [[görmediği]] düşünülüyor.' },
+          { en: 'He is reported [[to be]] recovering well.', tr: 'İyiye [[gitmekte olduğu]] bildiriliyor.' },
         ],
         not: '[[to]] kelimesinden sonra asla V2 gelmez ve olumsuzluk eki [[not]] daima [[to]] öncesine konur: [[not to be]], [[not to have done]].',
       },
@@ -4919,7 +4919,7 @@ export const DETAYLI_DERSLER = {
       },
       {
         baslik: 'Kalıplaşmış ifadelerle say ve tell',
-        metin: 'Ana kural çoğu cümlede işe yarar ama İngilizcede bazı kısa ifadeler kalıp olarak kullanılır. Özellikle [[tell]] fiili bazı kelimelerle o kadar sık eşleşir ki arkasına kişi yazmasan bile doğru kabul edilir. Gerçekten, yalandan, hikayeden, şakadan ya da saatten söz ederken her zaman [[tell]] seçilir. Bu ifadelerde kişi eklemek istersen yine ekleyebilirsin, ancak zorunlu değildir.\n\nBenzer şekilde selamlaşma, teşekkür etme ve özür dileme gibi kısa tepkilerde ise [[say]] kullanılır. Örneğin "merhaba demek", "özür dilemek" veya "evet demek" için [[say]] fiilini tercih ederiz. Bu kısa kalıpları tek parça halinde öğrenmek cümle kurarken düşünme süreni ciddi ölçüde azaltır.',
+        metin: 'Ana kural çoğu cümlede işe yarar ama İngilizcede bazı kısa ifadeler kalıp olarak kullanılır. Özellikle [[tell]] fiili bazı kelimelerle o kadar sık eşleşir ki arkasına kişi yazmasan bile doğru kabul edilir. Doğruyu, yalanı, hikayeyi, şakayı ya da saati söylemek gibi kalıplarda [[tell]] seçilir. Bu ifadelerde kişi eklemek istersen yine ekleyebilirsin, ancak zorunlu değildir.\n\nBenzer şekilde selamlaşma, teşekkür etme ve özür dileme gibi kısa tepkilerde ise [[say]] kullanılır. Örneğin "merhaba demek", "özür dilemek" veya "evet demek" için [[say]] fiilini tercih ederiz. Bu kısa kalıpları tek parça halinde öğrenmek cümle kurarken düşünme süreni ciddi ölçüde azaltır.',
         ornekler: [
           { en: 'Please [[tell the truth]].', tr: 'Lütfen [[doğruyu söyle]].' },
           { en: 'My grandfather loves to [[tell stories]].', tr: 'Dedem [[hikaye anlatmayı]] çok sever.' },
@@ -4933,12 +4933,12 @@ export const DETAYLI_DERSLER = {
         baslik: 'Sık yapılan hatalar',
         metin: 'Türkçe konuşan öğrencilerin bu konuda yaptığı en yaygın hata, [[say]] fiilinden hemen sonra kişi getirmektir. "Bana söyledi" anlamını verirken "She said me" demek kulağa mantıklı gibi gelse de İngilizcede kesinlikle yanlıştır. Kişiyi fiilin hemen yanına koyuyorsan fiili [[told]] yapmalısın.\n\nİkinci yaygın hata ise [[tell]] fiilinin arkasına [[to]] eklemektir. "He told to me" cümlesindeki [[to]] fazladır ve cümleyi bozar. Üçüncü olarak, [[tell]] fiilini kişisiz kullanıp "She told that she was hungry" demek de yanlıştır. Kişi yoksa [[said]] kullanılmalıdır. Son olarak, "yalan söylemek" veya "doğruyu söylemek" derken [[say]] yerine mutlaka [[tell]] seçilmelidir.',
         ornekler: [
-          { en: 'She [[told me]] her name. (Yanlış: She said me...)', tr: '[[Bana]] adını [[söyledi]].' },
-          { en: 'He [[told us]] the answer. (Yanlış: He told to us...)', tr: '[[Bize]] cevabı [[söyledi]].' },
-          { en: 'They [[said]] they were ready. (Yanlış: They told that...)', tr: 'Hazır olduklarını [[söylediler]].' },
-          { en: 'He never [[tells lies]]. (Yanlış: He never says lies.)', tr: 'O asla [[yalan söylemez]].' },
+          { en: 'She [[told me]] her name.', tr: '[[Bana]] adını [[söyledi]].' },
+          { en: 'He [[told us]] the answer.', tr: '[[Bize]] cevabı [[söyledi]].' },
+          { en: 'They [[said]] they were ready.', tr: 'Hazır olduklarını [[söylediler]].' },
+          { en: 'He never [[tells lies]].', tr: 'O asla [[yalan söylemez]].' },
         ],
-        not: '[[said me]] ve [[told to me]] ikilileri İngilizcede hiçbir zaman doğru değildir.',
+        not: '[[She said me]] ve [[He told to me]] gibi kullanımlar İngilizcede doğru değildir.',
       },
       {
         baslik: 'İnce noktalar ve kısa özet',
@@ -4993,10 +4993,10 @@ export const DETAYLI_DERSLER = {
         baslik: 'Sık yapılan hatalar',
         metin: 'Öğrencilerin en sık yaptığı hata, ilk fiili geçmişte kullanıp yan cümledeki [[will]] veya [[can]] kipini değiştirmeyi unutmaktır. Örneğin "He said he will call" yerine [[would call]] yazmak gerekir. Benzer şekilde olumsuz cümlede [[don\'t]] kalıbını olduğu gibi bırakmak çok sık görülür; doğru biçimi [[didn\'t]] olmalıdır.\n\nBir diğer hata, zamiri değiştirmeden aktarmaktır. Ayşe "I am busy" dediğinde "Ayşe said I was busy" dersen kendi meşguliyetinden bahsetmiş olursun; doğru cümle "Ayşe said [[she]] was busy" şeklindedir. Son olarak, Past Perfect zaten en gerideki zamandır; [[had gone]] gibi bir yapıyı daha fazla değiştirmeye çalışmamalısın.',
         ornekler: [
-          { en: 'He said he [[would]] help us. (Yanlış: He said he will help us.)', tr: 'Bize yardım [[edeceğini]] söyledi.' },
-          { en: 'She told me she [[didn\'t]] know. (Yanlış: She told me she don\'t know.)', tr: 'Bana [[bilmediğini]] söyledi.' },
-          { en: 'Mert said [[he]] was hungry. (Yanlış: Mert said I was hungry.)', tr: 'Mert [[kendisinin]] aç olduğunu söyledi.' },
-          { en: 'She said she [[couldn\'t]] stay. (Yanlış: She said she can\'t stay.)', tr: '[[Kalamayacağını]] söyledi.' },
+          { en: 'He said he [[would]] help us.', tr: 'Bize yardım [[edeceğini]] söyledi.' },
+          { en: 'She told me she [[didn\'t]] know.', tr: 'Bana [[bilmediğini]] söyledi.' },
+          { en: 'Mert said [[he]] was hungry.', tr: 'Mert [[kendisinin]] aç olduğunu söyledi.' },
+          { en: 'She said she [[couldn\'t]] stay.', tr: '[[Kalamayacağını]] söyledi.' },
         ],
         not: '[[will → would]], [[can → could]] ve [[don\'t → didn\'t]] dönüşümleri en çok unutulan üçlüdür.',
       },
@@ -5053,23 +5053,23 @@ export const DETAYLI_DERSLER = {
         baslik: 'Sık yapılan hatalar',
         metin: 'B2 düzeyindeki öğrencilerin bile en sık düştüğü tuzak, aktarılan soruda soru sırasını korumaktır. "She asked where did I live" veya "He asked what was my name" gibi cümleler yanlıştır; doğrusu [[where I lived]] ve [[what my name was]] olmalıdır. Ayrıca evet-hayır sorularında [[if]] ya da [[whether]] bağlacını unutmak da sık görülür.\n\nEmir cümlelerinde ise iki büyük hata öne çıkar. Birincisi, [[tell]] yerine [[say]] kullanmaktır: "She said me to wait" yanlıştır, doğrusu [[She told me to wait]] olur. İkincisi ise olumsuz emirlerde [[not]] kelimesini yanlış yere koymaktır; [[to not go]] yerine standart İngilizcede [[not to go]] kullanılır.',
         ornekler: [
-          { en: 'She asked [[where I worked]]. (Yanlış: She asked where did I work.)', tr: 'Nerede [[çalıştığımı]] sordu.' },
-          { en: 'He asked [[what time the film started]]. (Yanlış: ...what time did the film start.)', tr: 'Filmin saat kaçta [[başladığını]] sordu.' },
-          { en: 'The officer [[told him to stop]]. (Yanlış: The officer said him to stop.)', tr: 'Memur ona [[durmasını söyledi]].' },
+          { en: 'She asked [[where I worked]].', tr: 'Nerede [[çalıştığımı]] sordu.' },
+          { en: 'He asked [[what time the film started]].', tr: 'Filmin saat kaçta [[başladığını]] sordu.' },
+          { en: 'The officer [[told him to stop]].', tr: 'Memur ona [[durmasını söyledi]].' },
           { en: 'She told me [[not to worry]]. (She told me to not worry de duyulur ama daha az resmî)', tr: 'Bana [[endişelenmememi]] söyledi.' },
         ],
         not: 'Cümle soru gibi değil, düz cümle gibi dizilir; [[asked]] sonrası yardımcı fiili başa çekme.',
       },
       {
         baslik: 'İnce noktalar ve kısa özet',
-        metin: '[[if]] ve [[whether]] çoğu evet-hayır sorusunda birbirinin yerine kullanılabilir. Ancak [[whether]] biraz daha resmidir ve [[or not]] hemen arkasından geliyorsa sadece [[whether]] kullanılır: "She asked whether or not I agreed." Soruları aktarırken [[asked]] dışında [[wanted to know]] ve [[wondered]] da çok sık kullanılır; dikkat edilmesi gereken nokta, bu iki ifadenin arkasına doğrudan kişi alamamasıdır ("She wanted to know us where the station was" gibi kişi + soru yan cümlesi kurulamaz).\n\nÖzetle: evet-hayır sorularında [[if/whether]], soru kelimeli sorularda o soru kelimesiyle bağla; [[özne + fiil]] sırasını kur ve zamanı bir adım geri çek. Emir ve ricalarda ise [[told/asked + kişi + (not) to + fiil]] yapısını kullan.',
+        metin: '[[if]] ve [[whether]] çoğu evet-hayır sorusunda birbirinin yerine kullanılabilir. Ancak [[whether]] biraz daha resmidir ve [[or not]] hemen arkasından geliyorsa sadece [[whether]] kullanılır: "She asked whether or not I agreed." Soruları aktarırken [[asked]] dışında [[wanted to know]] ve [[wondered]] da çok sık kullanılır; dikkat edilmesi gereken nokta, bu iki ifadenin arkasına doğrudan kişi alamamasıdır (arkasına kişi koyup "wanted to know me where..." diyemezsin; kişi gerekiyorsa [[asked me]] ya da [[told me]] kullanılır: "She asked me where the station was.").\n\nÖzetle: evet-hayır sorularında [[if/whether]], soru kelimeli sorularda o soru kelimesiyle bağla; [[özne + fiil]] sırasını kur ve zamanı bir adım geri çek. Emir ve ricalarda ise [[told/asked + kişi + (not) to + fiil]] yapısını kullan.',
         ornekler: [
           { en: 'She asked [[whether or not]] we would join them.', tr: 'Onlara katılıp [[katılmayacağımızı]] sordu.' },
           { en: 'He [[wanted to know]] where the station was.', tr: 'İstasyonun nerede olduğunu [[öğrenmek istedi]].' },
           { en: 'I [[wondered]] if the office was still open.', tr: 'Ofisin hala açık olup olmadığını [[merak ettim]].' },
           { en: 'She [[asked who had broken]] the window.', tr: 'Pencereyi kimin [[kırdığını]] sordu.' },
         ],
-        not: '[[wondered]] ve [[wanted to know]] arkasına doğrudan kişi nesnesi almaz.',
+        not: '[[wondered]] ve [[wanted to know]] arkasına doğrudan kişi nesnesi almaz; kişi gerekiyorsa [[asked me]] de.',
       },
     ],
   },
@@ -5101,7 +5101,7 @@ export const DETAYLI_DERSLER = {
       },
       {
         baslik: 'Aynı fiil, farklı küçük kelime',
-        metin: 'Phrasal verb\'leri öğrenirken en verimli yöntemlerden biri, aynı ana fiilin farklı küçük kelimelerle nasıl anlam değiştirdiğini yan yana görmektir. Örneğin [[look]] tek başına "bakmak" demektir; ama [[look for]] "aramak", [[look after]] "bakımını üstlenmek", [[look up]] ise sözlükte ya da listede bir bilgiyi "araştırıp bulmak" olur.\n\nAynı durum [[turn]] fiilinde de görülür. [[turn on]] bir cihazı açmak, [[turn off]] kapatmak, [[turn down]] ise bir teklifi reddetmek (veya sıcaklığı azaltmak) anlamına gelir. Küçük kelimeyi değiştirdiğin anda cümlenin anlamı tamamen değişir; bu yüzden fiilin yanındaki parçacığa her zaman dikkat etmelisin.',
+        metin: 'Phrasal verb\'leri öğrenirken en verimli yöntemlerden biri, aynı ana fiilin farklı küçük kelimelerle nasıl anlam değiştirdiğini yan yana görmektir. Örneğin [[look]] tek başına "bakmak" demektir; ama [[look for]] "aramak", [[look after]] "bakımını üstlenmek", [[look up]] ise sözlükte ya da listede bir bilgiyi "araştırıp bulmak" olur.\n\nAynı durum [[turn]] fiilinde de görülür. [[turn on]] bir cihazı açmak, [[turn off]] kapatmak, [[turn down]] ise bir teklifi reddetmek (veya sıcaklığı azaltmak) anlamına gelir. Küçük kelimeyi değiştirdiğin anda cümlenin anlamı tamamen değişir; bu yüzden fiilin yanındaki parçacığa özellikle dikkat etmelisin.',
         ornekler: [
           { en: 'Could you [[look after]] my plants while I\'m away?', tr: 'Ben yokken bitkilerime [[bakabilir]] misin?' },
           { en: 'If you don\'t know a word, [[look it up]] in a dictionary.', tr: 'Bir kelimeyi bilmiyorsan sözlükte [[ona bak]].' },
@@ -5112,14 +5112,14 @@ export const DETAYLI_DERSLER = {
       },
       {
         baslik: 'Sık yapılan hatalar',
-        metin: 'İlk büyük hata, [[give up]] ve [[put off]] gibi fiillerin arkasına başka bir eylem eklerken [[to + fiil]] kullanmaktır. Phrasal verb\'lerin sonundaki küçük kelimeler edat gibi davrandığı için arkalarından gelen fiil mutlaka [[-ing]] alır: "give up smoking" doğrudur, "give up to smoke" yanlıştır.\n\nİkinci yaygın hata, düzensiz fiillerin geçmiş zamanını yanlış çekmektir. [[give up]] geçmişte [[gave up]], [[find out]] → [[found out]], [[run out of]] → [[ran out of]], [[put off]] ise yine [[put off]] olur. Üçüncü olarak, [[look for]] ile [[find]] karıştırılır: [[look for]] aramaktır, [[find]] ise bulmaktır.',
+        metin: 'İlk büyük hata, [[give up]] ve [[put off]] gibi fiillerin arkasına başka bir eylem eklerken [[to + fiil]] kullanmaktır. Phrasal verb\'lerin sonundaki küçük kelimeler edat gibi davrandığı için arkalarından gelen fiil genellikle [[-ing]] alır: "give up smoking" doğrudur, "give up to smoke" yanlıştır.\n\nİkinci yaygın hata, düzensiz fiillerin geçmiş zamanını yanlış çekmektir. [[give up]] geçmişte [[gave up]], [[find out]] → [[found out]], [[run out of]] → [[ran out of]], [[put off]] ise yine [[put off]] olur. Üçüncü olarak, [[look for]] ile [[find]] karıştırılır: [[look for]] aramaktır, [[find]] ise bulmaktır.',
         ornekler: [
-          { en: 'He [[gave up drinking]] sugary soda. (Yanlış: gave up to drink)', tr: 'Şekerli gazoz [[içmeyi bıraktı]].' },
-          { en: 'Stop [[putting off studying]] for the exam. (Yanlış: putting off to study)', tr: 'Sınava [[çalışmayı ertelemeyi]] bırak.' },
-          { en: 'We [[ran out of]] time yesterday. (Yanlış: We runned out of...)', tr: 'Dün zamanımız [[tükendi]].' },
-          { en: 'She is [[looking for]] a quiet flat. (Yanlış: She is finding...)', tr: 'Sakin bir daire [[arıyor]].' },
+          { en: 'He [[gave up drinking]] sugary soda.', tr: 'Şekerli gazoz [[içmeyi bıraktı]].' },
+          { en: 'Stop [[putting off studying]] for the exam.', tr: 'Sınava [[çalışmayı ertelemeyi]] bırak.' },
+          { en: 'We [[ran out of]] time yesterday.', tr: 'Dün zamanımız [[tükendi]].' },
+          { en: 'She is [[looking for]] a quiet flat.', tr: 'Sakin bir daire [[arıyor]].' },
         ],
-        not: 'Phrasal verb\'den sonra gelen ikinci fiil daima [[-ing]] alır: [[give up + V-ing]], [[put off + V-ing]].',
+        not: 'Phrasal verb\'den sonra gelen ikinci fiil genellikle [[-ing]] alır: [[give up + V-ing]], [[put off + V-ing]].',
       },
       {
         baslik: 'Dilbilgisi kuralları ve kısa özet',
@@ -5185,10 +5185,10 @@ export const DETAYLI_DERSLER = {
         baslik: 'Sık yapılan hatalar ve kısa özet',
         metin: 'En yaygın iki hata birbirinin tam tersidir. Birincisi, ayrılabilen fiillerde zamiri sona atmaktır: "Give up it" veya "Put off them" kesinlikle yanlıştır; doğrusu [[give it up]] ve [[put them off]] olur. İkincisi ise ayrılmayan bir fiili zamir gördüğümüz için zorla bölmektir: "Look it after" ya da "Deal it with" yanlıştır; doğrusu [[look after it]] ve [[deal with it]] olmalıdır.\n\nÖzetlemek gerekirse: önce phrasal verb\'ün ayrılabilir mi ayrılmaz mı olduğunu belirle. Ayrılabiliyorsa kısa isim ortada ya da sonda olabilir, [[zamir mutlaka ortadadır]], çok uzun nesne ise sonda daha doğaldır. Ayrılmayan ve üç kelimeli yapılarda ise zamir dahil her nesne en sonda durur.',
         ornekler: [
-          { en: 'I can\'t [[work it out]]. (Yanlış: I can\'t work out it.)', tr: '[[Onu çözemiyorum]].' },
-          { en: 'She [[gave it up]] last year. (Yanlış: She gave up it.)', tr: 'Geçen yıl [[onu bıraktı]].' },
-          { en: 'Who will [[look after them]]? (Yanlış: Who will look them after?)', tr: '[[Onlara]] kim [[bakacak]]?' },
-          { en: 'We have [[run out of it]]. (Yanlış: We have run it out of.)', tr: '[[O]] elimizde [[tükendi]].' },
+          { en: 'I can\'t [[work it out]].', tr: '[[Onu çözemiyorum]].' },
+          { en: 'She [[gave it up]] last year.', tr: 'Geçen yıl [[onu bıraktı]].' },
+          { en: 'Who will [[look after them]]?', tr: '[[Onlara]] kim [[bakacak]]?' },
+          { en: 'We have [[run out of it]].', tr: '[[O]] elimizde [[tükendi]].' },
         ],
         not: 'Zamir görünce otomatik ortaya koyma; önce fiilin [[ayrılabilir]] olduğundan emin ol.',
       },
@@ -5234,10 +5234,10 @@ export const DETAYLI_DERSLER = {
         baslik: 'Sık yapılan hatalar',
         metin: 'Bu konudaki hataların neredeyse tamamı Türkçeden kelime kelime aktarım yapmaktan kaynaklanır. "Hata yapmak" için [[do a mistake]] yerine [[make a mistake]], "araştırma yapmak" için [[make research]] yerine [[do research]], "dikkat etmek" için [[give attention]] yerine [[pay attention]] kullanılmalıdır.\n\nSıfat eşleşmelerinde de benzer hatalar görülür: "big traffic" veya "strong traffic" yerine [[heavy traffic]], "fast shower" yerine [[quick shower]] denir. Ayrıca [[research]] kelimesinin İngilizcede sayılamaz olduğuna dikkat etmelisin; yani "do a research" ya da "do researches" değil, [[do research]] ya da [[do some research]] yazılır.',
         ornekler: [
-          { en: 'Everyone [[makes mistakes]] while learning. (Yanlış: does mistakes)', tr: 'Öğrenirken herkes [[hata yapar]].' },
-          { en: 'She [[did extensive research]] on the topic. (Yanlış: made a research)', tr: 'Konu üzerine [[kapsamlı araştırma yaptı]].' },
-          { en: 'We faced [[heavy traffic]] on the bridge. (Yanlış: strong/big traffic)', tr: 'Köprüde [[yoğun trafikle]] karşılaştık.' },
-          { en: 'He didn\'t [[pay attention]] to the warning. (Yanlış: give attention)', tr: 'Uyarıya [[dikkat etmedi]].' },
+          { en: 'Everyone [[makes mistakes]] while learning.', tr: 'Öğrenirken herkes [[hata yapar]].' },
+          { en: 'She [[did extensive research]] on the topic.', tr: 'Konu üzerine [[kapsamlı araştırma yaptı]].' },
+          { en: 'We faced [[heavy traffic]] on the bridge.', tr: 'Köprüde [[yoğun trafikle]] karşılaştık.' },
+          { en: 'He didn\'t [[pay attention]] to the warning.', tr: 'Uyarıya [[dikkat etmedi]].' },
         ],
         not: '[[research]] sayılamaz bir isimdir: önüne [[a]] getirme ve çoğul [[-es]] ekleme.',
       },
@@ -5306,10 +5306,10 @@ export const DETAYLI_DERSLER = {
         baslik: 'Sık yapılan hatalar ve kısa özet',
         metin: 'En sık yapılan hataların başında bir kelimeye yanlış olumsuz ön ek takmak gelir: "inpossible" yerine [[impossible]], "unlegal" yerine [[illegal]], "uncorrect" yerine [[incorrect]], "inregular" yerine [[irregular]] yazılmalıdır. Bir diğer yaygın hata ise çift harfleri tek harfe düşürmektir ("unecessary", "mispell", "iregular"). Ayrıca "yanlış anlamak" derken "disunderstand" değil [[misunderstand]] kullanılır.\n\nKısaca özetlersek: [[un-]] en geniş ön ektir; [[im-]], [[il-]], [[ir-]] çoğunlukla sırasıyla m/p, l ve r önünde gelir; [[dis-]] ters anlam, [[mis-]] ise hatalı yapma anlamı katar. İstisnaları ([[unpopular]], [[unlucky]], [[unreliable]]) örnek cümlelerle pekiştirdiğinde bu konu tamamen oturur.',
         ornekler: [
-          { en: 'That plan is [[impossible]]. (Yanlış: inpossible)', tr: 'O plan [[imkansız]].' },
-          { en: 'She gave an [[irresponsible]] answer. (Yanlış: inresponsible)', tr: '[[Sorumsuz]] bir cevap verdi.' },
-          { en: 'Try not to [[misunderstand]] his message. (Yanlış: disunderstand)', tr: 'Mesajını [[yanlış anlamamaya]] çalış.' },
-          { en: 'That step is [[unnecessary]]. (Yanlış: unecessary)', tr: 'O adım [[gereksiz]].' },
+          { en: 'That plan is [[impossible]].', tr: 'O plan [[imkansız]].' },
+          { en: 'She gave an [[irresponsible]] answer.', tr: '[[Sorumsuz]] bir cevap verdi.' },
+          { en: 'Try not to [[misunderstand]] his message.', tr: 'Mesajını [[yanlış anlamamaya]] çalış.' },
+          { en: 'That step is [[unnecessary]].', tr: 'O adım [[gereksiz]].' },
         ],
         not: 'Emin olamadığın kelimelerde ön eki tahmin edip sözlükten doğrulamak en hızlı öğrenme yoludur.',
       },
@@ -5366,10 +5366,10 @@ export const DETAYLI_DERSLER = {
         baslik: 'Sık yapılan hatalar ve kısa özet',
         metin: 'En yaygın hata, eylemin nasıl yapıldığını anlatırken zarf yerine sıfat kullanmaktır: "She speaks English fluent" yanlıştır, doğrusu [[fluently]] olur. İkinci yaygın hata, her köke rastgele son ek takıp İngilizcede olmayan kelimeler türetmektir; örneğin "decidement" değil [[decision]], "importancy" değil [[importance]] kullanılır. Üçüncü hata ise [[carefull]] veya [[usefull]] gibi çift l ile yazım hatalarıdır.\n\nÖzetle: önce cümlede boşluğun hangi kelime türünü istediğini bul. İsim için [[-tion, -ment, -ness, -ity, -ance/-ence]], sıfat için [[-able, -ive, -ful, -less, -ous]], fiil için [[-en, -ize, -ify]], zarf için [[-ly]] eklerini hatırla ve yazım değişimlerini kontrol et.',
         ornekler: [
-          { en: 'He answered the questions [[calmly]]. (Yanlış: He answered calm.)', tr: 'Soruları [[sakin bir şekilde]] yanıtladı.' },
-          { en: 'Everyone recognized the [[importance]] of the rule. (Yanlış: importancy)', tr: 'Herkes kuralın [[önemini]] fark etti.' },
-          { en: 'This guide is very [[useful]]. (Yanlış: usefull)', tr: 'Bu rehber çok [[faydalı]].' },
-          { en: 'She made a quick [[decision]]. (Yanlış: decidement)', tr: 'Hızlı bir [[karar]] verdi.' },
+          { en: 'He answered the questions [[calmly]].', tr: 'Soruları [[sakin bir şekilde]] yanıtladı.' },
+          { en: 'Everyone recognized the [[importance]] of the rule.', tr: 'Herkes kuralın [[önemini]] fark etti.' },
+          { en: 'This guide is very [[useful]].', tr: 'Bu rehber çok [[faydalı]].' },
+          { en: 'She made a quick [[decision]].', tr: 'Hızlı bir [[karar]] verdi.' },
         ],
         not: 'Boşluk doldururken önce [[türü]] belirle (isim/sıfat/fiil/zarf), sonra doğru son eki seç.',
       },
@@ -5426,9 +5426,9 @@ export const DETAYLI_DERSLER = {
         baslik: 'Sık yapılan hatalar ve kısa özet',
         metin: 'İlk yaygın hata, vurgulanan kişi veya nesne çoğul olduğunda cümleye "They were" diye başlamaktır. "They were the students who won" yanlıştır; doğrusu [[It was the students who won]] olmalıdır. İkinci hata, zaman ya da yer vurgularken resmi İngilizcede [[that]] yerine [[when]] veya [[where]] kullanmaktır: "It was in 2022 [[that]] we moved" en doğru ve sınavlarda kabul gören biçimdir.\n\nÜçüncü hata ise vurgulanan özneyi zamir olarak ikinci kısımda tekrarlamaktır: "It was Ali who he called" yanlıştır, [[he]] atılmalıdır. Özetle: tekil [[It is / It was]] ile başla, öne çıkacak parçayı ortaya koy, kişide [[who/that]], diğerlerinde [[that]] ile bağla.',
         ornekler: [
-          { en: '[[It was my cousins who]] painted the wall. (Yanlış: They were my cousins who...)', tr: 'Duvarı boyayan [[kuzenlerimdi]].' },
-          { en: '[[It was in June that]] they graduated. (Yanlış: It was in June when...)', tr: 'Mezun oldukları ay [[Haziran\'dı]].' },
-          { en: '[[It was Elif who]] won the prize. (Yanlış: It was Elif who she won...)', tr: 'Ödülü kazanan [[Elif\'ti]].' },
+          { en: '[[It was my cousins who]] painted the wall.', tr: 'Duvarı boyayan [[kuzenlerimdi]].' },
+          { en: '[[It was in June that]] they graduated.', tr: 'Mezun oldukları ay [[Haziran\'dı]].' },
+          { en: '[[It was Elif who]] won the prize.', tr: 'Ödülü kazanan [[Elif\'ti]].' },
           { en: '[[It wasn\'t until 2020 that]] the bridge opened.', tr: 'Köprü [[ancak 2020\'de]] açıldı.' },
         ],
         not: 'Zaman ve yer vurgusunda [[It was + zaman/yer + that]] kullan; ikinci tarafta özneyi zamirle tekrarlama.',
@@ -5486,10 +5486,10 @@ export const DETAYLI_DERSLER = {
         baslik: 'Sık yapılan hatalar ve kısa özet',
         metin: 'İlk yaygın hata, Türkçedeki "şey" kelimesini çevirip [[What thing I need]] veya [[The thing what I need]] demektir. [[What]] zaten "the thing that" anlamını içinde taşır; ya doğrudan [[What I need]] ya da [[The thing that I need]] yazmalısın. İkinci hata, iki blok arasındaki [[is/was]] fiilini düşürmektir ("What I need a holiday" yanlıştır).\n\nÜçüncü hata ise eylem vurgularken ilk kısımda [[do/did]] eklemeyi unutmaktır ("What I was call him" değil, [[What I did was call him]]). Özetle: [[What/All + özne + fiil]] bloğunu kur, hemen arkasına [[is/was]] (çoğul tümleçte [[are/were]]) getir ve asıl vurgulamak istediğin bilgiyi en sona yerleştir.',
         ornekler: [
-          { en: '[[What I need is]] a fresh start. (Yanlış: The thing what I need is...)', tr: '[[İhtiyacım olan şey]] yeni bir başlangıç.' },
-          { en: '[[What she wants is]] more freedom. (Yanlış: What she wants more freedom.)', tr: '[[İstediği şey]] daha fazla özgürlük.' },
-          { en: '[[What he did was]] apologize at once. (Yanlış: What he was apologize...)', tr: '[[Yaptığı şey]] derhal özür dilemek oldu.' },
-          { en: '[[The person who helped us was]] Kerem. (Yanlış: What helped us was Kerem.)', tr: 'Bize yardım eden [[kişi]] Kerem\'di.' },
+          { en: '[[What I need is]] a fresh start.', tr: '[[İhtiyacım olan şey]] yeni bir başlangıç.' },
+          { en: '[[What she wants is]] more freedom.', tr: '[[İstediği şey]] daha fazla özgürlük.' },
+          { en: '[[What he did was]] apologize at once.', tr: '[[Yaptığı şey]] derhal özür dilemek oldu.' },
+          { en: '[[The person who helped us was]] Kerem.', tr: 'Bize yardım eden [[kişi]] Kerem\'di.' },
         ],
         not: '[[The thing what]] kullanma: ya sadece [[What]], ya da [[The thing that]] yaz.',
       },
@@ -5547,9 +5547,9 @@ export const DETAYLI_DERSLER = {
         baslik: 'Sık yapılan hatalar ve ince noktalar',
         metin: 'İlk yaygın hata, olumsuz ifadeyi başa alıp özne ile yardımcı fiilin yerini değiştirmeyi unutmaktır; [[Never I have met]] yerine [[Never have I met]] demelisin. İkinci büyük hata ise [[çift olumsuzluk]] yapmaktır. [[Under no circumstances]] veya [[At no time]] gibi ifadeler zaten olumsuz anlam taşıdığı için yardımcı fiile tekrar [[not]] eklenmez; cümle olumlu yardımcı fiille kurulur.\n\nBir diğer ince nokta [[Only]] sözcüğünün cümledeki görevidir. Eğer [[Only]] bir zarfı değil de doğrudan cümlenin öznesini niteliyorsa (örneğin [[Only two candidates]] ya da [[Only a few people]]), devrik yapı kesinlikle uygulanmaz ve cümle normal sırayla devam eder. Benzer biçimde [[Not only]] doğrudan iki özneyi bağlıyorsa cümle yine devrilmez.',
         ornekler: [
-          { en: '[[Never have I]] met anyone so patient. (Yanlış: Never I have met...)', tr: 'Bu kadar sabırlı biriyle [[hiç]] tanışmadım.' },
-          { en: '[[At no time was]] the data compromised. (Yanlış: At no time wasn\'t...)', tr: 'Veriler [[hiçbir zaman]] tehlikeye girmedi.' },
-          { en: '[[Not until]] midnight [[did the guests]] leave. (Yanlış: Not until did midnight...)', tr: 'Misafirler [[ancak]] gece yarısı ayrıldı.' },
+          { en: '[[Never have I]] met anyone so patient.', tr: 'Bu kadar sabırlı biriyle [[hiç]] tanışmadım.' },
+          { en: '[[At no time was]] the data compromised.', tr: 'Veriler [[hiçbir zaman]] tehlikeye girmedi.' },
+          { en: '[[Not until]] midnight [[did the guests]] leave.', tr: 'Misafirler [[ancak]] gece yarısı ayrıldı.' },
           { en: '[[Only two candidates]] passed the final interview.', tr: 'Son mülakatı [[yalnızca iki aday]] geçti.' },
         ],
         not: 'Baştaki ifade zaten olumsuz olduğu için yardımcı fiile tekrar [[not]] eklenmez; ayrıca [[Only]] doğrudan özneyi niteliyorsa cümle devrilmez.',
@@ -5608,7 +5608,7 @@ export const DETAYLI_DERSLER = {
         baslik: 'Altın kural: Öznelerin uyumu ve olumsuzluk',
         metin: 'Participle clause kullanırken yapılan en büyük hata, yan parçanın öznesiyle ana cümlenin öznesinin uyuşmamasıdır. Dilbilgisinde buna [[dangling participle]] (sarkık ortaç) hatası denir. Kısaltılmış parçada özne yazılmadığı için okur bu eylemi virgülden hemen sonra gelen özneye bağlar. Örneğin [[Walking through the park, the trees looked tall]] cümlesi, ağaçların parkta yürüdüğü gibi mantıksız bir anlam doğurur.\n\nBu hatayı önlemek için virgülden sonra mutlaka eylemi gerçekten yapan özneyi getirmelisin. İkinci sık hata ise olumsuz yapı kurarken [[not]] sözcüğünü yanlış yere koymak ya da araya [[don\'t]] eklemektir. Kısaltılmış yan cümlede olumsuzluk her zaman en başa, doğrudan ortacın önüne [[Not]] yazılarak yapılır: [[Not knowing]], [[Not wanting]] veya [[Not having read]].',
         ornekler: [
-          { en: '[[Driving]] along the coast, [[we]] saw a pod of dolphins. (Yanlış: Driving along the coast, a pod of dolphins appeared.)', tr: 'Sahil boyunca [[araba sürerken]] bir yunus sürüsü gördük.' },
+          { en: '[[Driving]] along the coast, [[we]] saw a pod of dolphins.', tr: 'Sahil boyunca [[araba sürerken]] bir yunus sürüsü gördük.' },
           { en: '[[Having missed]] the last bus, [[I]] decided to walk home.', tr: 'Son otobüsü [[kaçırdığım için]] eve yürümeye karar verdim.' },
           { en: '[[Not wanting]] to disturb anyone, she closed the door gently.', tr: 'Kimseyi rahatsız etmek [[istemediği için]] kapıyı usulca kapattı.' },
           { en: '[[Not having received]] a reply, they sent a polite reminder.', tr: 'Yanıt [[almadıkları için]] nazik bir hatırlatma gönderdiler.' },
@@ -5693,8 +5693,8 @@ export const DETAYLI_DERSLER = {
         baslik: 'Sık yapılan hatalar ve kalıplaşmış ifadeler',
         metin: 'Öğrencilerin en sık düştüğü tuzaklardan biri [[suggest]] ve [[recommend]] fiillerini [[want]] veya [[ask]] gibi düşünüp [[kişi + to V1]] ile kullanmaktır. [[She suggested him to wait]] kesinlikle yanlıştır; doğrusu [[She suggested that he wait]] veya [[She suggested waiting]] olmalıdır. Aynı biçimde [[It\'s high time]] sonrası özne varken Geniş Zaman kullanmak ([[It\'s high time we go]]) hatalıdır; fiil geçmiş biçimde ([[went]]) olmalıdır.\n\nBir başka hata da olumsuz subjunctive kurarken araya [[doesn\'t]] ya da [[didn\'t]] sokmaktır. Son olarak, C1 düzeyindeki metinlerde sık karşılaşacağın birkaç kalıplaşmış subjunctive deyimini bütün halinde tanımak çok işine yarar: [[Be that as it may]] (Öyle olsa bile), [[Suffice it to say]] (Şu kadarını söylemek yeterli) ve [[Come what may]] (Ne olursa olsun) bunların en bilinenleridir.',
         ornekler: [
-          { en: 'She suggested [[that he review]] the draft. (Yanlış: She suggested him to review...)', tr: 'Taslağı [[gözden geçirmesini]] önerdi.' },
-          { en: '[[It\'s high time you started]] preparing. (Yanlış: It\'s high time you start...)', tr: 'Hazırlanmaya [[başlamanın]] vakti çoktan geldi.' },
+          { en: 'She suggested [[that he review]] the draft.', tr: 'Taslağı [[gözden geçirmesini]] önerdi.' },
+          { en: '[[It\'s high time you started]] preparing.', tr: 'Hazırlanmaya [[başlamanın]] vakti çoktan geldi.' },
           { en: '[[Be that as it may]], we still have to meet the deadline.', tr: '[[Öyle olsa bile]], teslim tarihine uymak zorundayız.' },
           { en: '[[Suffice it to say]] that the negotiations were not easy.', tr: 'Müzakerelerin kolay geçmediğini [[söylemek yeterli olacaktır]].' },
           { en: '[[Come what may]], we will stand by our decision.', tr: '[[Ne olursa olsun]] kararımızın arkasında duracağız.' },
