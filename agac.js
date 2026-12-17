@@ -1,6 +1,7 @@
 // Görev kitabı taslak sayfası (#15). Sitenin geri kalanından bağımsız.
 // Sol panel: seviyeler (A1–C1) ve altında konu aileleri, okuma ve kelime;
 // seviyeye girmeyenler (mesleki dil, seviye sınavı, kaynaklar) kendi listelerinde.
+import { t } from './dil.js?v=1';
 import { KAYNAKLAR, BOLUMLER, GOREVLER } from './agac-veri.js?v=1';
 import { ESLEME } from './agac-esleme.js?v=2';
 import { YENI_SORULAR } from './agac-sorular.js?v=7';
@@ -96,10 +97,10 @@ const SEVIYE_LISTESI = SEVIYELER.filter(s => GOREVLER.some(g => g.sev === s));
 const sonrakiSeviye = sev => SEVIYE_LISTESI[SEVIYE_LISTESI.indexOf(sev) + 1] || null;
 const seviyeGorevleri = (sev, bolumId) => GOREVLER.filter(g => g.sev === sev && (!bolumId || g.b === bolumId));
 const DIGER = [
-  { id: 'mesleki', ad: 'Mesleki dil', ikon: '💼' },
-  { id: 'sbs_k', ad: 'Seviye sınavı: kelime', ikon: '🔤' },
-  { id: 'sbs_c', ad: 'Seviye sınavı: cümle kurma', ikon: '🧩' },
-  { id: 'kaynak', ad: 'Kaynaklar', ikon: '📚' },
+  { id: 'mesleki', ad: t('Mesleki dil'), ikon: '💼' },
+  { id: 'sbs_k', ad: t('Seviye sınavı: kelime'), ikon: '🔤' },
+  { id: 'sbs_c', ad: t('Seviye sınavı: cümle kurma'), ikon: '🧩' },
+  { id: 'kaynak', ad: t('Kaynaklar'), ikon: '📚' },
 ];
 
 const ANAHTAR = 'agacTaslak.secim2';
@@ -159,7 +160,7 @@ function yanCiz() {
     const blok = h('div', { class: `seviye${acik ? ' acik' : ''}` },
       h('button', { type: 'button', class: 'seviye-baslik', 'aria-expanded': acik ? 'true' : 'false', onclick: tikla },
         h('b', {}, sev),
-        h('span', {}, `${seviyeGorevleri(sev).length} görev`),
+        h('span', {}, t('{0} görev', [seviyeGorevleri(sev).length])),
         h('span', { class: 'ok' }, acik ? '▾' : '▸')));
     if (!acik) return blok;
     for (const b of BOLUMLER) {
@@ -170,15 +171,15 @@ function yanCiz() {
     }
     const ok = OKUMALAR.filter(o => o.sev === sev).length;
     const de = DESTELER.filter(d => d.sev === sev).length;
-    if (ok) blok.append(yanOge(v.liste === 'okumalar', '📖', 'Okuma', `${ok}`, '#8b7a62', () => sec({ tur: 'okumalar', sev })));
-    if (de) blok.append(yanOge(v.liste === 'desteler', '🃏', 'Kelime', `${de}`, '#8b7a62', () => sec({ tur: 'desteler', sev })));
+    if (ok) blok.append(yanOge(v.liste === 'okumalar', '📖', t('Okuma'), `${ok}`, '#8b7a62', () => sec({ tur: 'okumalar', sev })));
+    if (de) blok.append(yanOge(v.liste === 'desteler', '🃏', t('Kelime'), `${de}`, '#8b7a62', () => sec({ tur: 'desteler', sev })));
     return blok;
   });
   yan.replaceChildren(
     ...bloklar,
-    h('div', { class: 'ayrac' }, 'Seviyesiz'),
-    ...DIGER.filter(d => d.id !== 'mesleki' || !kopru?.meslekiAcik || kopru.meslekiAcik()).map(d => yanOge(secim.tur === 'diger' && secim.id === d.id, d.ikon, d.ad, null, null, () => sec({ tur: 'diger', id: d.id }))),
-    ...(kopru ? [] : [h('button', { type: 'button', class: 'sifirla', onclick: () => ilerlemeSifirla() }, 'İlerlemeyi sıfırla')]));
+    h('div', { class: 'ayrac' }, t('Seviyesiz')),
+    ...DIGER.filter(d => d.id !== 'mesleki' || !kopru?.meslekiAcik || kopru.meslekiAcik()).map(d => yanOge(secim.tur === 'diger' && secim.id === d.id, d.ikon, t(d.ad), null, null, () => sec({ tur: 'diger', id: d.id }))),
+    ...(kopru ? [] : [h('button', { type: 'button', class: 'sifirla', onclick: () => ilerlemeSifirla() }, t('İlerlemeyi sıfırla'))]));
 }
 
 // ---------- aile ağacı ----------
@@ -233,7 +234,7 @@ function agacCiz(sev, bolumId) {
 
   const soru = simdi.reduce((t, g) => t + gorevSorulari[g.id].length, 0);
   baslik.style.setProperty('--renk', b.renk);
-  baslik.replaceChildren(h('span', { class: 'baslik-ikon' }, b.ikon), h('b', {}, b.ad), h('span', { class: 'soluk' }, ` · ${sev} · ${simdi.length} görev · ${soru} soru`));
+  baslik.replaceChildren(h('span', { class: 'baslik-ikon' }, b.ikon), h('b', {}, b.ad), h('span', { class: 'soluk' }, t(' · {0} · {1} görev · {2} soru', [sev, simdi.length, soru])));
 
   const AX = 170;
   const AY = 120;
@@ -286,7 +287,7 @@ function agacCiz(sev, bolumId) {
     },
       h('span', { class: 'sekil' }, h('span', { class: 'ic' }, d === 'tamam' ? '✓' : soluk ? '🔒' : g.sev)),
       h('span', { class: 'ad' }, g.ad),
-      h('span', { class: 'alt' }, d === 'tamam' ? `bitti · ${kayit.enIyi}/${kayit.toplam}` : soluk ? `${g.sev} · kilitli` : kayit ? `son: ${kayit.son}/${kayit.toplam}` : `${n} soru`),
+      h('span', { class: 'alt' }, d === 'tamam' ? t('bitti · {0}/{1}', [kayit.enIyi, kayit.toplam]) : soluk ? t('{0} · kilitli', [g.sev]) : kayit ? t('son: {0}/{1}', [kayit.son, kayit.toplam]) : t('{0} soru', [n])),
       !soluk && dis.length ? h('span', { class: 'dis', title: dis.map(([o]) => `${GOREV[o].ad} (${GOREV[o].sev})`).join(', ') }, `↩${dis.length}`) : null));
   }
   kaydir.replaceChildren(alan);
@@ -296,13 +297,13 @@ function agacCiz(sev, bolumId) {
 function kartlarCiz(sev, liste) {
   const ogeler = liste === 'okumalar' ? OKUMALAR.filter(o => o.sev === sev) : DESTELER.filter(d => d.sev === sev);
   baslik.style.removeProperty('--renk');
-  baslik.replaceChildren(h('span', { class: 'baslik-ikon' }, liste === 'okumalar' ? '📖' : '🃏'), h('b', {}, liste === 'okumalar' ? 'Okuma' : 'Kelime'), h('span', { class: 'soluk' }, ` · ${sev} · ${ogeler.length}`));
+  baslik.replaceChildren(h('span', { class: 'baslik-ikon' }, liste === 'okumalar' ? '📖' : '🃏'), h('b', {}, liste === 'okumalar' ? t('Okuma') : t('Kelime')), h('span', { class: 'soluk' }, ` · ${sev} · ${ogeler.length}`));
   kaydir.replaceChildren(h('div', { class: 'kartlar' }, ogeler.map(o => {
     const tur = liste === 'okumalar' ? 'okuma' : 'deste';
     const aktif = secim.tur === tur && secim.id === o.id;
     return h('button', { type: 'button', class: `kart${aktif ? ' aktif' : ''}`, onclick: () => sec({ tur, id: o.id }) },
       h('b', {}, o.baslik || o.ad),
-      h('span', { class: 'soluk kucuk' }, liste === 'okumalar' ? `${o.sorular?.length || 0} soru · ${Object.keys(o.kaliplar || {}).length} kalıp` : `${o.kelimeler.length} kelime`));
+      h('span', { class: 'soluk kucuk' }, liste === 'okumalar' ? t('{0} soru · {1} kalıp', [o.sorular?.length || 0, Object.keys(o.kaliplar || {}).length]) : `${o.kelimeler.length} kelime`));
   })));
 }
 
@@ -426,7 +427,7 @@ function kuralKutusu(metin, baslik) {
 function detayliDers(g) {
   const d = DETAYLI_DERSLER[g.id];
   if (!d?.bolumler?.length) {
-    return h('p', { class: 'detay-bos' }, 'Bu görevin detaylı dersi yakında burada olacak. Şimdilik kural özetiyle ve görevin kendi dersiyle çalışabilirsin.');
+    return h('p', { class: 'detay-bos' }, t('Bu görevin detaylı dersi yakında burada olacak. Şimdilik kural özetiyle ve görevin kendi dersiyle çalışabilirsin.'));
   }
   const paragraflar = metin => String(metin).split(/\n\n+/).map(p => h('p', { class: 'ders-metin' }, vurgula(p)));
   return h('div', { class: 'detay', style: `--renk:${BOLUM[g.b].renk}` },
@@ -436,7 +437,7 @@ function detayliDers(g) {
       b.ornekler?.length ? h('div', { class: 'ders-ornekler' }, b.ornekler.map(o => h('div', { class: 'ders-ornek' },
         h('span', { class: 'tr' }, vurgula(o.tr)), h('span', { class: 'ok' }, '→'), h('span', { class: 'en' }, vurgula(o.en))))) : null,
       b.not ? h('p', { class: 'ders-not' }, '💡 ', vurgula(b.not)) : null)),
-    d.guncelleme ? h('p', { class: 'kucuk soluk' }, `Son güncelleme: ${d.guncelleme}`) : null);
+    d.guncelleme ? h('p', { class: 'kucuk soluk' }, t('Son güncelleme: {0}', [d.guncelleme])) : null);
 }
 // Son seçilen sekme görevler arasında korunur
 let detaySekme = 'ozet';
@@ -448,13 +449,13 @@ function ayrintiGorev(g) {
   const ozet = h('div', { class: 'sekme-panel', role: 'tabpanel' },
     h('p', {}, g.ogretir),
     h('p', { class: 'ornek' }, g.ornek),
-    kural && !DERSLER[g.id] ? kuralKutusu(kural, 'Kural') : null,
+    kural && !DERSLER[g.id] ? kuralKutusu(kural, t('Kural')) : null,
     h('p', { class: 'kaynak-satir' }, g.k),
-    g.on.length ? h('div', { class: 'linkler' }, h('span', { class: 'etiket-k' }, 'Önce'), g.on.map(([o, t]) => gorevLink(o, t))) : null,
-    acar[g.id].length ? h('div', { class: 'linkler' }, h('span', { class: 'etiket-k' }, 'Açar'), acar[g.id].map(([o, t]) => gorevLink(o, t))) : null,
-    sorular.length ? soruListesi(sorular) : h('p', { class: 'uyari' }, 'Sorusu yok.'));
+    g.on.length ? h('div', { class: 'linkler' }, h('span', { class: 'etiket-k' }, t('Önce')), g.on.map(([o, t]) => gorevLink(o, t))) : null,
+    acar[g.id].length ? h('div', { class: 'linkler' }, h('span', { class: 'etiket-k' }, t('Açar')), acar[g.id].map(([o, t]) => gorevLink(o, t))) : null,
+    sorular.length ? soruListesi(sorular) : h('p', { class: 'uyari' }, t('Sorusu yok.')));
   const detay = h('div', { class: 'sekme-panel', role: 'tabpanel' }, detayliDers(g));
-  const sekmeler = [['ozet', 'Özet', ozet], ['detay', 'Detaylı ders', detay]];
+  const sekmeler = [['ozet', t('Özet'), ozet], ['detay', t('Detaylı ders'), detay]];
   const gecis = ad => {
     detaySekme = ad;
     for (const [id, , panel] of sekmeler) panel.hidden = id !== ad;
@@ -543,7 +544,7 @@ function ayrintiCiz() {
   else if (secim.tur === 'deste') icerik = ayrintiDeste(DESTELER.find(d => d.id === secim.id));
   else if (secim.tur === 'diger') icerik = ayrintiDiger(secim.id);
   else if (secim.tur === 'bolum') icerik = ayrintiBolum(secim.sev, secim.id);
-  else if (secim.tur === 'okumalar' || secim.tur === 'desteler') icerik = [h('p', { class: 'soluk' }, 'Soldan bir metin ya da deste seç.')];
+  else if (secim.tur === 'okumalar' || secim.tur === 'desteler') icerik = [h('p', { class: 'soluk' }, t('Soldan bir metin ya da deste seç.'))];
   else icerik = [];
   ayrinti.replaceChildren(...icerik.flat().filter(Boolean));
   ayrinti.scrollTop = 0;
@@ -608,7 +609,7 @@ function pencereKutu(g, ...icerik) {
     h('div', { class: 'pencere-ust' },
       h('span', { class: 'pencere-ikon' }, b.ikon),
       h('div', {}, h('b', {}, g.ad), h('div', { class: 'kucuk soluk' }, `${b.ad} · ${g.sev}`)),
-      h('button', { type: 'button', class: 'kapat', 'aria-label': 'Kapat', onclick: pencereKapat }, '✕')),
+      h('button', { type: 'button', class: 'kapat', 'aria-label': t('Kapat'), onclick: pencereKapat }, '✕')),
     h('div', { class: 'pencere-govde' }, ...icerik));
 }
 
@@ -627,26 +628,26 @@ function pencereAc(id) {
   pencere.replaceChildren(pencereKutu(g,
     h('p', { class: 'pencere-ogretir' }, g.ogretir),
     h('p', { class: 'ornek' }, g.ornek),
-    kural && !DERSLER[id] ? kuralKutusu(kural, 'Kural') : null,
+    kural && !DERSLER[id] ? kuralKutusu(kural, t('Kural')) : null,
     h('button', { type: 'button', class: 'link detay-ac', 'aria-expanded': 'false', onclick: e => {
       detayKutu.hidden = !detayKutu.hidden;
       e.currentTarget.setAttribute('aria-expanded', String(!detayKutu.hidden));
-    } }, 'Detaylı ders'),
+    } }, t('Detaylı ders')),
     detayKutu,
-    kayit ? h('p', { class: `durum-satir ${d}` }, d === 'tamam' ? `✓ Bitti · en iyi ${kayit.enIyi}/${kayit.toplam}` : `Son deneme: ${kayit.son}/${kayit.toplam}`) : null,
+    kayit ? h('p', { class: `durum-satir ${d}` }, d === 'tamam' ? t('✓ Bitti · en iyi {0}/{1}', [kayit.enIyi, kayit.toplam]) : t('Son deneme: {0}/{1}', [kayit.son, kayit.toplam])) : null,
     eksik.length ? h('div', { class: 'eksik' },
-      h('b', {}, sertEksik.length ? '🔒 Önce bunları bitir:' : 'Önerilen: önce bunları bitir'),
+      h('b', {}, sertEksik.length ? t('🔒 Önce bunları bitir:') : t('Önerilen: önce bunları bitir')),
       h('div', { class: 'linkler' }, eksik.map(([o, t]) => h('button', { type: 'button', class: `link${t === 's' ? ' sert' : ''}`, onclick: () => { sec({ tur: 'gorev', id: o }); pencereAc(o); } }, GOREV[o].ad, h('small', {}, ` ${GOREV[o].sev}`))))) : null,
     h('div', { class: 'pencere-alt' },
-      h('span', { class: 'kucuk soluk' }, `${Math.min(TUR_BOYU, sorular.length)} soru · geçmek için %${GECME_ORANI * 100}`),
+      h('span', { class: 'kucuk soluk' }, t('{0} soru · geçmek için %{1}', [Math.min(TUR_BOYU, sorular.length), GECME_ORANI * 100])),
       sertEksik.length
-        ? h('button', { type: 'button', class: 'btn', disabled: '' }, 'Kilitli')
+        ? h('button', { type: 'button', class: 'btn', disabled: '' }, t('Kilitli'))
         : h('div', { class: 'dugmeler' },
-          DERSLER[id] && d !== 'tamam' ? h('button', { type: 'button', class: 'btn ikincil', onclick: basla }, 'Teste geç') : null,
-          DERSLER[id] && d === 'tamam' ? h('button', { type: 'button', class: 'btn ikincil', onclick: () => dersGoster(g, 0) }, 'Dersi gör') : null,
+          DERSLER[id] && d !== 'tamam' ? h('button', { type: 'button', class: 'btn ikincil', onclick: basla }, t('Teste geç')) : null,
+          DERSLER[id] && d === 'tamam' ? h('button', { type: 'button', class: 'btn ikincil', onclick: () => dersGoster(g, 0) }, t('Dersi gör')) : null,
           DERSLER[id] && d !== 'tamam'
-            ? h('button', { type: 'button', class: 'btn', onclick: () => dersGoster(g, 0) }, 'Derse başla')
-            : h('button', { type: 'button', class: 'btn', onclick: basla }, d === 'tamam' ? 'Tekrar çöz' : eksik.length ? 'Yine de başla' : 'Başla')))));
+            ? h('button', { type: 'button', class: 'btn', onclick: () => dersGoster(g, 0) }, t('Derse başla'))
+            : h('button', { type: 'button', class: 'btn', onclick: basla }, d === 'tamam' ? t('Tekrar çöz') : eksik.length ? t('Yine de başla') : t('Başla'))))));
   pencere.hidden = false;
   pencere.querySelector('.btn:not([disabled])')?.focus();
 }
@@ -660,7 +661,7 @@ function dersGoster(g, i) {
   const ders = DERSLER[g.id];
   const kart = ders[i];
   const son = i === ders.length - 1;
-  const ileri = h('button', { type: 'button', class: 'btn', onclick: () => (son ? testBaslat(g.id) : dersGoster(g, i + 1)) }, son ? 'Teste başla' : 'Devam');
+  const ileri = h('button', { type: 'button', class: 'btn', onclick: () => (son ? testBaslat(g.id) : dersGoster(g, i + 1)) }, son ? t('Teste başla') : t('Devam'));
   let deneKalan = kart.dene ? kart.dene.length : 0;
   if (deneKalan) ileri.disabled = true;
   const deneSorusu = q => {
@@ -674,12 +675,12 @@ function dersGoster(g, i) {
         if (dogru) {
           siklar.querySelectorAll('.sik').forEach(b => { b.disabled = true; });
           ipucu.className = 'geri-bildirim dogru';
-          ipucu.replaceChildren(h('b', {}, 'Doğru. '), q.ipucu);
+          ipucu.replaceChildren(h('b', {}, t('Doğru. ')), q.ipucu);
           if (--deneKalan === 0) { ileri.disabled = false; ileri.focus(); }
         } else {
           e.currentTarget.disabled = true;
           ipucu.className = 'geri-bildirim yanlis';
-          ipucu.replaceChildren(h('b', {}, 'Bir daha dene. '), q.ipucu);
+          ipucu.replaceChildren(h('b', {}, t('Bir daha dene. ')), q.ipucu);
         }
       },
     }, q.c[j])));
@@ -688,7 +689,7 @@ function dersGoster(g, i) {
   const govde = h('div', { class: 'ders' },
     h('div', { class: 'ders-ust' },
       h('div', { class: 'ders-noktalar' }, ders.map((_, j) => h('span', { class: j < i ? 'gecti' : j === i ? 'aktif' : '' }))),
-      h('span', { class: 'kucuk soluk' }, `Ders · ${i + 1}/${ders.length}`)),
+      h('span', { class: 'kucuk soluk' }, t('Ders · {0}/{1}', [i + 1, ders.length]))),
     h('h3', { class: 'ders-baslik' }, kart.baslik),
     kart.metin ? h('p', { class: 'ders-metin' }, vurgula(kart.metin)) : null,
     kart.ornekler ? h('div', { class: 'ders-ornekler' }, kart.ornekler.map(o => h('div', { class: 'ders-ornek' },
@@ -705,10 +706,10 @@ function dersGoster(g, i) {
     kart.dene ? kart.dene.map(deneSorusu) : null,
     h('div', { class: 'pencere-alt' },
       i > 0
-        ? h('button', { type: 'button', class: 'btn ikincil', onclick: () => dersGoster(g, i - 1) }, 'Geri')
-        : h('button', { type: 'button', class: 'btn ikincil', onclick: () => pencereAc(g.id) }, 'Geri'),
+        ? h('button', { type: 'button', class: 'btn ikincil', onclick: () => dersGoster(g, i - 1) }, t('Geri'))
+        : h('button', { type: 'button', class: 'btn ikincil', onclick: () => pencereAc(g.id) }, t('Geri')),
       h('div', { class: 'dugmeler' },
-        !son ? h('button', { type: 'button', class: 'link', onclick: () => testBaslat(g.id) }, 'Dersi atla') : null,
+        !son ? h('button', { type: 'button', class: 'link', onclick: () => testBaslat(g.id) }, t('Dersi atla')) : null,
         ileri)));
   pencere.replaceChildren(pencereKutu(g, govde));
   pencere.hidden = false;
@@ -723,12 +724,12 @@ function testBaslat(id) {
   soruGoster(g, durumT);
 }
 
-function soruGoster(g, t) {
-  const q = t.sira[t.i];
-  const kalan = t.sira.length;
+function soruGoster(g, ts) {
+  const q = ts.sira[ts.i];
+  const kalan = ts.sira.length;
   let cevaplandi = false;
   const geri = h('div', { class: 'geri-bildirim' });
-  const ileri = h('button', { type: 'button', class: 'btn', hidden: '', onclick: () => sonraki() }, 'Devam');
+  const ileri = h('button', { type: 'button', class: 'btn', hidden: '', onclick: () => sonraki() }, t('Devam'));
 
   function bitir(cevap, girdi) {
     if (cevaplandi) return;
@@ -736,10 +737,10 @@ function soruGoster(g, t) {
     const dogru = dogruMu(q, cevap);
     const yazim = dogru && q.t === 'cevir' && !q.a.some(k => ceviriEsit(k, cevap)) ? yazimHatasi(q, cevap) : null;
     const azKaldi = !dogru && q.t === 'yaz' && yakinCevap(cevap, q.a, yazNormal, false);
-    if (kopru) kopru.cevap(q, dogru, q.t === 'mc' ? q.c[cevap] : cevap, { tekrar: t.tekrar, gorev: g.id });
-    if (!t.tekrar) {
-      if (dogru) t.ilkDogru++;
-      else t.yanlislar.push(q);
+    if (kopru) kopru.cevap(q, dogru, q.t === 'mc' ? q.c[cevap] : cevap, { tekrar: ts.tekrar, gorev: g.id });
+    if (!ts.tekrar) {
+      if (dogru) ts.ilkDogru++;
+      else ts.yanlislar.push(q);
     }
     if (girdi) girdi.disabled = true;
     govde.querySelectorAll('.sik').forEach((b, yer) => {
@@ -750,30 +751,30 @@ function soruGoster(g, t) {
     });
     geri.className = `geri-bildirim ${dogru ? 'dogru' : 'yanlis'}`;
     geri.replaceChildren(...[
-      h('b', {}, dogru ? 'Doğru' : 'Yanlış'),
-      !dogru ? h('div', {}, 'Doğrusu: ', h('b', {}, dogruMetin(q))) : null,
-      yazim ? h('div', { class: 'kucuk' }, 'Küçük bir yazım farkı var. Doğru yazımı: ', h('b', {}, yazim)) : null,
-      azKaldi ? h('div', { class: 'kucuk' }, 'Çok yaklaştın! Ama burada tek harf bile kuralın kendisi olabiliyor (began / begun gibi), o yüzden yanlış sayıldı.') : null,
+      h('b', {}, dogru ? t('Doğru') : t('Yanlış')),
+      !dogru ? h('div', {}, t('Doğrusu: '), h('b', {}, dogruMetin(q))) : null,
+      yazim ? h('div', { class: 'kucuk' }, t('Küçük bir yazım farkı var. Doğru yazımı: '), h('b', {}, yazim)) : null,
+      azKaldi ? h('div', { class: 'kucuk' }, t('Çok yaklaştın! Ama burada tek harf bile kuralın kendisi olabiliyor (began / begun gibi), o yüzden yanlış sayıldı.')) : null,
       q.ac ? h('div', { class: 'kucuk' }, q.ac) : null].filter(Boolean));
     ileri.hidden = false;
     ileri.focus();
   }
 
   function sonraki() {
-    t.i++;
-    if (t.i >= t.sira.length) {
+    ts.i++;
+    if (ts.i >= ts.sira.length) {
       // İlk tur bitti: yanlışlar bir kez daha (puanı değiştirmez)
-      if (!t.tekrar && t.yanlislar.length) {
-        t.tekrar = true;
-        t.sira = karistir(t.yanlislar);
-        t.i = 0;
-        soruGoster(g, t);
+      if (!ts.tekrar && ts.yanlislar.length) {
+        ts.tekrar = true;
+        ts.sira = karistir(ts.yanlislar);
+        ts.i = 0;
+        soruGoster(g, ts);
         return;
       }
-      sonucGoster(g, t);
+      sonucGoster(g, ts);
       return;
     }
-    soruGoster(g, t);
+    soruGoster(g, ts);
   }
 
   let cevapAlani;
@@ -782,7 +783,7 @@ function soruGoster(g, t) {
   if (q.t === 'mc') {
     cevapAlani = h('div', { class: 'siklar-btn' }, sira.map(i => h('button', { type: 'button', class: 'sik', onclick: () => bitir(i) }, q.c[i])));
   } else {
-    const girdi = h('input', { type: 'text', class: 'girdi', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', placeholder: q.t === 'cevir' ? 'İngilizcesini yaz' : 'Boşluğa geleni yaz' });
+    const girdi = h('input', { type: 'text', class: 'girdi', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', placeholder: q.t === 'cevir' ? t('İngilizcesini yaz') : t('Boşluğa geleni yaz') });
     const gonder = () => {
       if (!girdi.value.trim()) return;
       bitir(girdi.value, girdi);
@@ -794,13 +795,13 @@ function soruGoster(g, t) {
         else gonder();
       }
     });
-    cevapAlani = h('div', { class: 'yaz-alani' }, girdi, h('button', { type: 'button', class: 'btn ikincil', onclick: gonder }, 'Kontrol et'));
+    cevapAlani = h('div', { class: 'yaz-alani' }, girdi, h('button', { type: 'button', class: 'btn ikincil', onclick: gonder }, t('Kontrol et')));
     setTimeout(() => girdi.focus(), 0);
   }
-  const ilerlemeCubugu = t.tekrar
-    ? h('div', { class: 'test-ust' }, h('span', { class: 'rozet koyu' }, 'Tekrar'), h('span', { class: 'kucuk soluk' }, `Yanlış yaptıkların · ${t.i + 1}/${kalan}`))
-    : h('div', { class: 'test-ust' }, h('span', { class: 'kucuk soluk' }, `Soru ${t.i + 1}/${t.toplam}`), h('div', { class: 'cubuk' }, h('i', { style: `width:${(t.i / t.toplam) * 100}%` })));
-  const tipAd = { mc: 'Doğru şıkkı seç', yaz: 'Boşluğu doldur', cevir: 'İngilizceye çevir' }[q.t] || '';
+  const ilerlemeCubugu = ts.tekrar
+    ? h('div', { class: 'test-ust' }, h('span', { class: 'rozet koyu' }, t('Tekrar')), h('span', { class: 'kucuk soluk' }, t('Yanlış yaptıkların · {0}/{1}', [ts.i + 1, kalan])))
+    : h('div', { class: 'test-ust' }, h('span', { class: 'kucuk soluk' }, t('Soru {0}/{1}', [ts.i + 1, ts.toplam])), h('div', { class: 'cubuk' }, h('i', { style: `width:${(ts.i / ts.toplam) * 100}%` })));
+  const tipAd = { mc: t('Doğru şıkkı seç'), yaz: t('Boşluğu doldur'), cevir: t('İngilizceye çevir') }[q.t] || '';
   const govde = h('div', { class: 'test' },
     ilerlemeCubugu,
     h('div', { class: 'kucuk soluk' }, tipAd),
@@ -813,16 +814,16 @@ function soruGoster(g, t) {
 }
 
 // 3. Sonuç: geçtiyse görev biter, açılan görevler parlar
-function sonucGoster(g, t) {
+function sonucGoster(g, ts) {
   const onceAcik = new Set(GOREVLER.filter(x => durum(x.id) !== 'kilitli').map(x => x.id));
-  const gecti = t.ilkDogru >= Math.ceil(t.toplam * GECME_ORANI);
+  const gecti = ts.ilkDogru >= Math.ceil(ts.toplam * GECME_ORANI);
   const eski = ilerleme[g.id] || {};
-  if (kopru) kopru.gorevSonuc(g.id, gecti, t.ilkDogru, t.toplam);
+  if (kopru) kopru.gorevSonuc(g.id, gecti, ts.ilkDogru, ts.toplam);
   ilerleme[g.id] = {
     tamam: eski.tamam || gecti,
-    enIyi: Math.max(eski.enIyi || 0, t.ilkDogru),
-    son: t.ilkDogru,
-    toplam: t.toplam,
+    enIyi: Math.max(eski.enIyi || 0, ts.ilkDogru),
+    son: ts.ilkDogru,
+    toplam: ts.toplam,
     tarih: new Date().toISOString(),
   };
   ilerlemeKaydet();
@@ -830,19 +831,19 @@ function sonucGoster(g, t) {
   yeniAcilan = new Set(acilanlar.map(x => x.id));
   pencere.replaceChildren(pencereKutu(g,
     h('div', { class: `sonuc ${gecti ? 'gecti' : 'kaldi'}` },
-      h('div', { class: 'sonuc-sayi' }, `${t.ilkDogru}/${t.toplam}`),
-      h('b', {}, gecti ? 'Görev tamamlandı' : 'Geçmek için en az ' + Math.ceil(t.toplam * GECME_ORANI) + ' doğru gerekiyor'),
+      h('div', { class: 'sonuc-sayi' }, `${ts.ilkDogru}/${ts.toplam}`),
+      h('b', {}, gecti ? t('Görev tamamlandı') : t('Geçmek için en az {0} doğru gerekiyor', [Math.ceil(ts.toplam * GECME_ORANI)])),
       acilanlar.length ? h('div', { class: 'acilanlar' },
-        h('div', { class: 'kucuk soluk' }, 'Yeni açılan görevler'),
+        h('div', { class: 'kucuk soluk' }, t('Yeni açılan görevler')),
         h('div', { class: 'linkler' }, acilanlar.map(x => h('button', { type: 'button', class: 'link acilan', onclick: () => { sec({ tur: 'gorev', id: x.id }); pencereAc(x.id); } }, x.ad, h('small', {}, ` ${x.sev}`))))) : null),
     h('div', { class: 'pencere-alt' },
-      h('button', { type: 'button', class: 'btn ikincil', onclick: () => testBaslat(g.id) }, 'Tekrar çöz'),
-      h('button', { type: 'button', class: 'btn', onclick: pencereKapat }, gecti ? 'Ağaca dön' : 'Kapat'))));
+      h('button', { type: 'button', class: 'btn ikincil', onclick: () => testBaslat(g.id) }, t('Tekrar çöz')),
+      h('button', { type: 'button', class: 'btn', onclick: pencereKapat }, gecti ? t('Ağaca dön') : t('Kapat')))));
   setTimeout(() => { yeniAcilan = new Set(); }, 6000);
 }
 
 function ilerlemeSifirla() {
-  if (!confirm('Bu tarayıcıdaki görev ilerlemesi silinsin mi?')) return;
+  if (!confirm(t('Bu tarayıcıdaki görev ilerlemesi silinsin mi?'))) return;
   ilerleme = {};
   ilerlemeKaydet();
   hepsiniCiz();
@@ -858,7 +859,7 @@ export function kitapAc(kapsayici, kopruNesnesi = null) {
   try { secim = JSON.parse(localStorage.getItem(ANAHTAR) || 'null') || secim; } catch { /* bozuk kayıt: eskisi kalsın */ }
   if (secim.tur === 'diger' && secim.id === 'mesleki' && kopru?.meslekiAcik && !kopru.meslekiAcik()) secim = { tur: 'bolum', sev: 'A1', id: 'temel' };
   const kok = kapsayici.shadowRoot || kapsayici.attachShadow({ mode: 'open' });
-  yan = h('nav', { class: 'kitap-yan', 'aria-label': 'Seviyeler ve listeler' });
+  yan = h('nav', { class: 'kitap-yan', 'aria-label': t('Seviyeler ve listeler') });
   baslik = h('div', { class: 'kitap-baslik' });
   kaydir = h('div', { class: 'kitap-kaydir' });
   ayrinti = h('aside', { class: 'ayrinti' });

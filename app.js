@@ -9,8 +9,9 @@ import { OKUMALAR, OKUMA } from './okuma.js?v=8';
 import { DESTELER, DESTE } from './desteler.js?v=4';
 import { MESLEKI_ALANLAR, MESLEKI_SORULAR, MESLEKI_DESTELER } from './mesleki.js?v=4';
 import { GOREVLER, BOLUMLER } from './agac-veri.js?v=1';
-import { yolKur } from './yol.js?v=1';
-import { karsilamaKur } from './karsilama.js?v=1';
+import { t, yuzdeYaz, dilLocale, dilAyarla, dilKod, dilSecimi, dilSecimiYaz, dilBelirle } from './dil.js?v=1';
+import { yolKur } from './yol.js?v=2';
+import { karsilamaKur } from './karsilama.js?v=2';
 import { YENI_SORULAR } from './agac-sorular.js?v=7';
 import { ESLEME } from './agac-esleme.js?v=2';
 // Mesleki sorular ve desteler arama tablolarına girer (tekrar kutusu ve deste sayfası için)
@@ -137,9 +138,9 @@ function ipucuAlani(cevap, kullan) {
   let adim = 0; const enCok = ipucuAdimSayisi(cevap);
   const yazi = h('div', { class: 'ipucu', hidden: true });
   const dugme = h('button', { class: 'btn hayalet', type: 'button', onclick: () => {
-    adim++; kullan(adim); yazi.hidden = false; yazi.textContent = 'İpucu: ' + ipucuMetni(cevap, adim);
-    if (adim >= enCok) dugme.disabled = true; else dugme.textContent = 'Bir ipucu daha';
-  } }, 'İpucu');
+    adim++; kullan(adim); yazi.hidden = false; yazi.textContent = t('İpucu: ') + ipucuMetni(cevap, adim);
+    if (adim >= enCok) dugme.disabled = true; else dugme.textContent = t('Bir ipucu daha');
+  } }, t('İpucu'));
   return { dugme, yazi };
 }
 
@@ -185,11 +186,11 @@ async function seslendir(metin, hiz = 0.92, sessiz = false) {
   oynatici.pause();
   const url = await hazirSes(metin);
   if (bu !== sesSirasi) return;
-  if (!url) return sessiz ? undefined : toast(navigator.onLine === false ? 'Bu sesi çalmak için internet gerekiyor (bir kez dinlenince internetsiz de çalar).' : 'Bunun sesi henüz hazır değil.', 2600);
+  if (!url) return sessiz ? undefined : toast(navigator.onLine === false ? t('Bu sesi çalmak için internet gerekiyor (bir kez dinlenince internetsiz de çalar).') : t('Bunun sesi henüz hazır değil.'), 2600);
   oynatici.src = url; oynatici.playbackRate = hiz < 0.8 ? 0.75 : 1; oynatici.play().catch(() => {});
 }
-const sesDugmesi = (metin, etiket = '🔊 Dinle', hiz) => sesVar && metin
-  ? h('button', { class: 'btn ikincil ses', type: 'button', 'aria-label': 'Sesli oku', onclick: () => seslendir(typeof metin === 'function' ? metin() : metin, hiz) }, etiket) : null;
+const sesDugmesi = (metin, etiket = t('🔊 Dinle'), hiz) => sesVar && metin
+  ? h('button', { class: 'btn ikincil ses', type: 'button', 'aria-label': t('Sesli oku'), onclick: () => seslendir(typeof metin === 'function' ? metin() : metin, hiz) }, etiket) : null;
 // Sorunun doğru cevapla doldurulmuş tam cümlesi
 function tamCumle(q) {
   if (q.t === 'cevir') return /[.!?]$/.test(q.a[0]) ? q.a[0] : q.a[0] + (q.s.trim().endsWith('?') ? '?' : '.');
@@ -214,7 +215,7 @@ function tamCumle(q) {
   const cumle = etiketli ? etiketli[1] : r;
   return c === '-' ? cumle.charAt(0).toUpperCase() + cumle.slice(1) : cumle;
 }
-const konuEtiket = id => KONULAR[id]?.ad || MESLEKI_ALANLAR[id]?.ad || GOREV_AD[id] || { okuma: 'Okuma', dinleme: 'Dinle ve yaz', konusma: 'Konuşma', kelime: 'Kelime tekrarı' }[id] || id;
+const konuEtiket = id => KONULAR[id]?.ad || MESLEKI_ALANLAR[id]?.ad || GOREV_AD[id] || { okuma: t('Okuma'), dinleme: t('Dinle ve yaz'), konusma: t('Konuşma'), kelime: t('Kelime tekrarı') }[id] || id;
 const gunlukHedef = () => S.profil?.gunluk_hedef || 15;
 
 function soruMetni(s) {
@@ -246,10 +247,10 @@ function durumGuncelle() {
   const el = document.getElementById('durum');
   if (!el) return;
   const n = kuyruk.length;
-  const bekleyen = n ? ` · ${n} kayıt bekliyor` : '';
+  const bekleyen = n ? t(' · {0} kayıt bekliyor', [n]) : '';
   el.hidden = !cevrimdisi && !n;
   el.className = 'durum' + (cevrimdisi ? '' : ' gonderiliyor');
-  el.textContent = cevrimdisi ? `İnternet yok, çalışmaya devam edebilirsin${bekleyen}` : `${n} kayıt gönderiliyor…`;
+  el.textContent = cevrimdisi ? t('İnternet yok, çalışmaya devam edebilirsin{0}', [bekleyen]) : t('{0} kayıt gönderiliyor…', [n]);
 }
 function cevrimdisiOl(durum) { cevrimdisi = durum; durumGuncelle(); }
 
@@ -318,9 +319,9 @@ const kuyrukProfili = i => i.satir?.profil || i.satirlar?.[0]?.profil || i.profi
 function pinGerekti(profilId) {
   anahtarSil(profilId);
   const el = document.getElementById('durum');
-  if (el) { el.hidden = false; el.className = 'durum'; el.textContent = `${kuyruk.length} kayıt bekliyor: göndermek için PIN'ini yeniden gir.`; }
+  if (el) { el.hidden = false; el.className = 'durum'; el.textContent = t('{0} kayıt bekliyor: göndermek için PIN\'ini yeniden gir.', [kuyruk.length]); }
   const p = S.profiller.find(x => x.id === profilId);
-  if (p && S.profil?.id === profilId) pinEkrani(p, 'Kayıtlarını göndermek için PIN\'ini yeniden gir.');
+  if (p && S.profil?.id === profilId) pinEkrani(p, t('Kayıtlarını göndermek için PIN\'ini yeniden gir.'));
 }
 
 function yaz(...islemler) {
@@ -349,7 +350,7 @@ async function profilleriYukle() {
 
 function yedektenYukle(profilId) {
   const y = JSON.parse(localStorage.getItem(yedekAnahtar(profilId)) || 'null');
-  if (!y) throw new Error('İnternet yok ve bu cihazda daha önce kaydedilmiş veri yok. İnternete bağlanıp siteyi bir kez aç, sonra internetsiz de çalışır.');
+  if (!y) throw new Error(t('İnternet yok ve bu cihazda daha önce kaydedilmiş veri yok. İnternete bağlanıp siteyi bir kez aç, sonra internetsiz de çalışır.'));
   cevrimdisiOl(true);
   return {
     profil: S.profiller.find(p => p.id === profilId) || y.profil,
@@ -415,7 +416,7 @@ async function cevapKaydet(q, dogru, verilen, kaynak, { kutusuz = false, ipucu =
   // Bellekteki liste de hemen güncellenir: günlük hedef, seri ve görev ilerlemesi sayfa yenilenmeden doğru kalsın
   S.cevaplar.unshift({ soru_id: q.id, konu: q.konu, dogru, kaynak, zaman, verilen: String(verilen ?? '').slice(0, 200) });
   const sayilir = kaynak !== 'tekrar' && kaynak !== GOREV_SONUC;
-  if (sayilir && bugunCozulen() === gunlukHedef()) setTimeout(() => toast(`🎯 Günlük hedefine ulaştın: ${gunlukHedef()} soru!`), 400);
+  if (sayilir && bugunCozulen() === gunlukHedef()) setTimeout(() => toast(t('🎯 Günlük hedefine ulaştın: {0} soru!', [gunlukHedef()])), 400);
   const yazmalar = [{ tip: 'cevap', satir: { istemci_id: yeniKimlik(), profil, soru_id: q.id, konu: q.konu, dogru, verilen: String(verilen ?? '').slice(0, 200), kaynak, zaman } }];
 
   const eski = kutusuz ? null : S.kutular.get(q.id);
@@ -562,7 +563,7 @@ function yarimDevam(v) {
   oturum({ baslik: v.baslik, sorular: [], kaynak: v.kaynak, donus: v.donus, kutusuz: v.kutusuz, devam: v });
 }
 
-function oturum({ baslik, sorular, kaynak, donus = { href: '#/', ad: 'Ana sayfaya dön' }, yeniden = null, kutusuz = false, bitince = null, sonra = null, devam = null }) {
+function oturum({ baslik, sorular, kaynak, donus = { href: '#/', ad: t('Ana sayfaya dön') }, yeniden = null, kutusuz = false, bitince = null, sonra = null, devam = null }) {
   const kuyruk = devam ? devam.sira.map(([id, tekrar]) => ({ q: SORU[id], tekrar })) : sorular.map(q => ({ q, tekrar: false }));
   const toplam = devam ? devam.toplam : kuyruk.length;
   let i = devam?.i || 0, dogruSay = devam?.dogruSay || 0, bitenler = devam?.bitenler || 0;
@@ -583,7 +584,7 @@ function oturum({ baslik, sorular, kaynak, donus = { href: '#/', ad: 'Ana sayfay
     const { q, tekrar } = kuyruk[i];
     let cevaplandi = false, ipucu = 0;
     const geri = h('div');
-    const devam = h('button', { class: 'btn tam', hidden: true, onclick: () => { i++; goster(); } }, 'Devam');
+    const devam = h('button', { class: 'btn tam', hidden: true, onclick: () => { i++; goster(); } }, t('Devam'));
 
     function sonuc(dogru, verilen, not) {
       if (cevaplandi) return; cevaplandi = true;
@@ -596,13 +597,13 @@ function oturum({ baslik, sorular, kaynak, donus = { href: '#/', ad: 'Ana sayfay
       }
       durumKaydet(i + 1);
       const kutu = h('div', { class: 'geri-bildirim ' + (dogru ? 'dogru' : 'yanlis') },
-        h('b', {}, dogru ? (ipucu ? 'İpucuyla doğru! Bu soru yakında tekrar gelecek.' : 'Doğru!') : `Doğrusu: ${dogruCevap(q)}`),
+        h('b', {}, dogru ? (ipucu ? t('İpucuyla doğru! Bu soru yakında tekrar gelecek.') : t('Doğru!')) : t('Doğrusu: {0}', [dogruCevap(q)])),
         not ? h('div', { class: 'not' }, not) : null, q.ac,
-        sesVar ? h('div', { class: 'btnler', style: 'margin-top:8px' }, sesDugmesi(tamCumle(q), '🔊 Cümleyi dinle')) : null);
+        sesVar ? h('div', { class: 'btnler', style: 'margin-top:8px' }, sesDugmesi(tamCumle(q), t('🔊 Cümleyi dinle'))) : null);
       const konu = KONULAR[q.konu] || MESLEKI_ALANLAR[q.konu];
       if (!dogru && konu && (yanlisKonu[q.konu] >= 2 || q.t !== 'mc') && !kuralGosterildi.has(q.konu)) {
         kuralGosterildi.add(q.konu);
-        kutu.append(h('div', { class: 'kural-kutu' }, h('b', {}, `Kural: ${konu.ad}`), konu.kural));
+        kutu.append(h('div', { class: 'kural-kutu' }, h('b', {}, t('Kural: {0}', [konu.ad])), konu.kural));
       }
       geri.replaceChildren(kutu);
       devam.hidden = false; devam.focus();
@@ -619,8 +620,8 @@ function oturum({ baslik, sorular, kaynak, donus = { href: '#/', ad: 'Ana sayfay
       cevapAlani = h('div', { class: 'siklar' }, dugmeler);
     } else if (q.t === 'cevir') {
       // Çeviri: kabul listesinde yoksa örnek cevabı göster, kişi kendisi karar versin
-      const girdi = h('textarea', { rows: 2, autocomplete: 'off', autocapitalize: 'sentences', spellcheck: 'false', placeholder: 'İngilizcesini yaz', 'aria-label': 'Çeviri' });
-      const kontrol = h('button', { class: 'btn', type: 'submit', style: 'flex:1' }, 'Kontrol et');
+      const girdi = h('textarea', { rows: 2, autocomplete: 'off', autocapitalize: 'sentences', spellcheck: 'false', placeholder: t('İngilizcesini yaz'), 'aria-label': t('Çeviri') });
+      const kontrol = h('button', { class: 'btn', type: 'submit', style: 'flex:1' }, t('Kontrol et'));
       const ip = ipucuAlani(q.a[0], n => { ipucu = n; });
       cevapAlani = h('form', { onsubmit: e => {
         e.preventDefault(); if (cevaplandi || !girdi.value.trim()) return;
@@ -628,12 +629,12 @@ function oturum({ baslik, sorular, kaynak, donus = { href: '#/', ad: 'Ana sayfay
         ip.dugme.hidden = true;
         if (q.a.some(x => ceviriEsit(x, girdi.value))) return sonuc(true, girdi.value);
         const yakin = yakinCevap(girdi.value, q.a, ceviriNormal, true);
-        if (yakin) return sonuc(true, girdi.value, `Neredeyse tam! Küçük bir yazım farkı var. Doğru yazımı: ${yakin}`);
+        if (yakin) return sonuc(true, girdi.value, t('Neredeyse tam! Küçük bir yazım farkı var. Doğru yazımı: {0}', [yakin]));
         geri.replaceChildren(h('div', { class: 'geri-bildirim', style: 'background:var(--sari-acik)' },
-          h('b', {}, 'Bu cevap listemde yok. Örnek doğru cevap:'),
+          h('b', {}, t('Bu cevap listemde yok. Örnek doğru cevap:')),
           h('div', { style: 'font-family:Georgia,serif;font-size:1.1rem;margin:6px 0' }, q.a[0]),
-          q.a.length > 1 ? h('div', { class: 'kucuk soluk' }, 'Başka doğrular: ' + q.a.slice(1, 3).join(' · ')) : null,
-          h('p', { class: 'kucuk', style: 'margin:8px 0 0' }, 'Senin cevabın da aynı anlamda ve dilbilgisi doğru mu?'),
+          q.a.length > 1 ? h('div', { class: 'kucuk soluk' }, t('Başka doğrular: ') + q.a.slice(1, 3).join(' · ')) : null,
+          h('p', { class: 'kucuk', style: 'margin:8px 0 0' }, t('Senin cevabın da aynı anlamda ve dilbilgisi doğru mu?')),
           yzAcik === false ? null : (() => {
             const kutu = h('div', { class: 'yz-kutu' });
             const dugme = h('button', { class: 'btn hayalet', type: 'button', onclick: async () => {
@@ -651,20 +652,20 @@ function oturum({ baslik, sorular, kaynak, donus = { href: '#/', ad: 'Ana sayfay
             return kutu;
           })(),
           h('div', { class: 'btnler' },
-            h('button', { class: 'btn ikincil', type: 'button', style: 'flex:1', onclick: () => sonuc(false, girdi.value) }, 'Yanlış yaptım'),
-            h('button', { class: 'btn', type: 'button', style: 'flex:1', onclick: () => sonuc(true, girdi.value) }, 'Benimki de doğruydu'))));
+            h('button', { class: 'btn ikincil', type: 'button', style: 'flex:1', onclick: () => sonuc(false, girdi.value) }, t('Yanlış yaptım')),
+            h('button', { class: 'btn', type: 'button', style: 'flex:1', onclick: () => sonuc(true, girdi.value) }, t('Benimki de doğruydu')))));
       } }, girdi, ip.yazi, h('div', { class: 'btnler' }, kontrol, ip.dugme));
       setTimeout(() => girdi.focus(), 50);
     } else {
-      const girdi = h('input', { type: 'text', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', placeholder: 'Cevabını yaz', 'aria-label': 'Cevap' });
-      const kontrol = h('button', { class: 'btn', type: 'submit', style: 'flex:1' }, 'Kontrol et');
+      const girdi = h('input', { type: 'text', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', placeholder: t('Cevabını yaz'), 'aria-label': t('Cevap') });
+      const kontrol = h('button', { class: 'btn', type: 'submit', style: 'flex:1' }, t('Kontrol et'));
       const ip = ipucuAlani(q.a[0], n => { ipucu = n; });
       cevapAlani = h('form', { onsubmit: e => {
         e.preventDefault(); if (cevaplandi || !girdi.value.trim()) return;
         girdi.disabled = true; kontrol.hidden = true; ip.dugme.hidden = true;
         if (q.a.some(x => yazNormal(x) === yazNormal(girdi.value))) return sonuc(true, girdi.value);
         const yakin = yakinCevap(girdi.value, q.a, normal, false);
-        sonuc(false, girdi.value, yakin ? `Çok yaklaştın! Ama burada tek harf bile kuralın kendisi olabiliyor (began / begun gibi), o yüzden yanlış sayıldı.` : null);
+        sonuc(false, girdi.value, yakin ? t('Çok yaklaştın! Ama burada tek harf bile kuralın kendisi olabiliyor (began / begun gibi), o yüzden yanlış sayıldı.') : null);
       } }, girdi, ip.yazi, h('div', { class: 'btnler' }, kontrol, ip.dugme));
       setTimeout(() => girdi.focus(), 50);
     }
@@ -673,16 +674,16 @@ function oturum({ baslik, sorular, kaynak, donus = { href: '#/', ad: 'Ana sayfay
     const tekrarSorusu = S.kutular.has(q.id);
     ekrana(h('section', {},
       h('div', { class: 'soru-ust' }, h('span', {}, baslik),
-        h('span', { class: 'soru-ust-sag' }, h('span', {}, tekrar ? 'Tekrar' : `${Math.min(bitenler + 1, toplam)} / ${toplam}`),
-          h('button', { class: 'oturum-kapat', type: 'button', 'aria-label': 'Oturumu bitir', title: 'Oturumu bitir', onclick: () => {
+        h('span', { class: 'soru-ust-sag' }, h('span', {}, tekrar ? t('Tekrar') : `${Math.min(bitenler + 1, toplam)} / ${toplam}`),
+          h('button', { class: 'oturum-kapat', type: 'button', 'aria-label': t('Oturumu bitir'), title: t('Oturumu bitir'), onclick: () => {
             // Son soru da cevaplandıysa test bitmiştir, sormaya gerek yok
             const bitti = cevaplandi && i >= kuyruk.length - 1;
-            if (bitti || confirm('Oturumu bitirmek istediğine emin misin? Cevapladıkların kaydedildi.')) bitir();
+            if (bitti || confirm(t('Oturumu bitirmek istediğine emin misin? Cevapladıkların kaydedildi.'))) bitir();
           } }, '✕'))),
       h('div', { class: 'ilerleme-cubuk' }, h('i', { style: `width:${(bitenler / toplam) * 100}%` })),
-      h('span', { class: 'rozet' + (tekrarSorusu ? ' sari' : '') }, (tekrarSorusu ? 'Tekrar sorusu · ' : '') + (konu?.ad || '')),
-      tekrar ? h('p', { class: 'tekrar-not' }, '🔁 Bu soruyu az önce yanlış yaptın, bir daha dene.') : null,
-      q.t === 'cevir' ? h('p', { class: 'soluk kucuk', style: 'margin:10px 0 -10px' }, 'İngilizceye çevir:') : null,
+      h('span', { class: 'rozet' + (tekrarSorusu ? ' sari' : '') }, (tekrarSorusu ? t('Tekrar sorusu · ') : '') + (konu?.ad || '')),
+      tekrar ? h('p', { class: 'tekrar-not' }, t('🔁 Bu soruyu az önce yanlış yaptın, bir daha dene.')) : null,
+      q.t === 'cevir' ? h('p', { class: 'soluk kucuk', style: 'margin:10px 0 -10px' }, t('İngilizceye çevir:')) : null,
       soruMetni(q.s),
       cevapAlani, geri, h('div', { class: 'btnler' }, devam),
     ));
@@ -695,18 +696,18 @@ function oturum({ baslik, sorular, kaynak, donus = { href: '#/', ad: 'Ana sayfay
     const ek = bitince ? bitince({ dogruSay, bitenler, yanlislar, sorular }) : null;
     ekrana(h('section', {},
       h('div', { class: 'kart ortala' },
-        h('h1', {}, bitenler ? (oran >= 80 ? 'Harika gidiyorsun!' : oran >= 50 ? 'Güzel çalışma!' : 'Zor bir gündü, ama yanlışlar en iyi öğretmen.') : 'Oturum bitti'),
+        h('h1', {}, bitenler ? (oran >= 80 ? t('Harika gidiyorsun!') : oran >= 50 ? t('Güzel çalışma!') : t('Zor bir gündü, ama yanlışlar en iyi öğretmen.')) : t('Oturum bitti')),
         h('div', { class: 'seviye-buyuk' }, `${dogruSay}/${bitenler}`),
-        h('p', { class: 'soluk' }, bitenler ? `%${oran} doğru. Yanlış yaptıkların yarın tekrar karşına çıkacak.` : '')),
+        h('p', { class: 'soluk' }, bitenler ? t('%{0} doğru. Yanlış yaptıkların yarın tekrar karşına çıkacak.', [oran]) : '')),
       ek,
-      konular.length ? h('div', { class: 'kart' }, h('h3', {}, 'Bunlara bir göz at'),
+      konular.length ? h('div', { class: 'kart' }, h('h3', {}, t('Bunlara bir göz at')),
         ...konular.map(k => KONULAR[k] ? h('div', { class: 'kural-kutu' }, h('b', {}, KONULAR[k].ad), KONULAR[k].kural)
           : MESLEKI_ALANLAR[k] ? h('div', { class: 'kural-kutu' }, h('b', {}, MESLEKI_ALANLAR[k].ad), MESLEKI_ALANLAR[k].kural) : null)) : null,
       altSeviyeKarti(),
-      sonra ? h('button', { class: 'btn tam', style: 'margin-bottom:10px', onclick: () => sonra.git() }, `Devam: ${sonra.ad}`) : null,
+      sonra ? h('button', { class: 'btn tam', style: 'margin-bottom:10px', onclick: () => sonra.git() }, t('Devam: {0}', [sonra.ad])) : null,
       yanlislar.length ? h('button', { class: 'btn ' + (sonra ? 'ikincil ' : '') + 'tam', style: 'margin-bottom:10px', onclick: () =>
-        oturum({ baslik, sorular: karistir([...yanlislar]), kaynak, donus, yeniden, kutusuz: true, sonra }) }, `Yanlışlarımı tekrar çöz (${yanlislar.length})`) : null,
-      yeniden ? h('button', { class: 'btn ' + (yanlislar.length ? 'ikincil ' : '') + 'tam', style: 'margin-bottom:10px', onclick: () => yeniden() }, 'Bu konuyu tekrar çöz') : null,
+        oturum({ baslik, sorular: karistir([...yanlislar]), kaynak, donus, yeniden, kutusuz: true, sonra }) }, t('Yanlışlarımı tekrar çöz ({0})', [yanlislar.length])) : null,
+      yeniden ? h('button', { class: 'btn ' + (yanlislar.length ? 'ikincil ' : '') + 'tam', style: 'margin-bottom:10px', onclick: () => yeniden() }, t('Bu konuyu tekrar çöz')) : null,
       h('a', { class: 'btn hayalet tam', href: donus.href }, donus.ad),
     ));
     scrollTo(0, 0);
@@ -722,19 +723,19 @@ function satirCubuk(etiket, oran, sag, link) {
 
 // Haftalık yarış kartı
 function yarisKarti() {
-  const kart = h('div', { class: 'kart' }, h('h3', {}, 'Bu haftanın yarışı'), h('p', { class: 'soluk kucuk' }, 'Yükleniyor…'));
+  const kart = h('div', { class: 'kart' }, h('h3', {}, t('Bu haftanın yarışı')), h('p', { class: 'soluk kucuk' }, t('Yükleniyor…')));
   haftalikYaris().then(sonuc => {
-    if (!sonuc) return kart.replaceChildren(h('h3', {}, 'Bu haftanın yarışı'), h('p', { class: 'soluk kucuk' }, 'İnternet gelince güncellenir.'));
+    if (!sonuc) return kart.replaceChildren(h('h3', {}, t('Bu haftanın yarışı')), h('p', { class: 'soluk kucuk' }, t('İnternet gelince güncellenir.')));
     const enCok = Math.max(1, ...Object.values(sonuc).map(s => s.cozulen));
     const lider = Object.entries(sonuc).sort((a, b) => b[1].cozulen - a[1].cozulen)[0];
-    kart.replaceChildren(h('h3', {}, 'Bu haftanın yarışı'),
+    kart.replaceChildren(h('h3', {}, t('Bu haftanın yarışı')),
       h('ul', { class: 'liste' }, S.profiller.filter(p => sonuc[p.id]).map(p => {
         const s = sonuc[p.id];
         return h('li', {}, h('span', {}, p.ad, lider && lider[1].cozulen > 0 && lider[0] === p.id ? ' 👑' : ''),
           h('div', { class: 'cubuk' }, h('i', { style: `width:${Math.round(s.cozulen / enCok * 100)}%` })),
-          h('span', { class: 'yuzde', style: 'width:auto' }, `${s.cozulen} soru · %${s.cozulen ? Math.round(s.dogru / s.cozulen * 100) : 0}`));
+          h('span', { class: 'yuzde', style: 'width:auto' }, t('{0} soru · %{1}', [s.cozulen, s.cozulen ? Math.round(s.dogru / s.cozulen * 100) : 0])));
       })),
-      h('p', { class: 'soluk kucuk', style: 'margin:8px 0 0' }, 'Her pazartesi sıfırlanır.'));
+      h('p', { class: 'soluk kucuk', style: 'margin:8px 0 0' }, t('Her pazartesi sıfırlanır.')));
   });
   return kart;
 }
@@ -745,7 +746,7 @@ function sayfaSecim() {
   ekrana(h('section', { style: 'padding-top:6vh' },
     h('div', { class: 'ortala', style: 'margin-bottom:22px' },
       h('div', { class: 'logo-isaret', style: 'width:56px;height:56px;font-size:1.5rem;margin:0 auto 12px;border-radius:14px' }, 'Aa'),
-      h('h1', {}, 'İngilizce Defterim'),
+      h('h1', {}, t('İngilizce Defterim')),
       h('p', { class: 'soluk' }, 'Kim çalışıyor?')),
     h('div', { class: 'profil-secim' }, S.profiller.map(p => h('button', { class: 'profil-kart', type: 'button', onclick: () => profilSec(p.id) },
       h('span', { class: 'profil-harf' }, p.ad[0]), h('b', {}, p.ad, p.pinli ? h('span', { class: 'kilit-ikon', 'aria-label': 'PIN ile korunuyor' }, ' 🔒') : null),
@@ -759,7 +760,7 @@ function sayfaSecim() {
 async function profilSec(id) {
   const p = S.profiller.find(x => x.id === id);
   if (p?.pinli && !anahtarAl(id)) return pinEkrani(p);
-  ekrana(h('p', { class: 'bos' }, 'Yükleniyor…'));
+  ekrana(h('p', { class: 'bos' }, t('Yükleniyor…')));
   // Anahtar sunucuda geçersizse (yönetici PIN'i değiştirdi) veri boş görünmesin, PIN yeniden sorulsun
   if (p?.pinli && navigator.onLine !== false) {
     const { data, error } = await sb.rpc('ing_izinli_profiller');
@@ -771,7 +772,7 @@ async function profilSec(id) {
     yedekle();
   } catch (err) {
     return ekrana(h('div', { class: 'kart' }, h('h2', {}, 'Bir sorun oldu'), h('p', {}, String(err.message || err)),
-      h('button', { class: 'btn', onclick: () => location.reload() }, 'Tekrar dene')));
+      h('button', { class: 'btn', onclick: () => location.reload() }, t('Tekrar dene'))));
   }
   if (!S.profil.seviye) return seviyeSecEkrani();
   if (location.hash.startsWith('#/secim')) location.hash = '#/'; else yonlendir();
@@ -833,8 +834,8 @@ function pinEkrani(p, not) {
       return profilSec(p.id);
     }
     if (data.pinsiz) return profilSec(p.id);
-    if (data.kilit) mesaj.textContent = `Çok fazla yanlış deneme. Kilit saat ${new Date(data.kilit).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })} olunca açılır.`;
-    else mesaj.textContent = `PIN yanlış. ${data.kalan} deneme hakkın kaldı.`;
+    if (data.kilit) mesaj.textContent = t('Çok fazla yanlış deneme. Kilit saat {0} olunca açılır.', [new Date(data.kilit).toLocaleTimeString(dilLocale(), { hour: '2-digit', minute: '2-digit' })]);
+    else mesaj.textContent = t('PIN yanlış. {0} deneme hakkın kaldı.', [data.kalan]);
   };
   const bas = r => {
     if (bekliyor) return;
@@ -849,7 +850,7 @@ function pinEkrani(p, not) {
     if (/^[0-9]$/.test(e.key)) bas(e.key); else if (e.key === 'Backspace') bas('sil');
   }
   document.addEventListener('keydown', klavye);
-  const tus = (r, etiket = r) => h('button', { class: 'pin-tus', type: 'button', 'aria-label': r === 'sil' ? 'Sil' : r, onclick: () => bas(r) }, etiket);
+  const tus = (r, etiket = r) => h('button', { class: 'pin-tus', type: 'button', 'aria-label': r === 'sil' ? t('Sil') : r, onclick: () => bas(r) }, etiket);
   ciz();
   ekrana(h('section', { style: 'padding-top:6vh' },
     h('a', { href: '#/secim', class: 'kucuk', onclick: () => { localStorage.removeItem(PROFIL_ANAHTAR); S.profil = null; } }, '← Profiller'),
@@ -895,6 +896,7 @@ function seviyeyiYaz(sv) {
   const p = S.profiller.find(x => x.id === S.profil.id); if (p) p.seviye = sv;
   try { localStorage.setItem(PROFILLER_ANAHTAR, JSON.stringify(S.profiller)); } catch { /* yok say */ }
   yedekle();
+  dilUygula(); // Otomatik dil seviyeye göre değişir
 }
 
 // Kendi seviyesini seçen profiller zorlanıyorsa bir alt seviye önerilir (haftada en çok bir kez).
@@ -910,19 +912,43 @@ function altSeviyeKarti() {
   if (oran >= 0.4) return null;
   const alt = SEVIYELER[sevSira(p.seviye) - 1];
   const kart = h('div', { class: 'kart vurgu-sari' },
-    h('h3', {}, 'Bu seviye biraz zor mu geliyor?'),
-    h('p', {}, `${p.seviye} seviyesindeki son ${ilgili.length} soruda doğru oranın %${Math.round(oran * 100)}. İstersen bir süre ${alt} seviyesinde çalışıp sonra geri dönebilirsin.`),
+    h('h3', {}, t('Bu seviye biraz zor mu geliyor?')),
+    h('p', {}, t('{0} seviyesindeki son {1} soruda doğru oranın %{2}. İstersen bir süre {3} seviyesinde çalışıp sonra geri dönebilirsin.', [p.seviye, ilgili.length, Math.round(oran * 100), alt])),
     h('div', { class: 'btnler' },
       h('button', { class: 'btn', type: 'button', style: 'flex:1', onclick: async () => {
         const { error } = await sb.rpc('ing_seviye_sec', { p_profil: p.id, p_seviye: alt });
-        if (error) return toast(agHatasi(error) ? 'Seviye değiştirmek için internet gerekli' : error.message);
+        if (error) return toast(agHatasi(error) ? t('Seviye değiştirmek için internet gerekli') : error.message);
         localStorage.setItem(ALT_SORULDU(p.id), String(Date.now()));
-        seviyeyiYaz(alt); toast(`Seviyen ${alt} oldu`); kart.remove();
-      } }, `Evet, ${alt}${alt.endsWith('1') ? "'e" : "'ye"} geç`),
+        seviyeyiYaz(alt); toast(t('Seviyen {0} oldu', [alt])); kart.remove();
+      } }, t('Evet, {0} seviyesine geç', [alt])),
       h('button', { class: 'btn ikincil', type: 'button', style: 'flex:1', onclick: () => {
         localStorage.setItem(ALT_SORULDU(p.id), String(Date.now())); kart.remove();
-      } }, 'Hayır, devam')));
+      } }, t('Hayır, devam'))));
   return kart;
+}
+
+// ---------- arayüz dili (dil.js) ----------
+// Profilin seçimi (Otomatik / Türkçe / English) ve seviyesi dili belirler; profil yokken ve yönetici panelinde Türkçe.
+function kabukDil() {
+  const m = { '': 'Bugün', konular: 'Görevler', kelimeler: 'Kelimeler', sbs: 'SBS', ilerleme: 'İlerleme' };
+  document.querySelectorAll('.alt a').forEach(a => { if (m[a.dataset.r] !== undefined) a.textContent = t(m[a.dataset.r]); });
+  document.getElementById('degistir').textContent = t('Değiştir');
+  const logo = document.querySelector('.logo');
+  if (logo?.lastChild?.nodeType === 3) logo.lastChild.textContent = ' ' + t('İngilizce Defterim');
+  document.title = t('İngilizce Defterim');
+}
+function dilUygula(zorla = null) {
+  dilAyarla(zorla || (S.profil ? dilBelirle(dilSecimi(S.profil.id), S.profil.seviye) : 'tr'));
+  kabukDil();
+}
+function dilKarti() {
+  const p = S.profil;
+  const sec = h('select', { 'aria-label': t('Arayüz dili'), onchange: e => {
+    dilSecimiYaz(p.id, e.target.value); dilUygula(); sayfaIlerleme(); toast(t('Dil kaydedildi'));
+  } }, [['otomatik', t('Otomatik')], ['tr', 'Türkçe'], ['en', 'English']].map(([v, ad]) => h('option', { value: v, selected: v === dilSecimi(p.id) }, ad)));
+  return h('div', { class: 'kart' }, h('h3', {}, t('Arayüz dili')),
+    h('p', { class: 'soluk kucuk' }, t('Otomatik: A1-A2 Türkçe, B1 ve üzeri İngilizce.')), sec,
+    h('p', { class: 'soluk kucuk', style: 'margin:8px 0 0' }, t('Sadece arayüz (düğmeler, menüler, uyarılar) değişir; konu anlatımları ve açıklamalar Türkçe kalır.')));
 }
 
 function setKabuk(acik) {
@@ -935,27 +961,27 @@ function setKabuk(acik) {
 function hedefKarti() {
   const hedef = gunlukHedef(); const cozulen = bugunCozulen();
   const gunSay = gunSayilari(asilCevaplar(), S.eski);
-  const gunAd = ['Pz', 'Pt', 'Sa', 'Ça', 'Pe', 'Cu', 'Ct'];
+  const gunAd = [t('Pz'), t('Pt'), t('Sa'), t('Ça'), t('Pe'), t('Cu'), t('Ct')];
   const son7 = Array.from({ length: 7 }, (_, i) => gunEkle(i - 6)).map(g => {
     const n = gunSay[g] || 0;
-    return h('div', { class: 'gun7' }, h('span', { class: 'nokta' + (n >= hedef ? ' tam' : n > 0 ? ' yarim' : ''), title: `${g}: ${n} soru` }, n >= hedef ? '✓' : ''),
+    return h('div', { class: 'gun7' }, h('span', { class: 'nokta' + (n >= hedef ? ' tam' : n > 0 ? ' yarim' : ''), title: t('{0}: {1} soru', [g, n]) }, n >= hedef ? '✓' : ''),
       h('small', {}, gunAd[new Date(g + 'T12:00').getDay()]));
   });
-  const sec = h('select', { 'aria-label': 'Günlük hedef', class: 'hedef-sec', onchange: async e => {
+  const sec = h('select', { 'aria-label': t('Günlük hedef'), class: 'hedef-sec', onchange: async e => {
     const yeni = Number(e.target.value);
     const { error } = await sb.rpc('ing_hedef_ayarla', { p_profil: S.profil.id, p_hedef: yeni });
-    if (error) { e.target.value = String(hedef); return toast(agHatasi(error) ? 'Hedefi değiştirmek için internet gerekli' : 'Hedef kaydedilemedi'); }
-    S.profil.gunluk_hedef = yeni; toast(`Günlük hedef: ${yeni} soru`); sayfaBugun();
-  } }, [5, 10, 15, 20, 30, 50].map(n => h('option', { value: n, selected: n === hedef }, `${n} soru`)));
+    if (error) { e.target.value = String(hedef); return toast(agHatasi(error) ? t('Hedefi değiştirmek için internet gerekli') : t('Hedef kaydedilemedi')); }
+    S.profil.gunluk_hedef = yeni; toast(t('Günlük hedef: {0} soru', [yeni])); sayfaBugun();
+  } }, [5, 10, 15, 20, 30, 50].map(n => h('option', { value: n, selected: n === hedef }, t('{0} soru', [n]))));
   const sr = seri(S.cevaplar, S.eski);
   return h('div', { class: 'kart' },
     h('div', { class: 'hedef-ust' },
-      h('div', {}, h('h3', { style: 'margin:0' }, cozulen >= hedef ? 'Bugünkü hedef tamam 🎯' : 'Günlük hedef'),
-        h('span', { class: 'soluk kucuk' }, `${Math.min(cozulen, hedef)} / ${hedef} soru`)),
-      h('div', { class: 'seri' + (sr ? '' : ' sifir') }, h('b', {}, `🔥 ${sr}`), h('small', {}, 'gün seri'))),
+      h('div', {}, h('h3', { style: 'margin:0' }, cozulen >= hedef ? t('Bugünkü hedef tamam 🎯') : t('Günlük hedef')),
+        h('span', { class: 'soluk kucuk' }, t('{0} / {1} soru', [Math.min(cozulen, hedef), hedef]))),
+      h('div', { class: 'seri' + (sr ? '' : ' sifir') }, h('b', {}, `🔥 ${sr}`), h('small', {}, t('gün seri')))),
     h('div', { class: 'ilerleme-cubuk', style: 'margin:10px 0 14px' }, h('i', { style: `width:${Math.min(100, cozulen / hedef * 100)}%` })),
     h('div', { class: 'gun7-satir' }, son7),
-    h('div', { class: 'hedef-alt' }, h('span', { class: 'soluk kucuk' }, 'Hedefini seç:'), sec));
+    h('div', { class: 'hedef-alt' }, h('span', { class: 'soluk kucuk' }, t('Hedefini seç:')), sec));
 }
 
 function gununOkumasi() {
@@ -977,39 +1003,39 @@ function sayfaBugun() {
   ekrana(h('section', {},
     KARSILAMA.karsilamaKarti(),
     yarim ? h('div', { class: 'kart' },
-      h('h3', {}, '⏸️ Yarım kalan çalışma'),
-      h('p', { class: 'soluk kucuk' }, `${yarim.baslik}: ${Math.min(yarim.bitenler, yarim.toplam)}/${yarim.toplam} soru çözüldü.`),
+      h('h3', {}, t('⏸️ Yarım kalan çalışma')),
+      h('p', { class: 'soluk kucuk' }, t('{0}: {1}/{2} soru çözüldü.', [yarim.baslik, Math.min(yarim.bitenler, yarim.toplam), yarim.toplam])),
       h('div', { class: 'btnler' },
-        h('button', { class: 'btn', style: 'flex:1', onclick: () => yarimDevam(yarim) }, 'Kaldığın yerden devam et'),
-        h('button', { class: 'btn hayalet', onclick: () => { yarimSil(); sayfaBugun(); } }, 'Bırak'))) : null,
+        h('button', { class: 'btn', style: 'flex:1', onclick: () => yarimDevam(yarim) }, t('Kaldığın yerden devam et')),
+        h('button', { class: 'btn hayalet', onclick: () => { yarimSil(); sayfaBugun(); } }, t('Bırak')))) : null,
     h('div', { class: 'kart vurgu' },
-      h('h1', {}, `Merhaba ${S.profil.ad}`),
-      h('p', {}, cozulen ? `Bugün ${cozulen} soru çözdün. ` + (vade.length ? `${vade.length} tekrar sorusu bekliyor.` : 'Tekrarların bitti!') :
-        vade.length ? `Bugün ${vade.length} tekrar sorun var, yanında yeni sorular da gelecek.` : 'Bugün tekrar sorun yok, yeni sorularla devam.'),
-      h('p', { class: 'kucuk' }, 'Gramer tekrarı, kelimeler ve günün okuması.'),
-      h('button', { class: 'btn acik', onclick: gunlukBaslat }, cozulen ? 'Bir tur daha' : 'Bugünkü çalışmayı başlat')),
+      h('h1', {}, t('Merhaba {0}', [S.profil.ad])),
+      h('p', {}, cozulen ? t('Bugün {0} soru çözdün. ', [cozulen]) + (vade.length ? t('{0} tekrar sorusu bekliyor.', [vade.length]) : t('Tekrarların bitti!')) :
+        vade.length ? t('Bugün {0} tekrar sorun var, yanında yeni sorular da gelecek.', [vade.length]) : t('Bugün tekrar sorun yok, yeni sorularla devam.')),
+      h('p', { class: 'kucuk' }, t('Gramer tekrarı, kelimeler ve günün okuması.')),
+      h('button', { class: 'btn acik', onclick: gunlukBaslat }, cozulen ? t('Bir tur daha') : t('Bugünkü çalışmayı başlat'))),
     zayif.length ? h('div', { class: 'kart zayif-kart' },
-      h('h3', {}, '🎯 Bugün şuna çalış'),
-      h('p', { class: 'soluk kucuk' }, 'En çok zorlandığın konular (son cevaplarından kaçı doğru):'),
+      h('h3', {}, t('🎯 Bugün şuna çalış')),
+      h('p', { class: 'soluk kucuk' }, t('En çok zorlandığın konular (son cevaplarından kaçı doğru):')),
       h('ul', { class: 'liste' }, zayif.map(z => satirCubuk(konuEtiket(z.id), z.oran,
         `${z.son.filter(Boolean).length}/${z.son.length}`, KONULAR[z.id] ? `#/konu/${z.id}` : '#/konular'))),
       h('button', { class: 'btn ikincil', onclick: () => zayifPratik(zayif.map(z => z.id)) },
-        zayif.length > 1 ? 'Bu konulardan karışık çöz' : 'Bu konuyu çöz')) : null,
+        zayif.length > 1 ? t('Bu konulardan karışık çöz') : t('Bu konuyu çöz'))) : null,
     hedefKarti(),
     YOL.bugunKarti(),
     h('div', { class: 'ikili' },
       h('a', { class: 'kart mini-kart', href: `#/okuma/${okuma.id}` },
-        h('span', { class: 'rozet' }, `Oku · ${okuma.sev}`), h('b', {}, okuma.baslik),
-        h('span', { class: 'soluk kucuk' }, okunan.has(okuma.id) ? 'Tekrar oku' : 'Günün metni')),
+        h('span', { class: 'rozet' }, t('Oku · {0}', [okuma.sev])), h('b', {}, okuma.baslik),
+        h('span', { class: 'soluk kucuk' }, okunan.has(okuma.id) ? t('Tekrar oku') : t('Günün metni'))),
       h('a', { class: 'kart mini-kart', href: '#/dinle' },
-        h('span', { class: 'rozet sari' }, 'Dinle'), h('b', {}, '🔊 10 cümle'),
-        h('span', { class: 'soluk kucuk' }, 'Duyduğunu yaz')),
+        h('span', { class: 'rozet sari' }, t('Dinle')), h('b', {}, t('🔊 10 cümle')),
+        h('span', { class: 'soluk kucuk' }, t('Duyduğunu yaz'))),
       h('a', { class: 'kart mini-kart', href: '#/konus' },
-        h('span', { class: 'rozet kirmizi' }, 'Konuş'), h('b', {}, '🎤 10 cümle'),
-        h('span', { class: 'soluk kucuk' }, 'Sesli söyle'))),
-    kelimeVade ? h('div', { class: 'kart' }, h('h3', {}, 'Kelime tekrarı'),
-      h('p', { class: 'soluk' }, `${kelimeVade} kelimenin tekrar zamanı geldi.`),
-      h('a', { class: 'btn ikincil', href: '#/kelime-tekrar' }, 'Kelimeleri tekrar et')) : null,
+        h('span', { class: 'rozet kirmizi' }, t('Konuş')), h('b', {}, t('🎤 10 cümle')),
+        h('span', { class: 'soluk kucuk' }, t('Sesli söyle')))),
+    kelimeVade ? h('div', { class: 'kart' }, h('h3', {}, t('Kelime tekrarı')),
+      h('p', { class: 'soluk' }, t('{0} kelimenin tekrar zamanı geldi.', [kelimeVade])),
+      h('a', { class: 'btn ikincil', href: '#/kelime-tekrar' }, t('Kelimeleri tekrar et'))) : null,
     yarisKarti(),
   ));
 }
@@ -1023,8 +1049,8 @@ function zayifPratik(idler) {
     const adet = Math.ceil(10 / idler.length);
     sorular.push(...HAVUZ.filter(q => q.konu === id).map(q => [puan(q), q]).sort((a, b) => b[0] - a[0]).slice(0, adet).map(x => x[1]));
   }
-  if (!sorular.length) return toast('Bu konularda soru bulunamadı.');
-  oturum({ baslik: 'Zayıf konular', sorular: karistir(sorular).slice(0, 10), kaynak: 'pratik', yeniden: () => zayifPratik(idler) });
+  if (!sorular.length) return toast(t('Bu konularda soru bulunamadı.'));
+  oturum({ baslik: t('Zayıf konular'), sorular: karistir(sorular).slice(0, 10), kaynak: 'pratik', yeniden: () => zayifPratik(idler) });
 }
 
 // Günlük akış: gramer tekrarı -> kelime tekrarı -> günün okuması (boş adım atlanır)
@@ -1036,13 +1062,13 @@ function gunlukBaslat() {
   const kelimeVar = S.kelimeler.some(k => k.sonraki <= bugun());
   const okuma = gununOkumasi().metin;
   const adimlar = [];
-  if (sorular.length) adimlar.push({ ad: 'Gramer tekrarı', calistir: (sonra, ust) => oturum({ baslik: 'Günlük çalışma · ' + ust, sorular, kaynak: 'bugun', sonra }) });
-  if (kelimeVar) adimlar.push({ ad: 'Kelime tekrarı', calistir: (sonra, ust) => kelimeTekrar({ enCok: 8, sonra, ust }) });
-  if (okuma) adimlar.push({ ad: 'Günün okuması', calistir: () => { akis = { okuma: okuma.id, adim: adimlar.length + '/' + adimlar.length }; location.hash = '#/okuma/' + okuma.id; } });
-  if (!adimlar.length) return toast('Şu an sorulacak soru kalmadı. Yarın yeni tekrarların olacak!');
+  if (sorular.length) adimlar.push({ ad: t('Gramer tekrarı'), calistir: (sonra, ust) => oturum({ baslik: t('Günlük çalışma · ') + ust, sorular, kaynak: 'bugun', sonra }) });
+  if (kelimeVar) adimlar.push({ ad: t('Kelime tekrarı'), calistir: (sonra, ust) => kelimeTekrar({ enCok: 8, sonra, ust }) });
+  if (okuma) adimlar.push({ ad: t('Günün okuması'), calistir: () => { akis = { okuma: okuma.id, adim: adimlar.length + '/' + adimlar.length }; location.hash = '#/okuma/' + okuma.id; } });
+  if (!adimlar.length) return toast(t('Şu an sorulacak soru kalmadı. Yarın yeni tekrarların olacak!'));
   const calistir = n => {
     const sonraki = adimlar[n + 1];
-    adimlar[n].calistir(sonraki ? { ad: sonraki.ad, git: () => calistir(n + 1) } : null, `Adım ${n + 1}/${adimlar.length}`);
+    adimlar[n].calistir(sonraki ? { ad: sonraki.ad, git: () => calistir(n + 1) } : null, t('Adım {0}/{1}', [n + 1, adimlar.length]));
   };
   calistir(0);
 }
@@ -1106,17 +1132,17 @@ async function sayfaGorevKitabi() {
   window.addEventListener('resize', boyla);
   window.addEventListener('hashchange', () => window.removeEventListener('resize', boyla), { once: true });
   try {
-    const { kitapAc } = await import('./agac.js?v=16');
+    const { kitapAc } = await import('./agac.js?v=17');
     if (kap.isConnected) kitapAc(kap, window.ingKopru);
   } catch (e) {
-    kap.replaceChildren(h('div', { class: 'kart' }, h('p', {}, 'Görev kitabı yüklenemedi. İnternete bağlanıp sayfayı yenile.')));
+    kap.replaceChildren(h('div', { class: 'kart' }, h('p', {}, t('Görev kitabı yüklenemedi. İnternete bağlanıp sayfayı yenile.'))));
   }
 }
 
 function konuPratik(id) {
   const k = KONULAR[id];
   oturum({ baslik: k.ad, sorular: karistir(HAVUZ.filter(q => q.konu === id)).slice(0, 8), kaynak: 'pratik',
-    donus: { href: '#/konular', ad: 'Görevlere dön' }, yeniden: () => konuPratik(id) });
+    donus: { href: '#/konular', ad: t('Görevlere dön') }, yeniden: () => konuPratik(id) });
 }
 
 function sayfaKonu(id) {
@@ -1127,16 +1153,16 @@ function sayfaKonu(id) {
   const kutuda = [...S.kutular.values()].filter(x => x.konu === id).length;
   const yildiz = konuYildiz(id, konuIstat(asilCevaplar(), S.eski?.konular));
   ekrana(h('section', {},
-    h('a', { href: '#/konular', class: 'kucuk' }, '← Görevler'),
+    h('a', { href: '#/konular', class: 'kucuk' }, t('← Görevler')),
     h('h1', { style: 'margin-top:10px' }, k.ad),
     h('span', { class: 'rozet' }, k.sev), ' ',
-    h('span', { class: 'agac-yildiz buyuk', 'aria-label': `${yildiz} yıldız` }, h('b', {}, '★'.repeat(yildiz)), '★'.repeat(3 - yildiz)),
+    h('span', { class: 'agac-yildiz buyuk', 'aria-label': t('{0} yıldız', [yildiz]) }, h('b', {}, '★'.repeat(yildiz)), '★'.repeat(3 - yildiz)),
     h('div', { class: 'kural-kutu', style: 'margin:16px 0' }, k.kural),
     h('div', { class: 'istatlar' },
-      h('div', { class: 'istat' }, h('b', {}, s ? `%${Math.round(s.oran * 100)}` : '–'), h('span', {}, 'son 10 cevap')),
-      h('div', { class: 'istat' }, h('b', {}, s?.toplam || 0), h('span', {}, 'toplam cevap')),
-      h('div', { class: 'istat' }, h('b', {}, kutuda), h('span', {}, 'tekrar kutusunda'))),
-    h('button', { class: 'btn tam', onclick: () => konuPratik(id) }, `Bu konudan pratik yap (${Math.min(sayi, 8)} soru)`),
+      h('div', { class: 'istat' }, h('b', {}, s ? yuzdeYaz(Math.round(s.oran * 100)) : '–'), h('span', {}, t('son 10 cevap'))),
+      h('div', { class: 'istat' }, h('b', {}, s?.toplam || 0), h('span', {}, t('toplam cevap'))),
+      h('div', { class: 'istat' }, h('b', {}, kutuda), h('span', {}, t('tekrar kutusunda')))),
+    h('button', { class: 'btn tam', onclick: () => konuPratik(id) }, t('Bu konudan pratik yap ({0} soru)', [Math.min(sayi, 8)])),
   ));
 }
 
@@ -1149,41 +1175,41 @@ function meslekiPratik(alan) {
   const havuz = karistir(MESLEKI_SORULAR.filter(q => q.konu === alan))
     .sort((x, y) => (sonDogru.get(x.id) === true) - (sonDogru.get(y.id) === true));
   oturum({ baslik: a.ad, sorular: havuz.slice(0, 10), kaynak: 'mesleki',
-    donus: { href: '#/mesleki', ad: 'Mesleki dile dön' }, yeniden: () => meslekiPratik(alan) });
+    donus: { href: '#/mesleki', ad: t('Mesleki dile dön') }, yeniden: () => meslekiPratik(alan) });
 }
 function sayfaMesleki() {
   if (!meslekiAcik()) { location.hash = '#/konular'; return; }
   const ist = konuIstat(asilCevaplar(), S.eski?.konular);
   const ekli = ekliCiftler();
   ekrana(h('section', {},
-    h('a', { href: '#/konular', class: 'kucuk' }, '← Görevler'),
-    h('h1', { style: 'margin-top:10px' }, 'Mesleki dil'),
-    h('p', { class: 'soluk' }, 'İş hayatında ve mühendislikte kullanılan İngilizce. Yanlış yaptıkların tekrar kutusuna girer.'),
+    h('a', { href: '#/konular', class: 'kucuk' }, t('← Görevler')),
+    h('h1', { style: 'margin-top:10px' }, t('Mesleki dil')),
+    h('p', { class: 'soluk' }, t('İş hayatında ve mühendislikte kullanılan İngilizce. Yanlış yaptıkların tekrar kutusuna girer.')),
     ...Object.entries(MESLEKI_ALANLAR).map(([id, a]) => {
       const s = ist[id]; const sayi = MESLEKI_SORULAR.filter(q => q.konu === id).length;
       return h('div', { class: 'kart' },
         h('h2', {}, `${a.ikon} ${a.ad}`),
-        h('p', { class: 'soluk kucuk' }, a.aciklama, s ? ` Son 10 cevapta %${Math.round(s.oran * 100)} doğru.` : ''),
+        h('p', { class: 'soluk kucuk' }, a.aciklama, s ? t(' Son 10 cevapta %{0} doğru.', [Math.round(s.oran * 100)]) : ''),
         h('div', { class: 'kural-kutu' }, a.kural),
-        h('button', { class: 'btn tam', style: 'margin:12px 0', onclick: () => meslekiPratik(id) }, `Pratik yap (10 soru, havuzda ${sayi})`),
+        h('button', { class: 'btn tam', style: 'margin:12px 0', onclick: () => meslekiPratik(id) }, t('Pratik yap (10 soru, havuzda {0})', [sayi])),
         h('ul', { class: 'liste' }, a.desteler.map(did => {
           const d = DESTE[did]; const n = d.kelimeler.filter(k => ekli.has(ciftAnahtar(k[0], k[1]))).length;
-          return satirCubuk(`Kelimeler · ${d.ad}`, n / d.kelimeler.length, `${n}/${d.kelimeler.length}`, `#/deste/${d.id}`);
+          return satirCubuk(t('Kelimeler · {0}', [d.ad]), n / d.kelimeler.length, `${n}/${d.kelimeler.length}`, `#/deste/${d.id}`);
         })));
     })));
 }
 
 function sayfaKelimeler() {
-  const en = h('input', { type: 'text', placeholder: 'ör. reliable', autocapitalize: 'off', required: true, maxlength: 200 });
-  const tr = h('input', { type: 'text', placeholder: 'ör. güvenilir', required: true, maxlength: 200 });
-  const ornek = h('input', { type: 'text', placeholder: 'İstersen örnek cümle', maxlength: 300 });
+  const en = h('input', { type: 'text', placeholder: t('ör. reliable'), autocapitalize: 'off', required: true, maxlength: 200 });
+  const tr = h('input', { type: 'text', placeholder: t('ör. güvenilir'), required: true, maxlength: 200 });
+  const ornek = h('input', { type: 'text', placeholder: t('İstersen örnek cümle'), maxlength: 300 });
   const uyari = h('div');
-  const ekleDugme = h('button', { class: 'btn', type: 'submit' }, 'Ekle');
+  const ekleDugme = h('button', { class: 'btn', type: 'submit' }, t('Ekle'));
   let onaylanan = null; // "Yine de ekle" denen yazım
   let kontrolde = false; // kontrol sürerken ikinci gönderim olmasın
   const ekle = kelime => {
     kelimeEkleYerel([[kelime, tr.value.trim(), ornek.value.trim()]]);
-    toast('Kelime eklendi'); sayfaKelimeler();
+    toast(t('Kelime eklendi')); sayfaKelimeler();
   };
   en.addEventListener('input', () => { uyari.replaceChildren(); onaylanan = null; });
   tr.addEventListener('input', () => { if (onaylanan) { uyari.replaceChildren(); onaylanan = null; } });
@@ -1198,25 +1224,25 @@ function sayfaKelimeler() {
       const var_ = S.kelimeler.find(k => k.en.trim().toLowerCase() === kelime.toLowerCase());
       const yeniAnlam = tr.value.trim();
       const zatenVar = var_.tr.toLocaleLowerCase('tr').split(/\s*[,;]\s*/).includes(yeniAnlam.toLocaleLowerCase('tr'));
-      uyari.replaceChildren(h('div', { class: 'kilit-uyari' }, `"${var_.en}" zaten kelimelerinde var (${var_.tr}).`,
+      uyari.replaceChildren(h('div', { class: 'kilit-uyari' }, t('"{0}" zaten kelimelerinde var ({1}).', [var_.en, var_.tr]),
         yeniAnlam && !zatenVar ? h('div', { style: 'margin-top:8px' },
           h('button', { type: 'button', class: 'oneri', onclick: () => {
             kelimeGuncelle(var_, { tr: `${var_.tr}, ${yeniAnlam}` });
-            toast(`"${yeniAnlam}" anlamı eklendi`); sayfaKelimeler();
-          } }, `"${yeniAnlam}" anlamını da ekle`)) : null));
+            toast(t('"{0}" anlamı eklendi', [yeniAnlam])); sayfaKelimeler();
+          } }, t('"{0}" anlamını da ekle', [yeniAnlam]))) : null));
       return;
     }
     if (onaylanan === kelime.toLowerCase()) return ekle(kelime);
-    kontrolde = true; ekleDugme.disabled = true; ekleDugme.textContent = 'Kontrol ediliyor…';
+    kontrolde = true; ekleDugme.disabled = true; ekleDugme.textContent = t('Kontrol ediliyor…');
     const kontrol = await yazimKontrol(kelime);
-    kontrolde = false; ekleDugme.disabled = false; ekleDugme.textContent = 'Ekle';
+    kontrolde = false; ekleDugme.disabled = false; ekleDugme.textContent = t('Ekle');
     if (en.value.trim().replace(/\s+/g, ' ') !== kelime) return; // bu sırada kelime değiştirildiyse ekleme
     if (kontrol.bulundu !== false) {
       // Yazım tamam: anlamı yapay zekâya sor (yoksa ya da cevap gelmezse direkt ekle)
       const anlam = tr.value.trim();
-      kontrolde = true; ekleDugme.disabled = true; ekleDugme.textContent = 'Anlamı kontrol ediliyor…';
+      kontrolde = true; ekleDugme.disabled = true; ekleDugme.textContent = t('Anlamı kontrol ediliyor…');
       const yz = await yapayZeka({ tur: 'kelime', kelime, anlam });
-      kontrolde = false; ekleDugme.disabled = false; ekleDugme.textContent = 'Ekle';
+      kontrolde = false; ekleDugme.disabled = false; ekleDugme.textContent = t('Ekle');
       if (en.value.trim().replace(/\s+/g, ' ') !== kelime || tr.value.trim() !== anlam) return;
       if (!yz || yz.hata || yz.uygun !== false) return ekle(kelime);
       onaylanan = kelime.toLowerCase();
@@ -1230,33 +1256,33 @@ function sayfaKelimeler() {
     }
     onaylanan = kelime.toLowerCase();
     uyari.replaceChildren(h('div', { class: 'kilit-uyari' },
-      h('b', {}, `"${kelime}" sözlükte bulunamadı.`), ' Yazımı doğru mu?',
-      kontrol.oneriler.length ? h('div', { style: 'margin-top:8px' }, 'Bunu mu demek istedin? ',
+      h('b', {}, t('"{0}" sözlükte bulunamadı.', [kelime])), t(' Yazımı doğru mu?'),
+      kontrol.oneriler.length ? h('div', { style: 'margin-top:8px' }, t('Bunu mu demek istedin? '),
         ...kontrol.oneriler.map(o => h('button', { type: 'button', class: 'oneri', onclick: () => {
           en.value = o; uyari.replaceChildren(); onaylanan = null; tr.focus();
         } }, o))) : null,
-      h('div', { class: 'kucuk soluk', style: 'margin-top:8px' }, 'Doğru olduğundan eminsen tekrar "Ekle"ye bas.')));
+      h('div', { class: 'kucuk soluk', style: 'margin-top:8px' }, t('Doğru olduğundan eminsen tekrar "Ekle"ye bas.'))));
   } },
-    h('h3', {}, 'Yeni kelime ekle'),
-    h('label', {}, 'İngilizcesi'), en, uyari, h('label', {}, 'Türkçesi'), tr, h('label', {}, 'Örnek cümle'), ornek,
+    h('h3', {}, t('Yeni kelime ekle')),
+    h('label', {}, t('İngilizcesi')), en, uyari, h('label', {}, t('Türkçesi')), tr, h('label', {}, t('Örnek cümle')), ornek,
     h('div', { class: 'btnler' }, ekleDugme));
   const vade = S.kelimeler.filter(k => k.sonraki <= bugun()).length;
   ekrana(h('section', {},
-    h('h1', {}, 'Kelimelerim'),
-    h('p', { class: 'soluk' }, 'Öğrendiğin kelimeleri ekle; bildikçe daha seyrek, unuttukça daha sık sorulur.'),
-    vade ? h('a', { class: 'btn tam', href: '#/kelime-tekrar', style: 'margin-bottom:14px' }, `${vade} kelimeyi tekrar et`) : null,
+    h('h1', {}, t('Kelimelerim')),
+    h('p', { class: 'soluk' }, t('Öğrendiğin kelimeleri ekle; bildikçe daha seyrek, unuttukça daha sık sorulur.')),
+    vade ? h('a', { class: 'btn tam', href: '#/kelime-tekrar', style: 'margin-bottom:14px' }, t('{0} kelimeyi tekrar et', [vade])) : null,
     desteKarti(),
     form,
-    h('div', { class: 'kart' }, h('h3', {}, `Tüm kelimeler (${S.kelimeler.length})`),
+    h('div', { class: 'kart' }, h('h3', {}, t('Tüm kelimeler ({0})', [S.kelimeler.length])),
       S.kelimeler.length ? h('ul', { class: 'liste' }, S.kelimeler.map(k => {
         const li = h('li', {},
           h('span', {}, h('b', {}, k.en), ' — ', k.tr),
-          sesVar ? h('button', { class: 'ses-kucuk', type: 'button', 'aria-label': `${k.en} sesli oku`, onclick: () => seslendir(k.en) }, '🔊') : null,
-          h('button', { class: 'ses-kucuk', type: 'button', 'aria-label': `${k.en} düzenle`, title: 'Düzenle', onclick: () => kelimeDuzenle(k, li) }, '✎'),
-          h('span', { class: 'rozet' + (k.kutu <= 1 ? ' kirmizi' : k.kutu >= 4 ? '' : ' sari') }, `kutu ${k.kutu}`));
+          sesVar ? h('button', { class: 'ses-kucuk', type: 'button', 'aria-label': t('{0} sesli oku', [k.en]), onclick: () => seslendir(k.en) }, '🔊') : null,
+          h('button', { class: 'ses-kucuk', type: 'button', 'aria-label': t('{0} düzenle', [k.en]), title: t('Düzenle'), onclick: () => kelimeDuzenle(k, li) }, '✎'),
+          h('span', { class: 'rozet' + (k.kutu <= 1 ? ' kirmizi' : k.kutu >= 4 ? '' : ' sari') }, t('kutu {0}', [k.kutu])));
         return li;
       }))
-        : h('p', { class: 'bos' }, 'Henüz kelime yok.'))));
+        : h('p', { class: 'bos' }, t('Henüz kelime yok.')))));
 }
 
 // Kelimeyi hemen cihazda değiştirir, Supabase'e kuyrukla gönderir (gönderilmemiş kelimede istemci_id ile)
@@ -1267,34 +1293,34 @@ function kelimeGuncelle(k, degisen) {
 
 // Listedeki satırı düzenleme formuna çevirir: İngilizcesi, anlamları (virgülle), örnek cümle; silme de burada
 function kelimeDuzenle(k, li) {
-  const en = h('input', { type: 'text', value: k.en, maxlength: 200, required: true, autocapitalize: 'off', 'aria-label': 'İngilizcesi' });
-  const tr = h('input', { type: 'text', value: k.tr, maxlength: 200, required: true, 'aria-label': 'Türkçesi' });
-  const ornek = h('input', { type: 'text', value: k.ornek || '', maxlength: 300, placeholder: 'İstersen örnek cümle', 'aria-label': 'Örnek cümle' });
+  const en = h('input', { type: 'text', value: k.en, maxlength: 200, required: true, autocapitalize: 'off', 'aria-label': t('İngilizcesi') });
+  const tr = h('input', { type: 'text', value: k.tr, maxlength: 200, required: true, 'aria-label': t('Türkçesi') });
+  const ornek = h('input', { type: 'text', value: k.ornek || '', maxlength: 300, placeholder: t('İstersen örnek cümle'), 'aria-label': t('Örnek cümle') });
   const mesaj = h('p', { class: 'hata kucuk', role: 'alert' });
   const form = h('form', { class: 'kelime-duzen', onsubmit: e => {
     e.preventDefault();
     const yeniEn = en.value.trim().replace(/\s+/g, ' '), yeniTr = tr.value.trim().replace(/\s+/g, ' ');
-    if (!yeniEn || !yeniTr) return (mesaj.textContent = 'İngilizcesi ve Türkçesi boş olamaz.');
+    if (!yeniEn || !yeniTr) return (mesaj.textContent = t('İngilizcesi ve Türkçesi boş olamaz.'));
     if (yeniEn.toLowerCase() !== k.en.trim().toLowerCase() && ekliKelimeler().has(yeniEn.toLowerCase()))
-      return (mesaj.textContent = `"${yeniEn}" zaten kelimelerinde var.`);
+      return (mesaj.textContent = t('"{0}" zaten kelimelerinde var.', [yeniEn]));
     const degisen = { en: yeniEn, tr: yeniTr, ornek: ornek.value.trim() || null };
     if (degisen.en === k.en && degisen.tr === k.tr && degisen.ornek === (k.ornek || null)) return sayfaKelimeler();
     kelimeGuncelle(k, degisen);
-    toast('Kelime güncellendi'); sayfaKelimeler();
+    toast(t('Kelime güncellendi')); sayfaKelimeler();
   } },
-    h('label', {}, 'İngilizcesi'), en,
-    h('label', {}, 'Türkçesi'), tr,
-    h('p', { class: 'soluk kucuk', style: 'margin:4px 0 0' }, 'Birden çok anlamı varsa virgülle ayır: özlemek, kaçırmak'),
-    h('label', {}, 'Örnek cümle'), ornek, mesaj,
+    h('label', {}, t('İngilizcesi')), en,
+    h('label', {}, t('Türkçesi')), tr,
+    h('p', { class: 'soluk kucuk', style: 'margin:4px 0 0' }, t('Birden çok anlamı varsa virgülle ayır: özlemek, kaçırmak')),
+    h('label', {}, t('Örnek cümle')), ornek, mesaj,
     h('div', { class: 'btnler' },
-      h('button', { class: 'btn', type: 'submit' }, 'Kaydet'),
-      h('button', { class: 'btn ikincil', type: 'button', onclick: () => sayfaKelimeler() }, 'Vazgeç'),
+      h('button', { class: 'btn', type: 'submit' }, t('Kaydet')),
+      h('button', { class: 'btn ikincil', type: 'button', onclick: () => sayfaKelimeler() }, t('Vazgeç')),
       h('button', { class: 'btn tehlike', type: 'button', onclick: () => {
-        if (!confirm(`"${k.en}" kelimelerinden silinsin mi? Bu kelimenin tekrar geçmişi de silinir.`)) return;
+        if (!confirm(t('"{0}" kelimelerinden silinsin mi? Bu kelimenin tekrar geçmişi de silinir.', [k.en]))) return;
         S.kelimeler = S.kelimeler.filter(x => x !== k);
         yaz({ tip: 'kelime-sil', id: k.id, istemci_id: k.istemci_id, profil: S.profil.id });
-        toast('Kelime silindi'); sayfaKelimeler();
-      } }, 'Sil')));
+        toast(t('Kelime silindi')); sayfaKelimeler();
+      } }, t('Sil'))));
   li.replaceChildren(form); li.classList.add('duzenleniyor'); en.focus();
 }
 
@@ -1375,8 +1401,8 @@ const ekliCiftler = () => new Set(S.kelimeler.map(k => ciftAnahtar(k.en, k.tr)))
 function desteKarti() {
   const ekli = ekliCiftler(); const sev = sevSira(S.profil.seviye);
   const sirali = [...DESTELER].sort((x, y) => Math.abs(sevSira(x.sev) - sev) - Math.abs(sevSira(y.sev) - sev));
-  return h('div', { class: 'kart' }, h('h3', {}, 'Hazır desteler'),
-    h('p', { class: 'soluk kucuk' }, 'Konulara göre seçilmiş kelimeler. Bir desteyi aç, istediklerini kelimelerine ekle.'),
+  return h('div', { class: 'kart' }, h('h3', {}, t('Hazır desteler')),
+    h('p', { class: 'soluk kucuk' }, t('Konulara göre seçilmiş kelimeler. Bir desteyi aç, istediklerini kelimelerine ekle.')),
     h('ul', { class: 'liste' }, sirali.map(d => {
       const n = d.kelimeler.filter(k => ekli.has(ciftAnahtar(k[0], k[1]))).length;
       return satirCubuk(`${d.sev} · ${d.ad}`, n / d.kelimeler.length, `${n}/${d.kelimeler.length}`, `#/deste/${d.id}`);
@@ -1423,24 +1449,24 @@ function sayfaDeste(id) {
   const ekle = async (liste, dugme) => {
     if (dugme) dugme.disabled = true;
     const n = await kelimeleriEkle(liste);
-    if (n) toast(n > GUNLUK_YENI_KELIME ? `${n} kelime eklendi. Her gün en çok ${GUNLUK_YENI_KELIME} tanesi tekrarına girecek.` : `${n} kelime eklendi.`);
+    if (n) toast(n > GUNLUK_YENI_KELIME ? t('{0} kelime eklendi. Her gün en çok {1} tanesi tekrarına girecek.', [n, GUNLUK_YENI_KELIME]) : t('{0} kelime eklendi.', [n]));
     sayfaDeste(id);
   };
   ekrana(h('section', {},
-    d.mesleki ? h('a', { href: '#/mesleki', class: 'kucuk' }, '← Mesleki dil') : h('a', { href: '#/kelimeler', class: 'kucuk' }, '← Kelimelerim'),
+    d.mesleki ? h('a', { href: '#/mesleki', class: 'kucuk' }, t('← Mesleki dil')) : h('a', { href: '#/kelimeler', class: 'kucuk' }, t('← Kelimelerim')),
     h('h1', { style: 'margin-top:10px' }, d.ad),
-    h('span', { class: 'rozet' }, d.sev), ' ', h('span', { class: 'soluk kucuk' }, `${d.kelimeler.length - kalan.length}/${d.kelimeler.length} kelime eklendi`),
+    h('span', { class: 'rozet' }, d.sev), ' ', h('span', { class: 'soluk kucuk' }, t('{0}/{1} kelime eklendi', [d.kelimeler.length - kalan.length, d.kelimeler.length])),
     kalan.length ? h('div', { class: 'btnler', style: 'margin:14px 0' },
-      h('button', { class: 'btn', style: 'flex:1', onclick: e => ekle(kalan.slice(0, 10), e.target) }, kalan.length > 10 ? '10 yeni kelime ekle' : `Kalan ${kalan.length} kelimeyi ekle`),
-      kalan.length > 10 ? h('button', { class: 'btn ikincil', style: 'flex:1', onclick: e => ekle(kalan, e.target) }, `Hepsini ekle (${kalan.length})`) : null)
-      : h('p', { class: 'kural-kutu', style: 'margin:14px 0' }, 'Bu destenin tüm kelimeleri kelimelerinde. Tekrar zamanı gelince karşına çıkacaklar.'),
-    h('p', { class: 'soluk kucuk' }, 'İpucu: Günde 10 yeni kelime idealdir. Eklediklerin "Kelime tekrarı"nda sorulur.'),
+      h('button', { class: 'btn', style: 'flex:1', onclick: e => ekle(kalan.slice(0, 10), e.target) }, kalan.length > 10 ? t('10 yeni kelime ekle') : t('Kalan {0} kelimeyi ekle', [kalan.length])),
+      kalan.length > 10 ? h('button', { class: 'btn ikincil', style: 'flex:1', onclick: e => ekle(kalan, e.target) }, t('Hepsini ekle ({0})', [kalan.length])) : null)
+      : h('p', { class: 'kural-kutu', style: 'margin:14px 0' }, t('Bu destenin tüm kelimeleri kelimelerinde. Tekrar zamanı gelince karşına çıkacaklar.')),
+    h('p', { class: 'soluk kucuk' }, t('İpucu: Günde 10 yeni kelime idealdir. Eklediklerin "Kelime tekrarı"nda sorulur.')),
     h('div', { class: 'kart' }, h('ul', { class: 'liste deste-liste' }, d.kelimeler.map(k => {
       const var_ = ekli.has(ciftAnahtar(k[0], k[1]));
       return h('li', {},
         h('span', {}, h('b', {}, k[0]), ' — ', k[1], h('div', { class: 'kucuk soluk' }, k[2])),
-        sesVar ? h('button', { class: 'ses-kucuk', type: 'button', 'aria-label': `${k[0]} sesli oku`, onclick: () => seslendir(k[0]) }, '🔊') : null,
-        var_ ? h('span', { class: 'rozet' }, '✓') : h('button', { class: 'ekle-kucuk', type: 'button', 'aria-label': `${k[0]} ekle`, onclick: e => ekle([k], e.target) }, '+'));
+        sesVar ? h('button', { class: 'ses-kucuk', type: 'button', 'aria-label': t('{0} sesli oku', [k[0]]), onclick: () => seslendir(k[0]) }, '🔊') : null,
+        var_ ? h('span', { class: 'rozet' }, '✓') : h('button', { class: 'ekle-kucuk', type: 'button', 'aria-label': t('{0} ekle', [k[0]]), onclick: e => ekle([k], e.target) }, '+'));
     })))));
 }
 
@@ -1489,10 +1515,10 @@ function kelimeTekrar({ enCok = 20, sonra = null, ust = '' } = {}) {
   let i = 0, bildi = 0;
   function goster() {
     if (i >= liste.length) {
-      return ekrana(h('div', { class: 'kart ortala' }, h('h1', {}, 'Kelime tekrarı bitti'),
+      return ekrana(h('div', { class: 'kart ortala' }, h('h1', {}, t('Kelime tekrarı bitti')),
         h('div', { class: 'seviye-buyuk' }, `${bildi}/${liste.length}`),
-        h('div', { class: 'btnler' }, sonra ? h('button', { class: 'btn tam', onclick: () => sonra.git() }, `Devam: ${sonra.ad}`) : null,
-          h('a', { class: 'btn ' + (sonra ? 'hayalet ' : '') + 'tam', href: '#/' }, sonra ? 'Ana sayfaya dön' : 'Ana sayfa'))));
+        h('div', { class: 'btnler' }, sonra ? h('button', { class: 'btn tam', onclick: () => sonra.git() }, t('Devam: {0}', [sonra.ad])) : null,
+          h('a', { class: 'btn ' + (sonra ? 'hayalet ' : '') + 'tam', href: '#/' }, sonra ? t('Ana sayfaya dön') : t('Ana sayfa')))));
     }
     const k = liste[i];
     const yer = cumledeKelime(k.en, k.ornek);
@@ -1500,12 +1526,12 @@ function kelimeTekrar({ enCok = 20, sonra = null, ust = '' } = {}) {
     // Cümledeki biçim kelimenin kendisinden farklıysa (caught ↔ catch) kök ipucu olarak verilir
     const kokIpucu = yer && normal(yer.bicim) !== normal(k.en) ? k.en : null;
     let ipucu = 0, bitti = false;
-    const girdi = h('input', { type: 'text', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', placeholder: 'İngilizcesini yaz', 'aria-label': 'Cevap' });
+    const girdi = h('input', { type: 'text', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', placeholder: t('İngilizcesini yaz'), 'aria-label': t('Cevap') });
     const ip = ipucuAlani(beklenen, n => { ipucu = n; });
-    const kontrol = h('button', { class: 'btn', type: 'submit', style: 'flex:1' }, 'Kontrol et');
-    const bilmiyorum = h('button', { class: 'btn ikincil', type: 'button', onclick: () => sonuclandir(false, '') }, 'Bilmiyorum');
+    const kontrol = h('button', { class: 'btn', type: 'submit', style: 'flex:1' }, t('Kontrol et'));
+    const bilmiyorum = h('button', { class: 'btn ikincil', type: 'button', onclick: () => sonuclandir(false, '') }, t('Bilmiyorum'));
     const geri = h('div');
-    const devam = h('button', { class: 'btn tam', hidden: true, onclick: () => { i++; goster(); } }, 'Devam');
+    const devam = h('button', { class: 'btn tam', hidden: true, onclick: () => { i++; goster(); } }, t('Devam'));
     function sonuclandir(dogru, verilen, yakin) {
       if (bitti) return; bitti = true;
       girdi.disabled = true; kontrol.hidden = true; bilmiyorum.hidden = true; ip.dugme.hidden = true;
@@ -1519,11 +1545,11 @@ function kelimeTekrar({ enCok = 20, sonra = null, ust = '' } = {}) {
       // zayıf konu ve yıldız hesapları yalnız gramer konularına (KONULAR) baktığı için onlara karışmaz. soru_id en çok 40 karakter.
       cevapKaydet({ id: `kelime:${k.en}`.slice(0, 40), konu: 'kelime' }, dogru, verilen, 'kelime', { kutusuz: true });
       geri.replaceChildren(h('div', { class: 'geri-bildirim ' + (dogru ? 'dogru' : 'yanlis') },
-        h('b', {}, dogru ? (yakin ? `Neredeyse tam! Doğru yazımı: ${beklenen}` : ipucu ? 'İpucuyla doğru!' : 'Doğru!')
-          : verilen ? `Doğrusu: ${beklenen}` : `Cevap: ${beklenen}`),
+        h('b', {}, dogru ? (yakin ? t('Neredeyse tam! Doğru yazımı: {0}', [beklenen]) : ipucu ? t('İpucuyla doğru!') : t('Doğru!'))
+          : verilen ? t('Doğrusu: {0}', [beklenen]) : t('Cevap: {0}', [beklenen])),
         h('p', { style: 'font-family:Georgia,serif;font-size:1.3rem;margin:8px 0 2px' }, k.en, ' ', h('span', { class: 'soluk kucuk' }, '— ' + k.tr)),
         k.ornek ? h('p', { class: 'soluk', style: 'margin:0' }, k.ornek) : null,
-        sesVar ? h('div', { class: 'btnler', style: 'margin-top:8px' }, sesDugmesi(k.en), k.ornek ? sesDugmesi(k.ornek, '🔊 Örnek cümle') : null) : null));
+        sesVar ? h('div', { class: 'btnler', style: 'margin-top:8px' }, sesDugmesi(k.en), k.ornek ? sesDugmesi(k.ornek, t('🔊 Örnek cümle')) : null) : null));
       devam.hidden = false; devam.focus();
       seslendir(k.en, 0.92, true); // kendiliğinden çalan sesin yokluğu uyarı çıkarmaz; düğmeye basılırsa çıkar
     }
@@ -1535,20 +1561,20 @@ function kelimeTekrar({ enCok = 20, sonra = null, ust = '' } = {}) {
     } }, girdi, ip.yazi, h('div', { class: 'btnler' }, bilmiyorum, kontrol, ip.dugme));
     const soru = yer
       ? h('div', {},
-          h('p', { class: 'soluk kucuk' }, 'Boşluğa gelen kelimeyi yaz:'),
+          h('p', { class: 'soluk kucuk' }, t('Boşluğa gelen kelimeyi yaz:')),
           h('p', { style: 'font-family:Georgia,serif;font-size:1.25rem;line-height:1.5;margin:8px 0' },
             k.ornek.slice(0, yer.bas), h('span', { class: 'bosluk' }, '_____'), k.ornek.slice(yer.son)),
-          h('p', { class: 'kucuk', style: 'margin:0' }, h('b', {}, k.tr), kokIpucu ? h('span', { class: 'soluk' }, ` · kelime: ${kokIpucu}`) : null))
-      : h('div', {}, h('p', { class: 'soluk kucuk' }, 'İngilizcesi ne?'), h('div', { class: 'buyuk' }, k.tr));
+          h('p', { class: 'kucuk', style: 'margin:0' }, h('b', {}, k.tr), kokIpucu ? h('span', { class: 'soluk' }, t(' · kelime: {0}', [kokIpucu])) : null))
+      : h('div', {}, h('p', { class: 'soluk kucuk' }, t('İngilizcesi ne?')), h('div', { class: 'buyuk' }, k.tr));
     ekrana(h('section', {},
-      h('div', { class: 'soru-ust' }, h('span', {}, ust ? 'Kelime tekrarı · ' + ust : 'Kelime tekrarı'), h('span', {}, `${i + 1} / ${liste.length}`)),
+      h('div', { class: 'soru-ust' }, h('span', {}, ust ? t('Kelime tekrarı · ') + ust : t('Kelime tekrarı')), h('span', {}, `${i + 1} / ${liste.length}`)),
       h('div', { class: 'ilerleme-cubuk' }, h('i', { style: `width:${(i / liste.length) * 100}%` })),
       h('div', { class: 'kart kelime-kart' }, soru),
       form, geri, h('div', { class: 'btnler' }, devam),
-      h('button', { class: 'btn hayalet tam', onclick: () => { i = liste.length; goster(); } }, 'Bitir')));
+      h('button', { class: 'btn hayalet tam', onclick: () => { i = liste.length; goster(); } }, t('Bitir'))));
     setTimeout(() => girdi.focus(), 150);
   }
-  if (!liste.length) return ekrana(h('p', { class: 'bos' }, 'Şu an tekrar edilecek kelime yok.'), h('a', { class: 'btn tam', href: '#/kelimeler' }, 'Kelimelere dön'));
+  if (!liste.length) return ekrana(h('p', { class: 'bos' }, t('Şu an tekrar edilecek kelime yok.')), h('a', { class: 'btn tam', href: '#/kelimeler' }, t('Kelimelere dön')));
   goster();
 }
 
@@ -1574,22 +1600,22 @@ function dinlemeHavuzu({ onEk = 'dn_', kaynak = 'dinle', konu = 'dinleme', enUzu
 }
 
 function sayfaDinle() {
-  if (!sesVar) return ekrana(h('div', { class: 'kart' }, h('h2', {}, 'Bu tarayıcı sesli okumayı desteklemiyor'),
-    h('p', {}, 'Telefonda Chrome ya da Safari ile açmayı dene.'), h('a', { class: 'btn', href: '#/' }, 'Ana sayfa')));
+  if (!sesVar) return ekrana(h('div', { class: 'kart' }, h('h2', {}, t('Bu tarayıcı sesli okumayı desteklemiyor')),
+    h('p', {}, t('Telefonda Chrome ya da Safari ile açmayı dene.')), h('a', { class: 'btn', href: '#/' }, t('Ana sayfa'))));
   const liste = dinlemeHavuzu();
   let i = 0, dogruSay = 0;
   function goster() {
-    if (i >= liste.length) return ekrana(h('div', { class: 'kart ortala' }, h('h1', {}, 'Dinleme bitti'),
+    if (i >= liste.length) return ekrana(h('div', { class: 'kart ortala' }, h('h1', {}, t('Dinleme bitti')),
       h('div', { class: 'seviye-buyuk' }, `${dogruSay}/${liste.length}`),
-      h('p', { class: 'soluk' }, 'Yanlış yazdığın cümleler sonraki dinlemelerde yine karşına çıkar.'),
-      h('div', { class: 'btnler' }, h('a', { class: 'btn ikincil', href: '#/', style: 'flex:1' }, 'Ana sayfa'),
-        h('button', { class: 'btn', style: 'flex:1', onclick: sayfaDinle }, 'Yeni 10 cümle'))));
+      h('p', { class: 'soluk' }, t('Yanlış yazdığın cümleler sonraki dinlemelerde yine karşına çıkar.')),
+      h('div', { class: 'btnler' }, h('a', { class: 'btn ikincil', href: '#/', style: 'flex:1' }, t('Ana sayfa')),
+        h('button', { class: 'btn', style: 'flex:1', onclick: sayfaDinle }, t('Yeni 10 cümle')))));
     const d = liste[i]; let ipucu = 0, bitti = false;
-    const girdi = h('textarea', { rows: 2, autocomplete: 'off', autocapitalize: 'sentences', spellcheck: 'false', placeholder: 'Duyduğunu yaz', 'aria-label': 'Duyduğun cümle' });
-    const kontrol = h('button', { class: 'btn', type: 'submit', style: 'flex:1' }, 'Kontrol et');
+    const girdi = h('textarea', { rows: 2, autocomplete: 'off', autocapitalize: 'sentences', spellcheck: 'false', placeholder: t('Duyduğunu yaz'), 'aria-label': t('Duyduğun cümle') });
+    const kontrol = h('button', { class: 'btn', type: 'submit', style: 'flex:1' }, t('Kontrol et'));
     const ip = ipucuAlani(d.cumle, n => { ipucu = n; });
     const geri = h('div');
-    const devam = h('button', { class: 'btn tam', hidden: true, onclick: () => { i++; goster(); } }, 'Devam');
+    const devam = h('button', { class: 'btn tam', hidden: true, onclick: () => { i++; goster(); } }, t('Devam'));
     const form = h('form', { onsubmit: e => {
       e.preventDefault(); if (bitti || !girdi.value.trim()) return; bitti = true;
       girdi.disabled = true; kontrol.hidden = true; ip.dugme.hidden = true;
@@ -1605,23 +1631,23 @@ function sayfaDinle() {
         return h('span', { class: n && !yazilan.has(n) && !n.split(' ').every(x => yazilan.has(x)) ? 'kacan' : '' }, w + ' ');
       });
       geri.replaceChildren(h('div', { class: 'geri-bildirim ' + (dogru ? 'dogru' : 'yanlis') },
-        h('b', {}, tam ? (ipucu ? 'İpucuyla doğru!' : 'Doğru!') : yakin ? 'Neredeyse tam! Küçük bir yazım farkı var.' : 'Cümle şuydu:'),
+        h('b', {}, tam ? (ipucu ? t('İpucuyla doğru!') : t('Doğru!')) : yakin ? t('Neredeyse tam! Küçük bir yazım farkı var.') : t('Cümle şuydu:')),
         h('p', { class: 'dikte' }, isaretli),
-        !tam ? h('p', { class: 'kucuk soluk', style: 'margin:0' }, 'Kırmızı kelimeler senin yazdığında yok ya da farklı.') : null));
+        !tam ? h('p', { class: 'kucuk soluk', style: 'margin:0' }, t('Kırmızı kelimeler senin yazdığında yok ya da farklı.')) : null));
       devam.hidden = false; devam.focus();
     } }, girdi, ip.yazi, h('div', { class: 'btnler' }, kontrol, ip.dugme));
     ekrana(h('section', {},
-      h('div', { class: 'soru-ust' }, h('span', {}, 'Dinle ve yaz'), h('span', {}, `${i + 1} / ${liste.length}`)),
+      h('div', { class: 'soru-ust' }, h('span', {}, t('Dinle ve yaz')), h('span', {}, `${i + 1} / ${liste.length}`)),
       h('div', { class: 'ilerleme-cubuk' }, h('i', { style: `width:${(i / liste.length) * 100}%` })),
       h('div', { class: 'kart ortala dinle-kart' },
-        h('button', { class: 'dinle-buyuk', type: 'button', 'aria-label': 'Cümleyi dinle', onclick: () => seslendir(d.cumle) }, '🔊'),
+        h('button', { class: 'dinle-buyuk', type: 'button', 'aria-label': t('Cümleyi dinle'), onclick: () => seslendir(d.cumle) }, '🔊'),
         h('div', { class: 'btnler', style: 'justify-content:center;margin-top:8px' },
-          h('button', { class: 'btn ikincil', type: 'button', onclick: () => seslendir(d.cumle, 0.6) }, '🐢 Yavaş dinle'))),
+          h('button', { class: 'btn ikincil', type: 'button', onclick: () => seslendir(d.cumle, 0.6) }, t('🐢 Yavaş dinle')))),
       form, geri, h('div', { class: 'btnler' }, devam),
-      h('button', { class: 'btn hayalet tam', onclick: () => { i = liste.length; goster(); } }, 'Bitir')));
+      h('button', { class: 'btn hayalet tam', onclick: () => { i = liste.length; goster(); } }, t('Bitir'))));
     setTimeout(() => { seslendir(d.cumle); girdi.focus(); }, 250);
   }
-  if (!liste.length) return ekrana(h('p', { class: 'bos' }, 'Şu an dinlenecek cümle yok.'));
+  if (!liste.length) return ekrana(h('p', { class: 'bos' }, t('Şu an dinlenecek cümle yok.')));
   goster();
 }
 
@@ -1661,29 +1687,29 @@ function konusmaPuani(hedef, duyulan) {
 }
 
 function sayfaKonus() {
-  if (!TanimaSinifi) return ekrana(h('div', { class: 'kart' }, h('h2', {}, 'Bu tarayıcı konuşmayı tanımıyor'),
-    h('p', {}, 'Telefonda Chrome (Android) ya da Safari (iPhone) ile aç. Bilgisayarda Chrome ya da Edge çalışır.'), h('a', { class: 'btn', href: '#/' }, 'Ana sayfa')));
+  if (!TanimaSinifi) return ekrana(h('div', { class: 'kart' }, h('h2', {}, t('Bu tarayıcı konuşmayı tanımıyor')),
+    h('p', {}, t('Telefonda Chrome (Android) ya da Safari (iPhone) ile aç. Bilgisayarda Chrome ya da Edge çalışır.')), h('a', { class: 'btn', href: '#/' }, t('Ana sayfa'))));
   const liste = dinlemeHavuzu({ onEk: 'ks_', kaynak: 'konus', konu: 'konusma', enUzun: 60 });
   let i = 0, dogruSay = 0, cevaplanan = 0;
   function goster() {
-    if (i >= liste.length) return ekrana(h('div', { class: 'kart ortala' }, h('h1', {}, 'Konuşma bitti'),
+    if (i >= liste.length) return ekrana(h('div', { class: 'kart ortala' }, h('h1', {}, t('Konuşma bitti')),
       h('div', { class: 'seviye-buyuk' }, `${dogruSay}/${cevaplanan}`),
-      h('p', { class: 'soluk' }, 'Kelimelerin en az %80\'ini doğru söylediğin cümleler doğru sayıldı.'),
-      h('div', { class: 'btnler' }, h('a', { class: 'btn ikincil', href: '#/', style: 'flex:1' }, 'Ana sayfa'),
-        h('button', { class: 'btn', style: 'flex:1', onclick: sayfaKonus }, 'Yeni 10 cümle'))));
+      h('p', { class: 'soluk' }, t('Kelimelerin en az %80\'ini doğru söylediğin cümleler doğru sayıldı.')),
+      h('div', { class: 'btnler' }, h('a', { class: 'btn ikincil', href: '#/', style: 'flex:1' }, t('Ana sayfa')),
+        h('button', { class: 'btn', style: 'flex:1', onclick: sayfaKonus }, t('Yeni 10 cümle')))));
     const d = liste[i]; let enIyi = null, dinliyor = false, tanima = null;
     const cumle = h('p', { class: 'konus-cumle' }, d.cumle);
-    const durum = h('p', { class: 'soluk kucuk ortala', style: 'min-height:1.4em;margin:8px 0 0' }, 'Mikrofona dokun ve cümleyi sesli oku.');
+    const durum = h('p', { class: 'soluk kucuk ortala', style: 'min-height:1.4em;margin:8px 0 0' }, t('Mikrofona dokun ve cümleyi sesli oku.'));
     const sonucAlani = h('div');
-    const ileri = h('button', { class: 'btn tam', onclick: () => sonraki() }, 'Atla');
-    const mikrofon = h('button', { class: 'mikrofon', type: 'button', 'aria-label': 'Söyle', onclick: () => dinle() }, '🎤');
+    const ileri = h('button', { class: 'btn tam', onclick: () => sonraki() }, t('Atla'));
+    const mikrofon = h('button', { class: 'mikrofon', type: 'button', 'aria-label': t('Söyle'), onclick: () => dinle() }, '🎤');
     function goruntule(p, duyulan) {
       cumle.replaceChildren(...p.kelimeler.map(k => h('span', { class: k.tamam ? 'soylendi' : 'soylenmedi' }, k.w + ' ')));
       const yuzde = Math.round(p.oran * 100);
       sonucAlani.replaceChildren(h('div', { class: 'geri-bildirim ' + (p.oran >= 0.8 ? 'dogru' : 'yanlis') },
-        h('b', {}, p.oran === 1 ? 'Mükemmel! 🎉' : p.oran >= 0.8 ? `Çok iyi, %${yuzde}` : `%${yuzde} anlaşıldı, bir daha dene`),
-        h('div', { class: 'kucuk' }, 'Duyduğum: "', duyulan, '"'),
-        p.oran < 1 ? h('div', { class: 'kucuk soluk', style: 'margin-top:4px' }, 'Kırmızı kelimeleri dinleyip tekrar söyle.') : null));
+        h('b', {}, p.oran === 1 ? t('Mükemmel! 🎉') : p.oran >= 0.8 ? t('Çok iyi, %{0}', [yuzde]) : t('%{0} anlaşıldı, bir daha dene', [yuzde])),
+        h('div', { class: 'kucuk' }, t('Duyduğum: "'), duyulan, '"'),
+        p.oran < 1 ? h('div', { class: 'kucuk soluk', style: 'margin-top:4px' }, t('Kırmızı kelimeleri dinleyip tekrar söyle.')) : null));
     }
     function dinle() {
       if (dinliyor) { tanima?.stop(); return; }
@@ -1695,15 +1721,15 @@ function sayfaKonus() {
         const enIyiBu = alternatifler.map(t => ({ t, p: konusmaPuani(d.cumle, t) })).sort((x, y) => y.p.oran - x.p.oran)[0];
         if (!enIyi || enIyiBu.p.oran > enIyi.p.oran) enIyi = enIyiBu;
         goruntule(enIyiBu.p, enIyiBu.t);
-        ileri.textContent = 'Sonraki';
+        ileri.textContent = t('Sonraki');
       };
       tanima.onerror = e => {
-        durum.textContent = e.error === 'not-allowed' || e.error === 'service-not-allowed' ? 'Mikrofon izni verilmedi. Tarayıcı ayarlarından izin ver.'
-          : e.error === 'no-speech' ? 'Ses duyamadım, tekrar dene.' : e.error === 'network' ? 'Konuşma tanıma için internet gerekiyor.' : 'Bir sorun oldu, tekrar dene.';
+        durum.textContent = e.error === 'not-allowed' || e.error === 'service-not-allowed' ? t('Mikrofon izni verilmedi. Tarayıcı ayarlarından izin ver.')
+          : e.error === 'no-speech' ? t('Ses duyamadım, tekrar dene.') : e.error === 'network' ? t('Konuşma tanıma için internet gerekiyor.') : t('Bir sorun oldu, tekrar dene.');
       };
-      tanima.onend = () => { dinliyor = false; mikrofon.classList.remove('dinliyor'); if (durum.textContent === 'Dinliyorum…') durum.textContent = enIyi ? 'İstersen tekrar söyleyebilirsin.' : 'Ses duyamadım, tekrar dene.'; };
-      dinliyor = true; mikrofon.classList.add('dinliyor'); durum.textContent = 'Dinliyorum…';
-      try { tanima.start(); } catch { dinliyor = false; mikrofon.classList.remove('dinliyor'); durum.textContent = 'Mikrofon başlatılamadı, tekrar dene.'; }
+      tanima.onend = () => { dinliyor = false; mikrofon.classList.remove('dinliyor'); if (durum.textContent === 'Dinliyorum…') durum.textContent = enIyi ? t('İstersen tekrar söyleyebilirsin.') : t('Ses duyamadım, tekrar dene.'); };
+      dinliyor = true; mikrofon.classList.add('dinliyor'); durum.textContent = t('Dinliyorum…');
+      try { tanima.start(); } catch { dinliyor = false; mikrofon.classList.remove('dinliyor'); durum.textContent = t('Mikrofon başlatılamadı, tekrar dene.'); }
     }
     function sonraki() {
       tanima?.abort?.();
@@ -1714,17 +1740,17 @@ function sayfaKonus() {
       i++; goster();
     }
     ekrana(h('section', {},
-      h('div', { class: 'soru-ust' }, h('span', {}, 'Konuşma'), h('span', {}, `${i + 1} / ${liste.length}`)),
+      h('div', { class: 'soru-ust' }, h('span', {}, t('Konuşma')), h('span', {}, `${i + 1} / ${liste.length}`)),
       h('div', { class: 'ilerleme-cubuk' }, h('i', { style: `width:${(i / liste.length) * 100}%` })),
       h('div', { class: 'kart ortala' },
-        h('p', { class: 'soluk kucuk' }, 'Bu cümleyi sesli söyle:'),
+        h('p', { class: 'soluk kucuk' }, t('Bu cümleyi sesli söyle:')),
         cumle,
-        sesVar ? h('div', { class: 'btnler', style: 'justify-content:center' }, sesDugmesi(d.cumle, '🔊 Önce dinle'), sesDugmesi(d.cumle, '🐢 Yavaş', 0.6)) : null,
+        sesVar ? h('div', { class: 'btnler', style: 'justify-content:center' }, sesDugmesi(d.cumle, t('🔊 Önce dinle')), sesDugmesi(d.cumle, t('🐢 Yavaş'), 0.6)) : null,
         h('div', { style: 'margin-top:18px' }, mikrofon), durum),
       sonucAlani, h('div', { class: 'btnler' }, ileri),
-      h('button', { class: 'btn hayalet tam', onclick: () => { tanima?.abort?.(); i = liste.length; goster(); } }, 'Bitir')));
+      h('button', { class: 'btn hayalet tam', onclick: () => { tanima?.abort?.(); i = liste.length; goster(); } }, t('Bitir'))));
   }
-  if (!liste.length) return ekrana(h('p', { class: 'bos' }, 'Şu an söylenecek cümle yok.'));
+  if (!liste.length) return ekrana(h('p', { class: 'bos' }, t('Şu an söylenecek cümle yok.')));
   goster();
 }
 
@@ -1732,13 +1758,13 @@ function sayfaKonus() {
 function sayfaOkumalar() {
   const { okunan } = gununOkumasi();
   ekrana(h('section', {},
-    h('a', { href: '#/', class: 'kucuk' }, '← Bugün'),
-    h('h1', { style: 'margin-top:10px' }, 'Okuma metinleri'),
-    h('p', { class: 'soluk' }, 'Renkli kalıplara dokununca anlamları çıkar. Her metnin sonunda anlama soruları var.'),
+    h('a', { href: '#/', class: 'kucuk' }, t('← Bugün')),
+    h('h1', { style: 'margin-top:10px' }, t('Okuma metinleri')),
+    h('p', { class: 'soluk' }, t('Renkli kalıplara dokununca anlamları çıkar. Her metnin sonunda anlama soruları var.')),
     ...SEVIYELER.filter(sev => OKUMALAR.some(o => o.sev === sev)).map(sev => h('div', { class: 'kart' },
-      h('h2', {}, sev, ' ', sev === S.profil.seviye ? h('span', { class: 'rozet' }, 'senin seviyen') : null),
+      h('h2', {}, sev, ' ', sev === S.profil.seviye ? h('span', { class: 'rozet' }, t('senin seviyen')) : null),
       h('ul', { class: 'liste' }, OKUMALAR.filter(o => o.sev === sev).map(o => h('li', {},
-        h('a', { href: `#/okuma/${o.id}` }, o.baslik), h('span', { class: 'kucuk ' + (okunan.has(o.id) ? '' : 'soluk') }, okunan.has(o.id) ? '✓ okundu' : 'yeni'))))))));
+        h('a', { href: `#/okuma/${o.id}` }, o.baslik), h('span', { class: 'kucuk ' + (okunan.has(o.id) ? '' : 'soluk') }, okunan.has(o.id) ? t('✓ okundu') : t('yeni')))))))));
 }
 
 function sayfaOkuma(id) {
@@ -1759,8 +1785,8 @@ function sayfaOkuma(id) {
         h('button', { class: 'btn' + (ekli ? ' ikincil' : ''), type: 'button', disabled: ekli, onclick: async e => {
           e.target.disabled = true;
           kelimeEkleYerel([[kalip, o.kaliplar[kalip] || '', cumle]]);
-          e.target.textContent = '✓ Kelimelerinde'; toast('Kelimelerine eklendi');
-        } }, ekli ? '✓ Kelimelerinde' : '+ Kelimelerime ekle')));
+          e.target.textContent = t('✓ Kelimelerinde'); toast(t('Kelimelerine eklendi'));
+        } }, ekli ? t('✓ Kelimelerinde') : t('+ Kelimelerime ekle'))));
   }
   const paragraf = h('p', { class: 'okuma-metin' });
   o.metin.split(/(\[[^\]]+\])/).forEach(parca => {
@@ -1785,28 +1811,28 @@ function sayfaOkuma(id) {
         const d = cevaplar.filter((x, j) => x === o.sorular[j].a).length;
         const sonraki = OKUMALAR[(OKUMALAR.indexOf(o) + 1) % OKUMALAR.length];
         sonucAlani.replaceChildren(akista ? h('div', { class: 'kart ortala' },
-          h('h1', {}, 'Bugünkü çalışma bitti 🎉'),
-          h('h2', {}, d === o.sorular.length ? 'Hepsi doğru!' : `${d} / ${o.sorular.length} doğru`),
-          h('p', { class: 'soluk' }, 'Beğendiğin kalıpları kelimelerine eklemeyi unutma.'),
-          h('div', { class: 'btnler' }, h('a', { class: 'btn tam', href: '#/', onclick: () => { akis = null; } }, 'Ana sayfaya dön'),
-            h('a', { class: 'btn hayalet tam', href: `#/okuma/${sonraki.id}`, onclick: () => { akis = null; } }, 'Bir metin daha oku'))) : h('div', { class: 'kart ortala' },
-          h('h2', {}, d === o.sorular.length ? 'Hepsi doğru!' : `${d} / ${o.sorular.length} doğru`),
-          h('p', { class: 'soluk' }, 'Beğendiğin kalıpları kelimelerine eklemeyi unutma.'),
-          h('div', { class: 'btnler' }, h('a', { class: 'btn ikincil', href: '#/okuma', style: 'flex:1' }, 'Tüm metinler'),
-            h('a', { class: 'btn', href: `#/okuma/${sonraki.id}`, style: 'flex:1' }, 'Sonraki metin'))));
+          h('h1', {}, t('Bugünkü çalışma bitti 🎉')),
+          h('h2', {}, d === o.sorular.length ? t('Hepsi doğru!') : t('{0} / {1} doğru', [d, o.sorular.length])),
+          h('p', { class: 'soluk' }, t('Beğendiğin kalıpları kelimelerine eklemeyi unutma.')),
+          h('div', { class: 'btnler' }, h('a', { class: 'btn tam', href: '#/', onclick: () => { akis = null; } }, t('Ana sayfaya dön')),
+            h('a', { class: 'btn hayalet tam', href: `#/okuma/${sonraki.id}`, onclick: () => { akis = null; } }, t('Bir metin daha oku')))) : h('div', { class: 'kart ortala' },
+          h('h2', {}, d === o.sorular.length ? t('Hepsi doğru!') : t('{0} / {1} doğru', [d, o.sorular.length])),
+          h('p', { class: 'soluk' }, t('Beğendiğin kalıpları kelimelerine eklemeyi unutma.')),
+          h('div', { class: 'btnler' }, h('a', { class: 'btn ikincil', href: '#/okuma', style: 'flex:1' }, t('Tüm metinler')),
+            h('a', { class: 'btn', href: `#/okuma/${sonraki.id}`, style: 'flex:1' }, t('Sonraki metin')))));
       }
     } }, s.c[k]));
     return h('div', { class: 'okuma-soru' }, h('p', { style: 'font-weight:600' }, `${n + 1}. ${s.s}`), h('div', { class: 'siklar' }, dugmeler));
   });
   ekrana(h('section', {},
-    akista ? h('p', { class: 'soluk kucuk' }, `Günlük çalışma · Adım ${akis.adim}`) : h('a', { href: '#/okuma', class: 'kucuk' }, '← Okuma metinleri'),
+    akista ? h('p', { class: 'soluk kucuk' }, t('Günlük çalışma · Adım {0}', [akis.adim])) : h('a', { href: '#/okuma', class: 'kucuk' }, t('← Okuma metinleri')),
     h('h1', { style: 'margin-top:10px' }, o.baslik),
     h('span', { class: 'rozet' }, o.sev),
     h('div', { class: 'kart', style: 'margin-top:14px' },
-      h('p', { class: 'soluk kucuk' }, 'Renkli kalıplara dokun, anlamı çıksın.'),
+      h('p', { class: 'soluk kucuk' }, t('Renkli kalıplara dokun, anlamı çıksın.')),
       paragraf, balon,
-      sesVar ? h('div', { class: 'btnler' }, sesDugmesi(duzMetin, '🔊 Metni dinle'), sesDugmesi(duzMetin, '🐢 Yavaş', 0.7)) : null),
-    h('div', { class: 'kart' }, h('h3', {}, 'Anlama soruları'), ...sorular),
+      sesVar ? h('div', { class: 'btnler' }, sesDugmesi(duzMetin, t('🔊 Metni dinle')), sesDugmesi(duzMetin, t('🐢 Yavaş'), 0.7)) : null),
+    h('div', { class: 'kart' }, h('h3', {}, t('Anlama soruları')), ...sorular),
     sonucAlani));
 }
 
@@ -1819,26 +1845,26 @@ function ilerlemeGorunumu(V) {
   const gunSay = gunSayilari(V.cevaplar, V.eski);
   const gunler = Array.from({ length: 28 }, (_, i) => gunEkle(i - 27)).map(g => {
     const n = gunSay[g] || 0;
-    return h('span', { class: n >= 30 ? 'd3' : n >= 10 ? 'd2' : n > 0 ? 'd1' : '', title: `${g}: ${n} soru` });
+    return h('span', { class: n >= 30 ? 'd3' : n >= 10 ? 'd2' : n > 0 ? 'd1' : '', title: t('{0}: {1} soru', [g, n]) });
   });
   const enCokYanlis = [...V.kutular.values()].filter(k => SORU[k.soru_id]).sort((a, b) => b.yanlis_sayisi - a.yanlis_sayisi).slice(0, 5);
   return [
     h('div', { class: 'istatlar' },
-      h('div', { class: 'istat' }, h('b', {}, V.profil?.seviye || '–'), h('span', {}, 'seviye')),
-      h('div', { class: 'istat' }, h('b', {}, cozulen), h('span', {}, 'çözülen soru')),
-      h('div', { class: 'istat' }, h('b', {}, `%${oran}`), h('span', {}, 'doğru oranı'))),
+      h('div', { class: 'istat' }, h('b', {}, V.profil?.seviye || '–'), h('span', {}, t('seviye'))),
+      h('div', { class: 'istat' }, h('b', {}, cozulen), h('span', {}, t('çözülen soru'))),
+      h('div', { class: 'istat' }, h('b', {}, yuzdeYaz(oran)), h('span', {}, t('doğru oranı')))),
     h('div', { class: 'istatlar' },
-      h('div', { class: 'istat' }, h('b', {}, seri(V.cevaplar, V.eski)), h('span', {}, 'gün seri')),
-      h('div', { class: 'istat' }, h('b', {}, vadesiGelen(V.kutular).length), h('span', {}, 'bekleyen tekrar')),
-      h('div', { class: 'istat' }, h('b', {}, V.kelimeler.length), h('span', {}, 'kelime'))),
-    h('div', { class: 'kart' }, h('h3', {}, 'Son 4 hafta'), h('div', { class: 'gunler' }, gunler)),
-    h('div', { class: 'kart' }, h('h3', {}, 'Konulara göre (son 10 cevap)'),
+      h('div', { class: 'istat' }, h('b', {}, seri(V.cevaplar, V.eski)), h('span', {}, t('gün seri'))),
+      h('div', { class: 'istat' }, h('b', {}, vadesiGelen(V.kutular).length), h('span', {}, t('bekleyen tekrar'))),
+      h('div', { class: 'istat' }, h('b', {}, V.kelimeler.length), h('span', {}, t('kelime')))),
+    h('div', { class: 'kart' }, h('h3', {}, t('Son 4 hafta')), h('div', { class: 'gunler' }, gunler)),
+    h('div', { class: 'kart' }, h('h3', {}, t('Konulara göre (son 10 cevap)')),
       Object.keys(ist).length ? h('ul', { class: 'liste' }, Object.entries(ist).sort((a, b) => a[1].oran - b[1].oran)
-        .map(([id, k]) => satirCubuk(konuEtiket(id), k.oran, `%${Math.round(k.oran * 100)}`))) : h('p', { class: 'bos' }, 'Henüz cevap yok.')),
-    enCokYanlis.length ? h('div', { class: 'kart' }, h('h3', {}, 'En çok zorlanılan sorular'),
+        .map(([id, k]) => satirCubuk(konuEtiket(id), k.oran, yuzdeYaz(Math.round(k.oran * 100))))) : h('p', { class: 'bos' }, t('Henüz cevap yok.'))),
+    enCokYanlis.length ? h('div', { class: 'kart' }, h('h3', {}, t('En çok zorlanılan sorular')),
       ...enCokYanlis.map(k => { const q = SORU[k.soru_id]; return h('div', { class: 'kural-kutu' },
-        h('div', {}, q.s.replace('___', '…')), h('b', {}, `Doğrusu: ${dogruCevap(q)}`),
-        h('div', { class: 'kucuk soluk' }, `${k.yanlis_sayisi} kez yanlış · kutu ${k.kutu}`)); })) : null,
+        h('div', {}, q.s.replace('___', '…')), h('b', {}, t('Doğrusu: {0}', [dogruCevap(q)])),
+        h('div', { class: 'kucuk soluk' }, t('{0} kez yanlış · kutu {1}', [k.yanlis_sayisi, k.kutu]))); })) : null,
   ];
 }
 
@@ -1846,24 +1872,24 @@ function ilerlemeGorunumu(V) {
 function pinKarti() {
   const p = S.profil;
   const pinAlani = ad => h('input', { type: 'password', inputmode: 'numeric', pattern: '[0-9]*', maxlength: '4', autocomplete: 'off', 'aria-label': ad, placeholder: ad });
-  const eski = p.pinli ? pinAlani('Şu anki PIN') : null;
-  const yeni = pinAlani('Yeni PIN'); const tekrar = pinAlani('Yeni PIN (tekrar)');
+  const eski = p.pinli ? pinAlani(t('Şu anki PIN')) : null;
+  const yeni = pinAlani(t('Yeni PIN')); const tekrar = pinAlani(t('Yeni PIN (tekrar)'));
   const mesaj = h('p', { class: 'kucuk', role: 'status' });
-  const dugme = h('button', { class: 'btn', type: 'submit' }, p.pinli ? "PIN'i değiştir" : 'PIN koy');
+  const dugme = h('button', { class: 'btn', type: 'submit' }, p.pinli ? t('PIN\'i değiştir') : t('PIN koy'));
   const form = h('form', { class: 'pin-form', onsubmit: async e => {
     e.preventDefault(); mesaj.className = 'kucuk hata';
-    if (!/^[0-9]{4}$/.test(yeni.value)) { mesaj.textContent = 'Yeni PIN 4 rakam olmalı.'; return; }
-    if (yeni.value !== tekrar.value) { mesaj.textContent = 'İki yeni PIN aynı değil.'; return; }
-    if (eski && !/^[0-9]{4}$/.test(eski.value)) { mesaj.textContent = "Şu anki PIN'ini gir."; return; }
-    dugme.disabled = true; mesaj.className = 'kucuk soluk'; mesaj.textContent = 'Kaydediliyor…';
+    if (!/^[0-9]{4}$/.test(yeni.value)) { mesaj.textContent = t('Yeni PIN 4 rakam olmalı.'); return; }
+    if (yeni.value !== tekrar.value) { mesaj.textContent = t('İki yeni PIN aynı değil.'); return; }
+    if (eski && !/^[0-9]{4}$/.test(eski.value)) { mesaj.textContent = t('Şu anki PIN\'ini gir.'); return; }
+    dugme.disabled = true; mesaj.className = 'kucuk soluk'; mesaj.textContent = t('Kaydediliyor…');
     const { data, error } = await sb.rpc('ing_pin_degistir', { p_profil: p.id, p_eski: eski?.value || null, p_yeni: yeni.value });
     dugme.disabled = false; mesaj.className = 'kucuk hata';
-    if (error) { mesaj.textContent = agHatasi(error) ? 'PIN değiştirmek için internet gerekli.' : error.message; return; }
+    if (error) { mesaj.textContent = agHatasi(error) ? t('PIN değiştirmek için internet gerekli.') : error.message; return; }
     if (!data.tamam) {
       if (eski) eski.value = '';
       mesaj.textContent = data.kilit
-        ? `Çok fazla yanlış deneme. Kilit saat ${new Date(data.kilit).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })} olunca açılır.`
-        : `Şu anki PIN yanlış. ${data.kalan} deneme hakkın kaldı.`;
+        ? t('Çok fazla yanlış deneme. Kilit saat {0} olunca açılır.', [new Date(data.kilit).toLocaleTimeString(dilLocale(), { hour: '2-digit', minute: '2-digit' })])
+        : t('Şu anki PIN yanlış. {0} deneme hakkın kaldı.', [data.kalan]);
       return;
     }
     anahtarYaz(p.id, data);
@@ -1873,10 +1899,10 @@ function pinKarti() {
     try { localStorage.setItem(PROFILLER_ANAHTAR, JSON.stringify(S.profiller)); } catch { /* yok say */ }
     const yeniKart = pinKarti(); kart.replaceWith(yeniKart);
     const m = yeniKart.querySelector('[role=status]'); m.className = 'kucuk basari';
-    m.textContent = ilk ? 'PIN kondu. Bundan sonra bu profile girerken PIN sorulacak.' : "PIN değişti. Diğer cihazlarda yeni PIN'i girmen gerekecek.";
+    m.textContent = ilk ? t('PIN kondu. Bundan sonra bu profile girerken PIN sorulacak.') : t('PIN değişti. Diğer cihazlarda yeni PIN\'i girmen gerekecek.');
   } }, ...(eski ? [eski] : []), yeni, tekrar, dugme);
   const kart = h('div', { class: 'kart' }, h('h2', {}, '🔒 PIN'),
-    h('p', { class: 'soluk kucuk' }, p.pinli ? "PIN'ini buradan değiştirebilirsin. Unutursan yöneticiye sor." : 'Profiline 4 haneli bir PIN koyarsan başkası giremez.'),
+    h('p', { class: 'soluk kucuk' }, p.pinli ? t('PIN\'ini buradan değiştirebilirsin. Unutursan yöneticiye sor.') : t('Profiline 4 haneli bir PIN koyarsan başkası giremez.')),
     form, mesaj);
   return kart;
 }
@@ -1887,19 +1913,19 @@ function kaldirKarti() {
   const mesaj = h('p', { class: 'kucuk hata', role: 'status' });
   const pin = p.pinli ? h('input', { type: 'password', inputmode: 'numeric', pattern: '[0-9]*', maxlength: '4', autocomplete: 'off', placeholder: 'PIN', 'aria-label': 'PIN' }) : null;
   const onayAlani = h('div', { class: 'pin-form', hidden: true },
-    h('p', { class: 'kucuk' }, `${p.ad} profili listeden kalkar ve bu cihazdan çıkış yapılır. Cevapların ve kelimelerin silinmez; yönetici profili geri getirebilir.`),
+    h('p', { class: 'kucuk' }, t('{0} profili listeden kalkar ve bu cihazdan çıkış yapılır. Cevapların ve kelimelerin silinmez; yönetici profili geri getirebilir.', [p.ad])),
     ...(pin ? [pin] : []),
     h('button', { class: 'btn tehlike', type: 'button', onclick: async e => {
-      if (pin && !/^[0-9]{4}$/.test(pin.value)) { mesaj.textContent = "Onaylamak için PIN'ini gir."; return; }
+      if (pin && !/^[0-9]{4}$/.test(pin.value)) { mesaj.textContent = t('Onaylamak için PIN\'ini gir.'); return; }
       e.target.disabled = true; mesaj.textContent = '';
       const { data, error } = await sb.rpc('ing_profil_kaldir', { p_profil: p.id, p_pin: pin?.value || null });
       e.target.disabled = false;
-      if (error) { mesaj.textContent = agHatasi(error) ? 'Profili kaldırmak için internet gerekli.' : error.message; return; }
+      if (error) { mesaj.textContent = agHatasi(error) ? t('Profili kaldırmak için internet gerekli.') : error.message; return; }
       if (!data.tamam) {
         if (pin) pin.value = '';
         mesaj.textContent = data.kilit
-          ? `Çok fazla yanlış deneme. Kilit saat ${new Date(data.kilit).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })} olunca açılır.`
-          : `PIN yanlış. ${data.kalan} deneme hakkın kaldı.`;
+          ? t('Çok fazla yanlış deneme. Kilit saat {0} olunca açılır.', [new Date(data.kilit).toLocaleTimeString(dilLocale(), { hour: '2-digit', minute: '2-digit' })])
+          : t('PIN yanlış. {0} deneme hakkın kaldı.', [data.kalan]);
         return;
       }
       // Bu cihazdaki izleri temizle
@@ -1908,12 +1934,12 @@ function kaldirKarti() {
       anahtarSil(p.id); localStorage.removeItem(yedekAnahtar(p.id)); localStorage.removeItem(PROFIL_ANAHTAR);
       S.profil = null;
       await profilleriYukle().catch(() => {});
-      toast(`${p.ad} profili kaldırıldı`);
+      toast(t('{0} profili kaldırıldı', [p.ad]));
       location.hash = '#/secim'; yonlendir();
-    } }, 'Evet, profilimi kaldır'),
-    h('button', { class: 'btn ikincil', type: 'button', onclick: () => { onayAlani.hidden = true; ac.hidden = false; mesaj.textContent = ''; } }, 'Vazgeç'));
-  const ac = h('button', { class: 'btn hayalet', type: 'button', onclick: () => { onayAlani.hidden = false; ac.hidden = true; pin?.focus(); } }, 'Profili kaldır');
-  return h('div', { class: 'kart' }, h('h2', {}, 'Profili kaldır'), ac, onayAlani, mesaj);
+    } }, t('Evet, profilimi kaldır')),
+    h('button', { class: 'btn ikincil', type: 'button', onclick: () => { onayAlani.hidden = true; ac.hidden = false; mesaj.textContent = ''; } }, t('Vazgeç')));
+  const ac = h('button', { class: 'btn hayalet', type: 'button', onclick: () => { onayAlani.hidden = false; ac.hidden = true; pin?.focus(); } }, t('Profili kaldır'));
+  return h('div', { class: 'kart' }, h('h2', {}, t('Profili kaldır')), ac, onayAlani, mesaj);
 }
 
 // Kişinin kendi verisini cihazına indirmesi: JSON (tüm kayıtlar) ve CSV (kelimeler, Excel/Anki için)
@@ -1929,26 +1955,26 @@ function verimKarti() {
     await kuyruguGonder();
     const { data, error } = await hepsiniCek(() => sb.from('ing_cevaplar').select('soru_id,konu,dogru,verilen,kaynak,zaman')
       .eq('profil', S.profil.id).order('zaman', { ascending: false }).order('id', { ascending: false }));
-    if (error) return toast(agHatasi(error) ? 'Tüm cevapları indirmek için internet gerekli' : 'Cevaplar alınamadı');
+    if (error) return toast(agHatasi(error) ? t('Tüm cevapları indirmek için internet gerekli') : t('Cevaplar alınamadı'));
     indir(`ingilizce-defterim-${ad()}.json`, JSON.stringify({
-      uygulama: 'İngilizce Defterim', surum: 1, indirme: new Date().toISOString(),
+      uygulama: t('İngilizce Defterim'), surum: 1, indirme: new Date().toISOString(),
       profil: { ad: S.profil.ad, seviye: S.profil.seviye, gunluk_hedef: S.profil.gunluk_hedef },
       kelimeler: S.kelimeler.map(temizle), cevaplar: data, kutular: [...S.kutular.values()].map(temizle),
     }, null, 2), 'application/json');
   };
   const hucre = x => '"' + String(x ?? '').replace(/"/g, '""') + '"';
-  const csv = () => indir(`kelimelerim-${ad()}.csv`, '\ufeff' + [['English', 'Türkçe', 'Örnek cümle'], ...S.kelimeler.map(k => [k.en, k.tr, k.ornek])]
+  const csv = () => indir(`kelimelerim-${ad()}.csv`, '\ufeff' + [[t('English'), t('Türkçe'), t('Örnek cümle')], ...S.kelimeler.map(k => [k.en, k.tr, k.ornek])]
     .map(r => r.map(hucre).join(',')).join('\r\n'), 'text/csv;charset=utf-8');
-  return h('div', { class: 'kart' }, h('h3', {}, 'Verilerim'),
-    h('p', { class: 'soluk kucuk' }, 'Kendi verini cihazına indir. JSON tüm kayıtlarını (kelimeler, cevaplar, tekrar kutuları) içerir; CSV kelimelerini Excel ya da Anki ile açmanı sağlar.'),
+  return h('div', { class: 'kart' }, h('h3', {}, t('Verilerim')),
+    h('p', { class: 'soluk kucuk' }, t('Kendi verini cihazına indir. JSON tüm kayıtlarını (kelimeler, cevaplar, tekrar kutuları) içerir; CSV kelimelerini Excel ya da Anki ile açmanı sağlar.')),
     h('div', { class: 'btnler' },
-      h('button', { class: 'btn ikincil', type: 'button', onclick: json }, 'Tüm verimi indir (JSON)'),
-      h('button', { class: 'btn ikincil', type: 'button', onclick: csv, disabled: !S.kelimeler.length }, 'Kelimelerimi indir (CSV)')));
+      h('button', { class: 'btn ikincil', type: 'button', onclick: json }, t('Tüm verimi indir (JSON)')),
+      h('button', { class: 'btn ikincil', type: 'button', onclick: csv, disabled: !S.kelimeler.length }, t('Kelimelerimi indir (CSV)'))));
 }
 
 function sayfaIlerleme() {
-  ekrana(h('section', {}, h('h1', {}, 'İlerleme'), YOL.ozetKarti(), KARSILAMA.hatirlaticiKarti(), yarisKarti(), ...ilerlemeGorunumu(S), verimKarti(), pinKarti(), kaldirKarti(),
-    h('div', { class: 'ortala' }, h('a', { href: '#/yonetici', class: 'kucuk' }, 'Yönetici'))));
+  ekrana(h('section', {}, h('h1', {}, t('İlerleme')), YOL.ozetKarti(), KARSILAMA.hatirlaticiKarti(), yarisKarti(), ...ilerlemeGorunumu(S), dilKarti(), verimKarti(), pinKarti(), kaldirKarti(),
+    h('div', { class: 'ortala' }, h('a', { href: '#/yonetici', class: 'kucuk' }, t('Yönetici')))));
 }
 
 
@@ -1956,8 +1982,8 @@ function sayfaIlerleme() {
 const SBS_YERLESTIRME = { g: 3, k: 3, c: 2 };      // seviye başına (5 seviye × 8 = 40 soru)
 const SBS_ILERLEME = { g: 8, k: 6, c: 6 };         // bir üst seviyeden 20 soru
 const SBS_GECME = { genel: 0.70, beceri: 0.60 };   // genel en az %70 ve her beceri en az %60
-const konuAdi = k => KONULAR[k]?.ad || { kelime: 'Kelime bilgisi', cumle: 'Cümle kurma' }[k] || k;
-const tarihSaat = t => new Date(t).toLocaleString('tr-TR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+const konuAdi = k => KONULAR[k]?.ad || { kelime: t('Kelime bilgisi'), cumle: t('Cümle kurma') }[k] || k;
+const tarihSaat = t => new Date(t).toLocaleString(dilLocale(), { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
 
 async function sbsDurumu(profil) {
   const [g, c] = await Promise.all([
@@ -1987,10 +2013,10 @@ function sbsSorulariSec(tur, hedef, onceki) {
 }
 
 function internetGerekli(baslik, aciklama) {
-  ekrana(h('div', { class: 'kart ortala' }, h('h2', {}, `${baslik} için internet gerekli`), h('p', { class: 'soluk' }, aciklama),
+  ekrana(h('div', { class: 'kart ortala' }, h('h2', {}, t('{0} için internet gerekli', [baslik])), h('p', { class: 'soluk' }, aciklama),
     h('div', { class: 'btnler' },
-      h('button', { class: 'btn ikincil', style: 'flex:1', onclick: () => yonlendir() }, 'Tekrar dene'),
-      h('a', { class: 'btn', style: 'flex:1', href: S.profil ? '#/' : '#/secim' }, 'Ana sayfa'))));
+      h('button', { class: 'btn ikincil', style: 'flex:1', onclick: () => yonlendir() }, t('Tekrar dene')),
+      h('a', { class: 'btn', style: 'flex:1', href: S.profil ? '#/' : '#/secim' }, t('Ana sayfa')))));
 }
 
 // Sınav sonucu önce bu cihaza yazılır, sunucu kabul edince silinir: son soruda internet koparsa sonuç kaybolmaz.
@@ -2038,73 +2064,73 @@ function sbsYarim(id, D) {
 const sbsYarimSil = id => localStorage.removeItem(sbsYarimAnahtar(id));
 
 async function sayfaSbs() {
-  ekrana(h('p', { class: 'bos' }, 'Yükleniyor…'));
+  ekrana(h('p', { class: 'bos' }, t('Yükleniyor…')));
   try { await profilleriYukle(); } catch { cevrimdisiOl(true); }
   if (!location.hash.startsWith('#/sbs')) return;   // bu arada başka sayfaya geçildiyse üstüne yazma
-  if (cevrimdisi) return internetGerekli('SBS', 'Sınavın 7 günlük kilidi ve sonucu sunucuda tutuluyor, o yüzden SBS internet ister. Bu arada günlük çalışmaya devam edebilirsin.');
+  if (cevrimdisi) return internetGerekli(t('SBS'), t('Sınavın 7 günlük kilidi ve sonucu sunucuda tutuluyor, o yüzden SBS internet ister. Bu arada günlük çalışmaya devam edebilirsin.'));
   // Gönderilememiş sınav varsa önce o gider; gitmeden yeni sınav açılmaz
   if (sbsBekleyen(S.profil.id)) {
     const r = await sbsGonder(S.profil.id);
     if (!location.hash.startsWith('#/sbs')) return;
     if (r?.hata?.code === '42501') return pinGerekti(S.profil.id);
-    if (r?.bekliyor) return ekrana(h('div', { class: 'kart' }, h('h2', {}, 'Sınav sonucun bekliyor'),
-      h('p', {}, 'Son sınavının sonucu bu cihazda duruyor ama henüz gönderilemedi.'),
-      h('button', { class: 'btn', onclick: () => sayfaSbs() }, 'Tekrar gönder')));
-    if (r?.hata) toast('Sonuç kaydedilemedi: ' + r.hata.message);
-    else if (r) { toast('Bekleyen sınav sonucun kaydedildi.'); try { await profilleriYukle(); } catch { /* seviye sonraki açılışta gelir */ } }
+    if (r?.bekliyor) return ekrana(h('div', { class: 'kart' }, h('h2', {}, t('Sınav sonucun bekliyor')),
+      h('p', {}, t('Son sınavının sonucu bu cihazda duruyor ama henüz gönderilemedi.')),
+      h('button', { class: 'btn', onclick: () => sayfaSbs() }, t('Tekrar gönder'))));
+    if (r?.hata) toast(t('Sonuç kaydedilemedi: ') + r.hata.message);
+    else if (r) { toast(t('Bekleyen sınav sonucun kaydedildi.')); try { await profilleriYukle(); } catch { /* seviye sonraki açılışta gelir */ } }
   }
-  S.profil = S.profiller.find(p => p.id === S.profil.id);
+  S.profil = S.profiller.find(p => p.id === S.profil.id); dilUygula();
   let D;
   try { D = await sbsDurumu(S.profil); } catch (err) {
-    return ekrana(h('div', { class: 'kart' }, h('h2', {}, 'Sınav bilgisi alınamadı'), h('p', {}, agHatasi(err) ? 'İnternet bağlantını kontrol edip tekrar dene.' : String(err.message || err)),
-      h('button', { class: 'btn', onclick: () => sayfaSbs() }, 'Tekrar dene')));
+    return ekrana(h('div', { class: 'kart' }, h('h2', {}, t('Sınav bilgisi alınamadı')), h('p', {}, agHatasi(err) ? t('İnternet bağlantını kontrol edip tekrar dene.') : String(err.message || err)),
+      h('button', { class: 'btn', onclick: () => sayfaSbs() }, t('Tekrar dene'))));
   }
   if (!location.hash.startsWith('#/sbs')) return;
   let ust, yarimKart = null;
   if (D.kilitli) {
-    ust = h('div', { class: 'kart' }, h('h3', {}, 'Bir sonraki SBS'),
-      h('p', {}, `${tarihSaat(S.profil.sbs_acilis)} tarihinde açılacak.`),
-      h('p', { class: 'soluk kucuk' }, `SBS'ye ${S.profil.sbs_bekleme_gun} günde bir girilebilir. O zamana kadar günlük çalışmaya devam!`));
+    ust = h('div', { class: 'kart' }, h('h3', {}, t('Bir sonraki SBS')),
+      h('p', {}, t('{0} tarihinde açılacak.', [tarihSaat(S.profil.sbs_acilis)])),
+      h('p', { class: 'soluk kucuk' }, t('SBS\'ye {0} günde bir girilebilir. O zamana kadar günlük çalışmaya devam!', [S.profil.sbs_bekleme_gun])));
   } else if (D.tur === 'ilerleme' && !D.hedef) {
-    ust = h('div', { class: 'kart' }, h('h3', {}, 'En üst seviyedesin (C1)'), h('p', { class: 'soluk' }, 'Bir üst seviye sınavı yok. İstersen yönetici 40 soruluk tam sınavı yeniden açabilir.'));
+    ust = h('div', { class: 'kart' }, h('h3', {}, t('En üst seviyedesin (C1)')), h('p', { class: 'soluk' }, t('Bir üst seviye sınavı yok. İstersen yönetici 40 soruluk tam sınavı yeniden açabilir.')));
   } else {
     const aciklama = D.tur === 'yerlestirme'
-      ? '40 soru: A1\'den C1\'e her seviyeden 8 tane (gramer, kelime, cümle kurma). Sonuca göre seviyen belirlenir.'
-      : `${D.hedef} seviyesinden 20 soru: 8 gramer, 6 kelime, 6 cümle kurma. ${D.hedef}'e geçmek için genel doğru oranın en az %${SBS_GECME.genel * 100}, her becerinin oranı en az %${SBS_GECME.beceri * 100} olmalı. Geçemezsen seviyen düşmez.`;
+      ? t('40 soru: A1\'den C1\'e her seviyeden 8 tane (gramer, kelime, cümle kurma). Sonuca göre seviyen belirlenir.')
+      : t('{0} seviyesinden 20 soru: 8 gramer, 6 kelime, 6 cümle kurma. {1}\'e geçmek için genel doğru oranın en az %{2}, her becerinin oranı en az %{3} olmalı. Geçemezsen seviyen düşmez.', [D.hedef, D.hedef, SBS_GECME.genel * 100, SBS_GECME.beceri * 100]);
     const yarim = sbsYarim(S.profil.id, D);
-    if (yarim) yarimKart = h('div', { class: 'kart' }, h('h3', {}, 'Yarım kalan sınavın var'),
-      h('p', { class: 'soluk' }, `${yarim.i} / ${yarim.sorular.length} soru cevaplandı.`),
+    if (yarim) yarimKart = h('div', { class: 'kart' }, h('h3', {}, t('Yarım kalan sınavın var')),
+      h('p', { class: 'soluk' }, t('{0} / {1} soru cevaplandı.', [yarim.i, yarim.sorular.length])),
       h('div', { class: 'btnler' },
-        h('button', { class: 'btn', onclick: () => sbsSinav(D, yarim) }, 'Devam et'),
-        h('button', { class: 'btn hayalet', onclick: () => { if (confirm('Yarım kalan sınav silinsin mi? Baştan başlarsın.')) { sbsYarimSil(S.profil.id); sayfaSbs(); } } }, 'Baştan başla')));
+        h('button', { class: 'btn', onclick: () => sbsSinav(D, yarim) }, t('Devam et')),
+        h('button', { class: 'btn hayalet', onclick: () => { if (confirm(t('Yarım kalan sınav silinsin mi? Baştan başlarsın.'))) { sbsYarimSil(S.profil.id); sayfaSbs(); } } }, t('Baştan başla'))));
     ust = h('div', { class: 'kart vurgu' },
-      h('p', {}, `Şu anki seviyen: ${S.profil.seviye}`), h('p', {}, aciklama),
-      h('p', { class: 'kucuk' }, `Bilmediğin soruda tahmin etme, "Bilmiyorum" de. SBS'ye ${S.profil.sbs_bekleme_gun} günde bir girilebilir.`),
-      h('button', { class: 'btn acik', onclick: () => sbsSinav(D) }, D.tur === 'yerlestirme' ? 'Yerleştirme sınavına başla' : `${D.hedef} sınavına başla`));
+      h('p', {}, t('Şu anki seviyen: {0}', [S.profil.seviye])), h('p', {}, aciklama),
+      h('p', { class: 'kucuk' }, t('Bilmediğin soruda tahmin etme, "Bilmiyorum" de. SBS\'ye {0} günde bir girilebilir.', [S.profil.sbs_bekleme_gun])),
+      h('button', { class: 'btn acik', onclick: () => sbsSinav(D) }, D.tur === 'yerlestirme' ? t('Yerleştirme sınavına başla') : t('{0} sınavına başla', [D.hedef])));
   }
-  ekrana(h('section', {}, h('h1', {}, 'Seviye Belirleme Sınavı'), yarimKart, ust,
-    h('div', { class: 'kart' }, h('h3', {}, 'Önceki sınavların'),
-      D.gecmis.length ? h('ul', { class: 'liste' }, D.gecmis.map(t => h('li', {},
-        h('span', {}, new Date(t.zaman).toLocaleDateString('tr-TR'), h('span', { class: 'soluk kucuk' }, t.tur === 'ilerleme' ? ` · ${t.hedef_seviye} sınavı` : ' · yerleştirme')),
-        h('span', { class: 'soluk kucuk' }, `${t.dogru}/${t.toplam}`),
-        h('span', { class: 'rozet' + (t.tur === 'ilerleme' && !t.gecti ? ' sari' : '') },
-          t.tur === 'ilerleme' ? (t.gecti ? `${t.onceki_seviye} → ${t.seviye}` : 'geçilemedi') : t.seviye))))
-        : h('p', { class: 'bos' }, 'Henüz sınava girmedin.'))));
+  ekrana(h('section', {}, h('h1', {}, t('Seviye Belirleme Sınavı')), yarimKart, ust,
+    h('div', { class: 'kart' }, h('h3', {}, t('Önceki sınavların')),
+      D.gecmis.length ? h('ul', { class: 'liste' }, D.gecmis.map(r => h('li', {},
+        h('span', {}, new Date(r.zaman).toLocaleDateString(dilLocale()), h('span', { class: 'soluk kucuk' }, r.tur === 'ilerleme' ? t(' · {0} sınavı', [r.hedef_seviye]) : t(' · yerleştirme'))),
+        h('span', { class: 'soluk kucuk' }, `${r.dogru}/${r.toplam}`),
+        h('span', { class: 'rozet' + (r.tur === 'ilerleme' && !r.gecti ? ' sari' : '') },
+          r.tur === 'ilerleme' ? (r.gecti ? `${r.onceki_seviye} → ${r.seviye}` : t('geçilemedi')) : r.seviye))))
+        : h('p', { class: 'bos' }, t('Henüz sınava girmedin.')))));
 }
 
 function siraSorusu(q, bitti) {
   const havuz = karistir(q.kelimeler.map((k, i) => ({ k, i })));
   const secilen = [];
-  const cevapAlan = h('div', { class: 'sira-cevap', 'aria-label': 'Kurduğun cümle' });
+  const cevapAlan = h('div', { class: 'sira-cevap', 'aria-label': t('Kurduğun cümle') });
   const havuzAlan = h('div', { class: 'sira-havuz' });
-  const sonraki = h('button', { class: 'btn tam', disabled: true, onclick: () => bitti(secilen.map(x => x.k).join(' ')) }, 'Sonraki');
+  const sonraki = h('button', { class: 'btn tam', disabled: true, onclick: () => bitti(secilen.map(x => x.k).join(' ')) }, t('Sonraki'));
   function ciz() {
-    cevapAlan.replaceChildren(...(secilen.length ? secilen.map((x, j) => h('button', { class: 'cip secili', type: 'button', onclick: () => { secilen.splice(j, 1); ciz(); } }, x.k)) : [h('span', { class: 'soluk kucuk' }, 'Kelimelere sırayla dokun')]));
+    cevapAlan.replaceChildren(...(secilen.length ? secilen.map((x, j) => h('button', { class: 'cip secili', type: 'button', onclick: () => { secilen.splice(j, 1); ciz(); } }, x.k)) : [h('span', { class: 'soluk kucuk' }, t('Kelimelere sırayla dokun'))]));
     havuzAlan.replaceChildren(...havuz.map(x => h('button', { class: 'cip', type: 'button', disabled: secilen.includes(x), onclick: () => { secilen.push(x); ciz(); } }, x.k)));
     sonraki.disabled = secilen.length !== q.kelimeler.length;
   }
   ciz();
-  return [h('p', { class: 'soru-metin' }, 'Kelimeleri doğru sıraya diz.'), cevapAlan, havuzAlan, h('div', { class: 'btnler' }, sonraki)];
+  return [h('p', { class: 'soru-metin' }, t('Kelimeleri doğru sıraya diz.')), cevapAlan, havuzAlan, h('div', { class: 'btnler' }, sonraki)];
 }
 
 function sbsSinav(D, devam = null) {
@@ -2125,11 +2151,11 @@ function sbsSinav(D, devam = null) {
       ? siraSorusu(q, metin => kaydet(q.dogrular.includes(normal(metin)), metin))
       : [soruMetni(q.s), h('div', { class: 'siklar' }, karistir(q.c.map((_, j) => j)).map(j => h('button', { class: 'sik', type: 'button', onclick: () => kaydet(j === q.a, q.c[j]) }, q.c[j])))];
     ekrana(h('section', {},
-      h('div', { class: 'soru-ust' }, h('span', {}, `SBS · ${BECERILER[q.kat]}`), h('span', {}, `${i + 1} / ${sorular.length}`)),
+      h('div', { class: 'soru-ust' }, h('span', {}, t('SBS · {0}', [t(BECERILER[q.kat])])), h('span', {}, `${i + 1} / ${sorular.length}`)),
       h('div', { class: 'ilerleme-cubuk' }, h('i', { style: `width:${(i / sorular.length) * 100}%` })),
       ...govde,
-      h('div', { class: 'btnler' }, h('button', { class: 'btn ikincil tam', onclick: () => kaydet(false, null) }, 'Bilmiyorum')),
-      h('button', { class: 'btn hayalet tam', onclick: () => { if (confirm('Sınavdan çıkılsın mı? Cevapların kaydedilmez ve sınav hakkın gitmez.')) { sbsYarimSil(profilId0); location.hash = '#/sbs'; } } }, 'Sınavdan çık'),
+      h('div', { class: 'btnler' }, h('button', { class: 'btn ikincil tam', onclick: () => kaydet(false, null) }, t('Bilmiyorum'))),
+      h('button', { class: 'btn hayalet tam', onclick: () => { if (confirm(t('Sınavdan çıkılsın mı? Cevapların kaydedilmez ve sınav hakkın gitmez.'))) { sbsYarimSil(profilId0); location.hash = '#/sbs'; } } }, t('Sınavdan çık')),
     ));
   }
 
@@ -2150,7 +2176,7 @@ function sbsSinav(D, devam = null) {
     const eskiZayif = new Set(D.cevaplar.filter(c => !c.dogru && c.konu !== 'kelime' && c.konu !== 'cumle').map(c => c.konu));
     const zayifTekrar = cevaplar.filter(c => eskiZayif.has(c.q.konu));
 
-    ekrana(h('p', { class: 'bos' }, 'Sonuç kaydediliyor…'));
+    ekrana(h('p', { class: 'bos' }, t('Sonuç kaydediliyor…')));
     const profilId = S.profil.id;
     sbsYarimSil(profilId);
     const paket = {
@@ -2160,44 +2186,44 @@ function sbsSinav(D, devam = null) {
     };
     localStorage.setItem(sbsBekleyenAnahtar(profilId), JSON.stringify({ paket, sonSinav: D.gecmis[0]?.zaman || null }));
     const sonuc = await sbsGonder(profilId);
-    if (sonuc?.hata && !sonuc.bekliyor) toast('Sonuç kaydedilemedi: ' + sonuc.hata.message);
-    if (sonuc?.yeni) S.profil.seviye = sonuc.yeni;
+    if (sonuc?.hata && !sonuc.bekliyor) toast(t('Sonuç kaydedilemedi: ') + sonuc.hata.message);
+    if (sonuc?.yeni) { S.profil.seviye = sonuc.yeni; dilUygula(); } // B1'e geçildiyse arayüz hemen İngilizce olur
     // Kayıt beklerken de hesaplanan seviye gösterilir, eski seviye değil
     const yeniSeviye = sonuc?.yeni || (D.tur === 'yerlestirme' || gecti ? seviye : S.profil.seviye);
 
     const yanlislar = cevaplar.filter(c => !c.dogru);
     const konular = [...new Set(yanlislar.map(c => c.q.konu))];
     const baslik = D.tur === 'yerlestirme'
-      ? h('div', { class: 'kart ortala' }, h('p', { class: 'soluk' }, 'Seviyen'), h('div', { class: 'seviye-buyuk' }, yeniSeviye), h('p', {}, `${cevaplar.length} sorudan ${dogru} doğru.`))
+      ? h('div', { class: 'kart ortala' }, h('p', { class: 'soluk' }, t('Seviyen')), h('div', { class: 'seviye-buyuk' }, yeniSeviye), h('p', {}, t('{0} sorudan {1} doğru.', [cevaplar.length, dogru])))
       : h('div', { class: 'kart ortala' },
-          h('p', { class: 'soluk' }, `${D.hedef} sınavı`),
-          h('div', { class: 'seviye-buyuk' }, gecti ? `${yeniSeviye}!` : `%${Math.round(oran(cevaplar) * 100)}`),
-          h('p', {}, gecti ? `Tebrikler, ${D.hedef} seviyesine geçtin!` : `Bu sefer olmadı, seviyen ${yeniSeviye} olarak kalıyor. Aşağıdaki konulara çalışıp tekrar dene.`));
-    const beklemeKarti = sonuc?.bekliyor ? h('div', { class: 'kart' }, h('h3', {}, 'Sonucun henüz gönderilemedi'),
-      h('p', {}, 'Sonuç bu cihazda saklandı. İnternet gelince SBS sayfasını açman yeterli.'),
-      h('a', { class: 'btn', href: '#/sbs', onclick: () => { if (location.hash === '#/sbs') sayfaSbs(); } }, 'Şimdi tekrar gönder')) : null;
+          h('p', { class: 'soluk' }, t('{0} sınavı', [D.hedef])),
+          h('div', { class: 'seviye-buyuk' }, gecti ? `${yeniSeviye}!` : yuzdeYaz(Math.round(oran(cevaplar) * 100))),
+          h('p', {}, gecti ? t('Tebrikler, {0} seviyesine geçtin!', [D.hedef]) : t('Bu sefer olmadı, seviyen {0} olarak kalıyor. Aşağıdaki konulara çalışıp tekrar dene.', [yeniSeviye])));
+    const beklemeKarti = sonuc?.bekliyor ? h('div', { class: 'kart' }, h('h3', {}, t('Sonucun henüz gönderilemedi')),
+      h('p', {}, t('Sonuç bu cihazda saklandı. İnternet gelince SBS sayfasını açman yeterli.')),
+      h('a', { class: 'btn', href: '#/sbs', onclick: () => { if (location.hash === '#/sbs') sayfaSbs(); } }, t('Şimdi tekrar gönder'))) : null;
     ekrana(h('section', {}, baslik, beklemeKarti,
-      h('div', { class: 'kart' }, h('h3', {}, 'Becerilere göre'),
-        h('ul', { class: 'liste' }, Object.entries(BECERILER).map(([k, ad]) => satirCubuk(ad, beceri[k], `%${Math.round(beceri[k] * 100)}`))),
-        D.tur === 'ilerleme' ? h('p', { class: 'soluk kucuk', style: 'margin:8px 0 0' }, `Geçmek için: genel en az %${SBS_GECME.genel * 100}, her beceri en az %${SBS_GECME.beceri * 100}.`) : null),
-      seviyeDogru ? h('div', { class: 'kart' }, h('h3', {}, 'Seviyelere göre'),
+      h('div', { class: 'kart' }, h('h3', {}, t('Becerilere göre')),
+        h('ul', { class: 'liste' }, Object.entries(BECERILER).map(([k, ad]) => satirCubuk(t(ad), beceri[k], yuzdeYaz(Math.round(beceri[k] * 100))))),
+        D.tur === 'ilerleme' ? h('p', { class: 'soluk kucuk', style: 'margin:8px 0 0' }, t('Geçmek için: genel en az %{0}, her beceri en az %{1}.', [SBS_GECME.genel * 100, SBS_GECME.beceri * 100])) : null),
+      seviyeDogru ? h('div', { class: 'kart' }, h('h3', {}, t('Seviyelere göre')),
         h('ul', { class: 'liste' }, SEVIYELER.map(sv => satirCubuk(sv, seviyeDogru[sv] / 8, `${seviyeDogru[sv]}/8`)))) : null,
-      zayifTekrar.length ? h('div', { class: 'kart' }, h('h3', {}, 'Daha önce zorlandığın konular'),
-        h('p', { class: 'soluk kucuk' }, 'Önceki sınavlarda yanlış yaptığın konulardan bu sefer yeni sorular geldi.'),
+      zayifTekrar.length ? h('div', { class: 'kart' }, h('h3', {}, t('Daha önce zorlandığın konular')),
+        h('p', { class: 'soluk kucuk' }, t('Önceki sınavlarda yanlış yaptığın konulardan bu sefer yeni sorular geldi.')),
         h('ul', { class: 'liste' }, [...new Set(zayifTekrar.map(c => c.q.konu))].map(k => {
           const l = zayifTekrar.filter(c => c.q.konu === k);
           return satirCubuk(konuAdi(k), oran(l), `${l.filter(c => c.dogru).length}/${l.length}`);
         }))) : null,
-      konular.length ? h('div', { class: 'kart' }, h('h3', {}, 'Çalışman gereken konular'),
+      konular.length ? h('div', { class: 'kart' }, h('h3', {}, t('Çalışman gereken konular')),
         h('ul', { class: 'liste' }, konular.map(k => h('li', {}, KONULAR[k] ? h('a', { href: `#/konu/${k}` }, konuAdi(k)) : h('span', {}, konuAdi(k)))))) : null,
-      yanlislar.length ? h('div', { class: 'kart' }, h('h3', {}, 'Yanlışların'),
+      yanlislar.length ? h('div', { class: 'kart' }, h('h3', {}, t('Yanlışların')),
         ...yanlislar.map(c => h('div', { class: 'kural-kutu' },
-          h('div', {}, c.q.t === 'sira' ? 'Cümle kurma' : c.q.s.replace('___', '…')),
-          h('b', {}, `Doğrusu: ${c.q.t === 'sira' ? c.q.kelimeler.join(' ') : c.q.c[c.q.a]}`),
-          c.verilen ? h('div', { class: 'kucuk soluk' }, `Senin cevabın: ${c.verilen}`) : null,
+          h('div', {}, c.q.t === 'sira' ? t('Cümle kurma') : c.q.s.replace('___', '…')),
+          h('b', {}, t('Doğrusu: {0}', [c.q.t === 'sira' ? c.q.kelimeler.join(' ') : c.q.c[c.q.a]])),
+          c.verilen ? h('div', { class: 'kucuk soluk' }, t('Senin cevabın: {0}', [c.verilen])) : null,
           h('div', { class: 'kucuk' }, c.q.ac)))) : null,
-      S.profil.sbs_bekleme_gun ? h('p', { class: 'soluk kucuk ortala' }, `Bir sonraki SBS ${S.profil.sbs_bekleme_gun} gün sonra açılacak.`) : null,
-      h('div', { class: 'btnler' }, h('a', { class: 'btn tam', href: '#/' }, 'Ana sayfaya dön')),
+      S.profil.sbs_bekleme_gun ? h('p', { class: 'soluk kucuk ortala' }, t('Bir sonraki SBS {0} gün sonra açılacak.', [S.profil.sbs_bekleme_gun])) : null,
+      h('div', { class: 'btnler' }, h('a', { class: 'btn tam', href: '#/' }, t('Ana sayfaya dön'))),
     ));
   }
   goster();
@@ -2208,7 +2234,7 @@ async function sayfaYonetici(altSayfa) {
   setKabuk(false);
   const geri = h('a', { href: S.profil ? '#/' : '#/secim', class: 'kucuk' }, S.profil ? '← Siteye dön' : '← Profil seçimi');
   if (!S.yoneticiSifre) {
-    ekrana(h('p', { class: 'bos' }, 'Yükleniyor…'));
+    ekrana(h('p', { class: 'bos' }, t('Yükleniyor…')));
     const { data: var_, error } = await sb.rpc('ing_yonetici_var');
     if (agHatasi(error)) { cevrimdisiOl(true); return internetGerekli('Yönetici paneli', 'Seviye, sıfırlama ve SBS ayarları sunucuda değiştiği için yönetici paneli internet ister.'); }
     if (error) return ekrana(h('p', { class: 'hata' }, error.message));
@@ -2244,7 +2270,7 @@ async function sayfaYonetici(altSayfa) {
   await profilleriYukle();
   // Tek bir kişinin ayrıntılı ilerlemesi
   if (altSayfa && S.profiller.some(p => p.id === altSayfa)) {
-    ekrana(h('p', { class: 'bos' }, 'Yükleniyor…'));
+    ekrana(h('p', { class: 'bos' }, t('Yükleniyor…')));
     const V = await veriYukle(altSayfa);
     return ekrana(h('section', {}, h('a', { href: '#/yonetici', class: 'kucuk' }, '← Yönetici paneli'),
       h('h1', { style: 'margin-top:10px' }, `${V.profil.ad} · ilerleme`), ...ilerlemeGorunumu(V)));
@@ -2276,7 +2302,7 @@ async function sayfaYonetici(altSayfa) {
         h('button', { class: 'btn ikincil', type: 'button', onclick: () => {
           if (!/^[0-9]{4}$/.test(yeni.value)) return toast('PIN 4 rakam olmalı');
           pinKaydet(p, yeni.value, x ? `${p.ad}: PIN değişti` : `${p.ad}: PIN kondu`);
-        } }, x ? 'PIN\'i değiştir' : 'PIN koy')),
+        } }, x ? t('PIN\'i değiştir') : t('PIN koy'))),
       x ? h('div', { class: 'btnler' },
         x.kilit ? h('button', { class: 'btn ikincil', type: 'button', onclick: () => pinKaydet(p, x.pin, `${p.ad}: kilit açıldı`) }, 'Kilidi aç') : null,
         h('button', { class: 'btn hayalet', type: 'button', onclick: () => {
@@ -2312,7 +2338,7 @@ async function sayfaYonetici(altSayfa) {
           const { error } = await sb.rpc('ing_sbs_sure_ayarla', { sifre: S.yoneticiSifre, p_profil: p.id, p_gun: Number(gun.value) });
           if (error) return toast(error.message);
           toast(`${p.ad}: SBS ${gun.value} günde bir`); sayfaYonetici();
-        } }, 'Kaydet')),
+        } }, t('Kaydet'))),
       acilisMetni,
       h('div', { class: 'btnler' },
         h('button', { class: 'btn ikincil', type: 'button', onclick: async () => {
@@ -2338,11 +2364,11 @@ async function sayfaYonetici(altSayfa) {
           if (error) return toast(error.message);
           if (S.profil?.id === p.id) Object.assign(S, await veriYukle(p.id));
           toast(`${p.ad}: ilerleme sıfırlandı`);
-        } }, 'İlerlemeyi sıfırla'),
+        } }, t('İlerlemeyi sıfırla')),
         h('button', { class: 'btn hayalet', onclick: async () => {
           if (!confirm(`${p.ad} profili listeden kaldırılsın mı? Verisi silinmez, aşağıdaki "Kaldırılan profiller" bölümünden geri alabilirsin.`)) return;
           await profilYonet(p, 'kaldir', `${p.ad} kaldırıldı`);
-        } }, 'Profili kaldır')));
+        } }, t('Profili kaldır'))));
   });
   // Kaldırılan profiller: geri al ya da tamamen sil
   async function profilYonet(p, islem, mesaj) {
@@ -2387,15 +2413,16 @@ async function sayfaYonetici(altSayfa) {
 
 // ---------- yol haritası ve tekrar (yol.js) ----------
 const YOL = yolKur({ S, h, ekrana, oturum, toast, karistir, sevSira, konuSev, SORU, HAVUZ, KONULAR, SEVIYELER, GOREVLER, BOLUMLER, GOREV, soruGorevi, gorevDurumu,
-  gorevIlerleme: () => window.ingKopru.gorevIlerleme(), cevapKaydet, asilCevaplar, satirCubuk, OKUMA, DESTELER, MESLEKI_ALANLAR, bugun, tarihStr, GOREV_SONUC, SBS_GECME });
+  gorevIlerleme: () => window.ingKopru.gorevIlerleme(), cevapKaydet, asilCevaplar, satirCubuk, OKUMA, DESTELER, MESLEKI_ALANLAR, bugun, tarihStr, GOREV_SONUC, SBS_GECME, t, dilLocale, yuzdeYaz });
 
 // ---------- karşılama ve günlük hatırlatıcı (karsilama.js) ----------
-const KARSILAMA = karsilamaKur({ h, S, toast });
+const KARSILAMA = karsilamaKur({ h, S, toast, t });
 
 // ---------- yönlendirme ----------
 function yonlendir() {
   const [r, p] = location.hash.replace(/^#\/?/, '').split('/');
-  if (r === 'yonetici') return sayfaYonetici(p);
+  if (r === 'yonetici') { dilUygula('tr'); return sayfaYonetici(p); }
+  dilUygula();
   if (r === 'secim' || !S.profil) return sayfaSecim();
   if (!S.profil.seviye) return seviyeSecEkrani();
   setKabuk(true);
@@ -2430,7 +2457,7 @@ document.addEventListener('click', e => {
 document.getElementById('degistir').addEventListener('click', async () => {
   const id = S.profil?.id;
   localStorage.removeItem(PROFIL_ANAHTAR);
-  S.profil = null; location.hash = '#/secim';
+  S.profil = null; dilUygula(); location.hash = '#/secim';
   // Aynı cihazı kullanan biri başka profile PIN'siz geçemesin: anahtar unutulur.
   // Gönderilmemiş kaydı varsa anahtar, kayıtlar gidene kadar kalır (internet gelince kuyruk gidip anahtar silinir).
   // Profil listesi internetsiz yüklenemediyse anahtarın varlığı PIN'li olduğunu gösterir.
@@ -2442,12 +2469,12 @@ document.getElementById('degistir').addEventListener('click', async () => {
 });
 
 (async function basla() {
-  ekrana(h('p', { class: 'bos' }, 'Yükleniyor…'));
+  ekrana(h('p', { class: 'bos' }, t('Yükleniyor…')));
   cikisAnahtarlariniTemizle();
   try { await profilleriYukle(); } catch (err) {
     return ekrana(h('div', { class: 'kart' }, h('h2', {}, 'Bağlanılamadı'),
       h('p', {}, agHatasi(err) ? 'İnternet yok. Siteyi bu cihazda bir kez internetle açman gerekiyor, sonra internetsiz de çalışır.' : String(err.message || err)),
-      h('button', { class: 'btn', onclick: () => location.reload() }, 'Tekrar dene')));
+      h('button', { class: 'btn', onclick: () => location.reload() }, t('Tekrar dene'))));
   }
   const kayitli = localStorage.getItem(PROFIL_ANAHTAR);
   if (kayitli && S.profiller.some(p => p.id === kayitli) && !location.hash.startsWith('#/yonetici')) return profilSec(kayitli);

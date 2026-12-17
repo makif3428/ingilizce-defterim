@@ -3,6 +3,9 @@
 Son güncelleme: 2026-12-17 16:00 (Akif'in Claude'u). Akif'in limiti bittiğinde işi Karpuz devralsın diye yazıldı.
 Kod bilgisi `CLAUDE.md`'de; burada ne yapıldı, nerede kalındı ve sırada ne var yazıyor.
 
+## 2026-12-17: İngilizce arayüz (#25)
+B1 ve üstü profillerde arayüz İngilizce (A1-A2 Türkçe). `dil.js` + `dil-en.js` (anahtar = Türkçe metin), `tools/dil-kontrol.py` eksik/yanlış çeviriyi bulur. İlerleme sayfasında "Arayüz dili: Otomatik / Türkçe / English" (profil başına, localStorage). app.js, agac.js, yol.js, karsilama.js metinleri taşındı; içerik, ders/kural metinleri, konu-deste-görev adları, yönetici paneli ve profil seçilmeden önceki ekranlar bilerek Türkçe. Yeni sürümler: `app.js?v=54`, `agac.js?v=17`, `yol.js?v=2`, `karsilama.js?v=2`, `dil.js?v=1`, `dil-en.js?v=1`, `sw.js` `defter-v25`.
+
 ## 2026-12-17: Belinay hazırlığı (#56)
 Belinay (A1'den başlıyor) siteyi kullanmaya başlamadan önce yapılanlar. Hepsi Sonnet alt oturumlarında yapıldı, birleşik hâli yerelde denendi.
 | Ne | Ayrıntı |
