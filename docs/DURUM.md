@@ -10,7 +10,7 @@ Kod bilgisi `CLAUDE.md`'de; burada ne yapıldı, nerede kalındı ve sırada ne 
 - **Test profilleri:** Deneme-MAK ve Deneme-SK'nın SBS kilidi 0'a alındı (Akif). Deneme-MAK'taki 0/40 test kaydı bilerek duruyor.
 
 ## 2026-12-17: İngilizce arayüz (#25)
-B1 ve üstü profillerde arayüz İngilizce (A1-A2 Türkçe). `dil.js` + `dil-en.js` (anahtar = Türkçe metin), `tools/dil-kontrol.py` eksik/yanlış çeviriyi bulur. İlerleme sayfasında "Arayüz dili: Otomatik / Türkçe / English" (profil başına, localStorage). app.js, agac.js, yol.js, karsilama.js metinleri taşındı; içerik, ders/kural metinleri, konu-deste-görev adları, yönetici paneli ve profil seçilmeden önceki ekranlar bilerek Türkçe. Yeni sürümler: `app.js?v=54`, `agac.js?v=17`, `yol.js?v=2`, `karsilama.js?v=2`, `dil.js?v=1`, `dil-en.js?v=1`, `sw.js` `defter-v25`.
+B1 ve üstü profillerde arayüz İngilizce (A1-A2 Türkçe). `dil.js` + `dil-en.js` (anahtar = Türkçe metin), `tools/dil-kontrol.py` eksik/yanlış çeviriyi bulur. İlerleme sayfasında "Arayüz dili: Otomatik / Türkçe / English" (profil başına, localStorage). app.js, agac.js, yol.js, karsilama.js metinleri taşındı; içerik, ders/kural metinleri, konu-deste-görev adları, yönetici paneli ve profil seçilmeden önceki ekranlar bilerek Türkçe. Yeni sürümler: `app.js?v=55`, `agac.js?v=17`, `yol.js?v=2`, `karsilama.js?v=2`, `dil.js?v=1`, `dil-en.js?v=1`, `sw.js` `defter-v26`.
 
 ## 2026-12-17: Belinay hazırlığı (#56)
 Belinay (A1'den başlıyor) siteyi kullanmaya başlamadan önce yapılanlar. Hepsi Sonnet alt oturumlarında yapıldı, birleşik hâli yerelde denendi.
@@ -41,10 +41,9 @@ Profil: `belinay` A1'e alındı (Akif'in kararı). Test profilleri profil seçim
 | #54 | #50 | Okuma metinleri +53 (A1 16, A2 21, B1 21, B2 21, C1 20; toplam 99, hepsi ≤1500 karakter). 02/03'teki 34 "doğrulanamadı"dan 26'sı çözüldü, 8'i işaretli kaldı. Aday kelime seviyeleri `docs/icerik/kelime-seviye-kontrol.md` (Gemini 1107'nin 564'ünü farklı buldu; B1 deste 3 ve 9 kontrol edilmedi). `docs/ses-bekleyen.json`'da 591 ses bekliyor. |
 
 Supabase'e uygulanan migration'lar: `20261215_ing_kelime_kaynak` (kaynak kısıtına 'kelime'), `20261216_ing_cevap_gecmisi` (yalnız okuyan özet fonksiyonu, RLS'e uyar).
-Şu anki sürümler (2026-12-17 akşam): `app.js?v=54`, `style.css?v=21`, `agac.js?v=17`, `agac-detayli.js?v=3`, `sbs_sorular.js?v=4`, `karsilama.js?v=2`, `yol.js?v=2`, `dil.js?v=1`, `dil-en.js?v=1`, `okuma.js?v=8`, `agac.css?v=13`, `sw.js` `SURUM = 'defter-v25'`.
+Şu anki sürümler (2026-12-17 akşam): `app.js?v=55`, `style.css?v=21`, `agac.js?v=17`, `agac-detayli.js?v=3`, `sbs_sorular.js?v=4`, `karsilama.js?v=2`, `yol.js?v=2`, `dil.js?v=1`, `dil-en.js?v=1`, `okuma.js?v=8`, `agac.css?v=13`, `sw.js` `SURUM = 'defter-v26'`.
 
 ## Bilinen küçük ödünler (bilerek böyle)
-- Yarım kalıp sürdürülen günlük akış oturumunda sonuç ekranındaki "Devam: <sonraki adım>" düğmesi çıkmaz (fonksiyon saklanamıyor); kişi ana sayfadan devam eder.
 - Yol haritası yoklamaları (`bitince` olan oturumlar) yarım kalırsa saklanmaz, baştan başlar.
 - Görev testleri görev kitabının kendi test motorunda (`agac.js`) kalacak [Akif 2026-12-16: ders anlatımından sonra ya da doğrudan teste geçilince test ağaç kısmında çözülsün; sitenin soru ekranına taşınmayacak].
 
