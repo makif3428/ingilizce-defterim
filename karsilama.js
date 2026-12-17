@@ -1,5 +1,5 @@
 // İlk açılış karşılaması ve günlük hatırlatıcı (takvim dosyası).
-// Hiçbir şey içe almaz; app.js `karsilamaKur({ h, S, toast })` ile bağımlılıkları verir.
+// Hiçbir şey içe almaz; app.js `karsilamaKur({ h, S, toast, t })` ile bağımlılıkları verir.
 
 // Android Chrome bu olayı sayfa açılır açılmaz atar; kart sonradan çizildiği için burada yakalanır.
 let kurulumOlayi = null;
@@ -61,7 +61,7 @@ function icsIndir(saat) {
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);
 }
 
-export function karsilamaKur({ h, S, toast }) {
+export function karsilamaKur({ h, S, toast, t }) {
   const hatAnahtar = () => 'ingDefter.hatirlatici.' + S.profil?.id;
   const karsAnahtar = () => 'ingDefter.karsilandi.' + S.profil?.id;
   const oku = k => { try { return localStorage.getItem(k); } catch { return null; } };
@@ -69,17 +69,17 @@ export function karsilamaKur({ h, S, toast }) {
 
   // İlerleme sayfasında duran kart
   function hatirlaticiKarti() {
-    const giris = h('input', { type: 'time', value: oku(hatAnahtar()) || '20:00', 'aria-label': 'Hatırlatma saati', style: 'width:auto;min-width:130px' });
+    const giris = h('input', { type: 'time', value: oku(hatAnahtar()) || '20:00', 'aria-label': t('Hatırlatma saati'), style: 'width:auto;min-width:130px' });
     return h('div', { class: 'kart' },
-      h('h3', {}, '⏰ Günlük hatırlatıcı kur'),
-      h('p', { class: 'soluk kucuk' }, 'Saati seç; telefonunun takvimine her gün tekrarlanan, alarmlı bir etkinlik eklenir. Alarm çalınca dokununca siteyi açarsın. Saat Türkiye saatidir.'),
+      h('h3', {}, t('⏰ Günlük hatırlatıcı kur')),
+      h('p', { class: 'soluk kucuk' }, t('Saati seç; telefonunun takvimine her gün tekrarlanan, alarmlı bir etkinlik eklenir. Alarm çalınca dokununca siteyi açarsın. Saat Türkiye saatidir.')),
       h('div', { class: 'btnler', style: 'align-items:center' }, giris,
         h('button', { class: 'btn ikincil', type: 'button', style: 'flex:1', onclick: () => {
-          if (!giris.value) return toast('Önce bir saat seç.');
+          if (!giris.value) return toast(t('Önce bir saat seç.'));
           yaz(hatAnahtar(), giris.value); icsIndir(giris.value);
-          toast('Takvim dosyası indirildi; açıp takvimine ekle.', 4500);
-        } }, 'Takvime ekle (.ics)')),
-      h('p', { class: 'soluk kucuk' }, 'Dosyayı açınca takvim uygulaman "Ekle" diye sorar. Saati değiştirmek istersen takvimdeki etkinliği silip yenisini kur.'));
+          toast(t('Takvim dosyası indirildi; açıp takvimine ekle.'), 4500);
+        } }, t('Takvime ekle (.ics)'))),
+      h('p', { class: 'soluk kucuk' }, t('Dosyayı açınca takvim uygulaman "Ekle" diye sorar. Saati değiştirmek istersen takvimdeki etkinliği silip yenisini kur.')));
   }
 
   // Ana sayfada ilk girişte bir kez çıkan karşılama; yoksa null
@@ -90,12 +90,12 @@ export function karsilamaKur({ h, S, toast }) {
     const satir = (ikon, baslik, metin) => h('li', {}, h('b', {}, `${ikon} ${baslik}`), ' ' + metin);
 
     kart.append(
-      h('h2', {}, `Hoş geldin ${S.profil.ad} 👋`),
-      h('p', {}, 'Burası İngilizce defterin. Üç yeri bilmen yeter:'),
+      h('h2', {}, t('Hoş geldin {0} 👋', [S.profil.ad])),
+      h('p', {}, t('Burası İngilizce defterin. Üç yeri bilmen yeter:')),
       h('ul', { style: 'padding-left:18px;margin:8px 0;line-height:1.5' },
-        satir('▶️', 'Bugünkü çalışmayı başlat:', 'Her gün buradan başla; soru, kelime ve okuma sırayla gelir.'),
-        satir('📒', 'Kelime defteri:', 'Aşağıdaki menüden; öğrendiğin kelimeleri biriktirir, tekrar zamanı gelince sorar.'),
-        satir('🧭', 'Görevler:', 'Konu konu ders ve test. Nereden başlayacağını bilmiyorsan baştan başla.')));
+        satir('▶️', t('Bugünkü çalışmayı başlat:'), t('Her gün buradan başla; soru, kelime ve okuma sırayla gelir.')),
+        satir('📒', t('Kelime defteri:'), t('Aşağıdaki menüden; öğrendiğin kelimeleri biriktirir, tekrar zamanı gelince sorar.')),
+        satir('🧭', t('Görevler:'), t('Konu konu ders ve test. Nereden başlayacağını bilmiyorsan baştan başla.'))));
 
     // "Ana ekrana ekle": yalnız telefonda ve site henüz uygulama olarak açılmadıysa
     if (telefon() && !kurulu()) {
@@ -103,17 +103,17 @@ export function karsilamaKur({ h, S, toast }) {
         kart.append(h('div', { class: 'btnler' }, h('button', { class: 'btn ikincil', type: 'button', style: 'flex:1', onclick: async () => {
           const o = kurulumOlayi; if (!o) return; kurulumOlayi = null; o.prompt();
           try { await o.userChoice; } catch { /* kapattı */ }
-        } }, '📲 Ana ekrana ekle')));
+        } }, t('📲 Ana ekrana ekle'))));
       } else if (iphone()) {
-        kart.append(h('p', { class: 'kucuk' }, '📲 Ana ekrana ekle: Safari\'de alttaki ', h('b', {}, 'Paylaş'), ' düğmesine, sonra ', h('b', {}, 'Ana Ekrana Ekle'), '\'ye dokun. Böylece uygulama gibi açılır.'));
+        kart.append(h('p', { class: 'kucuk' }, t('📲 Ana ekrana ekle: Safari\'de alttaki '), h('b', {}, t('Paylaş')), t(' düğmesine, sonra '), h('b', {}, t('Ana Ekrana Ekle')), t('\'ye dokun. Böylece uygulama gibi açılır.')));
       } else {
-        kart.append(h('p', { class: 'kucuk' }, '📲 Ana ekrana ekle: tarayıcı menüsünden (⋮) ', h('b', {}, 'Ana ekrana ekle'), ' ya da ', h('b', {}, 'Uygulamayı yükle'), ' seç.'));
+        kart.append(h('p', { class: 'kucuk' }, t('📲 Ana ekrana ekle: tarayıcı menüsünden (⋮) '), h('b', {}, t('Ana ekrana ekle')), t(' ya da '), h('b', {}, t('Uygulamayı yükle')), t(' seç.')));
       }
     }
 
     kart.append(
-      h('p', { class: 'kucuk' }, '⏰ Her gün hatırlatsın ister misin? ', h('a', { href: '#/ilerleme', onclick: () => yaz(karsAnahtar(), '1') }, 'Günlük hatırlatıcı kur')),
-      h('div', { class: 'btnler' }, h('button', { class: 'btn', type: 'button', style: 'flex:1', onclick: kapat }, 'Anladım')));
+      h('p', { class: 'kucuk' }, t('⏰ Her gün hatırlatsın ister misin? '), h('a', { href: '#/ilerleme', onclick: () => yaz(karsAnahtar(), '1') }, t('Günlük hatırlatıcı kur'))),
+      h('div', { class: 'btnler' }, h('button', { class: 'btn', type: 'button', style: 'flex:1', onclick: kapat }, t('Anladım'))));
     return kart;
   }
 
