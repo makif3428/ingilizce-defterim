@@ -2384,6 +2384,14 @@ function yonlendir() {
     return sayfaBugun();
 }
 window.addEventListener('hashchange', yonlendir);
+// Zaten o adresteyken aynı adrese giden bağlantı (ör. oturum sonunda "Ana sayfaya dön", alt menüde "Bugün")
+// hashchange üretmez; sayfa takılı kalırdı. Burada elle yeniden çizilir.
+document.addEventListener('click', e => {
+  const a = e.target.closest?.('a[href^="#"]');
+  if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  const hedef = a.getAttribute('href'), simdi = location.hash || '#/';
+  if (hedef === simdi || (hedef === '#/' && simdi === '#')) setTimeout(yonlendir, 0);
+});
 
 document.getElementById('degistir').addEventListener('click', async () => {
   const id = S.profil?.id;
