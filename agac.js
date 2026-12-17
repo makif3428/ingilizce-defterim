@@ -5,9 +5,9 @@ import { KAYNAKLAR, BOLUMLER, GOREVLER } from './agac-veri.js?v=1';
 import { ESLEME } from './agac-esleme.js?v=2';
 import { YENI_SORULAR } from './agac-sorular.js?v=7';
 import { DERSLER } from './agac-dersler.js?v=4';
-import { DETAYLI_DERSLER } from './agac-detayli.js?v=2';
+import { DETAYLI_DERSLER } from './agac-detayli.js?v=3';
 import { KONULAR, SEVIYELER, TUM_SORULAR } from './sorular.js?v=14';
-import { SBS_SORULAR, BECERILER } from './sbs_sorular.js?v=3';
+import { SBS_SORULAR, BECERILER } from './sbs_sorular.js?v=4';
 import { ceviriNormal, ceviriEsit, yazNormal, yakinCevap } from './ceviri.js?v=6';
 import { OKUMALAR } from './okuma.js?v=8';
 import { DESTELER } from './desteler.js?v=4';
@@ -854,6 +854,8 @@ export function kitapAc(kapsayici, kopruNesnesi = null) {
   kopru = kopruNesnesi;
   ilerleme = kopru ? kopru.gorevIlerleme() : JSON.parse(localStorage.getItem(ILERLEME_ANAHTAR) || '{}');
   profilSeviye = kopru?.profilSeviye?.() || null;
+  // Modül sayfa ömrü boyunca bir kez yüklenir; dışarıdan (Yol haritası "Göreve git") yazılan seçim her açılışta yeniden okunur
+  try { secim = JSON.parse(localStorage.getItem(ANAHTAR) || 'null') || secim; } catch { /* bozuk kayıt: eskisi kalsın */ }
   if (secim.tur === 'diger' && secim.id === 'mesleki' && kopru?.meslekiAcik && !kopru.meslekiAcik()) secim = { tur: 'bolum', sev: 'A1', id: 'temel' };
   const kok = kapsayici.shadowRoot || kapsayici.attachShadow({ mode: 'open' });
   yan = h('nav', { class: 'kitap-yan', 'aria-label': 'Seviyeler ve listeler' });

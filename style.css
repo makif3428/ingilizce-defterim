@@ -33,7 +33,7 @@ textarea { resize: vertical; line-height: 1.45; }
 .logo-isaret { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: var(--yesil); color: var(--kagit); font-family: Georgia, serif; font-size: .95rem; }
 .cikis { background: none; border: 0; color: var(--soluk); cursor: pointer; padding: 6px; }
 
-.kim-alan { font-size: .9rem; color: var(--soluk); }
+.kim-alan { font-size: .9rem; color: var(--soluk); white-space: nowrap; flex-shrink: 0; }
 .kim-alan #kim { font-weight: 700; color: var(--murekkep); }
 .cikis { text-decoration: underline; }
 .profil-secim { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
@@ -182,7 +182,7 @@ select.hedef-sec { width: auto; min-height: 36px; padding: 6px 10px; }
 @keyframes nabiz { 0%, 100% { box-shadow: 0 0 0 0 rgba(178, 69, 47, .45); } 50% { box-shadow: 0 0 0 16px rgba(178, 69, 47, 0); } }
 @media (max-width: 380px) { .ikili { gap: 8px; } .mini-kart { padding: 10px 8px; } .mini-kart .soluk { display: none; } }
 /* çevrimdışı durum şeridi */
-.durum { max-width: 640px; margin: 0 auto 4px; padding: 6px 14px; border-radius: 10px; background: var(--sari-acik); color: var(--murekkep); font-size: .85rem; text-align: center; }
+.durum { position: fixed; top: 6px; left: 12px; right: 12px; z-index: 60; box-shadow: 0 2px 8px rgba(0,0,0,.12); max-width: 616px; margin: 0 auto; padding: 6px 14px; border-radius: 10px; background: var(--sari-acik); color: var(--murekkep); font-size: .85rem; text-align: center; }
 .durum.gonderiliyor { background: var(--kart); color: var(--soluk); }
 /* konular: ağaç / liste seçici */
 /* görev ağacı */

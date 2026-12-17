@@ -1,7 +1,22 @@
 # İngilizce Defterim: durum ve devir notu
 
-Son güncelleme: 2026-12-16 04:20 (Akif'in Claude'u). Akif'in limiti bittiğinde işi Karpuz devralsın diye yazıldı.
+Son güncelleme: 2026-12-17 16:00 (Akif'in Claude'u). Akif'in limiti bittiğinde işi Karpuz devralsın diye yazıldı.
 Kod bilgisi `CLAUDE.md`'de; burada ne yapıldı, nerede kalındı ve sırada ne var yazıyor.
+
+## 2026-12-17: Belinay hazırlığı (#56)
+Belinay (A1'den başlıyor) siteyi kullanmaya başlamadan önce yapılanlar. Hepsi Sonnet alt oturumlarında yapıldı, birleşik hâli yerelde denendi.
+| Ne | Ayrıntı |
+|---|---|
+| A1 kullanıcı turu | Telefonda (375 px) baştan sona gezildi. Düzeltilenler: oturum sonunda "Ana sayfaya dön" ve alttaki "Bugün" aynı adrese gittiği için hiçbir şey yapmıyordu (`app.js`, aynı adrese giden bağlantı sayfayı yeniden çizer); Yol haritasındaki "Göreve git" eski seçimde kalıyordu (`agac.js` her açılışta seçimi yeniden okur); kelime tekrarında sesi olmayan her kartta çıkan uyarı kalktı; üst çubuk tek satır; "Kayıt gönderiliyor" şeridi içeriği itmiyor. #27'nin acil maddesi canlıda doğrulandı (hedef, seri, "Bugün N soru" ve görev ilerlemesi yenilemeden güncelleniyor). Boş geçmişli A1 kullanıcının ilk açılışı da denendi. |
+| Detaylı ders temizliği | `agac-detayli.js`: A1/A2'nin 42 dersi (aşırı kesin ifadeler, "(Yanlış: …)" notları, dil hataları) ve bütün derslerde siz → sen. Gemini denetledi, Sonnet eledi. |
+| Karşılama kartı | `karsilama.js` (yeni): ilk girişte bir kez çıkan kart (Bugünkü çalışma, Kelime defteri, Görevler) ve telefonda "ana ekrana ekle" ipucu. Anahtar `ingDefter.karsilandi.<profil>`. |
+| Günlük hatırlatıcı | İlerleme sayfasında "Günlük hatırlatıcı kur": saat seçilir, her gün tekrarlayan alarmlı takvim etkinliği (.ics, Türkiye saati) iner. Gerçek web push kurulmadı (iPhone'da ana ekrana eklenmiş PWA şartı, VAPID + edge function + pg_cron + migration gerekir). |
+| SBS kaldığı yerden | Yarım kalan SBS sınavı profil başına `ingDefter.sbsYarim.<profil>` ile 24 saat saklanır, SBS sayfasında "Devam et / Baştan başla" çıkar. `sbsBekleyen` davranışı aynı. |
+| SRS önceliği | Vadesi gelen tekrarlarda (gramer ve kelime) küçük kutu önce (kutu 1 = yeni yanlışlar), aynı kutuda en eski vadeli önce. Sayı sınırları değişmedi. |
+| SBS soru havuzu | `sbs_sorular.js` +80 soru (Gemini yazdı, Sonnet denetledi): A2 +10, B1 +30, B2 +30, C1 +10 (A1 12, A2 52, B1 72, B2 72, C1 52; toplam 260). Yeni sorular her seviyenin sonuna eklendi, eski kimlikler değişmedi. Çalışma, çeviri, görev soruları ve eski SBS sorularıyla benzerlik kontrolünden geçti (ikizler değiştirildi). SBS ekranında ses olmadığı için ses gerekmez. |
+| Ses | `docs/ses-bekleyen.json`'daki 591 ses Kokoro → Whisper → Gemini hattından geçiyor, onaylananlar kovaya yükleniyor (ayrı küçük PR ile liste boşaltılacak). |
+
+Profil: `belinay` A1'e alındı (Akif'in kararı). Test profilleri profil seçiminde ve yarışta görünür kalıyor (Akif'in kararı).
 
 ## 2026-12-15/16 gecesi canlıya çıkanlar
 | PR | Issue | Ne |
@@ -17,7 +32,7 @@ Kod bilgisi `CLAUDE.md`'de; burada ne yapıldı, nerede kalındı ve sırada ne 
 | #54 | #50 | Okuma metinleri +53 (A1 16, A2 21, B1 21, B2 21, C1 20; toplam 99, hepsi ≤1500 karakter). 02/03'teki 34 "doğrulanamadı"dan 26'sı çözüldü, 8'i işaretli kaldı. Aday kelime seviyeleri `docs/icerik/kelime-seviye-kontrol.md` (Gemini 1107'nin 564'ünü farklı buldu; B1 deste 3 ve 9 kontrol edilmedi). `docs/ses-bekleyen.json`'da 591 ses bekliyor. |
 
 Supabase'e uygulanan migration'lar: `20261215_ing_kelime_kaynak` (kaynak kısıtına 'kelime'), `20261216_ing_cevap_gecmisi` (yalnız okuyan özet fonksiyonu, RLS'e uyar).
-Şu anki sürümler: `app.js?v=52`, `agac.js?v=15`, `okuma.js?v=8`, `agac-detayli.js?v=2`, `agac.css?v=13`, `sw.js` `SURUM = 'defter-v23'`.
+Şu anki sürümler (2026-12-17): `app.js?v=53`, `style.css?v=21`, `agac.js?v=16`, `agac-detayli.js?v=3`, `sbs_sorular.js?v=4`, `karsilama.js?v=1`, `okuma.js?v=8`, `agac.css?v=13`, `sw.js` `SURUM = 'defter-v24'`.
 
 ## Bilinen küçük ödünler (bilerek böyle)
 - Yarım kalıp sürdürülen günlük akış oturumunda sonuç ekranındaki "Devam: <sonraki adım>" düğmesi çıkmaz (fonksiyon saklanamıyor); kişi ana sayfadan devam eder.
@@ -28,10 +43,11 @@ Supabase'e uygulanan migration'lar: `20261215_ing_kelime_kaynak` (kaynak kısıt
 Akif'in kararları köşeli parantezde (2026-12-16).
 
 ### Sırada
-1. **591 sesi üret**: `docs/ses-bekleyen.json` (yeni okuma metinleri, kalıplar). Hat kurulu: `kokoro-ses` skill'i (Kokoro `--yalniz-uret` → `kontrol.py` Whisper → tutmayanlar `gemini_dinle.py` → Akif onayı → `--yukle`). Bulut GPU gereksiz: Colab AI Pro 200 birim/ay var ama yerel ~1 sn/cümle.
+1. **591 ses** [2026-12-17: üretiliyor; Kokoro → Whisper → Gemini, şüpheliler Akif'e]. Hat: `kokoro-ses` skill'i.
 2. **Görevlere sesli dinleme soruları** eklenecek (soru türü); sesleri sonra üretilip eklenecek. Bütün görev sorularının seslendirilmesine gerek yok.
-3. **Detaylı derslerde kalan yumuşatmalar** (#51'deki liste), istenirse ikinci tur.
-4. **İçerik üretiminin devamı**: görev havuzları küçük, yeni kelime desteleri (aday kelime kontrolüne göre), 8 doğrulanamayan kaynak işareti. [Akif: Gemini üretir, Sonnet hafifçe denetler]
+3. ~~Detaylı derslerde kalan yumuşatmalar~~ [2026-12-17: A1/A2 ve siz/sen yapıldı; B1+ derslerinde istenirse ikinci tur].
+4. **Soru havuzunu büyütmek** [Akif 2026-12-17: Belinay kullanırken yapılacak]: çalışma soruları A1–A2 ve B1–B2 (yazmalı/çeviri ağırlıklı), görev başına soru 10 → 15-20 (yoklamada ezber olmasın). Sesleri hattan geçecek.
+5. **İçerik üretiminin devamı**: görev havuzları küçük, yeni kelime desteleri (aday kelime kontrolüne göre), 8 doğrulanamayan kaynak işareti. [Akif: Gemini üretir, Sonnet hafifçe denetler]
 
 ### Rafta / sonraya
 - **Üretim (serbest yazma, mülakat, rol oyunu)** [Akif: rafa kalktı, panoda Ertelendi].
@@ -41,11 +57,11 @@ Akif'in kararları köşeli parantezde (2026-12-16).
 - **Görünüş**: görev kitabının renkleri sitenin geri kalanından farklı; telefonda sol menü uzun [Akif: sonraya].
 
 ### Küçük işler [Akif: sonra konuşulacak]
-- SBS seviye sınavı yarıda kalınca baştan başlıyor (yalnız gönderilemeyen sonuç saklanıyor, `sbsBekleyen`).
-- Günlük hatırlatıcı yok (PWA bildirimi ya da takvim dosyası).
-- SRS: kutu 1'deki yanlışlar sırada geride kalabiliyor; öncelik verilmeli.
+- ~~SBS yarıda kalınca baştan başlıyor~~ [2026-12-17 yapıldı].
+- ~~Günlük hatırlatıcı~~ [2026-12-17: takvim dosyası yapıldı; web push istenirse ayrı iş].
+- ~~SRS kutu 1 önceliği~~ [2026-12-17 yapıldı].
 - Şıklı soru oranı hâlâ yüksek (#3).
-- #27'nin kutuları işaretlenmedi: maddelerin çoğu PR #28, #40, #41, #42'de kapandı; kalanlar gözden geçirilip issue kapatılmalı. PIN düz metin maddesi Akif kararıyla yapılmayacak.
+- #27 [2026-12-17: madde madde gözden geçirildi, kapatıldı; durum issue yorumunda]. PIN düz metin Akif kararıyla yapılmayacak.
 - Edge function `ing-yapay-zeka`: Gemini kısımları (çeviri/kelime kontrolü) artık kullanılmıyor (#34), ama **toplu Kokoro ses yüklemesi bu function'dan geçiyor, function silinmez**. Ölü Gemini kodunun temizlenmesi Akif'in kararına bağlı.
 - Backlog: #25 B1+ arayüz İngilizce, #10 ebeveynler için kolay mod, #11 aile meydan okuması.
 
