@@ -854,6 +854,8 @@ export function kitapAc(kapsayici, kopruNesnesi = null) {
   kopru = kopruNesnesi;
   ilerleme = kopru ? kopru.gorevIlerleme() : JSON.parse(localStorage.getItem(ILERLEME_ANAHTAR) || '{}');
   profilSeviye = kopru?.profilSeviye?.() || null;
+  // Modül sayfa ömrü boyunca bir kez yüklenir; dışarıdan (Yol haritası "Göreve git") yazılan seçim her açılışta yeniden okunur
+  try { secim = JSON.parse(localStorage.getItem(ANAHTAR) || 'null') || secim; } catch { /* bozuk kayıt: eskisi kalsın */ }
   if (secim.tur === 'diger' && secim.id === 'mesleki' && kopru?.meslekiAcik && !kopru.meslekiAcik()) secim = { tur: 'bolum', sev: 'A1', id: 'temel' };
   const kok = kapsayici.shadowRoot || kapsayici.attachShadow({ mode: 'open' });
   yan = h('nav', { class: 'kitap-yan', 'aria-label': 'Seviyeler ve listeler' });
