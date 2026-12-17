@@ -1,7 +1,13 @@
 # İngilizce Defterim: durum ve devir notu
 
-Son güncelleme: 2026-12-17 16:00 (Akif'in Claude'u). Akif'in limiti bittiğinde işi Karpuz devralsın diye yazıldı.
+Son güncelleme: 2026-12-17 20:35 (Akif'in Claude'u). Akif'in limiti bittiğinde işi Karpuz devralsın diye yazıldı.
 Kod bilgisi `CLAUDE.md`'de; burada ne yapıldı, nerede kalındı ve sırada ne var yazıyor.
+
+## Nerede kaldık (2026-12-17 20:35)
+- **Canlıda:** `defter-v25`, `app.js?v=54`. #25 (PR #58), Belinay hazırlığı (#57) ve sesler (#59, #60) birleşti. Belinay profili A1'de, bu akşam kullanmaya başlıyor.
+- **Sürüyor:** Günlük akışta yarım kalıp devam edilen oturumun sonunda "Devam: <sonraki adım>" düğmesi çıkmıyor. Sonnet alt oturumunda düzeltiliyor (dal `claude/devam-dugmesi-*`, push yok). Akif önizlemede görüp "at" deyince canlıya çıkacak.
+- **Bekleyen 16 ses** (`docs/ses-bekleyen.json`): önce `a1_8` (Ece/Waiter diyaloğu, A1'deki tek sessiz okuma; konuşmacı adlarından sonra duraklama yok, "Ece" yanlış okunuyor). Ardından kantin metni ("8:00 am", "ayran"), geçmiş zaman "read", "use up" ve Gemini'nin itiraz ettiği 12 B1+ metin. Bunlar dinlenmedi, karar Claude + Gemini'nin. Hat: `kokoro-ses` skill'i, `uret_kokoro.py` içindeki `TELAFFUZ` tablosu.
+- **Test profilleri:** Deneme-MAK ve Deneme-SK'nın SBS kilidi 0'a alındı (Akif). Deneme-MAK'taki 0/40 test kaydı bilerek duruyor.
 
 ## 2026-12-17: İngilizce arayüz (#25)
 B1 ve üstü profillerde arayüz İngilizce (A1-A2 Türkçe). `dil.js` + `dil-en.js` (anahtar = Türkçe metin), `tools/dil-kontrol.py` eksik/yanlış çeviriyi bulur. İlerleme sayfasında "Arayüz dili: Otomatik / Türkçe / English" (profil başına, localStorage). app.js, agac.js, yol.js, karsilama.js metinleri taşındı; içerik, ders/kural metinleri, konu-deste-görev adları, yönetici paneli ve profil seçilmeden önceki ekranlar bilerek Türkçe. Yeni sürümler: `app.js?v=54`, `agac.js?v=17`, `yol.js?v=2`, `karsilama.js?v=2`, `dil.js?v=1`, `dil-en.js?v=1`, `sw.js` `defter-v25`.
@@ -46,7 +52,7 @@ Supabase'e uygulanan migration'lar: `20261215_ing_kelime_kaynak` (kaynak kısıt
 Akif'in kararları köşeli parantezde (2026-12-16).
 
 ### Sırada
-1. **591 ses** [2026-12-17: üretiliyor; Kokoro → Whisper → Gemini, şüpheliler Akif'e]. Hat: `kokoro-ses` skill'i.
+1. **Kalan 16 ses** [2026-12-17: 591'in 575'i kovada; kalanlar yukarıda "Nerede kaldık"ta. Uzun dinleme listesi Akif'e verilmez, Claude + Gemini karar verir]. Hat: `kokoro-ses` skill'i.
 2. **Görevlere sesli dinleme soruları** eklenecek (soru türü); sesleri sonra üretilip eklenecek. Bütün görev sorularının seslendirilmesine gerek yok.
 3. ~~Detaylı derslerde kalan yumuşatmalar~~ [2026-12-17: A1/A2 ve siz/sen yapıldı; B1+ derslerinde istenirse ikinci tur].
 4. **Soru havuzunu büyütmek** [Akif 2026-12-17: Belinay kullanırken yapılacak]: çalışma soruları A1–A2 ve B1–B2 (yazmalı/çeviri ağırlıklı), görev başına soru 10 → 15-20 (yoklamada ezber olmasın). Sesleri hattan geçecek.
@@ -66,7 +72,7 @@ Akif'in kararları köşeli parantezde (2026-12-16).
 - Şıklı soru oranı hâlâ yüksek (#3).
 - #27 [2026-12-17: madde madde gözden geçirildi, kapatıldı; durum issue yorumunda]. PIN düz metin Akif kararıyla yapılmayacak.
 - Edge function `ing-yapay-zeka`: Gemini kısımları (çeviri/kelime kontrolü) artık kullanılmıyor (#34), ama **toplu Kokoro ses yüklemesi bu function'dan geçiyor, function silinmez**. Ölü Gemini kodunun temizlenmesi Akif'in kararına bağlı.
-- Backlog: #25 B1+ arayüz İngilizce, #10 ebeveynler için kolay mod, #11 aile meydan okuması.
+- Backlog: #10 ebeveynler için kolay mod, #11 aile meydan okuması.
 
 ## Devralırken
 - `git pull`, sonra iş için issue + dal + PR (CLAUDE.md "Çalışma akışı"). Testler Deneme-SK ile.
