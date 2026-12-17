@@ -2395,7 +2395,7 @@ export const DETAYLI_DERSLER = {
           { en: '[[Would you like]] some milk in your coffee? — [[Yes, please]].', tr: 'Kahvene biraz süt [[ister misin]]? — [[Evet, lütfen]].' },
           { en: '[[Would you like]] a biscuit? — [[No, thank you]].', tr: 'Bisküvi [[ister misin]]? — [[Hayır, teşekkürler]].' },
           { en: '[[Would you like to come]] to the cinema with us? — [[Yes, I\'d love to]]!', tr: 'Bizimle sinemaya [[gelmek ister misin]]? — [[Evet, çok isterim]]!' },
-          { en: 'What [[would you like to order]]?', tr: 'Ne [[sipariş etmek istersiniz]]?' },
+          { en: 'What [[would you like to order]]?', tr: 'Ne [[sipariş etmek istersin]]?' },
         ],
         not: 'İkram sorularında [[some]] kullanımı çok doğaldır: [[Would you like some tea?]].',
       },
@@ -3097,7 +3097,7 @@ export const DETAYLI_DERSLER = {
     bolumler: [
       {
         baslik: 'Az Miktarı Neden İki Farklı Yolla Anlatırız?',
-        metin: 'Günlük hayatta her zaman "çok" ya da "hiç" demeyiz; çoğu zaman elimizde az miktarda bir şey vardır. Türkçede bu durumu anlatmak için sayabildiğimiz şeylerde "birkaç", sayamadığımız şeylerde ise "biraz" deriz. Örneğin "birkaç arkadaş" ve "biraz su" ifadeleri kulağımıza son derece doğal gelir.\n\nİngilizcede bu ayrım [[a few]] ve [[a little]] kalıplarıyla yapılır. Ancak İngilizcede Türkçede tek kelimeyle kolayca verilemeyen ince bir katman daha vardır: başındaki [[a]] kelimesini kaldırıp sadece [[few]] veya [[little]] dediğinizde, cümle bir anda "yetersiz, neredeyse hiç yok" gibi olumsuz bir tona bürünür. Bu dersi iyi kavramak hem miktarı doğru söylemenizi hem de konuşmanıza istediğiniz duyguyu katmanızı sağlar.',
+        metin: 'Günlük hayatta her zaman "çok" ya da "hiç" demeyiz; çoğu zaman elimizde az miktarda bir şey vardır. Türkçede bu durumu anlatmak için sayabildiğimiz şeylerde "birkaç", sayamadığımız şeylerde ise "biraz" deriz. Örneğin "birkaç arkadaş" ve "biraz su" ifadeleri kulağımıza son derece doğal gelir.\n\nİngilizcede bu ayrım [[a few]] ve [[a little]] kalıplarıyla yapılır. Ancak İngilizcede Türkçede tek kelimeyle kolayca verilemeyen ince bir katman daha vardır: başındaki [[a]] kelimesini kaldırıp sadece [[few]] veya [[little]] dediğinde, cümle bir anda "yetersiz, neredeyse hiç yok" gibi olumsuz bir tona bürünür. Bu dersi iyi kavramak hem miktarı doğru söylemenizi hem de konuşmanıza istediğiniz duyguyu katmanızı sağlar.',
         ornekler: [
           { en: 'I have [[a few]] close friends in this city.', tr: 'Bu şehirde [[birkaç]] yakın arkadaşım var.' },
           { en: 'We still have [[a little]] time before the train leaves.', tr: 'Tren kalkmadan önce hâlâ [[biraz]] zamanımız var.' },
@@ -3130,7 +3130,7 @@ export const DETAYLI_DERSLER = {
       },
       {
         baslik: 'Sık Yapılan Hatalar',
-        metin: 'Bu konuda Türkçeden İngilizceye geçerken yapılan ilk büyük hata, sayılabilir ve sayılamaz grupları karıştırmaktır. Özellikle "biraz" yerine sayılabilir bir ismin önüne [[a little]] koymak ya da [[money]] gibi sayılamaz bir isimle [[a few]] kullanmak çok yaygındır. İkinci sık hata ise [[a few]] sonrasında ismi tekil bırakmaktır; Türkçede "birkaç gün" derken "-ler" eki koymadığımız için İngilizcede de "-s" ekini unutabiliyoruz.\n\nÜçüncü önemli hata ise [[a]] harfini gereksiz sanıp atlamaktır. "Biraz İngilizce biliyorum" demek isterken "I speak little English" derseniz, karşınızdaki kişi sizin neredeyse hiç İngilizce konuşamadığınızı anlar. Olumlu anlam için [[a little]] demeniz gerekir.',
+        metin: 'Bu konuda Türkçeden İngilizceye geçerken yapılan ilk büyük hata, sayılabilir ve sayılamaz grupları karıştırmaktır. Özellikle "biraz" yerine sayılabilir bir ismin önüne [[a little]] koymak ya da [[money]] gibi sayılamaz bir isimle [[a few]] kullanmak çok yaygındır. İkinci sık hata ise [[a few]] sonrasında ismi tekil bırakmaktır; Türkçede "birkaç gün" derken "-ler" eki koymadığımız için İngilizcede de "-s" ekini unutabiliyoruz.\n\nÜçüncü önemli hata ise [[a]] harfini gereksiz sanıp atlamaktır. "Biraz İngilizce biliyorum" demek isterken "I speak little English" dersen, karşınızdaki kişi sizin neredeyse hiç İngilizce konuşamadığınızı anlar. Olumlu anlam için [[a little]] demeniz gerekir.',
         ornekler: [
           { en: 'Wrong: I have a few money. → Right: I have [[a little money]].', tr: 'Yanlış yerine: [[Biraz]] param var.' },
           { en: 'Wrong: Wait a few minute. → Right: Wait [[a few minutes]].', tr: 'Yanlış yerine: [[Birkaç dakika]] bekle.' },
@@ -3141,7 +3141,7 @@ export const DETAYLI_DERSLER = {
       },
       {
         baslik: 'İnce Noktalar ve Kısa Özet',
-        metin: 'İngilizcede [[little]] kelimesinin iki farklı görevi olduğunu bilmek kafa karışıklığını önler. Miktar bildirirken sayılamaz isimlerle gelir ("a little sugar"). Ancak sayılabilir tekil bir ismin önüne geldiğinde "küçük" anlamında sıfat olur: [[a little boy]] (küçük bir çocuk) veya [[a little house]] (küçük bir ev). Ayrıca [[a little]] ifadesi sıfatların ve fiillerin derecesini yumuşatmak için "biraz" anlamında da kullanılır: [[a little tired]] (biraz yorgun).\n\nÖzetle aklınızda iki basit soru tutun: İsim sayılabiliyor mu ve cümle olumlu mu? Sayılabilir çoğul isimlerle [[a few]] (olumlu) veya [[few]] (yetersiz); sayılamaz isimlerle [[a little]] (olumlu) veya [[little]] (yetersiz) kullanın.',
+        metin: 'İngilizcede [[little]] kelimesinin iki farklı görevi olduğunu bilmek kafa karışıklığını önler. Miktar bildirirken sayılamaz isimlerle gelir ("a little sugar"). Ancak sayılabilir tekil bir ismin önüne geldiğinde "küçük" anlamında sıfat olur: [[a little boy]] (küçük bir çocuk) veya [[a little house]] (küçük bir ev). Ayrıca [[a little]] ifadesi sıfatların ve fiillerin derecesini yumuşatmak için "biraz" anlamında da kullanılır: [[a little tired]] (biraz yorgun).\n\nÖzetle aklınızda iki basit soru tutun: İsim sayılabiliyor mu ve cümle olumlu mu? Sayılabilir çoğul isimlerle [[a few]] (olumlu) veya [[few]] (yetersiz); sayılamaz isimlerle [[a little]] (olumlu) veya [[little]] (yetersiz) kullan.',
         ornekler: [
           { en: 'I\'m [[a little]] tired after the long walk.', tr: 'Uzun yürüyüşten sonra [[biraz]] yorgunum.' },
           { en: 'They live in [[a little]] village near the sea.', tr: 'Deniz kenarında [[küçük bir]] köyde yaşıyorlar.' },
@@ -3288,7 +3288,7 @@ export const DETAYLI_DERSLER = {
       },
       {
         baslik: 'Temel Kural: Sıfatlar ve Zarflarla Kullanım',
-        metin: '[[as ... as]] kalıbında ilk [[as]] "o kadar", ikinci [[as]] ise "kadar" işlevi görür; ikisi birlikte Türkçedeki tek "kadar" anlamını karşılar. Aradaki kelime bir sıfat olabilir ("as cold as", "as comfortable as") ya da bir eylemin nasıl yapıldığını anlatan zarf olabilir ("as carefully as", "as well as").\n\nOlumsuz cümlelerde standart ve en yaygın biçim [[not as ... as]] şeklindedir. Kimi zaman olumsuz cümlelerde ilk [[as]] yerine [[so]] kullanıldığını da görebilirsiniz: [[not so ... as]]. Ancak [[as ... as]] hem olumlu hem olumsuz bağlamlarda geçerlidir; olumsuzda en yaygın biçim [[not as ... as]] biçimidir ve günlük İngilizcede çok daha yaygındır; olumlu cümlede ise [[so ... as]] kullanılmaz (eski ve nadir bir biçimdir).',
+        metin: '[[as ... as]] kalıbında ilk [[as]] "o kadar", ikinci [[as]] ise "kadar" işlevi görür; ikisi birlikte Türkçedeki tek "kadar" anlamını karşılar. Aradaki kelime bir sıfat olabilir ("as cold as", "as comfortable as") ya da bir eylemin nasıl yapıldığını anlatan zarf olabilir ("as carefully as", "as well as").\n\nOlumsuz cümlelerde standart ve en yaygın biçim [[not as ... as]] şeklindedir. Kimi zaman olumsuz cümlelerde ilk [[as]] yerine [[so]] kullanıldığını da görebilirsin: [[not so ... as]]. Ancak [[as ... as]] hem olumlu hem olumsuz bağlamlarda geçerlidir; olumsuzda en yaygın biçim [[not as ... as]] biçimidir ve günlük İngilizcede çok daha yaygındır; olumlu cümlede ise [[so ... as]] kullanılmaz (eski ve nadir bir biçimdir).',
         ornekler: [
           { en: 'This café is [[as popular as]] the one downtown.', tr: 'Bu kafe şehir merkezindeki [[kadar popüler]].' },
           { en: 'She drives [[as carefully as]] her instructor.', tr: 'Eğitmeni [[kadar dikkatli]] araba kullanıyor.' },
@@ -3321,7 +3321,7 @@ export const DETAYLI_DERSLER = {
       },
       {
         baslik: 'İnce Noktalar ve Kısa Özet',
-        metin: '[[as ... as]] kalıbının hemen önüne küçük derece kelimeleri ekleyerek anlamı çok daha keskin hâle getirebilirsiniz. [[almost]] veya [[nearly]] "neredeyse o kadar", [[just]] "tam olarak o kadar", [[half]] "yarısı kadar", [[twice]] ise "iki katı kadar" anlamı verir. Örneğin [[twice as expensive as]] günlük İngilizcede çok sık duyulan, son derece doğal bir yapıdır.\n\nİkinci [[as]] sonrasına zamir geldiğinde günlük konuşmada genellikle [[me / him / her / them]] kullanılır ("as tall as me"). Daha resmî veya net anlatımda ise özne + yardımcı fiil getirilir: [[as tall as I am]]. Özetle: eşitlik için [[as + yalın sıfat/zarf + as]], eşitsizlik için [[not as ... as]].',
+        metin: '[[as ... as]] kalıbının hemen önüne küçük derece kelimeleri ekleyerek anlamı çok daha keskin hâle getirebilirsin. [[almost]] veya [[nearly]] "neredeyse o kadar", [[just]] "tam olarak o kadar", [[half]] "yarısı kadar", [[twice]] ise "iki katı kadar" anlamı verir. Örneğin [[twice as expensive as]] günlük İngilizcede çok sık duyulan, son derece doğal bir yapıdır.\n\nİkinci [[as]] sonrasına zamir geldiğinde günlük konuşmada genellikle [[me / him / her / them]] kullanılır ("as tall as me"). Daha resmî veya net anlatımda ise özne + yardımcı fiil getirilir: [[as tall as I am]]. Özetle: eşitlik için [[as + yalın sıfat/zarf + as]], eşitsizlik için [[not as ... as]].',
         ornekler: [
           { en: 'This flat is [[twice as big as]] our old one.', tr: 'Bu daire eskisinin [[iki katı büyüklüğünde]].' },
           { en: 'The second coffee was [[just as good as]] the first.', tr: 'İkinci kahve de ilki [[kadar iyiydi]].' },
@@ -3337,7 +3337,7 @@ export const DETAYLI_DERSLER = {
     bolumler: [
       {
         baslik: 'Ölçüyü Aşmak ve Ölçüyü Tutmak: too ile very Farkı',
-        metin: 'Türkçede hem beğendiğimiz hem şikâyet ettiğimiz durumlarda "çok" kelimesini kullanabiliriz: "Bu çay çok güzel" de deriz, "Bu çay çok sıcak, içemiyorum" da deriz. İngilizcede ise bu iki durum kesin olarak ayrılır.\n\n[[very]] yalnızca dereceyi artırır; olumlu da olabilir olumsuz da. [[too]] ise "gereğinden fazla, ölçüyü aştı ve bu yüzden bir sorun var" demektir. Örneğin "This tea is very hot" sadece sıcaklığı belirtir; [[This tea is too hot]] dediğinizde ise "içilemeyecek kadar sıcak" mesajı verirsiniz. [[enough]] ise "yeterince, ölçüyü tutuyor" anlamındadır; olumsuz kullanıldığında ([[not ... enough]]) bir şeyin yetersiz kaldığını gösterir.',
+        metin: 'Türkçede hem beğendiğimiz hem şikâyet ettiğimiz durumlarda "çok" kelimesini kullanabiliriz: "Bu çay çok güzel" de deriz, "Bu çay çok sıcak, içemiyorum" da deriz. İngilizcede ise bu iki durum kesin olarak ayrılır.\n\n[[very]] yalnızca dereceyi artırır; olumlu da olabilir olumsuz da. [[too]] ise "gereğinden fazla, ölçüyü aştı ve bu yüzden bir sorun var" demektir. Örneğin "This tea is very hot" sadece sıcaklığı belirtir; [[This tea is too hot]] dediğinde ise "içilemeyecek kadar sıcak" mesajı verirsin. [[enough]] ise "yeterince, ölçüyü tutuyor" anlamındadır; olumsuz kullanıldığında ([[not ... enough]]) bir şeyin yetersiz kaldığını gösterir.',
         ornekler: [
           { en: 'The soup is [[very]] hot, which I like on a cold day.', tr: 'Çorba [[çok]] sıcak, soğuk bir günde bunu severim.' },
           { en: 'The soup is [[too]] hot; I burned my tongue.', tr: 'Çorba [[gereğinden fazla]] sıcak; dilimi yaktım.' },
@@ -3359,7 +3359,7 @@ export const DETAYLI_DERSLER = {
       },
       {
         baslik: '"Bir Şey Yapmak İçin" Kalıbı: (for + kişi) + to + fiil',
-        metin: '[[too]] ve [[enough]] yapılarını tek başına kullanabileceğimiz gibi, neyin yapılabildiğini ya da yapılamadığını belirtmek için devamına [[to + yalın fiil]] ekleyebiliriz. [[too + sıfat + to + fiil]] kalıbı "...mek için fazla ..." demektir ve içinde olumsuz kelime geçmese bile olumsuz bir sonuç bildirir: "It\'s too dark to see" (Görmek için fazla karanlık, yani göremiyoruz).\n\nEylemin kimin için zor ya da mümkün olduğunu vurgulamak isterseniz [[to]] öncesine [[for + kişi]] ekleyebilirsiniz: [[for me]], [[for children]], [[for us]]. Bu yapı B1 seviyesinde cümlelerinizi çok akıcı ve doğal kılar.',
+        metin: '[[too]] ve [[enough]] yapılarını tek başına kullanabileceğimiz gibi, neyin yapılabildiğini ya da yapılamadığını belirtmek için devamına [[to + yalın fiil]] ekleyebiliriz. [[too + sıfat + to + fiil]] kalıbı "...mek için fazla ..." demektir ve içinde olumsuz kelime geçmese bile olumsuz bir sonuç bildirir: "It\'s too dark to see" (Görmek için fazla karanlık, yani göremiyoruz).\n\nEylemin kimin için zor ya da mümkün olduğunu vurgulamak istersen [[to]] öncesine [[for + kişi]] ekleyebilirsin: [[for me]], [[for children]], [[for us]]. Bu yapı B1 seviyesinde cümlelerini çok akıcı ve doğal kılar.',
         ornekler: [
           { en: 'It is [[too cold to swim]] in the sea today.', tr: 'Bugün denizde [[yüzmek için fazla soğuk]].' },
           { en: 'She is [[strong enough to carry]] that suitcase.', tr: 'O valizi [[taşıyacak kadar güçlü]].' },
@@ -3381,7 +3381,7 @@ export const DETAYLI_DERSLER = {
       },
       {
         baslik: 'İnce Noktalar ve Kısa Özet',
-        metin: 'Aynı sorunu zıt sıfatlar kullanarak hem [[too]] hem de [[not ... enough]] ile anlatabilirsiniz. "This jacket is too small" (Bu ceket fazla küçük) cümlesi, "This jacket isn\'t big enough" (Bu ceket yeterince büyük değil) cümlesiyle aynı anlamı taşır. Sınavlarda ve konuşmada bu iki ifade arasında geçiş yapabilmek büyük rahatlık sağlar.\n\nSon bir hatırlatma: [[too]] cümlenin sonunda virgülle kullanıldığında "de / da" anlamı verir ("I like it, too"). Bu kullanımın sıfatın önündeki [[too]] ile ilgisi yoktur. Özetle: [[too + sıfat]], [[sıfat + enough]], [[enough + isim]], [[too much / too many + isim]].',
+        metin: 'Aynı sorunu zıt sıfatlar kullanarak hem [[too]] hem de [[not ... enough]] ile anlatabilirsin. "This jacket is too small" (Bu ceket fazla küçük) cümlesi, "This jacket isn\'t big enough" (Bu ceket yeterince büyük değil) cümlesiyle aynı anlamı taşır. Sınavlarda ve konuşmada bu iki ifade arasında geçiş yapabilmek büyük rahatlık sağlar.\n\nSon bir hatırlatma: [[too]] cümlenin sonunda virgülle kullanıldığında "de / da" anlamı verir ("I like it, too"). Bu kullanımın sıfatın önündeki [[too]] ile ilgisi yoktur. Özetle: [[too + sıfat]], [[sıfat + enough]], [[enough + isim]], [[too much / too many + isim]].',
         ornekler: [
           { en: 'The flat is [[too small]] for five people. = It isn\'t [[big enough]].', tr: 'Daire beş kişi için [[fazla küçük]]. = [[Yeterince büyük]] değil.' },
           { en: 'He drove [[too slowly]] to arrive on time.', tr: 'Zamanında varmak için [[fazla yavaş]] sürdü.' },
@@ -3528,7 +3528,7 @@ export const DETAYLI_DERSLER = {
       },
       {
         baslik: 'Dönüşlü Zamirlerin Tam Listesi',
-        metin: 'İngilizcede her öznenin kendine ait bir dönüşlü zamiri vardır. Tekil kişilerde son ek [[-self]], çoğul kişilerde ise [[-selves]] olur: [[I → myself]], [[you (tekil) → yourself]], [[he → himself]], [[she → herself]], [[it → itself]], [[we → ourselves]], [[you (çoğul) → yourselves]], [[they → themselves]].\n\nBurada iki ayrıntıya özellikle dikkat edin. Birincisi, [[you]] hem tek kişi hem birden çok kişi için kullanıldığı hâlde dönüşlü biçimi ayrılır: bir kişiye hitap ediyorsanız [[yourself]], bir gruba hitap ediyorsanız [[yourselves]] dersiniz. İkincisi, [[himself]] ve [[themselves]] kelimeleri iyelik sıfatından değil nesne zamirinden türetilir; yani "hisself" ya da "theirselves" diye bir kelime yoktur.',
+        metin: 'İngilizcede her öznenin kendine ait bir dönüşlü zamiri vardır. Tekil kişilerde son ek [[-self]], çoğul kişilerde ise [[-selves]] olur: [[I → myself]], [[you (tekil) → yourself]], [[he → himself]], [[she → herself]], [[it → itself]], [[we → ourselves]], [[you (çoğul) → yourselves]], [[they → themselves]].\n\nBurada iki ayrıntıya özellikle dikkat et. Birincisi, [[you]] hem tek kişi hem birden çok kişi için kullanıldığı hâlde dönüşlü biçimi ayrılır: bir kişiye hitap ediyorsan [[yourself]], bir gruba hitap ediyorsan [[yourselves]] dersin. İkincisi, [[himself]] ve [[themselves]] kelimeleri iyelik sıfatından değil nesne zamirinden türetilir; yani "hisself" ya da "theirselves" diye bir kelime yoktur.',
         ornekler: [
           { en: 'Take care of [[yourself]] on the trip.', tr: 'Yolculukta [[kendine]] iyi bak (tek kişi).' },
           { en: 'Please introduce [[yourselves]] to the group.', tr: 'Lütfen gruba [[kendinizi]] tanıtın (birden çok kişi).' },
@@ -3539,7 +3539,7 @@ export const DETAYLI_DERSLER = {
       },
       {
         baslik: '-selves ile each other Arasındaki Büyük Fark ve Vurgu Kullanımı',
-        metin: 'Çoğul bir özneyle kurulan iki cümleyi yan yana koyunca fark hemen belli olur. [[They looked at themselves]] dediğinizde, her kişi kendi yansımasına (örneğin aynaya) bakmıştır. [[They looked at each other]] dediğinizde ise kişiler karşılıklı olarak birbirinin yüzüne bakmıştır.\n\nDönüşlü zamirlerin iki çok kullanışlı görevi daha vardır. Birincisi [[by + dönüşlü zamir]] kalıbıdır; "tek başına, yardım almadan" anlamı verir: [[by myself]] (tek başıma), [[by herself]] (kendi başına). İkincisi ise vurgu amaçlı kullanımdır: "I fixed the bike myself" dediğinizde "Bisikleti başkasından yardım almadan bizzat kendim tamir ettim" vurgusu yaparsınız.',
+        metin: 'Çoğul bir özneyle kurulan iki cümleyi yan yana koyunca fark hemen belli olur. [[They looked at themselves]] dediğinde, her kişi kendi yansımasına (örneğin aynaya) bakmıştır. [[They looked at each other]] dediğinde ise kişiler karşılıklı olarak birbirinin yüzüne bakmıştır.\n\nDönüşlü zamirlerin iki çok kullanışlı görevi daha vardır. Birincisi [[by + dönüşlü zamir]] kalıbıdır; "tek başına, yardım almadan" anlamı verir: [[by myself]] (tek başıma), [[by herself]] (kendi başına). İkincisi ise vurgu amaçlı kullanımdır: "I fixed the bike myself" dediğinde "Bisikleti başkasından yardım almadan bizzat kendim tamir ettim" vurgusu yaparsın.',
         ornekler: [
           { en: 'They took photos of [[themselves]] in front of the mirror.', tr: 'Aynanın önünde [[kendi]] fotoğraflarını çektiler.' },
           { en: 'They took photos of [[each other]] during the holiday.', tr: 'Tatil boyunca [[birbirlerinin]] fotoğraflarını çektiler.' },
@@ -3561,7 +3561,7 @@ export const DETAYLI_DERSLER = {
       },
       {
         baslik: 'İnce Noktalar ve Kısa Özet',
-        metin: 'İngilizcede dönüşlü zamirlerle kurulan ve günlük konuşmada çok sevilen birkaç hazır kalıp vardır: [[enjoy yourself]] (iyi vakit geçirmek), [[help yourself]] (buyur, kendin al), [[behave yourself]] (uslu durmak) ve [[make yourself at home]] (evindeymiş gibi rahat ol). Bunları tek parça ifadeler olarak öğrenmek konuşmanızı çok doğallaştırır.\n\nAyrıca [[each other]] ile aynı anlamda [[one another]] ifadesine de rastlayabilirsiniz; modern İngilizcede ikisi birbirinin yerine kullanılabilir. Özetle: özne ile nesne aynıysa [[-self / -selves]], karşılıklı eylem varsa [[each other]], tek başına demek için [[by + -self / -selves]] kullanın.',
+        metin: 'İngilizcede dönüşlü zamirlerle kurulan ve günlük konuşmada çok sevilen birkaç hazır kalıp vardır: [[enjoy yourself]] (iyi vakit geçirmek), [[help yourself]] (buyur, kendin al), [[behave yourself]] (uslu durmak) ve [[make yourself at home]] (evindeymiş gibi rahat ol). Bunları tek parça ifadeler olarak öğrenmek konuşmanızı çok doğallaştırır.\n\nAyrıca [[each other]] ile aynı anlamda [[one another]] ifadesine de rastlayabilirsin; modern İngilizcede ikisi birbirinin yerine kullanılabilir. Özetle: özne ile nesne aynıysa [[-self / -selves]], karşılıklı eylem varsa [[each other]], tek başına demek için [[by + -self / -selves]] kullan.',
         ornekler: [
           { en: 'We really [[enjoyed ourselves]] at the concert.', tr: 'Konserde gerçekten [[çok eğlendik]].' },
           { en: 'Please [[help yourself]] to some tea and biscuits.', tr: 'Lütfen [[çekinme]], çay ve bisküvi al.' },
@@ -3659,7 +3659,7 @@ export const DETAYLI_DERSLER = {
       },
       {
         baslik: 'despite ve in spite of + İsim, Zamir veya -ing',
-        metin: '[[despite]] ve [[in spite of]] anlam bakımından birebir aynıdır; biri diğerinin yerine rahatlıkla kullanılabilir. İkisi de bağlaç değil [[edat]] olduğu için arkalarından tam cümle alamazlar. Onun yerine üç şey gelebilir: bir isim grubu ([[despite the traffic]]), bir zamir ([[despite that]]) ya da [[-ing]] almış bir fiil ([[in spite of working late]]).\n\nÖzellikle eylemi [[-ing]] ile kurmak çok pratiktir: "Although he had a headache" cümlesini [[Despite having a headache]] şeklinde kısaltabilirsiniz. Eğer [[despite]] veya [[in spite of]] sonrasında mutlaka tam bir cümle kurmak isterseniz araya [[the fact that]] köprüsünü eklersiniz: [[despite the fact that it was late]].',
+        metin: '[[despite]] ve [[in spite of]] anlam bakımından birebir aynıdır; biri diğerinin yerine rahatlıkla kullanılabilir. İkisi de bağlaç değil [[edat]] olduğu için arkalarından tam cümle alamazlar. Onun yerine üç şey gelebilir: bir isim grubu ([[despite the traffic]]), bir zamir ([[despite that]]) ya da [[-ing]] almış bir fiil ([[in spite of working late]]).\n\nÖzellikle eylemi [[-ing]] ile kurmak çok pratiktir: "Although he had a headache" cümlesini [[Despite having a headache]] şeklinde kısaltabilirsin. Eğer [[despite]] veya [[in spite of]] sonrasında mutlaka tam bir cümle kurmak istersen araya [[the fact that]] köprüsünü eklersin: [[despite the fact that it was late]].',
         ornekler: [
           { en: 'They arrived on time [[despite]] the bad traffic.', tr: 'Kötü trafiğe [[rağmen]] zamanında vardılar.' },
           { en: '[[In spite of]] the cold weather, the café terrace was full.', tr: 'Soğuk havaya [[rağmen]] kafenin terası doluydu.' },
@@ -3681,7 +3681,7 @@ export const DETAYLI_DERSLER = {
       },
       {
         baslik: 'however ile Farkı ve Kısa Özet',
-        metin: 'Zıtlık anlatan bir diğer önemli kelime [[however]] (ancak / bununla birlikte) sözcüğüdür. [[although]] ve [[despite]] tek bir cümle içinde çalışırken, [[however]] genellikle [[iki ayrı cümleyi]] birbirine bağlar. İlk cümle noktayla (veya noktalı virgülle) biter, yeni cümle [[However,]] diye başlar ve hemen arkasından virgül gelir. [[however]] daha çok yazılı dilde ve resmî anlatımda tercih edilir.\n\nÖzetle tüm tabloyu şöyle toplayabilirsiniz: [[although / even though]] + özne + fiil; [[despite / in spite of]] + isim veya [[-ing]]; [[however]] ise noktadan sonra virgülle yeni cümle başında kullanılır.',
+        metin: 'Zıtlık anlatan bir diğer önemli kelime [[however]] (ancak / bununla birlikte) sözcüğüdür. [[although]] ve [[despite]] tek bir cümle içinde çalışırken, [[however]] genellikle [[iki ayrı cümleyi]] birbirine bağlar. İlk cümle noktayla (veya noktalı virgülle) biter, yeni cümle [[However,]] diye başlar ve hemen arkasından virgül gelir. [[however]] daha çok yazılı dilde ve resmî anlatımda tercih edilir.\n\nÖzetle tüm tabloyu şöyle toplayabilirsin: [[although / even though]] + özne + fiil; [[despite / in spite of]] + isim veya [[-ing]]; [[however]] ise noktadan sonra virgülle yeni cümle başında kullanılır.',
         ornekler: [
           { en: 'The hotel was quite old. [[However,]] the service was excellent.', tr: 'Otel oldukça eskiydi. [[Ancak]] hizmet mükemmeldi.' },
           { en: '[[Although]] the hotel was old, the service was excellent.', tr: 'Otel eski [[olmasına rağmen]] hizmet mükemmeldi.' },
