@@ -510,6 +510,8 @@ function seri(cevaplar, eski) {
   return n;
 }
 const vadesiGelen = kutular => [...kutular.values()].filter(k => k.sonraki <= bugun() && SORU[k.soru_id]);
+// Vadesi gelenler arasında öncelik: küçük kutu önce (1. kutu = yeni yanlışlar), aynı kutuda en eski vade önce; eşitlikte rastgele
+const vadeSirala = liste => karistir(liste).sort((a, b) => (a.kutu || 1) - (b.kutu || 1) || (a.sonraki < b.sonraki ? -1 : a.sonraki > b.sonraki ? 1 : 0));
 const bugunCozulen = () => asilCevaplar().filter(c => tarihStr(new Date(c.zaman)) === bugun()).length;
 
 function yeniSorular(adet) {
@@ -1028,7 +1030,7 @@ function zayifPratik(idler) {
 // Günlük akış: gramer tekrarı -> kelime tekrarı -> günün okuması (boş adım atlanır)
 function gunlukBaslat() {
   akis = null;
-  const vade = karistir(vadesiGelen(S.kutular)).slice(0, 10).map(k => SORU[k.soru_id]);
+  const vade = vadeSirala(vadesiGelen(S.kutular)).slice(0, 10).map(k => SORU[k.soru_id]);
   const yeni = yeniSorular(Math.max(OTURUM_BOYU - vade.length, 5));
   const sorular = karistir([...vade, ...yeni]);
   const kelimeVar = S.kelimeler.some(k => k.sonraki <= bugun());
@@ -1483,7 +1485,7 @@ function cumledeKelime(en, cumle) {
 
 // enCok: bir turdaki en çok kelime; sonra: günlük akışta sıradaki adım ({ ad, git }); ust: üst çubuktaki ek yazı
 function kelimeTekrar({ enCok = 20, sonra = null, ust = '' } = {}) {
-  const liste = karistir(S.kelimeler.filter(k => k.sonraki <= bugun())).slice(0, enCok);
+  const liste = vadeSirala(S.kelimeler.filter(k => k.sonraki <= bugun())).slice(0, enCok);
   let i = 0, bildi = 0;
   function goster() {
     if (i >= liste.length) {
@@ -2021,6 +2023,20 @@ async function sbsGonder(profilId) {
   } catch (e) { return { hata: e, bekliyor: true }; }
 }
 
+// Yarıda kalan sınav (sekme kapandı, sayfa yenilendi): sorular, cevaplar ve konum profil başına saklanır, 24 saat geçerli
+const sbsYarimAnahtar = id => 'ingDefter.sbsYarim.' + id;
+function sbsYarim(id, D) {
+  try {
+    const v = JSON.parse(localStorage.getItem(sbsYarimAnahtar(id)) || 'null');
+    if (!v) return null;
+    const sorular = v.sira?.map(sid => SBS_SORULAR.find(q => q.id === sid));
+    if (Date.now() - v.zaman > 24 * 3600e3 || !sorular?.length || !sorular.every(Boolean) || v.i >= sorular.length || v.cevaplar.length !== v.i
+      || (D && (v.tur !== D.tur || (v.hedef || null) !== (D.hedef || null)))) { localStorage.removeItem(sbsYarimAnahtar(id)); return null; }
+    return { ...v, sorular };
+  } catch { return null; }
+}
+const sbsYarimSil = id => localStorage.removeItem(sbsYarimAnahtar(id));
+
 async function sayfaSbs() {
   ekrana(h('p', { class: 'bos' }, 'Yükleniyor…'));
   try { await profilleriYukle(); } catch { cevrimdisiOl(true); }
@@ -2044,7 +2060,7 @@ async function sayfaSbs() {
       h('button', { class: 'btn', onclick: () => sayfaSbs() }, 'Tekrar dene')));
   }
   if (!location.hash.startsWith('#/sbs')) return;
-  let ust;
+  let ust, yarimKart = null;
   if (D.kilitli) {
     ust = h('div', { class: 'kart' }, h('h3', {}, 'Bir sonraki SBS'),
       h('p', {}, `${tarihSaat(S.profil.sbs_acilis)} tarihinde açılacak.`),
@@ -2055,12 +2071,18 @@ async function sayfaSbs() {
     const aciklama = D.tur === 'yerlestirme'
       ? '40 soru: A1\'den C1\'e her seviyeden 8 tane (gramer, kelime, cümle kurma). Sonuca göre seviyen belirlenir.'
       : `${D.hedef} seviyesinden 20 soru: 8 gramer, 6 kelime, 6 cümle kurma. ${D.hedef}'e geçmek için genel doğru oranın en az %${SBS_GECME.genel * 100}, her becerinin oranı en az %${SBS_GECME.beceri * 100} olmalı. Geçemezsen seviyen düşmez.`;
+    const yarim = sbsYarim(S.profil.id, D);
+    if (yarim) yarimKart = h('div', { class: 'kart' }, h('h3', {}, 'Yarım kalan sınavın var'),
+      h('p', { class: 'soluk' }, `${yarim.i} / ${yarim.sorular.length} soru cevaplandı.`),
+      h('div', { class: 'btnler' },
+        h('button', { class: 'btn', onclick: () => sbsSinav(D, yarim) }, 'Devam et'),
+        h('button', { class: 'btn hayalet', onclick: () => { if (confirm('Yarım kalan sınav silinsin mi? Baştan başlarsın.')) { sbsYarimSil(S.profil.id); sayfaSbs(); } } }, 'Baştan başla')));
     ust = h('div', { class: 'kart vurgu' },
       h('p', {}, `Şu anki seviyen: ${S.profil.seviye}`), h('p', {}, aciklama),
       h('p', { class: 'kucuk' }, `Bilmediğin soruda tahmin etme, "Bilmiyorum" de. SBS'ye ${S.profil.sbs_bekleme_gun} günde bir girilebilir.`),
       h('button', { class: 'btn acik', onclick: () => sbsSinav(D) }, D.tur === 'yerlestirme' ? 'Yerleştirme sınavına başla' : `${D.hedef} sınavına başla`));
   }
-  ekrana(h('section', {}, h('h1', {}, 'Seviye Belirleme Sınavı'), ust,
+  ekrana(h('section', {}, h('h1', {}, 'Seviye Belirleme Sınavı'), yarimKart, ust,
     h('div', { class: 'kart' }, h('h3', {}, 'Önceki sınavların'),
       D.gecmis.length ? h('ul', { class: 'liste' }, D.gecmis.map(t => h('li', {},
         h('span', {}, new Date(t.zaman).toLocaleDateString('tr-TR'), h('span', { class: 'soluk kucuk' }, t.tur === 'ilerleme' ? ` · ${t.hedef_seviye} sınavı` : ' · yerleştirme')),
@@ -2085,14 +2107,20 @@ function siraSorusu(q, bitti) {
   return [h('p', { class: 'soru-metin' }, 'Kelimeleri doğru sıraya diz.'), cevapAlan, havuzAlan, h('div', { class: 'btnler' }, sonraki)];
 }
 
-function sbsSinav(D) {
-  const sorular = sbsSorulariSec(D.tur, D.hedef, D.cevaplar);
-  const cevaplar = [];
-  let i = 0;
+function sbsSinav(D, devam = null) {
+  const sorular = devam ? devam.sorular : sbsSorulariSec(D.tur, D.hedef, D.cevaplar);
+  const cevaplar = devam ? devam.cevaplar.map((c, j) => ({ q: sorular[j], dogru: c.dogru, verilen: c.verilen })) : [];
+  let i = devam ? devam.i : 0;
+  const profilId0 = S.profil.id;
+  const yarimKaydet = () => { try {
+    localStorage.setItem(sbsYarimAnahtar(profilId0), JSON.stringify({ tur: D.tur, hedef: D.hedef, sira: sorular.map(q => q.id), i,
+      cevaplar: cevaplar.map(c => ({ dogru: c.dogru, verilen: c.verilen })), zaman: Date.now() }));
+  } catch { /* yer yoksa devam kaydı tutulmaz */ } };
+  if (!devam) yarimKaydet();
   function goster() {
     if (i >= sorular.length) return bitir();
     const q = sorular[i];
-    const kaydet = (dogru, verilen) => { cevaplar.push({ q, dogru, verilen }); i++; goster(); };
+    const kaydet = (dogru, verilen) => { cevaplar.push({ q, dogru, verilen }); i++; yarimKaydet(); goster(); };
     const govde = q.t === 'sira'
       ? siraSorusu(q, metin => kaydet(q.dogrular.includes(normal(metin)), metin))
       : [soruMetni(q.s), h('div', { class: 'siklar' }, karistir(q.c.map((_, j) => j)).map(j => h('button', { class: 'sik', type: 'button', onclick: () => kaydet(j === q.a, q.c[j]) }, q.c[j])))];
@@ -2101,7 +2129,7 @@ function sbsSinav(D) {
       h('div', { class: 'ilerleme-cubuk' }, h('i', { style: `width:${(i / sorular.length) * 100}%` })),
       ...govde,
       h('div', { class: 'btnler' }, h('button', { class: 'btn ikincil tam', onclick: () => kaydet(false, null) }, 'Bilmiyorum')),
-      h('button', { class: 'btn hayalet tam', onclick: () => { if (confirm('Sınavdan çıkılsın mı? Cevapların kaydedilmez ve sınav hakkın gitmez.')) location.hash = '#/sbs'; } }, 'Sınavdan çık'),
+      h('button', { class: 'btn hayalet tam', onclick: () => { if (confirm('Sınavdan çıkılsın mı? Cevapların kaydedilmez ve sınav hakkın gitmez.')) { sbsYarimSil(profilId0); location.hash = '#/sbs'; } } }, 'Sınavdan çık'),
     ));
   }
 
@@ -2124,6 +2152,7 @@ function sbsSinav(D) {
 
     ekrana(h('p', { class: 'bos' }, 'Sonuç kaydediliyor…'));
     const profilId = S.profil.id;
+    sbsYarimSil(profilId);
     const paket = {
       p_profil: S.profil.id, p_tur: D.tur, p_seviye: seviye, p_hedef: D.hedef, p_gecti: gecti,
       p_dogru: dogru, p_toplam: cevaplar.length, p_detay: { beceri, seviyeDogru },
