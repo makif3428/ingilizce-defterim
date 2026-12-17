@@ -547,7 +547,8 @@ function yeniSorular(adet) {
 // donus: sonuç ekranındaki geri dönüş ({ href, ad }); yeniden: aynı yerden yeni bir tur kuran fonksiyon;
 // kutusuz: "yanlışlarımı tekrar çöz" turunda tekrar kutusu ilerlemesin (yanlış yapılan soru yine yarın gelsin)
 // bitince: sonuç ekranına kart ekleyen fonksiyon ({ dogruSay, bitenler, yanlislar, sorular }) => düğüm | null (yol.js)
-// sonra: günlük akışta bir sonraki adım ({ ad, git }); sonuç ekranında "Devam" düğmesi olur (yarım kalıp sürdürülen oturumda kaybolur)
+// sonra: günlük akışta bir sonraki adım ({ ad, git }); sonuç ekranında "Devam" düğmesi olur 
+// gunluk: oturum günlük akışın gramer adımıdır; yarım kayda işaretlenir, sürdürülünce kalan adımlar yeniden kurulur (yarimDevam)
 let akis = null; // günlük çalışma akışı: yalnız okuma adımındayken { okuma: id }
 // Yarım kalan oturum: sekme kapanır ya da telefon sayfayı atarsa kaldığı yerden sürer (yalnız arama tablosundaki sorular)
 const yarimAnahtar = () => 'ingDefter.yarim.' + S.profil?.id;
@@ -560,10 +561,15 @@ function yarimOturum() {
 }
 const yarimSil = () => localStorage.removeItem(yarimAnahtar());
 function yarimDevam(v) {
-  oturum({ baslik: v.baslik, sorular: [], kaynak: v.kaynak, donus: v.donus, kutusuz: v.kutusuz, devam: v });
+  let sonra = null;
+  if (v.gunluk) { // günlük akışın kalan adımları o anki duruma göre yeniden kurulur
+    const kalan = gunlukAdimlari(null);
+    if (kalan.length) sonra = { ad: kalan[0].ad, git: () => gunlukKos(kalan, 0, 1) };
+  }
+  oturum({ baslik: v.baslik, sorular: [], kaynak: v.kaynak, donus: v.donus, kutusuz: v.kutusuz, sonra, gunluk: !!v.gunluk, devam: v });
 }
 
-function oturum({ baslik, sorular, kaynak, donus = { href: '#/', ad: t('Ana sayfaya dön') }, yeniden = null, kutusuz = false, bitince = null, sonra = null, devam = null }) {
+function oturum({ baslik, sorular, kaynak, donus = { href: '#/', ad: t('Ana sayfaya dön') }, yeniden = null, kutusuz = false, bitince = null, sonra = null, gunluk = false, devam = null }) {
   const kuyruk = devam ? devam.sira.map(([id, tekrar]) => ({ q: SORU[id], tekrar })) : sorular.map(q => ({ q, tekrar: false }));
   const toplam = devam ? devam.toplam : kuyruk.length;
   let i = devam?.i || 0, dogruSay = devam?.dogruSay || 0, bitenler = devam?.bitenler || 0;
@@ -573,7 +579,7 @@ function oturum({ baslik, sorular, kaynak, donus = { href: '#/', ad: t('Ana sayf
   const durumKaydet = sonraki => {
     if (!kaydedilebilir || !S.profil) return;
     try {
-      localStorage.setItem(yarimAnahtar(), JSON.stringify({ baslik, kaynak, donus, kutusuz, toplam, i: sonraki, dogruSay, bitenler, yanlisKonu,
+      localStorage.setItem(yarimAnahtar(), JSON.stringify({ baslik, kaynak, donus, kutusuz, gunluk, toplam, i: sonraki, dogruSay, bitenler, yanlisKonu,
         yanlislar: yanlislar.map(q => q.id), sira: kuyruk.map(({ q, tekrar }) => [q.id, tekrar]), zaman: Date.now() }));
     } catch { /* yer yoksa devam kaydı tutulmaz */ }
   };
@@ -706,7 +712,7 @@ function oturum({ baslik, sorular, kaynak, donus = { href: '#/', ad: t('Ana sayf
       altSeviyeKarti(),
       sonra ? h('button', { class: 'btn tam', style: 'margin-bottom:10px', onclick: () => sonra.git() }, t('Devam: {0}', [sonra.ad])) : null,
       yanlislar.length ? h('button', { class: 'btn ' + (sonra ? 'ikincil ' : '') + 'tam', style: 'margin-bottom:10px', onclick: () =>
-        oturum({ baslik, sorular: karistir([...yanlislar]), kaynak, donus, yeniden, kutusuz: true, sonra }) }, t('Yanlışlarımı tekrar çöz ({0})', [yanlislar.length])) : null,
+        oturum({ baslik, sorular: karistir([...yanlislar]), kaynak, donus, yeniden, kutusuz: true, sonra, gunluk }) }, t('Yanlışlarımı tekrar çöz ({0})', [yanlislar.length])) : null,
       yeniden ? h('button', { class: 'btn ' + (yanlislar.length ? 'ikincil ' : '') + 'tam', style: 'margin-bottom:10px', onclick: () => yeniden() }, t('Bu konuyu tekrar çöz')) : null,
       h('a', { class: 'btn hayalet tam', href: donus.href }, donus.ad),
     ));
@@ -1054,23 +1060,28 @@ function zayifPratik(idler) {
 }
 
 // Günlük akış: gramer tekrarı -> kelime tekrarı -> günün okuması (boş adım atlanır)
+// sorular verilmezse (yarım kalan gramer adımı sürdürülürken) yalnız gramerden sonraki adımlar kurulur
+function gunlukAdimlari(sorular) {
+  const kelimeVar = S.kelimeler.some(k => k.sonraki <= bugun());
+  const okuma = gununOkumasi().metin;
+  const adimlar = [];
+  if (sorular?.length) adimlar.push({ ad: t('Gramer tekrarı'), calistir: (sonra, ust) => oturum({ baslik: t('Günlük çalışma · ') + ust, sorular, kaynak: 'bugun', sonra, gunluk: true }) });
+  if (kelimeVar) adimlar.push({ ad: t('Kelime tekrarı'), calistir: (sonra, ust) => kelimeTekrar({ enCok: 8, sonra, ust }) });
+  if (okuma) adimlar.push({ ad: t('Günün okuması'), calistir: (sonra, ust, no, toplam) => { akis = { okuma: okuma.id, adim: no + '/' + toplam }; location.hash = '#/okuma/' + okuma.id; } });
+  return adimlar;
+}
+// kaydir: bu listeden önce zaten çözülmüş adım sayısı (adım başlıkları "Adım n/m" doğru kalsın)
+function gunlukKos(adimlar, n, kaydir = 0) {
+  const sonraki = adimlar[n + 1], toplam = adimlar.length + kaydir, no = n + 1 + kaydir;
+  adimlar[n].calistir(sonraki ? { ad: sonraki.ad, git: () => gunlukKos(adimlar, n + 1, kaydir) } : null, t('Adım {0}/{1}', [no, toplam]), no, toplam);
+}
 function gunlukBaslat() {
   akis = null;
   const vade = vadeSirala(vadesiGelen(S.kutular)).slice(0, 10).map(k => SORU[k.soru_id]);
   const yeni = yeniSorular(Math.max(OTURUM_BOYU - vade.length, 5));
-  const sorular = karistir([...vade, ...yeni]);
-  const kelimeVar = S.kelimeler.some(k => k.sonraki <= bugun());
-  const okuma = gununOkumasi().metin;
-  const adimlar = [];
-  if (sorular.length) adimlar.push({ ad: t('Gramer tekrarı'), calistir: (sonra, ust) => oturum({ baslik: t('Günlük çalışma · ') + ust, sorular, kaynak: 'bugun', sonra }) });
-  if (kelimeVar) adimlar.push({ ad: t('Kelime tekrarı'), calistir: (sonra, ust) => kelimeTekrar({ enCok: 8, sonra, ust }) });
-  if (okuma) adimlar.push({ ad: t('Günün okuması'), calistir: () => { akis = { okuma: okuma.id, adim: adimlar.length + '/' + adimlar.length }; location.hash = '#/okuma/' + okuma.id; } });
+  const adimlar = gunlukAdimlari(karistir([...vade, ...yeni]));
   if (!adimlar.length) return toast(t('Şu an sorulacak soru kalmadı. Yarın yeni tekrarların olacak!'));
-  const calistir = n => {
-    const sonraki = adimlar[n + 1];
-    adimlar[n].calistir(sonraki ? { ad: sonraki.ad, git: () => calistir(n + 1) } : null, t('Adım {0}/{1}', [n + 1, adimlar.length]));
-  };
-  calistir(0);
+  gunlukKos(adimlar, 0);
 }
 
 // Görevler sekmesi: görev kitabı (agac.js) sitenin içinde, kendi gölge kökünde çizilir.
