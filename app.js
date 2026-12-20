@@ -1799,26 +1799,27 @@ function sayfaDinle() {
   if (!sesVar) return ekrana(h('div', { class: 'kart' }, h('h2', {}, t('Bu tarayıcı sesli okumayı desteklemiyor')),
     h('p', {}, t('Telefonda Chrome ya da Safari ile açmayı dene.')), h('a', { class: 'btn', href: '#/' }, t('Ana sayfa'))));
   const liste = dinlemeHavuzu();
-  let i = 0, dogruSay = 0;
+  let i = 0, dogruSay = 0, cevaplanan = 0;
   function goster() {
     if (i >= liste.length) return ekrana(h('div', { class: 'kart ortala' }, h('h1', {}, t('Dinleme bitti')),
-      h('div', { class: 'seviye-buyuk' }, `${dogruSay}/${liste.length}`),
+      h('div', { class: 'seviye-buyuk' }, `${dogruSay}/${cevaplanan}`),
       h('p', { class: 'soluk' }, t('Yanlış yazdığın cümleler sonraki dinlemelerde yine karşına çıkar.')),
       h('div', { class: 'btnler' }, h('a', { class: 'btn ikincil', href: '#/', style: 'flex:1' }, t('Ana sayfa')),
         h('button', { class: 'btn', style: 'flex:1', onclick: sayfaDinle }, t('Yeni 10 cümle')))));
-    const d = liste[i]; let ipucu = 0, bitti = false;
+    const d = liste[i]; let ipucu = 0, bitti = false, otomatikSes = 0;
     const girdi = h('textarea', { rows: 2, autocomplete: 'off', autocapitalize: 'sentences', spellcheck: 'false', placeholder: t('Duyduğunu yaz'), 'aria-label': t('Duyduğun cümle') });
     const kontrol = h('button', { class: 'btn', type: 'submit', style: 'flex:1' }, t('Kontrol et'));
     const ip = ipucuAlani(d.cumle, n => { ipucu = n; });
+    const atla = h('button', { class: 'btn ikincil', type: 'button', onclick: () => { if (bitti) return; bitti = true; clearTimeout(otomatikSes); oynatici.pause(); i++; goster(); } }, t('Atla'));
     const geri = h('div');
     const devam = h('button', { class: 'btn tam', hidden: true, onclick: () => { i++; goster(); } }, t('Devam'));
     const form = h('form', { onsubmit: e => {
       e.preventDefault(); if (bitti || !girdi.value.trim()) return; bitti = true;
-      girdi.disabled = true; kontrol.hidden = true; ip.dugme.hidden = true;
+      girdi.disabled = true; kontrol.hidden = true; ip.dugme.hidden = true; atla.hidden = true;
       const tam = ceviriNormal(girdi.value) === ceviriNormal(d.cumle);
       const yakin = !tam && yakinCevap(girdi.value, [d.cumle], ceviriNormal, true);
       const dogru = tam || !!yakin;
-      if (dogru) dogruSay++;
+      cevaplanan++; if (dogru) dogruSay++;
       cevapKaydet({ id: d.id, konu: d.konu }, dogru, girdi.value, 'dinle', { kutusuz: true });
       // Eksik ya da yanlış yazılan kelimeleri işaretle
       const yazilan = new Set(ceviriNormal(girdi.value).split(' '));
@@ -1831,7 +1832,7 @@ function sayfaDinle() {
         h('p', { class: 'dikte' }, isaretli),
         !tam ? h('p', { class: 'kucuk soluk', style: 'margin:0' }, t('Kırmızı kelimeler senin yazdığında yok ya da farklı.')) : null));
       devam.hidden = false; devam.focus();
-    } }, girdi, ip.yazi, h('div', { class: 'btnler' }, kontrol, ip.dugme));
+    } }, girdi, ip.yazi, h('div', { class: 'btnler' }, kontrol, ip.dugme, atla));
     ekrana(h('section', {},
       h('div', { class: 'soru-ust' }, h('span', {}, t('Dinle ve yaz')), h('span', {}, `${i + 1} / ${liste.length}`)),
       h('div', { class: 'ilerleme-cubuk' }, h('i', { style: `width:${(i / liste.length) * 100}%` })),
@@ -1840,8 +1841,8 @@ function sayfaDinle() {
         h('div', { class: 'btnler', style: 'justify-content:center;margin-top:8px' },
           h('button', { class: 'btn ikincil', type: 'button', onclick: () => seslendir(d.cumle, 0.6) }, t('🐢 Yavaş dinle')))),
       form, geri, h('div', { class: 'btnler' }, devam),
-      h('button', { class: 'btn hayalet tam', onclick: () => { i = liste.length; goster(); } }, t('Bitir'))));
-    setTimeout(() => { seslendir(d.cumle); girdi.focus(); }, 250);
+      h('button', { class: 'btn hayalet tam', onclick: () => { clearTimeout(otomatikSes); oynatici.pause(); i = liste.length; goster(); } }, t('Bitir'))));
+    otomatikSes = setTimeout(() => { seslendir(d.cumle); girdi.focus(); }, 250);
   }
   if (!liste.length) return ekrana(h('p', { class: 'bos' }, t('Şu an dinlenecek cümle yok.')));
   goster();
@@ -1912,20 +1913,24 @@ function sayfaKonus() {
       window.speechSynthesis?.cancel?.(); oynatici.pause();
       tanima = new TanimaSinifi();
       tanima.lang = 'en-US'; tanima.interimResults = false; tanima.maxAlternatives = 3;
+      let durumYazildi = false;
       tanima.onresult = e => {
+        durumYazildi = true;
         const alternatifler = [...e.results[0]].map(r => r.transcript);
         const enIyiBu = alternatifler.map(t => ({ t, p: konusmaPuani(d.cumle, t) })).sort((x, y) => y.p.oran - x.p.oran)[0];
         if (!enIyi || enIyiBu.p.oran > enIyi.p.oran) enIyi = enIyiBu;
         goruntule(enIyiBu.p, enIyiBu.t);
+        durum.textContent = t('İstersen tekrar söyleyebilirsin.');
         ileri.textContent = t('Sonraki');
       };
       tanima.onerror = e => {
+        durumYazildi = true;
         durum.textContent = e.error === 'not-allowed' || e.error === 'service-not-allowed' ? t('Mikrofon izni verilmedi. Tarayıcı ayarlarından izin ver.')
           : e.error === 'no-speech' ? t('Ses duyamadım, tekrar dene.') : e.error === 'network' ? t('Konuşma tanıma için internet gerekiyor.') : t('Bir sorun oldu, tekrar dene.');
       };
-      tanima.onend = () => { dinliyor = false; mikrofon.classList.remove('dinliyor'); if (durum.textContent === 'Dinliyorum…') durum.textContent = enIyi ? t('İstersen tekrar söyleyebilirsin.') : t('Ses duyamadım, tekrar dene.'); };
+      tanima.onend = () => { dinliyor = false; mikrofon.classList.remove('dinliyor'); if (!durumYazildi) durum.textContent = enIyi ? t('İstersen tekrar söyleyebilirsin.') : t('Ses duyamadım, tekrar dene.'); };
       dinliyor = true; mikrofon.classList.add('dinliyor'); durum.textContent = t('Dinliyorum…');
-      try { tanima.start(); } catch { dinliyor = false; mikrofon.classList.remove('dinliyor'); durum.textContent = t('Mikrofon başlatılamadı, tekrar dene.'); }
+      try { tanima.start(); } catch { dinliyor = false; durumYazildi = true; mikrofon.classList.remove('dinliyor'); durum.textContent = t('Mikrofon başlatılamadı, tekrar dene.'); }
     }
     function sonraki() {
       tanima?.abort?.();
