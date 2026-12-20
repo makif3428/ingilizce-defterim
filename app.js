@@ -830,7 +830,7 @@ function oturum({ baslik, sorular, kaynak, donus = { href: '#/', ad: t('Ana sayf
       }
       durumKaydet(i + 1);
       const kutu = h('div', { class: 'geri-bildirim ' + (dogru ? 'dogru' : 'yanlis') },
-        h('b', {}, dogru ? (ipucu ? t('İpucuyla doğru! Bu soru yakında tekrar gelecek.') : t('Doğru!')) : t('Doğrusu: {0}', [dogruCevap(q)])),
+        h('b', {}, dogru ? (ipucu ? t('İpucuyla doğru! Bu soru kutuda ilerlemez, tekrar sorulacak.') : t('Doğru!')) : t('Doğrusu: {0}', [dogruCevap(q)])),
         not ? h('div', { class: 'not' }, not) : null, q.ac,
         sesVar && !q.yds ? h('div', { class: 'btnler', style: 'margin-top:8px' }, sesDugmesi(tamCumle(q), t('🔊 Cümleyi dinle'))) : null);
       const konu = konuBilgi(q.konu);
@@ -1189,7 +1189,7 @@ function hedefKarti() {
     if (error) { e.target.value = String(hedef); return toast(agHatasi(error) ? t('Hedefi değiştirmek için internet gerekli') : t('Hedef kaydedilemedi')); }
     S.profil.gunluk_hedef = yeni; toast(t('Günlük hedef: {0} soru', [yeni])); sayfaBugun();
   } }, [5, 10, 15, 20, 30, 50].map(n => h('option', { value: n, selected: n === hedef }, t('{0} soru', [n]))));
-  const sr = seri(S.cevaplar, S.eski);
+  const sr = seri(asilCevaplar(), S.eski);
   return h('div', { class: 'kart' },
     h('div', { class: 'hedef-ust' },
       h('div', {}, h('h3', { style: 'margin:0' }, cozulen >= hedef ? t('Bugünkü hedef tamam 🎯') : t('Günlük hedef')),
@@ -2061,7 +2061,7 @@ function ilerlemeGorunumu(V) {
     const n = gunSay[g] || 0;
     return h('span', { class: n >= 30 ? 'd3' : n >= 10 ? 'd2' : n > 0 ? 'd1' : '', title: t('{0}: {1} soru', [g, n]) });
   });
-  const enCokYanlis = [...V.kutular.values()].filter(k => SORU[k.soru_id]).sort((a, b) => b.yanlis_sayisi - a.yanlis_sayisi).slice(0, 5);
+  const enCokYanlis = [...V.kutular.values()].filter(k => SORU[k.soru_id] && k.yanlis_sayisi > 0).sort((a, b) => b.yanlis_sayisi - a.yanlis_sayisi).slice(0, 5);
   return [
     h('div', { class: 'istatlar' },
       h('div', { class: 'istat' }, h('b', {}, V.profil?.seviye || '–'), h('span', {}, t('seviye'))),
