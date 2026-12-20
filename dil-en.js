@@ -621,6 +621,7 @@ export const EN = {
   "Özgün sorularla YDS çalış: pratik, tek bölüm ve 80 soruluk deneme. Yanlışların tekrar kutusuna girer.": "Study for YDS with original questions: practice, single sections and an 80-question exam. Your mistakes go into the review box.",
   "İncele": "Review",
   "← YDS": "← YDS",
+  "Sınavlarda {0} kez çıktı": "Appeared {0} time in exams|Appeared {0} times in exams",
   "← YDS kelimeleri": "← YDS words",
   "← Önceki": "← Previous",
   "⏸️ Yarım kalan deneme": "⏸️ Unfinished exam",

@@ -1442,7 +1442,7 @@ function sayfaDeste(id) {
     h('div', { class: 'kart' }, h('ul', { class: 'liste deste-liste' }, d.kelimeler.map(k => {
       const var_ = ekli.has(ciftAnahtar(k[0], k[1]));
       return h('li', {},
-        h('span', {}, h('b', {}, k[0]), ' — ', k[1], h('div', { class: 'kucuk soluk' }, k[2])),
+        h('span', {}, h('b', {}, k[0]), ' — ', k[1], h('div', { class: 'kucuk soluk' }, k[2]), d.yds && k[3] ? h('div', { class: 'kucuk soluk' }, t('Sınavlarda {0} kez çıktı', [k[3]])) : null),
         sesVar ? h('button', { class: 'ses-kucuk', type: 'button', 'aria-label': t('{0} sesli oku', [k[0]]), onclick: () => seslendir(k[0]) }, '🔊') : null,
         var_ ? h('span', { class: 'rozet' }, '✓') : h('button', { class: 'ekle-kucuk', type: 'button', 'aria-label': t('{0} ekle', [k[0]]), onclick: e => ekle([k], e.target) }, '+'));
     })))));
