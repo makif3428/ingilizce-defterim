@@ -16,6 +16,7 @@ export const EN = {
   "İnternet yok, çalışmaya devam edebilirsin{0}": "You are offline, but you can keep studying{0}",
   " · {0} kayıt bekliyor": " · {0} waiting to send",
   "{0} kayıt gönderiliyor…": "Sending {0} item…|Sending {0} items…",
+  "Sunucu geçici olarak yanıt vermiyor, tekrar denenecek{0}": "Server temporarily unavailable, will retry{0}",
   "{0} kayıt bekliyor: göndermek için PIN'ini yeniden gir.": "{0} items waiting: enter your PIN again to send them.",
   "Kayıtlarını göndermek için PIN'ini yeniden gir.": "Enter your PIN again to send your saved answers.",
   "İnternet yok ve bu cihazda daha önce kaydedilmiş veri yok. İnternete bağlanıp siteyi bir kez aç, sonra internetsiz de çalışır.": "No internet and no saved data on this device yet. Connect and open the site once; after that it works offline too.",

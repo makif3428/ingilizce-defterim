@@ -66,8 +66,9 @@ function anahtarYaz(id, data) {
   cikisListesiYaz(cikisBekleyen().filter(x => x !== id));
 }
 function cikisAnahtarlariniTemizle() {
+  const guncel = kuyrukOku();
   const kalan = cikisBekleyen().filter(id => {
-    if (id === S.profil?.id || kuyruk.some(i => kuyrukProfili(i) === id)) return true;
+    if (id === S.profil?.id || guncel.some(i => kuyrukProfili(i) === id)) return true;
     anahtarSil(id); return false;
   });
   cikisListesiYaz(kalan);
@@ -228,29 +229,123 @@ function soruMetni(s) {
 // İnternet yoksa kuyrukta bekler; bağlantı gelince sırayla gider.
 // Cevaplar ve kelimeler istemci_id taşır: aynı satır iki kez gönderilse de bir kez yazılır.
 const KUYRUK_ANAHTAR = 'ingDefter.kuyruk';
+const KUYRUK_KILIT = 'ingDefter.kuyrukKilit';
 const REDDEDILEN_ANAHTAR = 'ingDefter.reddedilen';
 const PROFILLER_ANAHTAR = 'ingDefter.profiller';
 const yedekAnahtar = id => 'ingDefter.yedek.' + id;
-const kuyruk = (() => { try { return JSON.parse(localStorage.getItem(KUYRUK_ANAHTAR) || '[]'); } catch { return []; } })();
+const KILIT_SURE = 20000;
+const YENIDEN_ARALIK = [5000, 15000, 30000, 60000, 120000, 180000];
+const GECICI_PG = /^(08|40|53|55|57|58)[0-9A-Z]{3}$/i;
+const GECICI_PGRST = /^PGRST00[0-3]$/;
+const KURTARILABILIR_TIP = new Set(['cevap', 'kelime']);
 let cevrimdisi = false;
+let geciciBekliyor = false;
 let gonderim = null;
+let tekrarIste = false;
+let yenidenZaman = null;
+let yenidenAdim = 0;
+let bellekKuyruk = null;
 // PostgREST veritabanı hatalarında kod verir; kodsuz hata bağlantı sorunudur.
-const agHatasi = e => e && !e.code;
+const agHatasi = e => !!(e && !e.code);
+function geciciSunucuHatasi(e, status) {
+  if (!e || e.code === '42501') return false;
+  const s = Number(status ?? e.status ?? e.statusCode);
+  if ((s >= 500 && s < 600) || s === 408 || s === 429) return true;
+  const kod = String(e.code || '');
+  return GECICI_PG.test(kod) || GECICI_PGRST.test(kod);
+}
 const yeniKimlik = () => crypto.randomUUID ? crypto.randomUUID()
   : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => { const r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); });
+const SEKME_ID = yeniKimlik();
 
-function kuyrukKaydet() { try { localStorage.setItem(KUYRUK_ANAHTAR, JSON.stringify(kuyruk)); } catch { /* depolama dolu */ } }
+function kayitKimligi(i) {
+  if (!i || typeof i !== 'object') return 'bozuk:' + String(i);
+  if (i.kid) return i.kid;
+  try { return 'eski:' + JSON.stringify(i); } catch { return 'eski:' + String(i); }
+}
+function kuyrukOku() {
+  if (bellekKuyruk) return [...bellekKuyruk];
+  try {
+    const l = JSON.parse(localStorage.getItem(KUYRUK_ANAHTAR) || '[]');
+    return Array.isArray(l) ? l.filter(Boolean) : [];
+  } catch { return []; }
+}
+function kuyrukYaz(liste) {
+  try {
+    localStorage.setItem(KUYRUK_ANAHTAR, JSON.stringify(liste));
+    bellekKuyruk = null;
+  } catch { bellekKuyruk = [...liste]; /* depolama dolu */ }
+}
+function kuyrugaEkle(islemler) {
+  const eklenecek = islemler.map(i => (i && typeof i === 'object' ? { ...i, kid: i.kid || yeniKimlik() } : i));
+  const guncel = kuyrukOku();
+  const varOlan = new Set(guncel.map(kayitKimligi));
+  for (const i of eklenecek) {
+    const k = kayitKimligi(i);
+    if (!varOlan.has(k)) { guncel.push(i); varOlan.add(k); }
+  }
+  kuyrukYaz(guncel);
+}
+function kuyruktanSil(kimlik) {
+  const guncel = kuyrukOku();
+  const idx = guncel.findIndex(i => kayitKimligi(i) === kimlik);
+  if (idx >= 0) { guncel.splice(idx, 1); kuyrukYaz(guncel); }
+}
+function kuyruktanProfilSil(profilId) {
+  const guncel = kuyrukOku().filter(i => kuyrukProfili(i) !== profilId);
+  kuyrukYaz(guncel);
+}
+function kilitOku() {
+  try { return JSON.parse(localStorage.getItem(KUYRUK_KILIT) || 'null'); } catch { return null; }
+}
+function kilitYenile() {
+  try { localStorage.setItem(KUYRUK_KILIT, JSON.stringify({ sahip: SEKME_ID, bitis: Date.now() + KILIT_SURE })); } catch { /* yok say */ }
+}
+async function lsKilitliCalistir(fn) {
+  const son = Date.now() + KILIT_SURE;
+  while (true) {
+    const mevcut = kilitOku();
+    if (!mevcut || mevcut.sahip === SEKME_ID || mevcut.bitis <= Date.now()) {
+      kilitYenile();
+      break;
+    }
+    if (Date.now() >= son) { kilitYenile(); break; }
+    await new Promise(r => setTimeout(r, 30));
+  }
+  try { return await fn(kilitYenile); }
+  finally {
+    try { if (kilitOku()?.sahip === SEKME_ID) localStorage.removeItem(KUYRUK_KILIT); } catch { /* yok say */ }
+  }
+}
+function kilitliCalistir(fn) {
+  if (typeof navigator !== 'undefined' && navigator.locks?.request) {
+    return navigator.locks.request('ingDefter.kuyruk', () => fn(() => {}));
+  }
+  return lsKilitliCalistir(fn);
+}
+function yenidenDenePlanla() {
+  if (yenidenZaman) return;
+  const bekle = YENIDEN_ARALIK[Math.min(yenidenAdim, YENIDEN_ARALIK.length - 1)];
+  yenidenAdim++;
+  yenidenZaman = setTimeout(() => { yenidenZaman = null; if (kuyrukOku().length) kuyruguGonder(); }, bekle);
+}
+function yenidenDeneSifirla() {
+  if (yenidenZaman) { clearTimeout(yenidenZaman); yenidenZaman = null; }
+  yenidenAdim = 0;
+}
 
 function durumGuncelle() {
   const el = document.getElementById('durum');
   if (!el) return;
-  const n = kuyruk.length;
+  const n = kuyrukOku().length;
   const bekleyen = n ? t(' · {0} kayıt bekliyor', [n]) : '';
   el.hidden = !cevrimdisi && !n;
-  el.className = 'durum' + (cevrimdisi ? '' : ' gonderiliyor');
-  el.textContent = cevrimdisi ? t('İnternet yok, çalışmaya devam edebilirsin{0}', [bekleyen]) : t('{0} kayıt gönderiliyor…', [n]);
+  el.className = 'durum' + (cevrimdisi || geciciBekliyor ? '' : ' gonderiliyor');
+  el.textContent = cevrimdisi
+    ? t('İnternet yok, çalışmaya devam edebilirsin{0}', [bekleyen])
+    : (geciciBekliyor ? t('Sunucu geçici olarak yanıt vermiyor, tekrar denenecek{0}', [bekleyen]) : t('{0} kayıt gönderiliyor…', [n]));
 }
-function cevrimdisiOl(durum) { cevrimdisi = durum; durumGuncelle(); }
+function cevrimdisiOl(durum) { cevrimdisi = durum; if (durum) geciciBekliyor = false; durumGuncelle(); }
 
 // Bu profilin son halini cihaza yaz: internetsiz açılışta buradan okunur.
 function yedekle() {
@@ -259,6 +354,27 @@ function yedekle() {
     localStorage.setItem(yedekAnahtar(S.profil.id), JSON.stringify({
       profil: S.profil, cevaplar: S.cevaplar, eski: S.eski, kutular: [...S.kutular.values()], kelimeler: S.kelimeler }));
   } catch { /* depolama dolu: yedek eski kalır */ }
+}
+
+function islemGecerliMi(i) {
+  if (!i || typeof i !== 'object' || typeof i.tip !== 'string') return false;
+  if (i.tip === 'cevap' || i.tip === 'kutu') return !!(i.satir && typeof i.satir === 'object');
+  if (i.tip === 'kelime') return Array.isArray(i.satirlar);
+  if (i.tip === 'kelime-duzenle') return !!(i.degisen && typeof i.degisen === 'object' && (i.id || i.istemci_id));
+  if (i.tip === 'kelime-sil' || i.tip === 'kelime-tekrar') return !!(i.id || i.istemci_id);
+  return true;
+}
+function kuyrukHedefleri(i) {
+  const p = kuyrukProfili(i) || '';
+  if (i?.tip === 'kutu') return ['kutu:' + p + ':' + (i.satir?.soru_id ?? '')];
+  if (i?.tip === 'kelime') return (i.satirlar || []).filter(s => s?.istemci_id).map(s => 'kelime:' + p + ':ic:' + s.istemci_id);
+  if (i?.tip === 'kelime-duzenle' || i?.tip === 'kelime-sil' || i?.tip === 'kelime-tekrar') {
+    const h = [];
+    if (i.id) h.push('kelime:' + p + ':id:' + i.id);
+    if (i.istemci_id) h.push('kelime:' + p + ':ic:' + i.istemci_id);
+    return h.length ? h : ['kelime:' + p + ':?'];
+  }
+  return [];
 }
 
 function islemCalistir(i) {
@@ -281,54 +397,134 @@ function reddedileniSakla(islem, error) {
   console.warn('Kuyruktaki kayıt sunucuda reddedildi, ayrı listeye alındı:', islem, error);
   try {
     const liste = JSON.parse(localStorage.getItem(REDDEDILEN_ANAHTAR) || '[]');
-    liste.push({ islem, hata: error?.message || String(error), zaman: new Date().toISOString() });
+    const kayitIslem = islem && typeof islem === 'object' ? { ...islem, kurtarildi: true } : islem;
+    liste.push({ islem: kayitIslem, hata: error?.message || String(error), zaman: new Date().toISOString(), kurtarildi: true });
     localStorage.setItem(REDDEDILEN_ANAHTAR, JSON.stringify(liste.slice(-200)));
   } catch { /* depolama dolu */ }
 }
 
+function kurtarilabilirMi(kayit) {
+  const i = kayit?.islem;
+  if (!i || typeof i !== 'object' || !KURTARILABILIR_TIP.has(i.tip)) return false;
+  if (kayit.kurtarildi || i.kurtarildi) return false;
+  if (i.tip === 'cevap') return Boolean(i.satir?.istemci_id);
+  if (i.tip === 'kelime') return Array.isArray(i.satirlar) && i.satirlar.length > 0 && i.satirlar.every(s => s?.istemci_id);
+  return false;
+}
+function islemIstemciImzasi(i) {
+  if (i?.tip === 'cevap' && i.satir?.istemci_id) return 'cevap:' + i.satir.istemci_id;
+  if (i?.tip === 'kelime' && Array.isArray(i.satirlar)) return 'kelime:' + i.satirlar.map(s => s?.istemci_id || '').join(',');
+  return null;
+}
+// Eski reddedilen listesindeki yalnız cevap ve kelime kayıtları (istemci_id ile iki kez yazılmaz) açılışta bir kez geri alınır.
+function reddedilenleriKurtar() {
+  // Ağ beklemez, kilitsiz çalışır (açılışı başka sekmenin gönderimi bekletmesin); iki sekme de çalıştırsa
+  // aynı istemci_id kuyrukta bir kez durur ve sunucuya iki kez yazılmaz.
+  let liste;
+  try { liste = JSON.parse(localStorage.getItem(REDDEDILEN_ANAHTAR) || '[]'); } catch { return; }
+  if (!Array.isArray(liste) || !liste.length) return;
+  const mevcutImza = new Set(kuyrukOku().map(islemIstemciImzasi).filter(Boolean));
+  const kurtarilan = [];
+  const kalan = [];
+  let degisti = false;
+  for (const kayit of liste) {
+    if (!kurtarilabilirMi(kayit)) { kalan.push(kayit); continue; }
+    degisti = true;
+    const imza = islemIstemciImzasi(kayit.islem);
+    if (imza && mevcutImza.has(imza)) continue;
+    if (imza) mevcutImza.add(imza);
+    kurtarilan.push({ ...kayit.islem, kid: yeniKimlik(), kurtarildi: true });
+  }
+  if (!degisti) return;
+  if (kurtarilan.length) kuyrugaEkle(kurtarilan);
+  try {
+    if (kalan.length) localStorage.setItem(REDDEDILEN_ANAHTAR, JSON.stringify(kalan));
+    else localStorage.removeItem(REDDEDILEN_ANAHTAR);
+  } catch { /* depolama dolu */ }
+  durumGuncelle();
+}
+
 function kuyruguGonder() {
-  gonderim ||= (async () => {
+  if (gonderim) { tekrarIste = true; return gonderim; }
+  gonderim = kilitliCalistir(async kilitTazele => {
+    geciciBekliyor = false;
     // PIN'i bu cihazda geçersiz olan profillerin kayıtları atlanır, sırası gelince (profil açılınca) gider.
     const bekleyenProfil = new Set();
-    let i = 0;
-    while (i < kuyruk.length) {
-      const islem = kuyruk[i];
-      const profil = kuyrukProfili(islem);
-      if (bekleyenProfil.has(profil)) { i++; continue; }
-      let error;
-      try { ({ error } = await islemCalistir(islem)); } catch (e) { error = { message: String(e) }; }
-      if (agHatasi(error)) { cevrimdisiOl(true); return; }
-      if (error?.code === '42501') {
-        if (profil === S.profil?.id) { pinGerekti(profil); return; }
-        bekleyenProfil.add(profil); i++; continue;
+    const atlanan = new Set();
+    const engelliHedef = new Set();
+    let geciciVar = false;
+    let ardisikGecici = 0;
+    do {
+      tekrarIste = false;
+      while (true) {
+        const liste = kuyrukOku();
+        const islem = liste.find(x => {
+          const k = kayitKimligi(x);
+          if (atlanan.has(k)) return false;
+          if (bekleyenProfil.has(kuyrukProfili(x))) return false;
+          return !kuyrukHedefleri(x).some(h => engelliHedef.has(h));
+        });
+        if (!islem) break;
+        kilitTazele();
+        const kimlik = kayitKimligi(islem);
+        if (!islemGecerliMi(islem)) {
+          reddedileniSakla(islem, { message: 'Bozuk kuyruk kaydı' });
+          kuyruktanSil(kimlik); durumGuncelle();
+          continue;
+        }
+        const profil = kuyrukProfili(islem);
+        let error, status;
+        try { ({ error, status } = (await islemCalistir(islem)) || {}); } catch (e) { error = { message: String(e) }; }
+        if (error?.code === '42501') {
+          if (profil === S.profil?.id) { pinGerekti(profil); return; }
+          bekleyenProfil.add(profil); atlanan.add(kimlik); continue;
+        }
+        if (geciciSunucuHatasi(error, status)) {
+          cevrimdisi = false; geciciBekliyor = true; geciciVar = true;
+          atlanan.add(kimlik);
+          for (const h of kuyrukHedefleri(islem)) engelliHedef.add(h);
+          ardisikGecici++;
+          const durum = Number(status ?? error.status ?? error.statusCode);
+          if (durum === 429) { ardisikGecici = 2; break; }
+          if (ardisikGecici >= 2) break;
+          continue;
+        }
+        if (agHatasi(error)) { cevrimdisiOl(true); yenidenDenePlanla(); return; }
+        if (error) reddedileniSakla(islem, error);
+        else { ardisikGecici = 0; yenidenAdim = 0; }
+        kuyruktanSil(kimlik); durumGuncelle();
       }
-      if (error) reddedileniSakla(islem, error);
-      kuyruk.splice(i, 1); kuyrukKaydet(); durumGuncelle();
+    } while (tekrarIste && ardisikGecici < 2);
+    if (geciciVar) { durumGuncelle(); yenidenDenePlanla(); }
+    else {
+      geciciBekliyor = false;
+      if (!kuyrukOku().length) yenidenDeneSifirla();
+      cevrimdisiOl(false);
     }
-    cevrimdisiOl(false);
     cikisAnahtarlariniTemizle();
-  })().finally(() => { gonderim = null; });
+  }).finally(() => { gonderim = null; });
   return gonderim;
 }
 
 // Kuyruktaki kaydın hangi profile ait olduğu
-const kuyrukProfili = i => i.satir?.profil || i.satirlar?.[0]?.profil || i.profil || S.profil?.id;
+const kuyrukProfili = i => i?.satir?.profil || i?.satirlar?.[0]?.profil || i?.profil || S.profil?.id;
 // Sunucu kaydı PIN yüzünden reddetti (PIN değişmiş ya da anahtar süresi dolmuş): kayıtlar bekler, PIN sorulur
 function pinGerekti(profilId) {
   anahtarSil(profilId);
   const el = document.getElementById('durum');
-  if (el) { el.hidden = false; el.className = 'durum'; el.textContent = t('{0} kayıt bekliyor: göndermek için PIN\'ini yeniden gir.', [kuyruk.length]); }
+  if (el) { el.hidden = false; el.className = 'durum'; el.textContent = t('{0} kayıt bekliyor: göndermek için PIN\'ini yeniden gir.', [kuyrukOku().length]); }
   const p = S.profiller.find(x => x.id === profilId);
   if (p && S.profil?.id === profilId) pinEkrani(p, t('Kayıtlarını göndermek için PIN\'ini yeniden gir.'));
 }
 
 function yaz(...islemler) {
-  kuyruk.push(...islemler); kuyrukKaydet(); yedekle(); durumGuncelle();
+  kuyrugaEkle(islemler); yedekle(); durumGuncelle();
+  if (yenidenZaman) { clearTimeout(yenidenZaman); yenidenZaman = null; }
   return kuyruguGonder();
 }
 
-window.addEventListener('online', () => kuyruguGonder());
-setInterval(() => { if (kuyruk.length) kuyruguGonder(); }, 30000);
+window.addEventListener('online', () => { yenidenDeneSifirla(); kuyruguGonder(); });
+window.addEventListener('storage', e => { if (e.key === KUYRUK_ANAHTAR) durumGuncelle(); });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(e => console.warn('Service worker kurulamadı', e));
 
 async function profilleriYukle() {
@@ -336,13 +532,15 @@ async function profilleriYukle() {
   if (error) {
     const yedek = JSON.parse(localStorage.getItem(PROFILLER_ANAHTAR) || 'null');
     if (!agHatasi(error) || !yedek) throw error;
-    S.profiller = yedek; cevrimdisiOl(true); return;
+    S.profiller = yedek; cevrimdisiOl(true);
+    if (kuyrukOku().length) yenidenDenePlanla();
+    return;
   }
   // Kaldırılan profiller listede görünmez, yalnız yönetici panelinde durur
   S.profiller = data.filter(p => !p.silindi);
   S.kaldirilanlar = data.filter(p => p.silindi);
   cevrimdisiOl(false);
-  if (kuyruk.length) kuyruguGonder();
+  if (kuyrukOku().length) kuyruguGonder();
   try { localStorage.setItem(PROFILLER_ANAHTAR, JSON.stringify(S.profiller)); } catch { /* yok say */ }
 }
 
@@ -372,7 +570,7 @@ async function hepsiniCek(fabrika) {
 async function veriYukle(profilId) {
   // Önce bekleyen kayıtlar gitsin ki sunucudan gelen veri onları da içersin.
   await kuyruguGonder();
-  if (kuyruk.some(i => kuyrukProfili(i) === profilId)) return yedektenYukle(profilId);
+  if (kuyrukOku().some(i => kuyrukProfili(i) === profilId)) return yedektenYukle(profilId);
   const [rp, ku, ke, gs] = await Promise.all([
     // Son 1000 cevap ham, daha eskisi sunucuda tek özete katlanır (#36)
     sb.rpc('ing_cevap_gecmisi', { p_profil: profilId, p_tz: Intl.DateTimeFormat().resolvedOptions().timeZone }),
@@ -822,7 +1020,7 @@ function pinEkrani(p, not) {
     if (data.tamam) {
       anahtarYaz(p.id, data);
       document.removeEventListener('keydown', klavye);
-      if (kuyruk.length) kuyruguGonder();
+      if (kuyrukOku().length) kuyruguGonder();
       return profilSec(p.id);
     }
     if (data.pinsiz) return profilSec(p.id);
@@ -1911,8 +2109,7 @@ function kaldirKarti() {
         return;
       }
       // Bu cihazdaki izleri temizle
-      for (let i = kuyruk.length - 1; i >= 0; i--) if (kuyrukProfili(kuyruk[i]) === p.id) kuyruk.splice(i, 1);
-      kuyrukKaydet();
+      kuyruktanProfilSil(p.id);
       anahtarSil(p.id); localStorage.removeItem(yedekAnahtar(p.id)); localStorage.removeItem(PROFIL_ANAHTAR);
       S.profil = null;
       await profilleriYukle().catch(() => {});
@@ -2478,13 +2675,14 @@ document.getElementById('degistir').addEventListener('click', async () => {
   // Profil listesi internetsiz yüklenemediyse anahtarın varlığı PIN'li olduğunu gösterir.
   if (id && (S.profiller.find(p => p.id === id)?.pinli || localStorage.getItem(ANAHTAR_ON + id))) {
     cikisListesiYaz([...new Set([...cikisBekleyen(), id])]);
-    if (kuyruk.length) await kuyruguGonder();
+    if (kuyrukOku().length) await kuyruguGonder();
     cikisAnahtarlariniTemizle();
   }
 });
 
 (async function basla() {
   ekrana(h('p', { class: 'bos' }, t('Yükleniyor…')));
+  await reddedilenleriKurtar();
   cikisAnahtarlariniTemizle();
   try { await profilleriYukle(); } catch (err) {
     return ekrana(h('div', { class: 'kart' }, h('h2', {}, 'Bağlanılamadı'),
