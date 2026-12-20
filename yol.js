@@ -154,7 +154,8 @@ export function yolKur(ctx) {
 
   // Görev kitabının (agac.js) seçim anahtarına bağlıdır: agac.js açılırken bu kayıttaki görevi açar.
   function goreveGit(id) {
-    localStorage.setItem('agacTaslak.secim2', JSON.stringify({ tur: 'gorev', id }));
+    const anahtar = S.profil?.id ? 'agacTaslak.secim2.' + S.profil.id : 'agacTaslak.secim2';
+    localStorage.setItem(anahtar, JSON.stringify({ tur: 'gorev', id }));
     location.hash = '#/konular';
   }
 

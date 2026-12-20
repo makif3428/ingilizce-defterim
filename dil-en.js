@@ -627,4 +627,6 @@ export const EN = {
   "⏸️ Yarım kalan deneme": "⏸️ Unfinished exam",
   "🏳️ İşaretle": "🏳️ Flag",
   "🚩 İşaretli": "🚩 Flagged",
+  "{0} kelime": "{0} word|{0} words",
+  "Testten çıkmak istediğine emin misin? Bu deneme kaydedilmez.": "Are you sure you want to leave the test? This attempt will not be saved.",
 };
