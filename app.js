@@ -77,11 +77,6 @@ function tumAnahtarlar() {
   if (S.yoneticiAnahtar) liste.push(S.yoneticiAnahtar);
   return liste;
 }
-// Yapay zekâ (Gemini) 2026-12-15'te siteden çıkarıldı (Akif kararı). Çeviri ve kelime anlamı
-// kontrolündeki düğmeler kapalı kalır; kod sonra temizlenebilir.
-const yzAcik = false;
-const yapayZeka = async () => null;
-const yzHataMetni = h => ({ sinir: 'Bugünkü yapay zekâ hakkın doldu, yarın yine dene.', kota: 'Yapay zekâ şu an çok yoğun, biraz sonra dene.', izin: "PIN'ini yeniden girmen gerekiyor." }[h] || 'Yapay zekâya şu an ulaşılamadı.');
 
 const sb = createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false }, db: { retry: false, timeout: 10000 }, global: { fetch: hizliFetch } });
 const ana = document.getElementById('ana');
@@ -145,9 +140,7 @@ function ipucuAlani(cevap, kullan) {
   return { dugme, yazi };
 }
 
-// Sesli okuma. Sıra: (1) tek kelimede sözlükteki gerçek insan kaydı (dictionaryapi.dev),
-// (2) cihazda İngilizce ses varsa tarayıcının sesi, (3) yoksa Gemini ile üretilen ses (sunucuda önbelleğe alınır),
-// (4) hiçbiri yoksa cihazın sesi + bir kez uyarı. Cihazda İngilizce ses yokken tarayıcı Türkçe okur, sorun buydu.
+// Sesli okuma: yalnız Kokoro sesi çalar (ing-sesler kovasındaki hazır dosyalar); sesi olmayan metin seslendirilmez.
 const sesVar = true;
 // Tek bir oynatıcı: telefonlar sesi yalnız dokunuşla başlatır; ilk dokunuşta sessizce "açılır".
 const oynatici = new Audio();
@@ -158,7 +151,7 @@ function oynaticiyiAc() {
   oynatici.src = SESSIZ; oynatici.play().catch(() => {});
 }
 try { localStorage.removeItem('ingDefter.sesler'); } catch { /* eski sözlük sesi önbelleği */ }
-// Hazır içeriğin sesleri (2026-12-14): Gemini ile önceden üretilip ing-sesler kovasına <sha256(küçük harf metin)>.mp3 olarak kondu.
+// Hazır içeriğin sesleri (2026-12-14): Kokoro ile önceden üretilip ing-sesler kovasına <sha256(küçük harf metin)>.mp3 olarak kondu.
 // fetch ile alınır ki service worker bir kez çalınanı telefonda saklasın (internetsiz de çalar).
 const HAZIR_SES = `${SUPABASE_URL}/storage/v1/object/public/ing-sesler/`;
 const hazirSesler = new Map(); // metin → blob URL ya da null (kovada yok)
@@ -646,22 +639,6 @@ function oturum({ baslik, sorular, kaynak, donus = { href: '#/', ad: t('Ana sayf
           h('div', { style: 'font-family:Georgia,serif;font-size:1.1rem;margin:6px 0' }, q.a[0]),
           q.a.length > 1 ? h('div', { class: 'kucuk soluk' }, t('Başka doğrular: ') + q.a.slice(1, 3).join(' · ')) : null,
           h('p', { class: 'kucuk', style: 'margin:8px 0 0' }, t('Senin cevabın da aynı anlamda ve dilbilgisi doğru mu?')),
-          yzAcik === false ? null : (() => {
-            const kutu = h('div', { class: 'yz-kutu' });
-            const dugme = h('button', { class: 'btn hayalet', type: 'button', onclick: async () => {
-              dugme.disabled = true; dugme.textContent = '🤖 Bakıyor…';
-              const yz = await yapayZeka({ tur: 'ceviri', turkce: q.s, cevap: girdi.value.trim(), ornek: q.a[0] });
-              dugme.remove();
-              if (!yz || yz.hata) { kutu.replaceChildren(h('p', { class: 'kucuk soluk' }, yz ? yzHataMetni(yz.hata) : 'Yapay zekâya şu an ulaşılamadı.')); return; }
-              kutu.replaceChildren(h('div', { class: 'yz-cevap' },
-                h('b', {}, yz.dogru ? '🤖 Yapay zekâya göre cevabın doğru.' : '🤖 Yapay zekâya göre cevabında hata var.'),
-                !yz.dogru && yz.duzeltilmis ? h('div', { style: 'font-family:Georgia,serif;margin:6px 0' }, yz.duzeltilmis) : null,
-                yz.aciklama ? h('div', { class: 'kucuk' }, yz.aciklama) : null,
-                h('div', { class: 'kucuk soluk', style: 'margin-top:4px' }, 'Son karar senin: aşağıdan seç.')));
-            } }, '🤖 Yapay zekâya sor');
-            kutu.append(dugme);
-            return kutu;
-          })(),
           h('div', { class: 'btnler' },
             h('button', { class: 'btn ikincil', type: 'button', style: 'flex:1', onclick: () => sonuc(false, girdi.value) }, t('Yanlış yaptım')),
             h('button', { class: 'btn', type: 'button', style: 'flex:1', onclick: () => sonuc(true, girdi.value) }, t('Benimki de doğruydu')))));
@@ -1254,23 +1231,7 @@ function sayfaKelimeler() {
     const kontrol = await yazimKontrol(kelime);
     kontrolde = false; ekleDugme.disabled = false; ekleDugme.textContent = t('Ekle');
     if (en.value.trim().replace(/\s+/g, ' ') !== kelime) return; // bu sırada kelime değiştirildiyse ekleme
-    if (kontrol.bulundu !== false) {
-      // Yazım tamam: anlamı yapay zekâya sor (yoksa ya da cevap gelmezse direkt ekle)
-      const anlam = tr.value.trim();
-      kontrolde = true; ekleDugme.disabled = true; ekleDugme.textContent = t('Anlamı kontrol ediliyor…');
-      const yz = await yapayZeka({ tur: 'kelime', kelime, anlam });
-      kontrolde = false; ekleDugme.disabled = false; ekleDugme.textContent = t('Ekle');
-      if (en.value.trim().replace(/\s+/g, ' ') !== kelime || tr.value.trim() !== anlam) return;
-      if (!yz || yz.hata || yz.uygun !== false) return ekle(kelime);
-      onaylanan = kelime.toLowerCase();
-      uyari.replaceChildren(h('div', { class: 'kilit-uyari' },
-        h('b', {}, `🤖 "${anlam}" bu kelimenin anlamı olmayabilir.`),
-        yz.aciklama ? h('div', { class: 'kucuk', style: 'margin-top:6px' }, yz.aciklama) : null,
-        yz.dogru_anlam ? h('div', { style: 'margin-top:8px' }, 'Yaygın anlamı: ',
-          h('button', { type: 'button', class: 'oneri', onclick: () => { tr.value = yz.dogru_anlam; uyari.replaceChildren(); onaylanan = null; } }, yz.dogru_anlam)) : null,
-        h('div', { class: 'kucuk soluk', style: 'margin-top:8px' }, 'Yapay zekâ da yanılabilir. Doğru olduğundan eminsen tekrar "Ekle"ye bas.')));
-      return;
-    }
+    if (kontrol.bulundu !== false) return ekle(kelime);
     onaylanan = kelime.toLowerCase();
     uyari.replaceChildren(h('div', { class: 'kilit-uyari' },
       h('b', {}, t('"{0}" sözlükte bulunamadı.', [kelime])), t(' Yazımı doğru mu?'),

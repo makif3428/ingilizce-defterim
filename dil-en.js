@@ -139,7 +139,6 @@ export const EN = {
   "\"{0}\" anlamı eklendi": "Meaning \"{0}\" added",
   "\"{0}\" anlamını da ekle": "Also add the meaning \"{0}\"",
   "Kontrol ediliyor…": "Checking…",
-  "Anlamı kontrol ediliyor…": "Checking the meaning…",
   "\"{0}\" sözlükte bulunamadı.": "\"{0}\" was not found in the dictionary.",
   " Yazımı doğru mu?": " Is the spelling right?",
   "Bunu mu demek istedin? ": "Did you mean: ",

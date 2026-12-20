@@ -1,0 +1,1928 @@
+{
+  "aciklama": "Yeni genel kelime desteleri (8 deste, 240 kelime) için seslendirilecek kelimeler ve örnek cümleler. Biçim docs/ses-bekleyen.json ile aynı: her metin Kokoro ile üretilir (ses af_heart, hız 0.95), ing-sesler kovasına dosya adıyla yüklenir; \"s\"+ünsüzle başlayan tek kelimeler \"Street!\" biçiminde üretilir. Yükleme bitince cumleler boşaltılır.",
+  "ses": "af_heart",
+  "hiz": 0.95,
+  "kova": "ing-sesler",
+  "cumleler": [
+    {
+      "metin": "boots",
+      "dosya": "40cafc18e93464f86d5d304e726df74311237955bcf7d99909bcef3f0bcb90bb.mp3"
+    },
+    {
+      "metin": "I wear warm boots in the cold winter.",
+      "dosya": "627ba9d724d272e1e718f3ee08f277fa3dae1a443bad27926f03cea2d8c96d98.mp3"
+    },
+    {
+      "metin": "coat",
+      "dosya": "8218f3d6780abf45a5a43657f5ae015c164c53d463dc85ebe302ef6c4fd517ed.mp3"
+    },
+    {
+      "metin": "She wears a long black coat every winter.",
+      "dosya": "8b8325e21fa31d15ce39545d752548457bc6e61cd3cb6628ab05e714035d5a43.mp3"
+    },
+    {
+      "metin": "dress",
+      "dosya": "5b612edb571c479d1a33c2355b8933ef943bd5715b25116aaf91dbf3a842c2bd.mp3"
+    },
+    {
+      "metin": "Lisa has a pretty blue dress for summer.",
+      "dosya": "3ab547a9370a5b8be2b3da53f1413c7320ef5167fc2ba50117380f0fc82d965c.mp3"
+    },
+    {
+      "metin": "hat",
+      "dosya": "18e1dd392168f601d0e568612a2bf40e6555c033e033b580ae6627d8aeee1150.mp3"
+    },
+    {
+      "metin": "He wears a big hat in the sun.",
+      "dosya": "b730b67776b633a554e2f2c439eb4f19c39ca14978f6459e9dff52e3a49341c8.mp3"
+    },
+    {
+      "metin": "jacket",
+      "dosya": "554f4d3dafc80844871aa1654e0a7af8c15ff07f5b6a53b5a7de79324747c6dc.mp3"
+    },
+    {
+      "metin": "My new green jacket is very warm.",
+      "dosya": "7486a4a47b767c17bdbc95d1c90c4ae706cc649e3c4421ea860dc89ee1cb9b70.mp3"
+    },
+    {
+      "metin": "jeans",
+      "dosya": "3eb874ba01490ab92db6fba48e494d41ec130008a6734cc03bf66430554e786e.mp3"
+    },
+    {
+      "metin": "I like to wear blue jeans every day.",
+      "dosya": "fc407c6877aca838eedcceb67871d93040aabe9ebc41e9546f5804ad3c9271c6.mp3"
+    },
+    {
+      "metin": "shirt",
+      "dosya": "a52514252adf86066966790e947f72ef6ea6690a6852d5bb5480ee2eeb663395.mp3"
+    },
+    {
+      "metin": "My father wears a white shirt to work.",
+      "dosya": "353a3b9fbd91a9feb989b388d43a9e79b03c4d57dacd852c9e4bb3c7c8b1716f.mp3"
+    },
+    {
+      "metin": "shoes",
+      "dosya": "01ea5ddd3be5477ac3eae2366fa12064615c485a541682db3e62d283241055a6.mp3"
+    },
+    {
+      "metin": "Her new shoes are under the bed.",
+      "dosya": "66d19a41c5bac8af1ab340d8e341e6ca0f6ac645f68d813e265fc222cbdbdc97.mp3"
+    },
+    {
+      "metin": "skirt",
+      "dosya": "3abafce5bc548613ff47ae39983fff685a2db66ba1a4fa6f93a1d57286e034ef.mp3"
+    },
+    {
+      "metin": "Anna buys a short red skirt at the shop.",
+      "dosya": "b62023653a15a1eac352517109c2a34626d7efe5e2cb4a91df46b5fc92eaf8cb.mp3"
+    },
+    {
+      "metin": "sweater",
+      "dosya": "a3a89efbca9e4f45426b18f55e4e938354d98535de01b7e513c30c40fa899f80.mp3"
+    },
+    {
+      "metin": "I wear a soft sweater on cold days.",
+      "dosya": "f62bf8f8f1d1a56435223944b8ce6ce74b84d4755ef6e624203b27e9269ed652.mp3"
+    },
+    {
+      "metin": "umbrella",
+      "dosya": "2974744982f08b2077515f1e0dd62fd94b70d805831c994ad0a55b187ecdd1f9.mp3"
+    },
+    {
+      "metin": "Take your umbrella because it is raining outside.",
+      "dosya": "edd7659a673474408a509be13d04d6deb05660c63e0059f5c1d29be8ed2fa728.mp3"
+    },
+    {
+      "metin": "glasses",
+      "dosya": "266550babbb7bd394ab653e15b80471735127d82e68a76fdc2dd7dadcfe667d8.mp3"
+    },
+    {
+      "metin": "My grandfather wears glasses when he reads books.",
+      "dosya": "e7c0d4f58e4344262a418dd3f0beca0f30f8f4e615dfe020b45da6dd97312900.mp3"
+    },
+    {
+      "metin": "aunt",
+      "dosya": "a892fec0a7ca63b4b442f3e126bec5825870993f5188062d019ef70348fb12a3.mp3"
+    },
+    {
+      "metin": "My aunt lives in a small house near us.",
+      "dosya": "5037832d8f36d6e475469e3f0437bd3601c18ac81621dc9c1a20c63ec6766772.mp3"
+    },
+    {
+      "metin": "uncle",
+      "dosya": "3107ea0301a27894a212be51c76b7c5b94a8700b6ace0024fc023cf1e685558d.mp3"
+    },
+    {
+      "metin": "My uncle is a doctor at the city hospital.",
+      "dosya": "619f3d3186487ee8af724fc44527fef82532fb702dde5fb1ac3316fcdf2db1e5.mp3"
+    },
+    {
+      "metin": "cousin",
+      "dosya": "42e20cbe942249d85888eb781322b8af910f4c3739567be3c382b3cd474fb803.mp3"
+    },
+    {
+      "metin": "I play football with my cousin every Sunday.",
+      "dosya": "ffdb4794aed6c67620e671c7407ec0313b93c5f207d4efdd7c0aa9364c1e71f8.mp3"
+    },
+    {
+      "metin": "grandparents",
+      "dosya": "5681c74cf43e0853f3263afbe502ca9e85f5d189d31c9af8335a99c315fa3ab8.mp3"
+    },
+    {
+      "metin": "We visit my grandparents at the weekend.",
+      "dosya": "5fffb6fd90f7b53ac11ef9fe34d10085e7db91f69a0843d5657af396cc48615a.mp3"
+    },
+    {
+      "metin": "boyfriend",
+      "dosya": "fa31ab947a903102a5c9ee3775b5059bbff94fd2dfbbc8d18305ca1c4014ea1e.mp3"
+    },
+    {
+      "metin": "Her boyfriend plays the guitar very well.",
+      "dosya": "13f27bc42ea8e5c54c7ca7efd8d3fad5d2987b1f57a0cb66605f4aa2f7b9b4b7.mp3"
+    },
+    {
+      "metin": "girlfriend",
+      "dosya": "ea92a6127bf34763b8fb83c9a0c1acc1c05885b049074a7ad2fa2d4bdfa3685d.mp3"
+    },
+    {
+      "metin": "Tom goes to the cinema with his girlfriend.",
+      "dosya": "eeb49f3783dde3fc81d6b29b5812d6e169336317960b1714f0a08ab959c0cdeb.mp3"
+    },
+    {
+      "metin": "bag",
+      "dosya": "c018019b6a8b01ab5868cf4be8db327a7549ae03202548b9ffcd2671c4c2b624.mp3"
+    },
+    {
+      "metin": "I put my books in my school bag.",
+      "dosya": "9d448abce2a9d8fc1b89299d2727403e38be4639a8034411b8b3bbe54b4599de.mp3"
+    },
+    {
+      "metin": "pencil",
+      "dosya": "13809668fb436386706f67dcb052ed584a04ba16a8c02a17d66d34c30fceda21.mp3"
+    },
+    {
+      "metin": "Please write your name with a black pencil.",
+      "dosya": "cd78e85c52f0f66bbdef3f1eb9fb53e46b9010a3933f2471b26fbb3bd3abcc54.mp3"
+    },
+    {
+      "metin": "desk",
+      "dosya": "49be417ad74080a0031b636b44cfc26fdd0065492d6cd3b033960c4414955cf7.mp3"
+    },
+    {
+      "metin": "There are two notebooks on my desk.",
+      "dosya": "3439745d47a9b2d535861a7e3d00281fbaf1e68545758e4f839ef4ff29805727.mp3"
+    },
+    {
+      "metin": "classroom",
+      "dosya": "83d82a74a67aebdecd3846a42bc5235254fb77f8da9a189bf49c321f450dcccd.mp3"
+    },
+    {
+      "metin": "Our classroom has twenty desks and one board.",
+      "dosya": "77a4584f9037d8e1169576e7ac6fa2543069f767e9d002e2692b6a8e8ef95097.mp3"
+    },
+    {
+      "metin": "room",
+      "dosya": "1f1c5b2fad778434024f1537986346927917f4755a6e7d3fd91f22653b7c3132.mp3"
+    },
+    {
+      "metin": "My room has a big window and a bed.",
+      "dosya": "107f366f8d894990158f5afa72a9852415297cea3771d28a87b64f2efb297c5a.mp3"
+    },
+    {
+      "metin": "birthday",
+      "dosya": "0422d42c689b7e8046dba2d7042e855f6d21e04464bab168fd263f5b10f893ed.mp3"
+    },
+    {
+      "metin": "My birthday is on the fifth of May.",
+      "dosya": "6447ed43d8bdac510b7de84f888875c5bf2a270afe9013bee8fb1d0d3f687e8e.mp3"
+    },
+    {
+      "metin": "party",
+      "dosya": "1d0fea39ec33ff7543f345be85d1ccd34d6d864297d4151b737802cb294a338c.mp3"
+    },
+    {
+      "metin": "We have a fun party at home tonight.",
+      "dosya": "571c56a10249acafae3f84f3635084a23a12a0af45ad7e09612be0f26e9e481f.mp3"
+    },
+    {
+      "metin": "photo",
+      "dosya": "55c64d0fcd6f9d5f7c828093857e3fdfda68478bb4e9bd24d481ef391c7804e8.mp3"
+    },
+    {
+      "metin": "Look at this nice photo of my family.",
+      "dosya": "e63220a2c499378073180efd18049817d56759ec85c9898e5d146648d7a19f7a.mp3"
+    },
+    {
+      "metin": "camera",
+      "dosya": "89e8b9518d92279489bbdee26f3dc646d921d89a15afbd3a3e0ad695328a3da0.mp3"
+    },
+    {
+      "metin": "She takes good pictures with her new camera.",
+      "dosya": "8a07f4c9b0b391b1dd5df2be6c7ab91e6653850cf259301e11175508860f99ec.mp3"
+    },
+    {
+      "metin": "radio",
+      "dosya": "aa3a05d9d57c08d694cf230a36386221f56890092e54cf8d6b04fab1b2cc0702.mp3"
+    },
+    {
+      "metin": "My mother listens to music on the radio.",
+      "dosya": "690b012bc6d35d73d9241989dd181e34edca39c9195038290836734feb62c495.mp3"
+    },
+    {
+      "metin": "television",
+      "dosya": "a031eda273ac18861d11324af880859527405b4d475a9ac589bc4c8bfd598893.mp3"
+    },
+    {
+      "metin": "We watch a funny film on television.",
+      "dosya": "4ad5c05133718bea99f59ec3b70a386167a2969ce709681d6a393009e13bd0e6.mp3"
+    },
+    {
+      "metin": "magazine",
+      "dosya": "208be34b55c3475df168f93331e3c32b718fab092c6dfa72d31464a710a6c8d9.mp3"
+    },
+    {
+      "metin": "He reads a sports magazine every morning.",
+      "dosya": "8efb74d28158364e61a76207ea6d9613acd0398231b2fa906a5f82f198b97811.mp3"
+    },
+    {
+      "metin": "bird",
+      "dosya": "7a5179eecc0fe18760ba615f92603372ae3fe302860098a019e15927551fee3b.mp3"
+    },
+    {
+      "metin": "A small blue bird is singing in the garden.",
+      "dosya": "38e20b4dcdb38e70db971513c104b745f95f7985b0978bc01f9fae0cca6dda3b.mp3"
+    },
+    {
+      "metin": "cow",
+      "dosya": "beb134754910a4b4790c69ab17d3975221f4c534b70c8d6e82b30c165e8c0c09.mp3"
+    },
+    {
+      "metin": "The brown cow eats green grass every morning.",
+      "dosya": "86bf43f5cfddda5ae1afc98913686b1e2bdf95afa9154661cb9a076e4e4a5681.mp3"
+    },
+    {
+      "metin": "fish",
+      "dosya": "b474a99a2705e23cf905a484ec6d14ef58b56bbe62e9292783466ec363b5072d.mp3"
+    },
+    {
+      "metin": "My father cooks fresh fish for dinner on Fridays.",
+      "dosya": "5b06dd5fc91ffa78ae1da71c1268e30da6e1cb802bb78cad0e9291dda086b011.mp3"
+    },
+    {
+      "metin": "horse",
+      "dosya": "fd62862b6dc213bee77c2badd6311528253c6cb3107e03c16051aa15584eca1c.mp3"
+    },
+    {
+      "metin": "The white horse runs very fast in the field.",
+      "dosya": "52739255c468e4445481d90ee3080db197043b0debcbe1ab6f547d210bd9b5f0.mp3"
+    },
+    {
+      "metin": "sheep",
+      "dosya": "5c599616ac500daae9e6b0bc875e22ea609a6f8f1170cbf14187e1a9f270d422.mp3"
+    },
+    {
+      "metin": "There are ten white sheep on the green hill.",
+      "dosya": "8419729233360436ba9f55c6287895fed4e9fae575dad296278ce6963b332442.mp3"
+    },
+    {
+      "metin": "flower",
+      "dosya": "c06b0cfe0cc5e900c57784484094331f095bf441995c3c31ea6c75691c786c35.mp3"
+    },
+    {
+      "metin": "She puts a yellow flower on the kitchen table.",
+      "dosya": "acbb89d187d9ea04d934ac1d6fd30fbbf83355864d7552bdbb2182460d3a0279.mp3"
+    },
+    {
+      "metin": "tree",
+      "dosya": "dc9c5edb8b2d479e697b4b0b8ab874f32b325138598ce9e7b759eb8292110622.mp3"
+    },
+    {
+      "metin": "We sit under a big tree in the park.",
+      "dosya": "35c8d696f50b2b7b03bab1e8d711d7115745e7283e418988ae803a7063714b13.mp3"
+    },
+    {
+      "metin": "river",
+      "dosya": "5f5a8ed8f139be6df7cf8f4a91d3e4649961a98c82fd521c18d6f292b031a319.mp3"
+    },
+    {
+      "metin": "There is a big river near our house.",
+      "dosya": "e8fdf121c608ffd5d6f6944d3bf774cd6e0dde3c3b78fa5fc71a2b4467e49725.mp3"
+    },
+    {
+      "metin": "mountain",
+      "dosya": "3b80d38f7686a8b5f8e61ad562ec069ac172732fb4dab946401f21a438669a4b.mp3"
+    },
+    {
+      "metin": "You can see a high mountain from my window.",
+      "dosya": "4136d2e61bcd0124401e90e8dc4341b68d00f2083447b2b287a0b8338be86368.mp3"
+    },
+    {
+      "metin": "island",
+      "dosya": "28cd2c5c15d13978a6bc06d38092dbbafb31f5590aa3ac120f9f8d8c0e0708c4.mp3"
+    },
+    {
+      "metin": "We go to a quiet island by boat every summer.",
+      "dosya": "492781d7f288e2c1f28639a2b7dabd4e210a2a38584e100215b196cc5d87fa6b.mp3"
+    },
+    {
+      "metin": "snow",
+      "dosya": "a746222f09d85605c52d4e636788d6ffdc274698b98b8c5f3244c06958683a69.mp3"
+    },
+    {
+      "metin": "Children love to play in the white snow.",
+      "dosya": "75b7a4b7d0428adfbe3cb28847e335c47b2ab41e2dc2a825e5367f38808c6d0b.mp3"
+    },
+    {
+      "metin": "sun",
+      "dosya": "27756f050e14a1cb1c1ee867f0eace9ea4d9fcb81b8bee089469f1ebd5fd7b17.mp3"
+    },
+    {
+      "metin": "The bright sun is high in the blue sky.",
+      "dosya": "8139433877a1085421ed4a0ed9a5eba272fadf7e506a2fdb13af55ab4687b525.mp3"
+    },
+    {
+      "metin": "sunny",
+      "dosya": "c2333a7e3a607935c67c1e6f6810395decc9f66f592b812aaada7db94ba215d6.mp3"
+    },
+    {
+      "metin": "It is very warm and sunny outside today.",
+      "dosya": "bac98fc13d22b41f815c4e1b5e418705b0f8bb685ed2268795d749e90ebf9092.mp3"
+    },
+    {
+      "metin": "weather",
+      "dosya": "e5e72beb4e3c6926d3dc9e3e2ef7833ba50cd919c2460a782b244fd071e920de.mp3"
+    },
+    {
+      "metin": "The weather is cold and rainy this week.",
+      "dosya": "997396868c00dd03c91b59ee8f46c9944e4309cb21751e2e0639bf578c3429f6.mp3"
+    },
+    {
+      "metin": "farm",
+      "dosya": "c8cf701f30ad11d3ee877dced0d774ab2da9159894296887b8439a63c9aa0655.mp3"
+    },
+    {
+      "metin": "My uncle lives on a big farm with animals.",
+      "dosya": "42b936eab5b4a86a4be8f75cb044ef99d03854a8eb161bf23ced2966003cffeb.mp3"
+    },
+    {
+      "metin": "town",
+      "dosya": "50ac81f970325a3e011f2437818adde426e1278dee5670dd359edfca43a72d79.mp3"
+    },
+    {
+      "metin": "My grandmother lives in a quiet little town.",
+      "dosya": "1e54b7d67b96fb1868d5f23839e6fd791685d6b1a611933580707d0f12d140d4.mp3"
+    },
+    {
+      "metin": "village",
+      "dosya": "05cfbe283381aab8902e93d508ff031c0bcd3f95501c59ee28ac34b21b240fa3.mp3"
+    },
+    {
+      "metin": "Their small village has only one little shop.",
+      "dosya": "e27569b0390d7e882281bbc1273c25cc60b20c5dc7f10de4c8caec8405afb526.mp3"
+    },
+    {
+      "metin": "road",
+      "dosya": "362a284952d3a7250e4bdd72a659ea78e8ec79804e0e6a2053dfe4c10e7d79f1.mp3"
+    },
+    {
+      "metin": "There are many cars on the road today.",
+      "dosya": "54b6251aa5402da587792d46a54b730aee432afc9844440ef3d008ac43f95538.mp3"
+    },
+    {
+      "metin": "bank",
+      "dosya": "4381dc2ab14285160c808659aee005d51255add7264b318d07c7417292c7442c.mp3"
+    },
+    {
+      "metin": "I need to go to the bank this afternoon.",
+      "dosya": "f0afd8703e1b361788b8029597e1e59b9519cd8ad8fde22938e511f6cd0d9b41.mp3"
+    },
+    {
+      "metin": "supermarket",
+      "dosya": "16d1c76df24f2f303ad1fd4f71966ed8ba5eb31d72ce5b1832b6ae79b1f6f337.mp3"
+    },
+    {
+      "metin": "We buy milk and bread at the supermarket.",
+      "dosya": "a406be94a11839b5699ba074261ddfb4a77006aadb468863d067b75a80d7b60a.mp3"
+    },
+    {
+      "metin": "cinema",
+      "dosya": "b815843425f6ac6c018ef9ee434b4a401202a8b175ded4b53b4ba0fd8069887f.mp3"
+    },
+    {
+      "metin": "My friends and I go to the cinema on Saturdays.",
+      "dosya": "663494c2e9df5da1daa2a3128a278535c71c3778967864dc1bc536eea4b704c5.mp3"
+    },
+    {
+      "metin": "museum",
+      "dosya": "4919063719e8c3888b72036e074572cd6669e872a47cfb7f987a173a2e6f27b5.mp3"
+    },
+    {
+      "metin": "The old museum has many interesting paintings inside.",
+      "dosya": "191e50566021b71b23cb682239219fdab745e6a7b6a40bc399f450de8eaaca83.mp3"
+    },
+    {
+      "metin": "library",
+      "dosya": "b718f1354f7247312eca086d9a024afe5fa717ddea5adeddd6f12bcf945b2e8c.mp3"
+    },
+    {
+      "metin": "Students read books quietly in the school library.",
+      "dosya": "d83d3dd92607d319204fc6ae9b630e043841e4d822c39ebaee0da4fd89146f85.mp3"
+    },
+    {
+      "metin": "airport",
+      "dosya": "ccc9ff052aee8da1c7d607bee2283e981bd0bdce2de409fe3789ada64e20e080.mp3"
+    },
+    {
+      "metin": "We take a taxi to the airport in the morning.",
+      "dosya": "8356aa34d21c7524694d4979f0311b02c3cef75a5abf046befd4aa5a98151b03.mp3"
+    },
+    {
+      "metin": "hotel",
+      "dosya": "8d53a3e3672946bd802cd2037f1d5da8a61081910cb4054a882b905a51550125.mp3"
+    },
+    {
+      "metin": "Our room in the hotel has a nice view.",
+      "dosya": "11a330faa1568a4a32a3741c6103c0593e9921a53d2fb58cd954df7c486d6417.mp3"
+    },
+    {
+      "metin": "gym",
+      "dosya": "e326cff641fb950a5bdb458e0d52ec6809f041c1618e70bfd22dd61165882aad.mp3"
+    },
+    {
+      "metin": "He goes to the gym three times a week.",
+      "dosya": "daff9b9470d93c591d091bc56d570abfa3288f9a5a70a03aa3beecdfff163b16.mp3"
+    },
+    {
+      "metin": "beach",
+      "dosya": "ab36e84344729d2bc762ee67e55bb3ceb69fdcfd7585a792b220c2a7cd1e6c0d.mp3"
+    },
+    {
+      "metin": "Many families swim and relax at the beach.",
+      "dosya": "1aee4055024d664dff573228eab2e3dac74ed3e9fe306489050d48e5b8669178.mp3"
+    },
+    {
+      "metin": "bus stop",
+      "dosya": "6168d576bc095d58a1de0e360ce7ab3330d11f21a598240386451407df9b16fb.mp3"
+    },
+    {
+      "metin": "People wait for the bus at the bus stop.",
+      "dosya": "0c1951566b3cea0a48a03d6317b65237822a56a1706399fd154cf970c623f523.mp3"
+    },
+    {
+      "metin": "tourist",
+      "dosya": "b58951d8a9c710e08d39322c6fabe22e55b900707ecf54d8d15e5aa08f645548.mp3"
+    },
+    {
+      "metin": "The friendly tourist takes photos of the old bridge.",
+      "dosya": "621d5229e3be27f54a3f9e9da28bad9a2bac83a6dfc0c11126722c57be2272d4.mp3"
+    },
+    {
+      "metin": "theatre",
+      "dosya": "d05c34e72352778bfa9070db07730b8b4a061d2f9afeaa8b66d76dcf7275b34d.mp3"
+    },
+    {
+      "metin": "We often watch a good play at the theatre.",
+      "dosya": "e13cf8bf8f36b97fabc105883c4da0587bfee6b377ccc21a132a6f64301af9c0.mp3"
+    },
+    {
+      "metin": "accident",
+      "dosya": "5489eb1d2a0285016de38986b21749ed5beee9ac3f5097b9a95854dd146b1b07.mp3"
+    },
+    {
+      "metin": "There was a small car accident near our school yesterday.",
+      "dosya": "edb5f70c2288276845d62573742db5808daf7f6e83c37df36e0d4e95bd20b5ec.mp3"
+    },
+    {
+      "metin": "architect",
+      "dosya": "f2e40fc1edb72ee9ed58fd7076934ed03eefc0116b9d90b32c0bcf381b2e788f.mp3"
+    },
+    {
+      "metin": "My sister is an architect and designs modern houses.",
+      "dosya": "e9e80df6c17f6d5a55f69a2adac703d49f15f7e40d161f51534fc9ade9a387d4.mp3"
+    },
+    {
+      "metin": "assistant",
+      "dosya": "a39a7ffad4a3013f29da97b84f264337f234c1cf9b3c40c7c30c677a8a18609a.mp3"
+    },
+    {
+      "metin": "The shop assistant helped me find the right size.",
+      "dosya": "1844e23210309be217e4a20637efe2d58f1135595b157579b5e03e68acf8e91d.mp3"
+    },
+    {
+      "metin": "chemist",
+      "dosya": "2c0826a6f9096b2f2408dc8434969e8c62f42e09818c35b6c6fc1e9077c67fa7.mp3"
+    },
+    {
+      "metin": "The chemist gave me some advice about this medicine.",
+      "dosya": "33f1e3b4175a405c47e466bfb9eb3e84f5b571a952d2c9cd722c58301dd12ece.mp3"
+    },
+    {
+      "metin": "cleaner",
+      "dosya": "11336bc0d91358ca2d117e81fc24e61304d90b7e86139e0fb2fb7ced2ff9535b.mp3"
+    },
+    {
+      "metin": "The office cleaner arrives early every morning before work.",
+      "dosya": "788cb22a01e881547c99810816232e4feffe616af3d9e8f016f262e813315dd3.mp3"
+    },
+    {
+      "metin": "dentist",
+      "dosya": "f62e610834f27439cddf899d823243a003e662680789d3d1a84618c079f1cc42.mp3"
+    },
+    {
+      "metin": "I need to visit the dentist because my tooth hurts.",
+      "dosya": "3cc6e17afdea5d20f1f2806a654bcc30468ac1ed6a2605789fa5dd938789e00b.mp3"
+    },
+    {
+      "metin": "engineer",
+      "dosya": "7826b958b79c70626801b880405eb5111557dadceb2fee2b1ed69a18eed0c6dc.mp3"
+    },
+    {
+      "metin": "Her father works as an engineer at a big company.",
+      "dosya": "dd13ee46e6d8a35014b5789bd02dfdc73185685ec08ef1582300b7e605a7b4f2.mp3"
+    },
+    {
+      "metin": "pilot",
+      "dosya": "07ae38b93d8054d84aac37039c71ad114a8685a3857084d568f260ce69f0737f.mp3"
+    },
+    {
+      "metin": "The pilot spoke to us before the plane took off.",
+      "dosya": "353c9a212b1ba229728dd5c0a8fbdff5a7facbed1edecf344e1fa55003807dd7.mp3"
+    },
+    {
+      "metin": "receptionist",
+      "dosya": "c3bca14c650063bb88e5a82f757c11defaf4ea06c18368c9c9b70c5d77933dd3.mp3"
+    },
+    {
+      "metin": "The hotel receptionist smiled and gave us our room keys.",
+      "dosya": "58f81a5d4e4ef9bcf3c4984bc79184c6a7f8fcd12f100fc09106f90d090e8596.mp3"
+    },
+    {
+      "metin": "secretary",
+      "dosya": "a8148532caf684760a38c6e5100fe4742cbe0c0030df36ad74a71abbad4d8369.mp3"
+    },
+    {
+      "metin": "Please leave a message with my secretary at the desk.",
+      "dosya": "48ca3d235b8f84473f519147b145b1afbf3e19d82890d282b9bf067eaa7bdc74.mp3"
+    },
+    {
+      "metin": "lawyer",
+      "dosya": "83a70052504733134861af25c442ffd741935da314c948f2e015a93b2d0af6ed.mp3"
+    },
+    {
+      "metin": "She wants to study law and become a lawyer.",
+      "dosya": "2b605af14f09d48839641dc5440e130eb191c0dc9b63fe766e0df5fdff376bf6.mp3"
+    },
+    {
+      "metin": "passenger",
+      "dosya": "bf816809a4d8aa98ed09fe848bc31b08313b0ea7e19792dcfbc96bc7c9d11c34.mp3"
+    },
+    {
+      "metin": "Every passenger on the bus must wear a seat belt.",
+      "dosya": "0320b3deb2bfb4d713779d19e286e9488403f4e91055431f47fd6e1c0f57f60a.mp3"
+    },
+    {
+      "metin": "petrol",
+      "dosya": "b92cb4dd1f184c7e3810c667ea83019fc478f5393e8f8336847f8fa9259b7b6c.mp3"
+    },
+    {
+      "metin": "We need to stop and buy more petrol soon.",
+      "dosya": "312e3ae474b7411f29b9cdec6641c9ff29a271b02348ed9e904915673acf3549.mp3"
+    },
+    {
+      "metin": "parking",
+      "dosya": "9f32cc1692eac8fc391f7288f705a84e413ee33c1f19034a98d11cb22362324a.mp3"
+    },
+    {
+      "metin": "Free parking is available behind the new shopping centre.",
+      "dosya": "39aaaa90a5b362773c9d638f3a3afa38a5e08134834ca4c606efdf361935ec7a.mp3"
+    },
+    {
+      "metin": "gate",
+      "dosya": "c974e17b8e7321ce8c12983de3d0ed4a289821f579bbe0925b0181a4bc8e8d80.mp3"
+    },
+    {
+      "metin": "Our flight leaves from gate twelve in thirty minutes.",
+      "dosya": "b2f806191eeff28c73dc8d8ba53072190431448e441493fd553e82a97eb881e1.mp3"
+    },
+    {
+      "metin": "route",
+      "dosya": "8a84e406c08ac9594f47222406598f7598e15c55f8044b04813e28c9dee70976.mp3"
+    },
+    {
+      "metin": "We took a shorter route to avoid the heavy traffic.",
+      "dosya": "d2761cf6469ffc2ce93e5455c1e1d3b693ffb50cb034ddb8b7f9bd209657d276.mp3"
+    },
+    {
+      "metin": "speed",
+      "dosya": "bbccb9c002d5ed5994789fd8d38a8af3825f7691e10c44cac9b07dc54b15c2ee.mp3"
+    },
+    {
+      "metin": "The train travels at a very high speed between cities.",
+      "dosya": "022ecd7a43f4f2e0e8840f397c4342a4280dd50216dd3aa280db2750b3ef835d.mp3"
+    },
+    {
+      "metin": "subway",
+      "dosya": "9f3a4329d8325465f71ec2b21bfe6ddeede2976800a1929f753be66b8447648e.mp3"
+    },
+    {
+      "metin": "I usually take the subway to get to work fast.",
+      "dosya": "1a5ce648e72095512dd55d85bd66b22540c1e36f49170bc9155bfa0c28acdd29.mp3"
+    },
+    {
+      "metin": "tram",
+      "dosya": "c2a6bc4a1d176d25080b6ab9eee1f512bb75c484a8890dc5cdb81ab3601576bb.mp3"
+    },
+    {
+      "metin": "The old yellow tram goes right through the city centre.",
+      "dosya": "4393494eabdbaf7a8aa841b907a3cc55a2c70cce0073f0718de33b0ca5697e9e.mp3"
+    },
+    {
+      "metin": "tour",
+      "dosya": "d7b44809a0359169b755a7030186df928be6b79eff65dc6534e17aacbca31c49.mp3"
+    },
+    {
+      "metin": "We joined a guided walking tour of the old town.",
+      "dosya": "105c8009fd33fad72deedce62621abc8a9848e0c92a2dad9c04b032b7cc96bf1.mp3"
+    },
+    {
+      "metin": "tourism",
+      "dosya": "8bd0f4bb7d222c5a808c14ccee156dc0e0ec82ceb3811d628572de3783718223.mp3"
+    },
+    {
+      "metin": "Summer tourism brings many visitors to this small seaside town.",
+      "dosya": "a648e16ac1f621bccfef1ca45993cb15ae529950532316e8357aa0fac8f90655.mp3"
+    },
+    {
+      "metin": "wallet",
+      "dosya": "e8d44050873dba865aa7c170ab4cce64d90839a34dcfd6cf71d14e0205443b1b.mp3"
+    },
+    {
+      "metin": "He left his brown leather wallet on the kitchen table.",
+      "dosya": "f027eef4217a21e47be063b3c7ce09b42c515b44fa98fc403cdc3e239a9f6b24.mp3"
+    },
+    {
+      "metin": "purse",
+      "dosya": "4566a3eca61559aff973b88df013fa5d722d8019d1d16627b91c5911f14983fa.mp3"
+    },
+    {
+      "metin": "She opened her purse and took out some coins.",
+      "dosya": "8815176cf31aeca205a2954c62bf4d1146fd055208c584840a39101ffecfd152.mp3"
+    },
+    {
+      "metin": "credit card",
+      "dosya": "c59faf336a20d9bb49305a8017defe55c04c13429f0ce42ef171be34c3c48c39.mp3"
+    },
+    {
+      "metin": "Can I pay for these tickets by credit card?",
+      "dosya": "6259417f045f22287fcb49b750001ff953a1ee11bd46099764edb10fdc4425cb.mp3"
+    },
+    {
+      "metin": "sale",
+      "dosya": "1f7101fe71011ba0872a2e069e8f26c98d6af9ebf8e67bb0c1a559fa9569aa6b.mp3"
+    },
+    {
+      "metin": "I bought this warm winter coat in the January sale.",
+      "dosya": "5f6145096c644665f683b2fdd8ad0798d21e344f0764b158c93e73815f3db7fd.mp3"
+    },
+    {
+      "metin": "engine",
+      "dosya": "ed9f6f25068608efd412958da4dfc19328ca3511251fa6d5f9c42baf230e32f8.mp3"
+    },
+    {
+      "metin": "The car engine made a strange noise this morning.",
+      "dosya": "13c8aa851baf319ddac10be6b0102280001b892f3af0e9190ebd01d3aeefad6a.mp3"
+    },
+    {
+      "metin": "flu",
+      "dosya": "92f75a33d5898073e05d74e0e7a5be539093a92d3050e730f33cc88e8e220222.mp3"
+    },
+    {
+      "metin": "Mark stayed in bed all week with a bad flu.",
+      "dosya": "5db9375d83fc1c83c720af9aff9f1c88f8e599c88cec00f7dde5899d6a8b4c69.mp3"
+    },
+    {
+      "metin": "stomach ache",
+      "dosya": "eda37db6ca88135125e57d42b9f19687839d32ab2e7099ff538f6bf603d93b91.mp3"
+    },
+    {
+      "metin": "I ate too much cake and got a stomach ache.",
+      "dosya": "7216a99a693e20f369c3d3ab588c2726abbe898467a95a4b7c59ccbf5e0a58c6.mp3"
+    },
+    {
+      "metin": "bone",
+      "dosya": "c8dacf657fe92b6064dbcde0f7888936b2c35871e6c61f7b4581accba92c278d.mp3"
+    },
+    {
+      "metin": "He fell off his bike and broke a bone.",
+      "dosya": "1458e573442d860b1fc174865eb117410c0c51d899df24019d776c24e0e0f2c1.mp3"
+    },
+    {
+      "metin": "skin",
+      "dosya": "2a0070d014bc41cb1fb0e65f98a3c94e00478a2501dca02836d2d5eb3a742a62.mp3"
+    },
+    {
+      "metin": "Drink plenty of water to keep your skin healthy.",
+      "dosya": "5f5b2a3b6d99295cafdc17288b0db490e77fd9196e3058e08d56de28b8fac1d3.mp3"
+    },
+    {
+      "metin": "garlic",
+      "dosya": "41024084d2e27b7db74265a6252083ac949cdb22496e9c91a1154715f4baed64.mp3"
+    },
+    {
+      "metin": "I always add fresh garlic to my tomato soup.",
+      "dosya": "5ca8765903cb91278c3e8f1a5b34176d9b968e3c35be0adc14da753b17276420.mp3"
+    },
+    {
+      "metin": "pasta",
+      "dosya": "a4c18ee0ada59e343691ef4ddc0e502b86679f2eaa6a5576a0ec3c9ea0658e36.mp3"
+    },
+    {
+      "metin": "We cooked pasta with cheese for dinner last night.",
+      "dosya": "9a22738c709b7ecd490bd94fd07456e930083194bff80b41433b4b428af987ce.mp3"
+    },
+    {
+      "metin": "sauce",
+      "dosya": "549ce58984289d8f03917ff58fa5b197809b7c4a6422d2095ad177175e8b3a04.mp3"
+    },
+    {
+      "metin": "This spicy tomato sauce tastes great with warm bread.",
+      "dosya": "884652c3e4fb800523268f3f936f5f4863b0b59af4b9d547fbe582c9cd65d496.mp3"
+    },
+    {
+      "metin": "toast",
+      "dosya": "a60ec1cf58f49cd2fab6d9e760ff1365f6a25dca50c09e9cfc553ce737a2af60.mp3"
+    },
+    {
+      "metin": "She eats warm toast with honey every morning.",
+      "dosya": "8a456a5ff63fa34a15dd88516f58bdb7e8e338303671a0a896d60fc7f6873ebc.mp3"
+    },
+    {
+      "metin": "taste",
+      "dosya": "814e6bcc41679ddd4302c312b459cde7eb0a340d537c83a8e37512d84f91f2af.mp3"
+    },
+    {
+      "metin": "I love the sweet taste of fresh strawberries.",
+      "dosya": "cc46a49960168c7afe52f0d62342ffc8709630b82b25005f83aa3b6cd7078f66.mp3"
+    },
+    {
+      "metin": "serve",
+      "dosya": "24c458cfb46d9a456d314c7897601e51578e43c1f9dc007adf1a745bbc15e0f5.mp3"
+    },
+    {
+      "metin": "They serve hot tea and cake in this cafe.",
+      "dosya": "0940a26e5525059c3f3ddb4f4cc02d30e9cd4569aad05ef28f91f6ae6fa530fa.mp3"
+    },
+    {
+      "metin": "dream",
+      "dosya": "30fde358b34772de141e11ba599e28f9f44aa80ae89aaf243b73e6b9b9ebc896.mp3"
+    },
+    {
+      "metin": "I had a strange dream about flying last night.",
+      "dosya": "4d74cbc093fe86b6718b43df03f6c3c30000465e8bccb8297e33c1bca36048bf.mp3"
+    },
+    {
+      "metin": "creative",
+      "dosya": "828febb7609afd5e728ec843df2d11f0b8cd2167d4af2af02eb354f8503850c2.mp3"
+    },
+    {
+      "metin": "My sister is very creative and paints beautiful pictures.",
+      "dosya": "fe6a0352260a253eb073f4b46bf055a06405913edc828bf4cff851a3c6500170.mp3"
+    },
+    {
+      "metin": "develop",
+      "dosya": "947726dd6318753268f3bfbe5e87ae2afe220db399c26e119c181a59227b0c60.mp3"
+    },
+    {
+      "metin": "Reading every day helps you develop your language skills.",
+      "dosya": "732a01eeaf356476eda150a213c8ecad8b4bc72aca2a650a625469dd3c615d2f.mp3"
+    },
+    {
+      "metin": "organise",
+      "dosya": "554af0672faf8426c267e1cdb5ebf60dfa8a467e73cee970a6f15a115c208970.mp3"
+    },
+    {
+      "metin": "We need to organise a party for his birthday.",
+      "dosya": "6543e07e011a40f649652db0cb300fe5921b3d93fe4a21441d19d24a47ad0aac.mp3"
+    },
+    {
+      "metin": "traditional",
+      "dosya": "663666ccaaa4452e6cb9a3e3e443d2d9f93ae4d21ab4cb70f0149279bb40b7e4.mp3"
+    },
+    {
+      "metin": "They wore traditional clothes during the spring festival.",
+      "dosya": "9d307826a2607ea6de6deabb91cc8500ce5691114c0589a502917cabb8192ab2.mp3"
+    },
+    {
+      "metin": "cloud",
+      "dosya": "56681010b753e1abe52c449d0aab291b28f1808a3a91b6baeaa726883baad4b0.mp3"
+    },
+    {
+      "metin": "There is not a single cloud in the sky today.",
+      "dosya": "5e2ff8415b9a5b1085a4501bed2982a97df872387b0885cf79151369c383425a.mp3"
+    },
+    {
+      "metin": "army",
+      "dosya": "b2fd5cdba2b1484db46c26a3426f70878d2b31f44f18f806fd262f34887a6320.mp3"
+    },
+    {
+      "metin": "My uncle joined the army when he was twenty.",
+      "dosya": "78c53dfc73aadba9126a88c271e9997cd9b68d602992bd9a70358d532e6c49d3.mp3"
+    },
+    {
+      "metin": "crime",
+      "dosya": "54bd8ea967e56d02f7e2d55651555f74af083a8059e570241b43c6ad036724d0.mp3"
+    },
+    {
+      "metin": "The police work hard to stop crime in our city.",
+      "dosya": "c677412a48a66c6cb1a278ebc28dd7e8cec1b87b1052206f99b0175615cd4690.mp3"
+    },
+    {
+      "metin": "fear",
+      "dosya": "58d54e7c7553ce1fd758e8710a6a249e059578aead259fdf21a3fbd755be8129.mp3"
+    },
+    {
+      "metin": "Many young children have a fear of the dark.",
+      "dosya": "da4f14beb9a401c8f7a3d3d2fcdbaf121e48f3a43c89c7b5a5a5a384dde97237.mp3"
+    },
+    {
+      "metin": "law",
+      "dosya": "8f1f74adf65864c86d3d471ea8ca9e329d4282489edc156c99604264090774bf.mp3"
+    },
+    {
+      "metin": "Everyone in the country must follow the law.",
+      "dosya": "4c1304bd4e20e9390383f4e5752eef6b72a77480ce2c370bdf6da70033f99ee1.mp3"
+    },
+    {
+      "metin": "peace",
+      "dosya": "c2e10c20bf46daf0ba03f725218b012544a3d0d3b37334eeb1d4d81e5406e478.mp3"
+    },
+    {
+      "metin": "People around the world hope for peace and safety.",
+      "dosya": "16e4df659aa79f52e4a31048766841a1316fa9d2d570734bd20e9763185992ab.mp3"
+    },
+    {
+      "metin": "prison",
+      "dosya": "4d591b76b7170de5ed665faed637277a744a85e5ba3267bc63782a8173299e18.mp3"
+    },
+    {
+      "metin": "The thief spent three years in prison for stealing.",
+      "dosya": "e37be7d1a3e9160ee884dda0653103f22c4dbfe6d9443800dfba6510d169ec53.mp3"
+    },
+    {
+      "metin": "soldier",
+      "dosya": "e0c08c2b1f538cd00a812dee98b85fb52a7473b19c019da09ce539b3719a6805.mp3"
+    },
+    {
+      "metin": "The young soldier wrote a letter to his family.",
+      "dosya": "31f314d2f0435771238c21562c431424c809abec489e6e535a2833cb7207d218.mp3"
+    },
+    {
+      "metin": "habit",
+      "dosya": "09aee23b1fd4f638918d2c392100518a3472890366a833e4ee09a230a80f1805.mp3"
+    },
+    {
+      "metin": "Drinking water every morning is a healthy habit.",
+      "dosya": "7c9489cece7221bc2c3364fb0d67cf4cf30d22a65e94ef541462fec2503badcd.mp3"
+    },
+    {
+      "metin": "memory",
+      "dosya": "c064fbca9d9de8dd9bb0624984403b28d0da807a69365d4f7fb09123ecb0c405.mp3"
+    },
+    {
+      "metin": "My grandmother has a very good memory for names.",
+      "dosya": "1fb654c1525f8b2e63e5c95b7a732d92ee03e1ea6d310200ec97c0b413e8e235.mp3"
+    },
+    {
+      "metin": "character",
+      "dosya": "4bcef3de76eaf574c6bac3fc98f364793a73aa3e31fe45a7d1dcc0239ed2a5c4.mp3"
+    },
+    {
+      "metin": "Who is your favourite character in that new movie?",
+      "dosya": "5448c1c82bebc4c985ed5b950cdc8266020421346c0cba1b05854f8812cb533f.mp3"
+    },
+    {
+      "metin": "discover",
+      "dosya": "5b90071aea261a5b838035eadaa5066ac347a6cff1b528053c57f858c6508a27.mp3"
+    },
+    {
+      "metin": "Scientists want to discover new planets in space.",
+      "dosya": "b8b2fbc13252975eaf8f515b9d909c4426acd1fc84a49a6a83b8a8b8f1d097c6.mp3"
+    },
+    {
+      "metin": "avoid",
+      "dosya": "3270f7fe8acead1d13ab1302994ea2732f3bd98081995e5a454dea82501197e4.mp3"
+    },
+    {
+      "metin": "I leave home early to avoid heavy morning traffic.",
+      "dosya": "76e209956bce622cedc4ad138ba0e4c44bff02460379185779a43fe340f0a338.mp3"
+    },
+    {
+      "metin": "allow",
+      "dosya": "410083735735a10e658a19edd1704e606c9dd112e225825b63fafeded766c8b9.mp3"
+    },
+    {
+      "metin": "My parents do not allow me to stay out late.",
+      "dosya": "894e590489e0aa5523655f85c48fc702d3b281b04ab22dffdaf064151d1bb914.mp3"
+    },
+    {
+      "metin": "appear",
+      "dosya": "adf5a890f0aec8298377b12d60151946eae14edc97a4e8843f0bf16152c7fb49.mp3"
+    },
+    {
+      "metin": "The stars begin to appear when the sun goes down.",
+      "dosya": "3e2169463ffc9bba75f6ff60bc2e2bbdb0cda945b451ceab15b89bf1c7d2bd2c.mp3"
+    },
+    {
+      "metin": "cause",
+      "dosya": "6a7ef1ed9f15c2f59ab7bfaf50f5b51f695d736a7f2e5ada6470e695190b8f83.mp3"
+    },
+    {
+      "metin": "Heavy rain can cause big problems on the roads.",
+      "dosya": "0e8032b46e46a93c3d63780f1de4a3862db1aea5077098374245232d39d73d14.mp3"
+    },
+    {
+      "metin": "charity",
+      "dosya": "eb0b9c61cefd623588503c130be4db393c92887fe5718d9ddf82010be625757b.mp3"
+    },
+    {
+      "metin": "Our school collected money for a local children's charity.",
+      "dosya": "da8fbe1087ad3470e8f36e7b402a295b08d89d056e1db1356bb34c7a31f2b30c.mp3"
+    },
+    {
+      "metin": "director",
+      "dosya": "ef7d74898c22a4bf0be437d30987bc945310dcdf1ddb48a6bce085f376b302ae.mp3"
+    },
+    {
+      "metin": "The film director won an award for her movie.",
+      "dosya": "89199d730cffe0aeaf4fda1b5d8844d408659f461b157b693cbb7da24a7f48a7.mp3"
+    },
+    {
+      "metin": "gallery",
+      "dosya": "ce387d5e0a2972dea9e5129a52ac3b8d58a4d180fc9eece5946d926643a3d2c0.mp3"
+    },
+    {
+      "metin": "We visited a famous art gallery in London yesterday.",
+      "dosya": "593c83e24e024217aa58bde584f59afa49b6ac4a36271d44edd329912fdfa223.mp3"
+    },
+    {
+      "metin": "brochure",
+      "dosya": "c318132fa32974d9b455378c9cf9292e8c9aca332917142fd3d392e39917d4bc.mp3"
+    },
+    {
+      "metin": "I picked up a travel brochure at the hotel.",
+      "dosya": "939533c402d98399fcc1a01db5114d5e42a1fa90a72a8454f4c247a9abab3b2d.mp3"
+    },
+    {
+      "metin": "cloudy",
+      "dosya": "5e9562c786d9ca040985788bfdd906e5cdaa64560afe6ec2d5660449944972f9.mp3"
+    },
+    {
+      "metin": "It looks very cloudy, so take your umbrella today.",
+      "dosya": "b9ab3484fc499feca574d277a6726bb872e1a6917b26e1b578c6ddc7fde98ab0.mp3"
+    },
+    {
+      "metin": "currency",
+      "dosya": "466e5b9cd57fa444cceaa8e5b053ddd58d05cbbcf162a54d6ccd08492ef36dfd.mp3"
+    },
+    {
+      "metin": "You can exchange your currency at the airport bank.",
+      "dosya": "bd2877a0816c403845d56eef0d5976a37bba26d866a990a587a498c197eb5b26.mp3"
+    },
+    {
+      "metin": "customs",
+      "dosya": "45e285133b891bc3bc022fdd5eda0726b15b609396e5b8e734078ab9f5ccdd6b.mp3"
+    },
+    {
+      "metin": "We waited twenty minutes to pass through airport customs.",
+      "dosya": "4c241c65575b7504265e457e1fe0396c3b6036a60affa283452759abd29e7e5a.mp3"
+    },
+    {
+      "metin": "freezing",
+      "dosya": "7f1f8d597baa07c418114f0bb56d66a432a86ae5473c8f8c59fe9bbff83d6c33.mp3"
+    },
+    {
+      "metin": "The wind was freezing during our evening walk outside.",
+      "dosya": "027a53b379cacef6d7f3ef56e7a9331fd4b254719545b643ef3d617d3d592f80.mp3"
+    },
+    {
+      "metin": "harbour",
+      "dosya": "aa74f6fd03bf68be7e0f4bd06cae61a72ab8025b50d00888f3e1068f22067463.mp3"
+    },
+    {
+      "metin": "Many small fishing boats were resting in the harbour.",
+      "dosya": "5ed06bbdbe2291835425c229bab2d27d07fd0ec7f774d567d8fe9e52ebe0d6eb.mp3"
+    },
+    {
+      "metin": "hostel",
+      "dosya": "a6188622aab1dfdbcd13ecf6a5dc6c5de3ed12aca5b06be0775b27e23e5f59ac.mp3"
+    },
+    {
+      "metin": "We stayed at a cheap hostel near the station.",
+      "dosya": "8242690cbf2d365a10d0fc6aa61cc0d43d9dac6d8e8dc55e8a6cf282a1a999e2.mp3"
+    },
+    {
+      "metin": "one-way",
+      "dosya": "a6ae2cbf5b10eb5a84bfca1418cca6747fa04bdbe3a9c560392cc15760117106.mp3"
+    },
+    {
+      "metin": "She bought a one-way ticket to London yesterday morning.",
+      "dosya": "b9fc256ee88fe678af6985d3b4a52f7301c5afd48143ce8c72ce769440385aeb.mp3"
+    },
+    {
+      "metin": "reservation",
+      "dosya": "9efa077f044e7a779c655f8d8e8760cacd16ce2347b6aa10e45b18fb5325fdd6.mp3"
+    },
+    {
+      "metin": "I made a dinner reservation for four people tonight.",
+      "dosya": "0da1b123ab2b53b220aab6a6b6d20e67a241b0d58c099e4209fd17fd9840cca9.mp3"
+    },
+    {
+      "metin": "round trip",
+      "dosya": "dcdd22226bc947f5071f8796d4769af5c2302717c477f1c2baed1a1f06db0675.mp3"
+    },
+    {
+      "metin": "A round trip by train is cheaper than flying.",
+      "dosya": "0bb68124c670748b04a0f2bd6f38d2a8180571c23453885a549fd7651ac26e01.mp3"
+    },
+    {
+      "metin": "sand",
+      "dosya": "f79d7d24558304d8bce3b1a7622fd4084d9708daa9477124a70e89472b68a465.mp3"
+    },
+    {
+      "metin": "The children built a huge castle in the sand.",
+      "dosya": "ad23ebdb6c9ec19e88873f72acad835bc51b315e43eb6c4e2a7ed01c27d48f60.mp3"
+    },
+    {
+      "metin": "sleeping bag",
+      "dosya": "88d7a1ecff21809b402e660e18b531d49532bd70c416c8d018ce0833e77e7326.mp3"
+    },
+    {
+      "metin": "My warm sleeping bag kept me comfortable all night.",
+      "dosya": "f6edf0295438bb88b4f1a1a89c7d1b368507b909adc9755e2d243ea5f64d71d8.mp3"
+    },
+    {
+      "metin": "sunbathe",
+      "dosya": "1d506fa462bf411118e794ff13de5d33dd803f258d7f2c2acd3b44c37559ba88.mp3"
+    },
+    {
+      "metin": "They like to sunbathe on the beach every summer.",
+      "dosya": "4274ad5935c349e18d753749f1161d20ffb3ca4021c00c89ad776f880155d866.mp3"
+    },
+    {
+      "metin": "tent",
+      "dosya": "2a9810cb71316c9a03e5d27d69bb61f3e2254ba3c763b453702aeb47fd8f8d89.mp3"
+    },
+    {
+      "metin": "It took us ten minutes to set up the tent.",
+      "dosya": "8f6f1dbaeb0b88b8dd832bc300ace5f5e689371f1f1bd3595a0c836941e77b94.mp3"
+    },
+    {
+      "metin": "waterfall",
+      "dosya": "3cb562c897155ca6e376e1df492d7bd0c09a09a7fd20a632b6ea1092837d1952.mp3"
+    },
+    {
+      "metin": "We hiked through the forest to see the waterfall.",
+      "dosya": "88efce58f8e09943cf84e11df8b8f418474cd07ad5d1669f20934e0a3083b0de.mp3"
+    },
+    {
+      "metin": "stadium",
+      "dosya": "dafc4889ee011aab244b6ed27809b0ae4e1b5da1c8952c5f1cfa66700a596ccb.mp3"
+    },
+    {
+      "metin": "Thousands of fans filled the stadium before the match.",
+      "dosya": "6a397f1ac391f8fa5d2b89612c72414da408b30885a7def872c5f95f00e59ef7.mp3"
+    },
+    {
+      "metin": "pavement",
+      "dosya": "ff2188e7af137b40587d92a719378df0e000a36e7e0e2374efc2b5bc0dd0c822.mp3"
+    },
+    {
+      "metin": "Please stay on the pavement when walking near traffic.",
+      "dosya": "af6c6435e9eae879ab512ff55d9bbfe3a45dff37b50fee4ffa1dc18dc4785929.mp3"
+    },
+    {
+      "metin": "gloves",
+      "dosya": "0e376c13c26b9a46256c487ea1f73a0cf71fa0e3f837692f1086c2971abf69b1.mp3"
+    },
+    {
+      "metin": "Don't forget to wear your gloves in this snow.",
+      "dosya": "2215110b2b389e157ab2a304f2c27d17ffbb3ca9611d6347565edb6b5b53a79d.mp3"
+    },
+    {
+      "metin": "relative",
+      "dosya": "d2d9e1f13413d3e07064d629ac3341a6e1d6a5eb0895e76a3c66df19307a56f0.mp3"
+    },
+    {
+      "metin": "Every holiday, we visit a relative in the countryside.",
+      "dosya": "5da70823683a76ce52298543a5499e25c14934f7218c1bbb661df6f072cead05.mp3"
+    },
+    {
+      "metin": "nephew",
+      "dosya": "f1004e926e8eb10e1f6c137e0c5dbeb5f75d310ec2ce165f569dc1b50dd37efd.mp3"
+    },
+    {
+      "metin": "I am taking my nephew to the zoo tomorrow.",
+      "dosya": "a3550e16a145ceb7cd38b7ae056abac9d883908413201414184117b9d6c8f2ba.mp3"
+    },
+    {
+      "metin": "jog",
+      "dosya": "c30b983b5860e04812884d78b8a12fd23363a9b37f25cce5dd3107fc0266f5b3.mp3"
+    },
+    {
+      "metin": "I usually jog around the park before breakfast.",
+      "dosya": "f949d87180e1ffed552f2866b15b10f25bb7bfb08e640a7b41f88941eee27c31.mp3"
+    },
+    {
+      "metin": "keyboard",
+      "dosya": "91f060a9ad4b39eb228d9537292fab19d252faed06c169d0fdcb4a90560f5676.mp3"
+    },
+    {
+      "metin": "Several keys on my laptop keyboard have stopped working.",
+      "dosya": "49e94f4bd20ac62c379cd46e1e05ebd92a3f66a6a0e53c9246b7a5e38e4e0886.mp3"
+    },
+    {
+      "metin": "podcast",
+      "dosya": "f62a697de0475d83990780a93267ba3113dcc90a84047574aeb274837df600fd.mp3"
+    },
+    {
+      "metin": "She listens to an English podcast on the bus.",
+      "dosya": "249092644c5d551a02ca8c26fd977cfaa39f20acb54bd84fc051b70f9d18821f.mp3"
+    },
+    {
+      "metin": "click",
+      "dosya": "e5c7ffac26fed654fe62045898f55b551a0dc120badf3d116bcd364418f3ec16.mp3"
+    },
+    {
+      "metin": "Just click the blue button to save your changes.",
+      "dosya": "fae238d079238305b289707a03b8bbab74e49ddb6ee9ac8f7dae880997dbcb87.mp3"
+    },
+    {
+      "metin": "file",
+      "dosya": "3b9c358f36f0a31b6ad3e14f309c7cf198ac9246e8316f9ce543d5b19ac02b80.mp3"
+    },
+    {
+      "metin": "Please send me the project file before five o'clock.",
+      "dosya": "2505145c4642c9af56436932403eeb82055f32f1953d6c12dc05ab8ffc038933.mp3"
+    },
+    {
+      "metin": "contact",
+      "dosya": "093e7d5fdbaacfa92448861b11075b3fba532a07d945b49a44919252f5e830ad.mp3"
+    },
+    {
+      "metin": "Please contact our office if you have any questions.",
+      "dosya": "15ac5976e1d7189204e451105691e1b4b726bfd2ce8fe0214ea50b43e3d2d9ab.mp3"
+    },
+    {
+      "metin": "grade",
+      "dosya": "ffe97bba510b9f5cf1bb187bebb59cefa42a3f1654d2c993654382cd10468c2e.mp3"
+    },
+    {
+      "metin": "He worked hard and got a great grade in history.",
+      "dosya": "6377d482dfc7b42333b2d28041b4139fcb1e8be959b50e343b7cbdaaa99a65a9.mp3"
+    },
+    {
+      "metin": "primary",
+      "dosya": "986a1b7135f4986150aa5fa0028feeaa66cdaf3ed6a00a355dd86e042f7fb494.mp3"
+    },
+    {
+      "metin": "Children usually start primary school at age six here.",
+      "dosya": "8e41280e20ba3034d365afee99d69c98c9d00fc0128bcaa8a45c38ef01d313e4.mp3"
+    },
+    {
+      "metin": "secondary",
+      "dosya": "c0f69e19ba252767f183158737ab1bc44f42380d2473ece23a4f276ae7c80dff.mp3"
+    },
+    {
+      "metin": "My older brother attends a secondary school near home.",
+      "dosya": "b1a3e4b88a9ba52bc7f46eef676bd0dddc6a1d5128318c0947537679275d83b6.mp3"
+    },
+    {
+      "metin": "memorise",
+      "dosya": "849df67a8494b9c27e41e6742e6cf51b3a839c3d3398fa27e650430afd163ae5.mp3"
+    },
+    {
+      "metin": "It helps to memorise five new words every day.",
+      "dosya": "0a2a97cfdd686927bf3f3abb3a79a1698ecf2d600200d3775dfd811552f31b87.mp3"
+    },
+    {
+      "metin": "absolutely",
+      "dosya": "af6ee99106758696406520ca2ac7d9e9925a302e17ec7fbde1141495b5256fc9.mp3"
+    },
+    {
+      "metin": "You are absolutely right about this new plan.",
+      "dosya": "9789247bdb6e91adc8ee9a5fba4990aad59586984a164d1b7b5b12e4cc89e5f0.mp3"
+    },
+    {
+      "metin": "aim",
+      "dosya": "a27f98238d2c1c02f2a131d894d29410f0915d9f930bff80389e5fe0b55e243c.mp3"
+    },
+    {
+      "metin": "My main aim is to speak fluent English.",
+      "dosya": "a6749f6b5ab0fdb2268c8c5ebd2b0948c31ad28d7ee591959da1d1948502f520.mp3"
+    },
+    {
+      "metin": "alarm",
+      "dosya": "5e94ec139442cfe98f5cdb0ffbb6dd081de42949b11f8950a122c5d797598329.mp3"
+    },
+    {
+      "metin": "The fire alarm rang loudly in the building.",
+      "dosya": "d40790169413ba959a2a60222733847ceeacbfaee75a69ed4ae1dc53d8c2a9ed.mp3"
+    },
+    {
+      "metin": "album",
+      "dosya": "ca7cad8166758cb97d37edf143196ab611deb891551f714eeef6f27b085c0ca2.mp3"
+    },
+    {
+      "metin": "My favourite band released a new album yesterday.",
+      "dosya": "adfe70f4a69c46a0a4252b27cff2ed970bbf7b23f04ebaed38eb766daa7bcca4.mp3"
+    },
+    {
+      "metin": "assignment",
+      "dosya": "ce7a7c10b0dfd96808cca64c88cf5c5e13b7775283bdc924767887bfa32c8fa1.mp3"
+    },
+    {
+      "metin": "I finished my history assignment before dinner tonight.",
+      "dosya": "b1d94d1ec07a7fa9d2d3fb5034ed733cc6d35e1e78fd92d5ce81b9666cfdc86d.mp3"
+    },
+    {
+      "metin": "attract",
+      "dosya": "8bec0a29bc921c8223675433f9c0c7c1398e1246ae1f8621523033f71a3105e5.mp3"
+    },
+    {
+      "metin": "Bright flowers attract many bees to our garden.",
+      "dosya": "2ff15759efccc635ded5f8988cf193769f1f57678b8441d54e7e7284eec33dec.mp3"
+    },
+    {
+      "metin": "ban",
+      "dosya": "b2a96c3d3fc2b6accdb4816e22467a7448defe3208a72a79a96d671e4087106e.mp3"
+    },
+    {
+      "metin": "The school decided to ban phones during exams.",
+      "dosya": "87e1cf7492bcbf3be85c15b120706e8a0ab3cfe7515cbea8b1b457e3546fa307.mp3"
+    },
+    {
+      "metin": "campus",
+      "dosya": "42c97db3df4b1373d9484116af081d539c72309ff2adf6f20cd55c7951a355d3.mp3"
+    },
+    {
+      "metin": "Many university students live on the main campus.",
+      "dosya": "8cd3f39c8f544e5d001d1c4562a53cc749958541c5a04a0817565b2d72191234.mp3"
+    },
+    {
+      "metin": "challenge",
+      "dosya": "2dd00bd77e0222ced882665481a9c1d9f907309d16e05ed007a1ea63928477a9.mp3"
+    },
+    {
+      "metin": "Learning a new language is an exciting challenge.",
+      "dosya": "fb73a91745a0e9914a40415d4afe92ab33992464064068622ac5ff805ff42507.mp3"
+    },
+    {
+      "metin": "combine",
+      "dosya": "6bd1454e4848ba9ec48363db5afdc51f2a67b2e87bf7478b681cda2df245779a.mp3"
+    },
+    {
+      "metin": "You can combine these two colours to make green.",
+      "dosya": "072723bd7758852256051a0d526fdf0c1fd807eca6a8ded314f57d849a4a2e06.mp3"
+    },
+    {
+      "metin": "concentrate",
+      "dosya": "7e92261c4445c0ed9402bf5fd3344de0b6290d85081061d3a63bfae66123b883.mp3"
+    },
+    {
+      "metin": "Please be quiet so I can concentrate better.",
+      "dosya": "ce47c9cd6150c02934e011bb034b868039a2a6820e3edc08c0d1e396a5430120.mp3"
+    },
+    {
+      "metin": "conclusion",
+      "dosya": "852408bfbc8333513e7cc815691cad3270bf9ee001d8dd3902a766bde30f73a6.mp3"
+    },
+    {
+      "metin": "We reached a clear conclusion after the long meeting.",
+      "dosya": "7538bbc8db05276da642cb4697464fbdc3d1d4c3b90d6cc7c4e588cd77fc5b2a.mp3"
+    },
+    {
+      "metin": "damage",
+      "dosya": "6f5a5c61ccdbd8ff2a620d28c86c721feda2dcc809d23b29e1983af5cc50bd85.mp3"
+    },
+    {
+      "metin": "The heavy storm caused serious damage to the roof.",
+      "dosya": "117e532e048936da8c1b70863b2f2407c84ce45592395158723b42b2a3e2a832.mp3"
+    },
+    {
+      "metin": "donate",
+      "dosya": "9b3e2278234d0e5fe5a4a6ef13b60d355c9be88e724e7ccc196528c3a40d2239.mp3"
+    },
+    {
+      "metin": "Every winter we donate warm clothes to local shelters.",
+      "dosya": "1f7fdc6f3aae927adf2c968c8a70721bee771743d877550582a7ed98e34529b4.mp3"
+    },
+    {
+      "metin": "emotion",
+      "dosya": "3b9c4346fbead3ae18ec46b6e9a2094dc56a50a8396f02322897f224cf3078d6.mp3"
+    },
+    {
+      "metin": "She spoke with deep emotion about her childhood home.",
+      "dosya": "7072c751721d11277e214fa7cbd87452b2e04b8eb26f8daf5578240c0c54f9be.mp3"
+    },
+    {
+      "metin": "encourage",
+      "dosya": "0e970e43d0c1ed6d91dc17599491c9a596ec2327ed24fd23087fd16c2473850d.mp3"
+    },
+    {
+      "metin": "Good teachers always encourage students to ask questions.",
+      "dosya": "e6f0e7d25564c6d12633485d22565b7dedc23a2d973e9ccbb03336553fbb9fc9.mp3"
+    },
+    {
+      "metin": "entertain",
+      "dosya": "fbfc486980bc22fdd612e5e41bc5ca59064e55e703ea62b61208a6f284c6e004.mp3"
+    },
+    {
+      "metin": "The funny magician tried to entertain the young children.",
+      "dosya": "455cf9335853fa4b3033d9916ed3eb9fea652ec02666200a27d8210ea7861bf7.mp3"
+    },
+    {
+      "metin": "essential",
+      "dosya": "a55751cecd11bad874efb36d7746fd2651a5736260d611ccb8fb43091b90e744.mp3"
+    },
+    {
+      "metin": "Clean water is essential for a healthy life.",
+      "dosya": "3057d867270b4ef60b3bd07fb5e15b9d55f09cbadfeca8278441a2f21bf3ad6f.mp3"
+    },
+    {
+      "metin": "eventually",
+      "dosya": "c8bf82c2cbf5a469c5584886ab5caeea79d8e7a7bcf25a2c4495586317a15734.mp3"
+    },
+    {
+      "metin": "After three hours of waiting, the train eventually arrived.",
+      "dosya": "c0f4d1baa1b6a39481462a7c6ad7864f2fddba996cc5682474b0ff579c2d7dd3.mp3"
+    },
+    {
+      "metin": "hardly",
+      "dosya": "626c0884ac7ef99a8d862d0a9f046f3521c28f4178157ebe18273df9a6a114a6.mp3"
+    },
+    {
+      "metin": "I could hardly hear his voice in the noisy room.",
+      "dosya": "2edbb87278f06d745da817f222989fa0516b10f37fcfb8efc5f8d9f91fb6b63e.mp3"
+    },
+    {
+      "metin": "illegal",
+      "dosya": "4e73ff840ac8644a388365f8b5cff0b016219096686f4e6f552523dc9bb61c0c.mp3"
+    },
+    {
+      "metin": "It is illegal to park your car near this corner.",
+      "dosya": "1600bc66f911125d65eb731ee4c0cc471c51b782f3eccbd384663a5658da53d0.mp3"
+    },
+    {
+      "metin": "judge",
+      "dosya": "10e86c6514d40f2a3e861b31847340ee8c8ed181029a17b042f137121d28863e.mp3"
+    },
+    {
+      "metin": "The judge listened carefully to both sides in court.",
+      "dosya": "7381fe2e9d68f260f41cc91e0b3bf76810af8b18384ee2e18825c4faa7af02ba.mp3"
+    },
+    {
+      "metin": "legal",
+      "dosya": "a708df92c9e46229e8f1cd50d8b7d172bda33fc24c8d96d7e9dabf6eba73baa2.mp3"
+    },
+    {
+      "metin": "She asked a lawyer for some legal advice today.",
+      "dosya": "fd98005ab2820df5236ccf6e174a093f9013051afb9ada56dd481de2106d0adb.mp3"
+    },
+    {
+      "metin": "limit",
+      "dosya": "55ea09e5715d0a8d9d94018d473bf23b2d7e630c2adb1f1acad3bada74c6fd05.mp3"
+    },
+    {
+      "metin": "There is a strict speed limit on this road.",
+      "dosya": "b90561027c25a19775276d628193a019ebc323686b74cc8065a9891898425cac.mp3"
+    },
+    {
+      "metin": "mood",
+      "dosya": "ee0e4f309c9a47317d3344b5bcd25dcbf0727a91833d5c6e21b842b53c406878.mp3"
+    },
+    {
+      "metin": "Sunny weather always puts me in a good mood.",
+      "dosya": "131f3f392bfb86ab5a48a62e5e0cedc6f13fde43892ec932609d2e4c8e22fbc2.mp3"
+    },
+    {
+      "metin": "poem",
+      "dosya": "6449cf6fe83d25e3384832aff08437bb5ecbd92d0f1e397fa6a283f54d766da0.mp3"
+    },
+    {
+      "metin": "He wrote a short poem about the autumn leaves.",
+      "dosya": "9e54033a480223b64f6d37b7d4ef63b3070da59f7080675ae36172cace822a54.mp3"
+    },
+    {
+      "metin": "poet",
+      "dosya": "7ccc804f5546ab8ea960d1d2d902c0a00caa551f22e43f23f71f3de5db996cef.mp3"
+    },
+    {
+      "metin": "The famous poet read her latest work on stage.",
+      "dosya": "4586cecf6e15ecd82278a9b4f5499138cbf09d9314d6c60f0f65c1d51a28e650.mp3"
+    },
+    {
+      "metin": "pressure",
+      "dosya": "b667446e6eb2552fbe29d98e8f5c3bb7197cad4ab1ec72cf710c406956e71e55.mp3"
+    },
+    {
+      "metin": "She stays calm even under heavy pressure at work.",
+      "dosya": "232599ca7af48b9788b8bd5304f527b7d79fb21e9d557bbe0b7d34633cb79b63.mp3"
+    },
+    {
+      "metin": "risk",
+      "dosya": "2c6ef0f0d0e4cc6e9c15d05e0480151d4e3d0b8baa0423e660330d47f56e1a66.mp3"
+    },
+    {
+      "metin": "Driving too fast increases the risk of an accident.",
+      "dosya": "66728113bc237a3e2cef5aa2be59647af4a869760670823d84ef360c76323fe1.mp3"
+    },
+    {
+      "metin": "robot",
+      "dosya": "18d63be10ad544a04a22c944dee01d6d864ec69b797a58edae92e6a44ad8fdbf.mp3"
+    },
+    {
+      "metin": "A small robot cleans the living room floor every day.",
+      "dosya": "b116e689a2487006b5b51a35eb6b05c51e666187758e48f912aed2387118ed19.mp3"
+    },
+    {
+      "metin": "accountant",
+      "dosya": "29d8c99ec25b271007f05eace87ec00959746687aa96ed783dd7a2f3bfdb398b.mp3"
+    },
+    {
+      "metin": "Our accountant checks all the company expenses every Friday.",
+      "dosya": "f19198d6fe62834e762a8145784a1b3c2d0c115d819004943d675df14f054b3f.mp3"
+    },
+    {
+      "metin": "electrician",
+      "dosya": "f2a955255f249d33f04a42e6799af140a8cd8e81573fe22eafa809132399127f.mp3"
+    },
+    {
+      "metin": "We called an electrician to fix the broken kitchen lights.",
+      "dosya": "f7686054782de5cc808612a8e5fc186a850a8b8764848b2a167a24958181550f.mp3"
+    },
+    {
+      "metin": "freelance",
+      "dosya": "86f519b62f871bd19ae32b24c5c308c9f880fff8225e7b4f6dacf1125b8644ce.mp3"
+    },
+    {
+      "metin": "She works as a freelance designer for several international magazines.",
+      "dosya": "c7312b210e29a5c492c98785bad484ae5f1b6f8f19c4b731b74c394d7c0430ab.mp3"
+    },
+    {
+      "metin": "mechanic",
+      "dosya": "6c8a739536961bcf34dccc343908406d48139344da4754d4cfe43dcf8d662607.mp3"
+    },
+    {
+      "metin": "The mechanic replaced the old brakes in less than an hour.",
+      "dosya": "598cf8109900f61d6d672fb8f5b142298adae5c9620323882a2d98afdf414e99.mp3"
+    },
+    {
+      "metin": "plumber",
+      "dosya": "c2cb46f8b213d3a1ec17b82b0cecf7f20981b64b1d20400092d5c53754d2cd8a.mp3"
+    },
+    {
+      "metin": "A plumber came early this morning to repair the leaking pipe.",
+      "dosya": "3abd850d7a712929df9d9b823a6b2eaee9f3ba86bcd28d43a6d339c5ccbf40c9.mp3"
+    },
+    {
+      "metin": "surgeon",
+      "dosya": "48271388865ea681686696f7bf9dadb03ce44f343b84cec90417cc44429d2868.mp3"
+    },
+    {
+      "metin": "The experienced surgeon carefully explained the procedure to the patient.",
+      "dosya": "d59ee9945bcb07cb5350f79f239fe25739cd9edf0bb2d47c40f5d147c33c20d6.mp3"
+    },
+    {
+      "metin": "technician",
+      "dosya": "29ba9d9cef5a66461116a24938bb9307e005c35aa1bb909f16aa5e85bd767480.mp3"
+    },
+    {
+      "metin": "A computer technician helped us restore the lost files quickly.",
+      "dosya": "015840d314dc7a9a6480bf2bca7f898d3d498b27be9a9496cc779c4e066e6785.mp3"
+    },
+    {
+      "metin": "therapist",
+      "dosya": "f78fe53a3f107b844ec9b58963a6d6cd4c846bd7056fdb2ea1162a93458d83fc.mp3"
+    },
+    {
+      "metin": "Talking to a therapist helped him manage his daily stress.",
+      "dosya": "da7ba48c588f2f4f49c3f7e99da9f75503fa8a5e9839b79444b3db25efc2708b.mp3"
+    },
+    {
+      "metin": "referee",
+      "dosya": "81803dd4e410a92bc5d510ea539a5d38493e3fe26b707dbac6a63b9e3a7b4d90.mp3"
+    },
+    {
+      "metin": "The referee blew his whistle to end the exciting match.",
+      "dosya": "e1dbb8a43760a54b2476c422f7a511431fe52715060cdf21c1ae74f1608702e6.mp3"
+    },
+    {
+      "metin": "workplace",
+      "dosya": "83366499299704fbf3843363ed578738413083de1864e30048a2a7bf5d81e18b.mp3"
+    },
+    {
+      "metin": "Good communication creates a safer and happier workplace for everyone.",
+      "dosya": "2e0f5954f08e0878203158ef67972905f755aa3f56912882578078e22fa0ba1a.mp3"
+    },
+    {
+      "metin": "allergy",
+      "dosya": "d128b6760194ca9924546306a48b76f53d2c157628abf348c32d99f590e6792c.mp3"
+    },
+    {
+      "metin": "My sister has a severe allergy to peanuts and shellfish.",
+      "dosya": "ccf87febd81ba44e8136671267b7fd5f2ac056511a4ef9b23c2be546db335972.mp3"
+    },
+    {
+      "metin": "ambulance",
+      "dosya": "efdfcc0967c1b7cfe88a22dc1c6147251dcb017dc6bfc663f7ef1e65bad78b9b.mp3"
+    },
+    {
+      "metin": "An ambulance arrived at the scene within five minutes.",
+      "dosya": "0c388455975b3978711bc220227af37c8b48931b3f01c4da387ba5a6dd002d37.mp3"
+    },
+    {
+      "metin": "dizzy",
+      "dosya": "d810e2523920525379158a2817711b8cd181fb3d9f9f3a8c2b9f3effbb9caf4d.mp3"
+    },
+    {
+      "metin": "Standing up too quickly made him feel slightly dizzy.",
+      "dosya": "8a848883c518c6d62f1267588f83d0f19fea25908c8a18b14dfd460fdacc2dc9.mp3"
+    },
+    {
+      "metin": "heal",
+      "dosya": "599f8341fe3e0fd23de7d89500b8224965ab536307049a175bcd30331d0918c5.mp3"
+    },
+    {
+      "metin": "A deep cut on your hand can take weeks to heal.",
+      "dosya": "e60a2b92f320cc3fb5c3e972ad3e5545a45c3b3fa47c9fa01e5cd795fff6bc59.mp3"
+    },
+    {
+      "metin": "lung",
+      "dosya": "d08c7b739fee1f2f2d6cdf054660d7349289d11552d825ef225f21cdda50b112.mp3"
+    },
+    {
+      "metin": "The doctor listened carefully to each lung with a stethoscope.",
+      "dosya": "eea010a43e6aaf5c011a48fda2a9c72633371b208038ddf8415c10b8189de41c.mp3"
+    },
+    {
+      "metin": "pregnant",
+      "dosya": "376be72e38bba9182802afedc01055b389d210a3cb9081bf85927b89273b8767.mp3"
+    },
+    {
+      "metin": "My cousin announced that she is three months pregnant.",
+      "dosya": "b6a200beaebf7574be2a113cd91b87e64e3aa3f040a22595fc21249f80356472.mp3"
+    },
+    {
+      "metin": "recover",
+      "dosya": "ec3915f542e0f8cb6c1832fbb0389a011fe48b6a82e37f7940e274bf23020776.mp3"
+    },
+    {
+      "metin": "It took her two full weeks to recover from the flu.",
+      "dosya": "4b79e82ea3894e2aa2d51ee670eb2d32f1ab87851cadadd34421999043d6d082.mp3"
+    },
+    {
+      "metin": "vitamin",
+      "dosya": "ed31e03af5ae5ef079793eb8327a959be864047af400af7454fe42fb04053427.mp3"
+    },
+    {
+      "metin": "Fresh oranges provide an essential vitamin that supports your immune system.",
+      "dosya": "4d26633890a6289037a1277653808d1054e00b2b981068a02330015d4fa946e1.mp3"
+    },
+    {
+      "metin": "wound",
+      "dosya": "89364a0a769977b32c6e4dbf27068662d8581106dcead87ba8524c518820f149.mp3"
+    },
+    {
+      "metin": "The nurse cleaned the wound carefully before applying a fresh bandage.",
+      "dosya": "86b4ce1063a7648b622318e618ed1aa5a99d36f0258e78cce9b8b2b93df72e0c.mp3"
+    },
+    {
+      "metin": "bruise",
+      "dosya": "a9f4b8a0587af2d0c080a00410791950befaf8bb824561aa23b6e0e120a23d4f.mp3"
+    },
+    {
+      "metin": "He got a dark bruise on his knee after falling.",
+      "dosya": "1ce095eeb930e3a7bdada5d3256976efe639eedcedc13d3cff7953ee9a1a86ab.mp3"
+    },
+    {
+      "metin": "arrogant",
+      "dosya": "d471a50f43148bb9ab656e3d736378372c16b872b15d297b4a18e92d3aafa488.mp3"
+    },
+    {
+      "metin": "His arrogant attitude made it difficult to work with him.",
+      "dosya": "5b3ec6e634a2093467740e163be3cba45b4b0682a4713f2c1fd66f0bc5dd54df.mp3"
+    },
+    {
+      "metin": "curious",
+      "dosya": "a9e7a8af89a3e21f6b9ed2fc082a3bf5959de96015da2ab4d571b611398c0677.mp3"
+    },
+    {
+      "metin": "The curious child asked endless questions about how airplanes fly.",
+      "dosya": "dfe1832ebb97981407de86dc6a28ac8a18c9d1b987ed48702fe07a2ab2f99953.mp3"
+    },
+    {
+      "metin": "easy-going",
+      "dosya": "c806ed85bafe61c14563a9737dc36a5614459ae9e4f1295e3ceb94b9f04f3be4.mp3"
+    },
+    {
+      "metin": "Everyone loves Mark because he is so friendly and easy-going.",
+      "dosya": "c881729ba94838ab4827667b94858e46ef0ede3ed8137d9880aeb733f5ce8054.mp3"
+    },
+    {
+      "metin": "energetic",
+      "dosya": "fa3531b78ac7cfc4a0cc99fafb66c10a9b06024d8b6c011c4477f090b8e98db4.mp3"
+    },
+    {
+      "metin": "Despite working all day, she remained surprisingly energetic in the evening.",
+      "dosya": "125d4d3e58fe2021f4676a442faa8c74d53538f171457b422da27b03ba6ef2e6.mp3"
+    },
+    {
+      "metin": "furious",
+      "dosya": "ab8e1efe40afa48721fe45280e5992d5676836efb4cc79d272e5dd613324b47d.mp3"
+    },
+    {
+      "metin": "The manager was furious when the important shipment arrived late.",
+      "dosya": "3660df82fbc38696df52a5d7bc92328c3586cb58bb7f6eb78618c3f3c60aa787.mp3"
+    },
+    {
+      "metin": "greedy",
+      "dosya": "370aed697dc503aecee7d8faad5de775f4f7019c86e672e8d93f3df590527058.mp3"
+    },
+    {
+      "metin": "The greedy landlord raised the rent twice in one year.",
+      "dosya": "bbc64d518b22d922d83c58db0c8f15cca7d05c079d67b33f8318c5214e675bc2.mp3"
+    },
+    {
+      "metin": "moody",
+      "dosya": "5654179bcb95d30b457152d0b27661564ecb015334a8302a0d3d910eedef85cb.mp3"
+    },
+    {
+      "metin": "Teenagers can sometimes become moody when they feel stressed.",
+      "dosya": "9ed2a273e2a5d069ad1e21bf10e86a5386583c5a8d7ebbdc8ba0c946d2286b15.mp3"
+    },
+    {
+      "metin": "pessimistic",
+      "dosya": "a53503b0a4c17d61a9cbea93a170e55d4bd769b9a83f18068172c9d7ae57e994.mp3"
+    },
+    {
+      "metin": "Try not to be so pessimistic about your exam results.",
+      "dosya": "ed9ce4fc189dd0e92e33ecc72075ad41d5b1482eccbd802c439f890a2b66d7f2.mp3"
+    },
+    {
+      "metin": "stubborn",
+      "dosya": "34f9a187aeae47e4f367981f3b9e68818f5058a47eebd9fd7cdb9cbaa01a05a6.mp3"
+    },
+    {
+      "metin": "He is too stubborn to admit when he makes a mistake.",
+      "dosya": "4c1c7750132b7c58e323d25e5cc7253df5b58ab12ea09994ca620be6f43dae1d.mp3"
+    },
+    {
+      "metin": "talkative",
+      "dosya": "2a5bc19e31c41c9e44f816a0d90760f3dc0b1ee317cea57cadd0a5a79c6e502f.mp3"
+    },
+    {
+      "metin": "My seatmate on the train was polite and very talkative.",
+      "dosya": "47201bbd19f2adbdc29af8ef5eb6ea72a76d566f4acad588f7a0c3da88556c4e.mp3"
+    },
+    {
+      "metin": "bakery",
+      "dosya": "144ac86d05c00f559949c5db9d12a6c477292f690606ac2e8bdb2c9f9ee03406.mp3"
+    },
+    {
+      "metin": "The local bakery sells fresh sourdough bread every morning.",
+      "dosya": "88b63462b238190b712d425fd24afba330acd33ab01751b2a386aa8fc77f810d.mp3"
+    },
+    {
+      "metin": "cabin",
+      "dosya": "2764182d02bee1c55fc0e2f5625a0fd6ace4657666920e3049ce31e6bbf7ff9b.mp3"
+    },
+    {
+      "metin": "They rented a wooden cabin near the quiet mountain lake.",
+      "dosya": "828147f3380e499200745752bbbe0c3c7eff9d7d8f4132efb9e4db868ca92438.mp3"
+    },
+    {
+      "metin": "cancel",
+      "dosya": "2374d91794b79f4fb4ec9587d2cf00aecc4f9953fab3ed1dd12ab147a0b721f9.mp3"
+    },
+    {
+      "metin": "We had to cancel our flight because of severe weather.",
+      "dosya": "290ea368d158967931a69f9583ca78b3bac10f86ede8d5c9aac14e337166a0e4.mp3"
+    },
+    {
+      "metin": "casual",
+      "dosya": "c633eb52f63cec1d6b02d42448254cd801f5cbcaa254313c2795ce38bcd3a7fa.mp3"
+    },
+    {
+      "metin": "Employees are allowed to wear casual clothes on Fridays.",
+      "dosya": "f23aafc97e8b755bd585097c33ac33a7be61c815602708bab794a7a37613006d.mp3"
+    },
+    {
+      "metin": "cave",
+      "dosya": "b89a199ea81b6a925de700d15ccecdd9a0d7b9df2643a65f1b6f59af57a2c99d.mp3"
+    },
+    {
+      "metin": "Explorers discovered ancient paintings inside the dark cave.",
+      "dosya": "e1fa0e9505b5215a4a76db5dff6e116d0e38d33ce82e5d1209a9f370d843be8e.mp3"
+    },
+    {
+      "metin": "certificate",
+      "dosya": "03d66dd08835c1ca3f128cceacd1f31ac94163096b20f445ae84285bc0832d72.mp3"
+    },
+    {
+      "metin": "Every graduate receives an official certificate after completing the course.",
+      "dosya": "28578e04752e8eb82e01175635d4ffd3cecac7cfdaa2ae18ab367e8ac5ef9990.mp3"
+    },
+    {
+      "metin": "comic",
+      "dosya": "7e002e1ba02e628e7422bd3017520effa8cc1638662efa78a78b6af1548eb575.mp3"
+    },
+    {
+      "metin": "She spent the rainy afternoon reading her favourite comic.",
+      "dosya": "9564f11633a43bd47d06d02c5b9a347d76890598a339d9ab9ee08f2b94e6aa0b.mp3"
+    },
+    {
+      "metin": "deck",
+      "dosya": "d830325906c3d540ae219e6aba0f243d52cd708feea68355a3f63f76aff8da33.mp3"
+    },
+    {
+      "metin": "Passengers gathered on the upper deck to watch the sunset.",
+      "dosya": "c02b7343b5945d860c06a9d13d6d59111f8eda6a24df7e4cbe31d1b56b8abc06.mp3"
+    },
+    {
+      "metin": "depart",
+      "dosya": "a43ac7b069a33fe30bf308b54f6e8d8ec7d516f7d1875de65e2257d07761a909.mp3"
+    },
+    {
+      "metin": "The express train will depart from platform four at noon.",
+      "dosya": "58949d1c481f071f5a92ea621d3a1986da83bffd8de5eb32a0d6e7719cb4d1f0.mp3"
+    },
+    {
+      "metin": "foggy",
+      "dosya": "22f44dee8d6e393f6a4679c2b2f557476d639923a0016a5a53ec8e6b5e76f566.mp3"
+    },
+    {
+      "metin": "Driving along the coastal road is dangerous on foggy mornings.",
+      "dosya": "a3699b784156842bacdbf1b1d8fa327a5080db56df6f140d3a4095534f56d060.mp3"
+    },
+    {
+      "metin": "insurance",
+      "dosya": "64e8937abc6d71cf2d2f0fe05e52c33666883443ae4e8af7924c71198caa1f9d.mp3"
+    },
+    {
+      "metin": "You should buy travel insurance before going abroad.",
+      "dosya": "03f6b556205e6757d2780cbf32a967c24ff2f16995ef117af9795b4f0e89936d.mp3"
+    },
+    {
+      "metin": "kindergarten",
+      "dosya": "7e48b820f4c8f67210bf2f416e533b3a2a24ccc7ab6c1d297d56b3d209ba3e6e.mp3"
+    },
+    {
+      "metin": "Our younger daughter will start kindergarten next September.",
+      "dosya": "5a417e9ca6a4f4b5092d23411e592d82831370eafdbac0885232dff0697aabfe.mp3"
+    },
+    {
+      "metin": "loose",
+      "dosya": "b5e0eee6e28efca6d6ad05d7b8a94631576037ec9e5ff6d305fe89faa0e1032e.mp3"
+    },
+    {
+      "metin": "One of the screws on this wooden chair feels loose.",
+      "dosya": "4849acaab3d5abd49d6ff17d3aa1e3d39349d48f5ee749ab95772c7d9e5e84f5.mp3"
+    },
+    {
+      "metin": "mosque",
+      "dosya": "253221cbda027cc96f3331f08be170c3877d66d7aa4a8ffdb3fc255992910738.mp3"
+    },
+    {
+      "metin": "Tourists admired the historic mosque in the city centre.",
+      "dosya": "33939f625d0209509a9363218a620a40ac150393434f8817313280e99bc64f4a.mp3"
+    },
+    {
+      "metin": "pupil",
+      "dosya": "074f37062561f4fa72aa9412b58bc49d2b4768312b06f6eb434024a47258246b.mp3"
+    },
+    {
+      "metin": "Every pupil in the classroom raised their hand to answer.",
+      "dosya": "ac615f9bfb224bff07e73c2543eb484de01eedd479397b7a967fdc1b6c898da3.mp3"
+    },
+    {
+      "metin": "puzzle",
+      "dosya": "d4fba09b856cc0aa0f2b643f7d9ca20d309dc89b5e562f1229809c51f1e20dcc.mp3"
+    },
+    {
+      "metin": "It took our family three evenings to finish the puzzle.",
+      "dosya": "af70c84f7b509444a98e21e9539f336ca5a1117098200561a64698b87e0dfcbf.mp3"
+    },
+    {
+      "metin": "scholarship",
+      "dosya": "f552935eea2a6d769b0535792107adf16dbf4e2273b7b9964dcc94988726a77c.mp3"
+    },
+    {
+      "metin": "She received a full scholarship to study engineering in Germany.",
+      "dosya": "c1916cf42aebdcc82852f774fb1eda50701d9c8a234e19ede3e602f6f47b9352.mp3"
+    },
+    {
+      "metin": "cuisine",
+      "dosya": "2753cb15f1d6d34c2d6e101c9cd5b2b21ea938dd888de94436730734aad7f60d.mp3"
+    },
+    {
+      "metin": "Mediterranean cuisine is famous for using olive oil and herbs.",
+      "dosya": "41c470c81a2a0f8e4305cbe67388f235babb00c35442570a95a2e5d2cd58d064.mp3"
+    },
+    {
+      "metin": "spice",
+      "dosya": "58e989955f4b358feb6e4580eff3c7a04f5d9fa2d8381a6479cdfffa4cbe1211.mp3"
+    },
+    {
+      "metin": "Add a little spice to give the soup more flavour.",
+      "dosya": "00ff46e7d078d3aec4d8b9469aab25347972063beff7a4d67a26d696e5c73a32.mp3"
+    },
+    {
+      "metin": "vinegar",
+      "dosya": "1bc690684dc2af6fde7849d9715f499f0c074c19dff137aa047a68c42f488b26.mp3"
+    },
+    {
+      "metin": "She mixed olive oil and vinegar to make salad dressing.",
+      "dosya": "f8eb2f716a42e6c7ee3cc43794c766af52a011754e319ad143ae9973e841809c.mp3"
+    },
+    {
+      "metin": "raw",
+      "dosya": "d7439bee24773bcbfa2d0a97947ee36227b10d1022b1a55847e928965bb6bfde.mp3"
+    },
+    {
+      "metin": "The chef prefers serving raw vegetables with a light dip.",
+      "dosya": "f22cb4a6d5f8ef1486a783178e6e7f922faf8c8671323027bfe58f413864264b.mp3"
+    },
+    {
+      "metin": "portion",
+      "dosya": "83e01dda3eb5a450a0a4d3498dab1d7bc0b9e892edf23936a71188f7b595d815.mp3"
+    },
+    {
+      "metin": "The restaurant serves a generous portion of pasta for lunch.",
+      "dosya": "72ca1124bc1df6ac67648065e8e1abf62db4520904fbce5ade5384a818bd1eb6.mp3"
+    },
+    {
+      "metin": "resort",
+      "dosya": "4bb6794bff884d75de01930d43d08312baae65ee578ad5e1815108221e0e24b0.mp3"
+    },
+    {
+      "metin": "They booked a quiet seaside resort for their summer holiday.",
+      "dosya": "7416f271c0f133aaae7ed90b55739ae37d69b55822ffed2963ad13d8d5e2485c.mp3"
+    },
+    {
+      "metin": "ruins",
+      "dosya": "61e759cfb63ee070a9b202315be7bd3c1b445e0bc5910a4baacde97f0c2b2001.mp3"
+    },
+    {
+      "metin": "Visitors can walk freely among the ancient Roman ruins.",
+      "dosya": "ecdb8f2ef5155a6385e4db9ec24d9499634c6fb5c1ebd02063b521669dc91b31.mp3"
+    },
+    {
+      "metin": "monument",
+      "dosya": "6c58160fe1935610171c4ef8e12c2fcb96cbb168db852a927e968b8dda7b0e11.mp3"
+    },
+    {
+      "metin": "A tall stone monument stands in the main public square.",
+      "dosya": "55374ee40e9e76deaf0cc29ef630a35454504904a556ae3ed94db45d4a26f6da.mp3"
+    },
+    {
+      "metin": "landscape",
+      "dosya": "acb955df82b85f26ecc8de1049fab7aa1059b8b42c89a9261bb99d3caae9a62a.mp3"
+    },
+    {
+      "metin": "The painter captured the dramatic winter landscape with bold colours.",
+      "dosya": "66c28a06749143a3bd9c84a4805497e93ab3e8aa9d44193eaaf83614b1a18137.mp3"
+    },
+    {
+      "metin": "voyage",
+      "dosya": "763268b8dbdcf327570527acbf826901b855f9bb1921e7d92b3b69a3d69052b6.mp3"
+    },
+    {
+      "metin": "The historic ship completed its transatlantic voyage in twelve days.",
+      "dosya": "961b8c2903a32d1aaa50553f117403adcb983856765ed1deda16e1cf486a2fdf.mp3"
+    },
+    {
+      "metin": "visa",
+      "dosya": "e759968ca9278b8dde9f515ff1957813343dc35dbd2e5f68b38b5a17e29fe541.mp3"
+    },
+    {
+      "metin": "Travelers must apply for a tourist visa before booking tickets.",
+      "dosya": "c4dcd9a7bd4ff34c44595496d6bf35e6ae11ce46333a50d256d01219f81f02ad.mp3"
+    },
+    {
+      "metin": "terminal",
+      "dosya": "4e686af7bdcc5ae005a247624fd8c7283257c2514f6b3ad2ff5d4cb6d95196e6.mp3"
+    },
+    {
+      "metin": "International flights depart from the second terminal at this airport.",
+      "dosya": "905101e3fe6e3e85087fa76225669a626ac61ed73ef2abb024741c65b1c7e470.mp3"
+    },
+    {
+      "metin": "crossing",
+      "dosya": "d916ba52b3f83d67fd2528f853a72418b053e5058a68aeab27245e61c701bd3a.mp3"
+    },
+    {
+      "metin": "Drivers must slow down when approaching a busy pedestrian crossing.",
+      "dosya": "e9d8fdb3c44bef304a2ae92b0699224c57105c09cbfc76bed509d6356ca4efb4.mp3"
+    }
+  ]
+}
