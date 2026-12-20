@@ -11,6 +11,7 @@ import { MESLEKI_ALANLAR, MESLEKI_SORULAR, MESLEKI_DESTELER } from './mesleki.js
 import { GOREVLER, BOLUMLER } from './agac-veri.js?v=1';
 import { t, yuzdeYaz, dilLocale, dilAyarla, dilKod, dilSecimi, dilSecimiYaz, dilBelirle } from './dil.js?v=1';
 import { yolKur } from './yol.js?v=2';
+import { ydsKur } from './yds.js?v=1';
 import { karsilamaKur } from './karsilama.js?v=2';
 import { YENI_SORULAR } from './agac-sorular.js?v=7';
 import { ESLEME } from './agac-esleme.js?v=2';
@@ -215,7 +216,7 @@ function tamCumle(q) {
   const cumle = etiketli ? etiketli[1] : r;
   return c === '-' ? cumle.charAt(0).toUpperCase() + cumle.slice(1) : cumle;
 }
-const konuEtiket = id => KONULAR[id]?.ad || MESLEKI_ALANLAR[id]?.ad || GOREV_AD[id] || { okuma: t('Okuma'), dinleme: t('Dinle ve yaz'), konusma: t('Konuşma'), kelime: t('Kelime tekrarı') }[id] || id;
+const konuEtiket = id => KONULAR[id]?.ad || MESLEKI_ALANLAR[id]?.ad || GOREV_AD[id] || (id.startsWith('yds_') && YDS.bolumAd(id.slice(4))) || { okuma: t('Okuma'), dinleme: t('Dinle ve yaz'), konusma: t('Konuşma'), kelime: t('Kelime tekrarı') }[id] || id;
 const gunlukHedef = () => S.profil?.gunluk_hedef || 15;
 
 function soruMetni(s) {
@@ -409,13 +410,13 @@ async function haftalikYaris() {
   return sonuc;
 }
 
-async function cevapKaydet(q, dogru, verilen, kaynak, { kutusuz = false, ipucu = 0 } = {}) {
+async function cevapKaydet(q, dogru, verilen, kaynak, { kutusuz = false, ipucu = 0, yalnizYanlis = false } = {}) {
   const profil = S.profil.id;
   // Zaman cihazda alınır: internetsiz çözülen soru da çözüldüğü güne sayılır.
   const zaman = new Date().toISOString();
   // Bellekteki liste de hemen güncellenir: günlük hedef, seri ve görev ilerlemesi sayfa yenilenmeden doğru kalsın
   S.cevaplar.unshift({ soru_id: q.id, konu: q.konu, dogru, kaynak, zaman, verilen: String(verilen ?? '').slice(0, 200) });
-  const sayilir = kaynak !== 'tekrar' && kaynak !== GOREV_SONUC;
+  const sayilir = kaynak !== 'tekrar' && kaynak !== GOREV_SONUC && !YDS_KAYNAK.has(kaynak);
   if (sayilir && bugunCozulen() === gunlukHedef()) setTimeout(() => toast(t('🎯 Günlük hedefine ulaştın: {0} soru!', [gunlukHedef()])), 400);
   const yazmalar = [{ tip: 'cevap', satir: { istemci_id: yeniKimlik(), profil, soru_id: q.id, konu: q.konu, dogru, verilen: String(verilen ?? '').slice(0, 200), kaynak, zaman } }];
 
@@ -431,6 +432,8 @@ async function cevapKaydet(q, dogru, verilen, kaynak, { kutusuz = false, ipucu =
     const kutu = dogru ? Math.min(eski.kutu + 1, 6) : 1;
     yeni = { ...eski, kutu, sonraki: gunEkle(dogru ? ARALIK[kutu] : 1),
       yanlis_sayisi: eski.yanlis_sayisi + (dogru ? 0 : 1), dogru_sayisi: eski.dogru_sayisi + (dogru ? 1 : 0), guncelleme: new Date().toISOString() };
+  } else if (dogru && yalnizYanlis) {
+    // YDS: ilk seferde doğru bilinen soru kutuya girmez, yalnız yanlışlar tekrar edilir
   } else if (!dogru) {
     // İlk kez yanlış yapılan soru tekrar kutusuna girer
     yeni = { profil, soru_id: q.id, konu: q.konu, kutu: 1, sonraki: gunEkle(1), yanlis_sayisi: 1, dogru_sayisi: 0, guncelleme: new Date().toISOString() };
@@ -451,7 +454,9 @@ async function cevapKaydet(q, dogru, verilen, kaynak, { kutusuz = false, ipucu =
 // istatistiğe, yıldızlara, günlük hedefe ve yarışa sayılmaz.
 // Görev sonucu kaydı (kaynak 'gorev-sonuc', soru_id 'gorev:<id>') soru cevabı değildir, hiçbir sayıya girmez.
 const GOREV_SONUC = 'gorev-sonuc';
-const asilCevaplar = () => S.cevaplar.filter(c => c.kaynak !== 'tekrar' && c.kaynak !== GOREV_SONUC);
+// YDS cevapları (kaynak 'yds', 'yds-sonuc') genel istatistiğe, hedefe, seriye ve yarışa girmez
+const YDS_KAYNAK = new Set(['yds', 'yds-sonuc']);
+const asilCevaplar = () => S.cevaplar.filter(c => c.kaynak !== 'tekrar' && c.kaynak !== GOREV_SONUC && !YDS_KAYNAK.has(c.kaynak));
 // S.eski: son 1000 cevaptan eski her şeyin sunucu özeti (ing_cevap_gecmisi); yoksa (eski yol) null.
 // eskiKonular: eski.konular; ham cevapların üstüne eklenir, son 10 cevap eksikse eski özetten tamamlanır.
 function konuIstat(cevaplar, eskiKonular) {
@@ -605,7 +610,7 @@ function oturum({ baslik, sorular, kaynak, donus = { href: '#/', ad: t('Ana sayf
       const kutu = h('div', { class: 'geri-bildirim ' + (dogru ? 'dogru' : 'yanlis') },
         h('b', {}, dogru ? (ipucu ? t('İpucuyla doğru! Bu soru yakında tekrar gelecek.') : t('Doğru!')) : t('Doğrusu: {0}', [dogruCevap(q)])),
         not ? h('div', { class: 'not' }, not) : null, q.ac,
-        sesVar ? h('div', { class: 'btnler', style: 'margin-top:8px' }, sesDugmesi(tamCumle(q), t('🔊 Cümleyi dinle'))) : null);
+        sesVar && !q.yds ? h('div', { class: 'btnler', style: 'margin-top:8px' }, sesDugmesi(tamCumle(q), t('🔊 Cümleyi dinle'))) : null);
       const konu = KONULAR[q.konu] || MESLEKI_ALANLAR[q.konu];
       if (!dogru && konu && (yanlisKonu[q.konu] >= 2 || q.t !== 'mc') && !kuralGosterildi.has(q.konu)) {
         kuralGosterildi.add(q.konu);
@@ -1008,6 +1013,7 @@ function sayfaBugun() {
   const yarim = yarimOturum();
   ekrana(h('section', {},
     KARSILAMA.karsilamaKarti(),
+    YDS.anaKart(),
     yarim ? h('div', { class: 'kart' },
       h('h3', {}, t('⏸️ Yarım kalan çalışma')),
       h('p', { class: 'soluk kucuk' }, t('{0}: {1}/{2} soru çözüldü.', [yarim.baslik, Math.min(yarim.bitenler, yarim.toplam), yarim.toplam])),
@@ -1464,7 +1470,7 @@ function sayfaDeste(id) {
     sayfaDeste(id);
   };
   ekrana(h('section', {},
-    d.mesleki ? h('a', { href: '#/mesleki', class: 'kucuk' }, t('← Mesleki dil')) : h('a', { href: '#/kelimeler', class: 'kucuk' }, t('← Kelimelerim')),
+    d.yds ? h('a', { href: '#/yds/kelime', class: 'kucuk' }, t('← YDS kelimeleri')) : d.mesleki ? h('a', { href: '#/mesleki', class: 'kucuk' }, t('← Mesleki dil')) : h('a', { href: '#/kelimeler', class: 'kucuk' }, t('← Kelimelerim')),
     h('h1', { style: 'margin-top:10px' }, d.ad),
     h('span', { class: 'rozet' }, d.sev), ' ', h('span', { class: 'soluk kucuk' }, t('{0}/{1} kelime eklendi', [d.kelimeler.length - kalan.length, d.kelimeler.length])),
     kalan.length ? h('div', { class: 'btnler', style: 'margin:14px 0' },
@@ -1849,7 +1855,7 @@ function sayfaOkuma(id) {
 
 // İlerleme görünümü: hem kişinin kendi sayfası hem yönetici için
 function ilerlemeGorunumu(V) {
-  V = { ...V, cevaplar: V.cevaplar.filter(c => c.kaynak !== 'tekrar' && c.kaynak !== GOREV_SONUC) };
+  V = { ...V, cevaplar: V.cevaplar.filter(c => c.kaynak !== 'tekrar' && c.kaynak !== GOREV_SONUC && !YDS_KAYNAK.has(c.kaynak)) };
   const ist = konuIstat(V.cevaplar, V.eski?.konular);
   const cozulen = V.cevaplar.length + (V.eski?.toplam || 0);
   const oran = cozulen ? Math.round((V.cevaplar.filter(c => c.dogru).length + (V.eski?.dogru || 0)) / cozulen * 100) : 0;
@@ -2366,7 +2372,7 @@ async function sayfaYonetici(altSayfa) {
       h('h2', {}, p.ad, p.pinli ? ' 🔒' : ''),
       h('label', {}, 'Seviye'), sec,
       p.kendi_seviye ? h('p', { class: 'soluk kucuk', style: 'margin:6px 0 0' }, 'Seviyesini kendisi seçer; çok zorlanırsa bir alt seviyeye dönmesi önerilir.') : null,
-      pinKutusu(p), meslekiKutusu(p), sbsKutu,
+      pinKutusu(p), meslekiKutusu(p), YDS.yoneticiKutusu(p, (pr, v) => sb.rpc('ing_yds_ayarla', { sifre: S.yoneticiSifre, p_profil: pr.id, p_deger: v })), sbsKutu,
       h('div', { class: 'btnler' },
         h('a', { class: 'btn', href: `#/yonetici/${p.id}` }, 'İlerlemesine bak'),
         h('button', { class: 'btn hayalet', onclick: async () => {
@@ -2429,6 +2435,10 @@ const YOL = yolKur({ S, h, ekrana, oturum, toast, karistir, sevSira, konuSev, SO
 // ---------- karşılama ve günlük hatırlatıcı (karsilama.js) ----------
 const KARSILAMA = karsilamaKur({ h, S, toast, t });
 
+// ---------- YDS hazırlık (yds.js) ----------
+const YDS = ydsKur({ S, h, ekrana, toast, karistir, t, cevapKaydet, SORU, DESTE, sb, yaz, yeniKimlik, sevSira, satirCubuk, dilLocale,
+  ekliSayi: d => { const ekli = ekliCiftler(); return d.kelimeler.filter(k => ekli.has(ciftAnahtar(k[0], k[1]))).length; } });
+
 // ---------- yönlendirme ----------
 function yonlendir() {
   const [r, p] = location.hash.replace(/^#\/?/, '').split('/');
@@ -2439,8 +2449,9 @@ function yonlendir() {
   setKabuk(true);
   if (r !== 'okuma') akis = null; // günlük akıştan başka sayfaya çıkıldı
   document.querySelectorAll('.alt a').forEach(a => a.classList.toggle('aktif',
-    a.dataset.r === (r || '') || ((r === 'konu' || r === 'mesleki') && a.dataset.r === 'konular') || (r === 'kelime-tekrar' && a.dataset.r === 'kelimeler') || ((r === 'okuma' || r === 'dinle' || r === 'konus') && a.dataset.r === '') || (r === 'deste' && a.dataset.r === 'kelimeler')));
+    a.dataset.r === (r || '') || ((r === 'konu' || r === 'mesleki') && a.dataset.r === 'konular') || (r === 'kelime-tekrar' && a.dataset.r === 'kelimeler') || ((r === 'okuma' || r === 'dinle' || r === 'konus' || r === 'yds') && a.dataset.r === '') || (r === 'deste' && a.dataset.r === 'kelimeler')));
   if (r === 'konular') return sayfaGorevKitabi();
+  if (r === 'yds') return YDS.sayfa(p);
   if (r === 'yol') return YOL.sayfaYol();
   if (r === 'tekrar') return YOL.sayfaTekrar();
   if (r === 'konu') return sayfaKonu(p);
@@ -2487,6 +2498,7 @@ document.getElementById('degistir').addEventListener('click', async () => {
       h('p', {}, agHatasi(err) ? 'İnternet yok. Siteyi bu cihazda bir kez internetle açman gerekiyor, sonra internetsiz de çalışır.' : String(err.message || err)),
       h('button', { class: 'btn', onclick: () => location.reload() }, t('Tekrar dene'))));
   }
+  await YDS.hazirla(); // soru ve deste dosyaları (yoksa sessizce atlanır); tekrar kutusu YDS sorularını tanısın
   const kayitli = localStorage.getItem(PROFIL_ANAHTAR);
   if (kayitli && S.profiller.some(p => p.id === kayitli) && !location.hash.startsWith('#/yonetici')) return profilSec(kayitli);
   yonlendir();
