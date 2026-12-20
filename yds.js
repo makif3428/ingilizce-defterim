@@ -365,11 +365,11 @@ export function ydsKur(ctx) {
       const kayit = { id: d.id, set: d.set, zaman: Date.now(), puan: sonuc.puan, d: sonuc.d, y: sonuc.y, b: sonuc.b, sure: Math.round(sure / 1000),
         negatif: d.negatif ? 1 : 0, bolum: sonuc.bolum, sira: d.sira, cevap: d.cevap, isaret: d.isaret };
       gecmisEkle(kayit);
-      // Yanlışlar (ve kutuda bekleyen doğrular) tekrar kutusuna; sonuç kaydı sunucuya (yds-sonuc). Yarışa sayılmaz.
+      // Cevaplanan her soru kaydedilir (hedef, seri, yarış); kutuya yalnız yanlışlar ve kutuda bekleyen doğrular girer. Sonuç kaydı: yds-sonuc.
       for (const q of Q) {
         const v = d.cevap[q.id]; if (v == null) continue;
         const dogru = v === q.a;
-        if (!dogru || S.kutular.has(q.id)) cevapKaydet(q, dogru, q.c[v], 'yds', { yalnizYanlis: true });
+        cevapKaydet(q, dogru, q.c[v], 'yds', { yalnizYanlis: true });
       }
       yaz({ tip: 'cevap', satir: { istemci_id: d.id, profil: S.profil.id, soru_id: ('yds:' + d.set).slice(0, 40), konu: 'yds_deneme', dogru: sonuc.puan >= 50,
         verilen: [sonuc.puan, sonuc.d, sonuc.y, sonuc.b, kayit.sure, kayit.negatif].join('|'), kaynak: 'yds-sonuc', zaman: new Date(kayit.zaman).toISOString() } });

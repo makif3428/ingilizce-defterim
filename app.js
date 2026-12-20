@@ -6,10 +6,10 @@ import { KONULAR, SEVIYELER, TUM_SORULAR, SORU } from './sorular.js?v=14';
 import { SBS_SORULAR, BECERILER } from './sbs_sorular.js?v=4';
 import { ceviriNormal, ceviriEsit, yazNormal, yakinCevap } from './ceviri.js?v=6';
 import { OKUMALAR, OKUMA } from './okuma.js?v=8';
-import { DESTELER, DESTE } from './desteler.js?v=4';
+import { DESTELER, DESTE } from './desteler.js?v=5';
 import { MESLEKI_ALANLAR, MESLEKI_SORULAR, MESLEKI_DESTELER } from './mesleki.js?v=4';
 import { GOREVLER, BOLUMLER } from './agac-veri.js?v=1';
-import { t, yuzdeYaz, dilLocale, dilAyarla, dilKod, dilSecimi, dilSecimiYaz, dilBelirle } from './dil.js?v=1';
+import { t, yuzdeYaz, dilLocale, dilAyarla, dilKod, dilSecimi, dilSecimiYaz, dilBelirle } from './dil.js?v=2';
 import { yolKur } from './yol.js?v=2';
 import { ydsKur } from './yds.js?v=1';
 import { karsilamaKur } from './karsilama.js?v=2';
@@ -409,7 +409,7 @@ async function cevapKaydet(q, dogru, verilen, kaynak, { kutusuz = false, ipucu =
   const zaman = new Date().toISOString();
   // Bellekteki liste de hemen güncellenir: günlük hedef, seri ve görev ilerlemesi sayfa yenilenmeden doğru kalsın
   S.cevaplar.unshift({ soru_id: q.id, konu: q.konu, dogru, kaynak, zaman, verilen: String(verilen ?? '').slice(0, 200) });
-  const sayilir = kaynak !== 'tekrar' && kaynak !== GOREV_SONUC && !YDS_KAYNAK.has(kaynak);
+  const sayilir = kaynak !== 'tekrar' && kaynak !== GOREV_SONUC && kaynak !== YDS_SONUC;
   if (sayilir && bugunCozulen() === gunlukHedef()) setTimeout(() => toast(t('🎯 Günlük hedefine ulaştın: {0} soru!', [gunlukHedef()])), 400);
   const yazmalar = [{ tip: 'cevap', satir: { istemci_id: yeniKimlik(), profil, soru_id: q.id, konu: q.konu, dogru, verilen: String(verilen ?? '').slice(0, 200), kaynak, zaman } }];
 
@@ -447,9 +447,9 @@ async function cevapKaydet(q, dogru, verilen, kaynak, { kutusuz = false, ipucu =
 // istatistiğe, yıldızlara, günlük hedefe ve yarışa sayılmaz.
 // Görev sonucu kaydı (kaynak 'gorev-sonuc', soru_id 'gorev:<id>') soru cevabı değildir, hiçbir sayıya girmez.
 const GOREV_SONUC = 'gorev-sonuc';
-// YDS cevapları (kaynak 'yds', 'yds-sonuc') genel istatistiğe, hedefe, seriye ve yarışa girmez
-const YDS_KAYNAK = new Set(['yds', 'yds-sonuc']);
-const asilCevaplar = () => S.cevaplar.filter(c => c.kaynak !== 'tekrar' && c.kaynak !== GOREV_SONUC && !YDS_KAYNAK.has(c.kaynak));
+// YDS cevapları (kaynak 'yds') hedefe, seriye ve yarışa sayılır (Akif 2026-12-20); deneme sonucu kaydı ('yds-sonuc') soru cevabı değildir
+const YDS_SONUC = 'yds-sonuc';
+const asilCevaplar = () => S.cevaplar.filter(c => c.kaynak !== 'tekrar' && c.kaynak !== GOREV_SONUC && c.kaynak !== YDS_SONUC);
 // S.eski: son 1000 cevaptan eski her şeyin sunucu özeti (ing_cevap_gecmisi); yoksa (eski yol) null.
 // eskiKonular: eski.konular; ham cevapların üstüne eklenir, son 10 cevap eksikse eski özetten tamamlanır.
 function konuIstat(cevaplar, eskiKonular) {
@@ -894,7 +894,7 @@ function altSeviyeKarti() {
   if (!p?.kendi_seviye || !p.seviye || p.seviye === 'A1') return null;
   const son = Number(localStorage.getItem(ALT_SORULDU(p.id)) || 0);
   if (Date.now() - son < 7 * 864e5) return null;
-  const ilgili = asilCevaplar().filter(c => { const q = SORU[c.soru_id]; return q && !c.konu?.startsWith('mes_') && konuSev(q) === p.seviye; }).slice(0, 20);
+  const ilgili = asilCevaplar().filter(c => { const q = SORU[c.soru_id]; return q && !c.konu?.startsWith('mes_') && !c.konu?.startsWith('yds_') && konuSev(q) === p.seviye; }).slice(0, 20);
   if (ilgili.length < 15) return null;
   const oran = ilgili.filter(c => c.dogru).length / ilgili.length;
   if (oran >= 0.4) return null;
@@ -1126,7 +1126,7 @@ async function sayfaGorevKitabi() {
   window.addEventListener('resize', boyla);
   window.addEventListener('hashchange', () => window.removeEventListener('resize', boyla), { once: true });
   try {
-    const { kitapAc } = await import('./agac.js?v=17');
+    const { kitapAc } = await import('./agac.js?v=18');
     if (kap.isConnected) kitapAc(kap, window.ingKopru);
   } catch (e) {
     kap.replaceChildren(h('div', { class: 'kart' }, h('p', {}, t('Görev kitabı yüklenemedi. İnternete bağlanıp sayfayı yenile.'))));
@@ -1816,7 +1816,7 @@ function sayfaOkuma(id) {
 
 // İlerleme görünümü: hem kişinin kendi sayfası hem yönetici için
 function ilerlemeGorunumu(V) {
-  V = { ...V, cevaplar: V.cevaplar.filter(c => c.kaynak !== 'tekrar' && c.kaynak !== GOREV_SONUC && !YDS_KAYNAK.has(c.kaynak)) };
+  V = { ...V, cevaplar: V.cevaplar.filter(c => c.kaynak !== 'tekrar' && c.kaynak !== GOREV_SONUC && c.kaynak !== YDS_SONUC) };
   const ist = konuIstat(V.cevaplar, V.eski?.konular);
   const cozulen = V.cevaplar.length + (V.eski?.toplam || 0);
   const oran = cozulen ? Math.round((V.cevaplar.filter(c => c.dogru).length + (V.eski?.dogru || 0)) / cozulen * 100) : 0;

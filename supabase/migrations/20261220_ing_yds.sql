@@ -4,7 +4,7 @@
 --    verilen = 'puan|doğru|yanlış|boş|süre_sn|eksili(0/1)' (örn. '87.5|70|8|2|5400|0').
 -- 2) ing_profiller.yds: bölümün görünürlüğü. null = otomatik (B1 ve üstü görür), 'acik', 'kapali'.
 --    ing_yds_ayarla: yönetici panelinden ayarlanır (ing_mesleki_ayarla kalıbı).
--- 3) YDS cevapları haftalık yarışa ve cevap geçmişi özetine (ing_cevap_gecmisi) girmez;
+-- 3) YDS cevapları ('yds') hedefe, seriye ve haftalık yarışa sayılır (Akif 2026-12-20); yalnız 'yds-sonuc' dışarıda kalır;
 --    istemci deneme sonuçlarını kaynak = 'yds-sonuc' satırlarından kendisi okur.
 -- Uygulanmadan da site çalışır: 'yds' cevapları reddedilip cihazda ayrı listede kalır, deneme geçmişi cihazda tutulur,
 -- yönetici ayarı hata verir (görünürlük otomatik kalır).
@@ -30,17 +30,17 @@ end $function$;
 revoke all on function public.ing_yds_ayarla(text, text, text) from public;
 grant execute on function public.ing_yds_ayarla(text, text, text) to anon, authenticated;
 
--- Haftalık yarış: YDS cevapları ve sonuç kayıtları sayılmaz
+-- Haftalık yarış: deneme sonucu kaydı sayılmaz, YDS cevapları sayılır
 create or replace function public.ing_haftalik_yaris(p_bas timestamp with time zone)
  returns table(profil text, cozulen integer, dogru integer)
  language sql stable security definer set search_path to ''
 as $function$
   select c.profil, count(*)::int, count(*) filter (where c.dogru)::int
   from public.ing_cevaplar c join public.ing_profiller p on p.id = c.profil and p.silindi is null and p.yarista
-  where c.zaman >= p_bas and c.kaynak not in ('tekrar', 'gorev-sonuc', 'yds', 'yds-sonuc') group by c.profil
+  where c.zaman >= p_bas and c.kaynak not in ('tekrar', 'gorev-sonuc', 'yds-sonuc') group by c.profil
 $function$;
 
--- Cevap geçmişi özeti: YDS kayıtları dışarıda (son 1000 cevabı ve eski özeti şişirmesin)
+-- Cevap geçmişi özeti: deneme sonucu kaydı dışarıda
 create or replace function public.ing_cevap_gecmisi(p_profil text, p_tz text default 'Europe/Istanbul', p_son int default 1000)
  returns json
  language sql stable security invoker set search_path to ''
@@ -49,7 +49,7 @@ as $function$
     select c.soru_id, c.konu, c.dogru, c.kaynak, c.zaman,
            row_number() over (order by c.zaman desc, c.id desc) as rn
     from public.ing_cevaplar c
-    where c.profil = p_profil and c.kaynak not in ('gorev-sonuc', 'yds', 'yds-sonuc')
+    where c.profil = p_profil and c.kaynak not in ('gorev-sonuc', 'yds-sonuc')
   ),
   s as (select least(greatest(p_son, 1), 2000) as n),
   eski as (select t.* from t, s where t.rn > s.n),
