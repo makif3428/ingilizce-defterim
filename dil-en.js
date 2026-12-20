@@ -22,7 +22,7 @@ export const EN = {
   "🎯 Günlük hedefine ulaştın: {0} soru!": "🎯 You reached your daily goal: {0} questions!",
   "Ana sayfaya dön": "Back to home",
   "Devam": "Next",
-  "İpucuyla doğru! Bu soru yakında tekrar gelecek.": "Correct with a hint! This question will come back soon.",
+  "İpucuyla doğru! Bu soru kutuda ilerlemez, tekrar sorulacak.": "Correct with a hint! This question won't move up a box and will be asked again.",
   "Doğru!": "Correct!",
   "Doğrusu: {0}": "Correct answer: {0}",
   "Kural: {0}": "Rule: {0}",
