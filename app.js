@@ -786,6 +786,16 @@ function yarimDevam(v) {
   oturum({ baslik: v.baslik, sorular: [], kaynak: v.kaynak, donus: v.donus, kutusuz: v.kutusuz, sonra, gunluk: !!v.gunluk, devam: v });
 }
 
+function konuBilgi(id) {
+  if (KONULAR[id]) return KONULAR[id];
+  if (MESLEKI_ALANLAR[id]) return MESLEKI_ALANLAR[id];
+  if (String(id).startsWith('gorev_')) {
+    const g = GOREV[id.slice(6)];
+    if (g) return { ad: g.ad, kural: g.ogretir };
+  }
+  return null;
+}
+
 function oturum({ baslik, sorular, kaynak, donus = { href: '#/', ad: t('Ana sayfaya dön') }, yeniden = null, kutusuz = false, bitince = null, sonra = null, gunluk = false, devam = null }) {
   const kuyruk = devam ? devam.sira.map(([id, tekrar]) => ({ q: SORU[id], tekrar })) : sorular.map(q => ({ q, tekrar: false }));
   const toplam = devam ? devam.toplam : kuyruk.length;
@@ -823,8 +833,8 @@ function oturum({ baslik, sorular, kaynak, donus = { href: '#/', ad: t('Ana sayf
         h('b', {}, dogru ? (ipucu ? t('İpucuyla doğru! Bu soru yakında tekrar gelecek.') : t('Doğru!')) : t('Doğrusu: {0}', [dogruCevap(q)])),
         not ? h('div', { class: 'not' }, not) : null, q.ac,
         sesVar && !q.yds ? h('div', { class: 'btnler', style: 'margin-top:8px' }, sesDugmesi(tamCumle(q), t('🔊 Cümleyi dinle'))) : null);
-      const konu = KONULAR[q.konu] || MESLEKI_ALANLAR[q.konu];
-      if (!dogru && konu && (yanlisKonu[q.konu] >= 2 || q.t !== 'mc') && !kuralGosterildi.has(q.konu)) {
+      const konu = konuBilgi(q.konu);
+      if (!dogru && konu?.kural && (yanlisKonu[q.konu] >= 2 || q.t !== 'mc') && !kuralGosterildi.has(q.konu)) {
         kuralGosterildi.add(q.konu);
         kutu.append(h('div', { class: 'kural-kutu' }, h('b', {}, t('Kural: {0}', [konu.ad])), konu.kural));
       }
@@ -877,7 +887,7 @@ function oturum({ baslik, sorular, kaynak, donus = { href: '#/', ad: t('Ana sayf
       setTimeout(() => girdi.focus(), 50);
     }
 
-    const konu = KONULAR[q.konu] || MESLEKI_ALANLAR[q.konu];
+    const etiket = q.konu ? konuEtiket(q.konu) : '';
     const tekrarSorusu = S.kutular.has(q.id);
     ekrana(h('section', {},
       h('div', { class: 'soru-ust' }, h('span', {}, baslik),
@@ -888,7 +898,7 @@ function oturum({ baslik, sorular, kaynak, donus = { href: '#/', ad: t('Ana sayf
             if (bitti || confirm(t('Oturumu bitirmek istediğine emin misin? Cevapladıkların kaydedildi.'))) bitir();
           } }, '✕'))),
       h('div', { class: 'ilerleme-cubuk' }, h('i', { style: `width:${(bitenler / toplam) * 100}%` })),
-      h('span', { class: 'rozet' + (tekrarSorusu ? ' sari' : '') }, (tekrarSorusu ? t('Tekrar sorusu · ') : '') + (konu?.ad || '')),
+      h('span', { class: 'rozet' + (tekrarSorusu ? ' sari' : '') }, (tekrarSorusu ? t('Tekrar sorusu · ') : '') + etiket),
       tekrar ? h('p', { class: 'tekrar-not' }, t('🔁 Bu soruyu az önce yanlış yaptın, bir daha dene.')) : null,
       q.t === 'cevir' ? h('p', { class: 'soluk kucuk', style: 'margin:10px 0 -10px' }, t('İngilizceye çevir:')) : null,
       soruMetni(q.s),
@@ -899,7 +909,7 @@ function oturum({ baslik, sorular, kaynak, donus = { href: '#/', ad: t('Ana sayf
   function bitir() {
     yarimSil();
     const oran = bitenler ? Math.round((dogruSay / bitenler) * 100) : 0;
-    const konular = [...new Set(yanlislar.map(q => q.konu))];
+    const konular = [...new Set(yanlislar.map(q => q.konu))].map(konuBilgi).filter(k => k?.kural);
     const ek = bitince ? bitince({ dogruSay, bitenler, yanlislar, sorular }) : null;
     ekrana(h('section', {},
       h('div', { class: 'kart ortala' },
@@ -908,8 +918,7 @@ function oturum({ baslik, sorular, kaynak, donus = { href: '#/', ad: t('Ana sayf
         h('p', { class: 'soluk' }, bitenler ? t('%{0} doğru. Yanlış yaptıkların yarın tekrar karşına çıkacak.', [oran]) : '')),
       ek,
       konular.length ? h('div', { class: 'kart' }, h('h3', {}, t('Bunlara bir göz at')),
-        ...konular.map(k => KONULAR[k] ? h('div', { class: 'kural-kutu' }, h('b', {}, KONULAR[k].ad), KONULAR[k].kural)
-          : MESLEKI_ALANLAR[k] ? h('div', { class: 'kural-kutu' }, h('b', {}, MESLEKI_ALANLAR[k].ad), MESLEKI_ALANLAR[k].kural) : null)) : null,
+        ...konular.map(k => h('div', { class: 'kural-kutu' }, h('b', {}, k.ad), k.kural))) : null,
       altSeviyeKarti(),
       sonra ? h('button', { class: 'btn tam', style: 'margin-bottom:10px', onclick: () => sonra.git() }, t('Devam: {0}', [sonra.ad])) : null,
       yanlislar.length ? h('button', { class: 'btn ' + (sonra ? 'ikincil ' : '') + 'tam', style: 'margin-bottom:10px', onclick: () =>
@@ -1301,6 +1310,7 @@ window.ingKopru = {
     if (!S.profil) return;
     cevapKaydet({ id: 'gorev:' + id, konu: 'gorev' }, gecti, `${dogruSayisi}/${toplam}`, GOREV_SONUC, { kutusuz: true });
   },
+  profilId: () => S.profil?.id || null,
   profilSeviye: () => S.profil?.seviye || null,
   meslekiAcik: () => S.profil?.mesleki !== false,
   git(hash) { location.hash = hash; },
@@ -1317,7 +1327,7 @@ window.ingKopru = {
   },
 };
 
-// Görev kitabındaki durum (agac.js'teki kuralın aynısı): biten görev 'tamam'; ön koşulları bitmiş ya da
+// Görev kitabındaki durum (agac.js'teki kuralın aynısı): biten görev 'tamam'; sert ön koşulları bitmiş ya da
 // kişinin seviyesinin altında kalan görev 'acik'; kişinin seviyesinin altındaki görev ön koşul olarak geçilmiş sayılır.
 const GOREV = Object.fromEntries(GOREVLER.map(g => [g.id, g]));
 const soruGorevi = q => (GOREV[ESLEME[q.id]] ? ESLEME[q.id] : q.gorev || GOREVLER.find(g => g.eski === q.konu)?.id);
@@ -1326,7 +1336,7 @@ function gorevDurumu() {
   const altta = id => sevSira(GOREV[id].sev) < sevSira(S.profil.seviye);
   const d = {};
   for (const g of GOREVLER) d[g.id] = il[g.id]?.tamam ? 'tamam'
-    : altta(g.id) || g.on.every(([o]) => il[o]?.tamam || altta(o)) ? 'acik' : 'kilitli';
+    : altta(g.id) || g.on.every(([o, tur]) => tur !== 's' || il[o]?.tamam || altta(o)) ? 'acik' : 'kilitli';
   return d;
 }
 

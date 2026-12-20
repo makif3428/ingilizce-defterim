@@ -71,7 +71,7 @@ const GECME_ORANI = 0.8;
 let ilerleme = {};
 let yeniAcilan = new Set();
 const tamamMi = id => !!ilerleme[id]?.tamam;
-// tamam: bitti · acik: bütün ön koşulları bitti · kilitli: bitmemiş ön koşulu var
+// tamam: bitti · acik: bütün sert ön koşulları bitti · kilitli: bitmemiş sert ön koşulu var
 // Sitede açıldıysa kişinin seviyesinin altındaki görevler baştan açıktır ve ön koşul olarak geçilmiş sayılır
 // (bitti sayılmaz; isteyen çözer). Örn. B1 profil A1-A2'yi kilitsiz görür, B1'e doğrudan girer.
 let profilSeviye = null;
@@ -79,7 +79,7 @@ const altta = id => !!profilSeviye && SEVIYELER.indexOf(GOREV[id].sev) < SEVIYEL
 function durum(id) {
   if (tamamMi(id)) return 'tamam';
   if (altta(id)) return 'acik';
-  return GOREV[id].on.every(([o]) => tamamMi(o) || altta(o)) ? 'acik' : 'kilitli';
+  return GOREV[id].on.every(([o, tur]) => tur !== 's' || tamamMi(o) || altta(o)) ? 'acik' : 'kilitli';
 }
 function ilerlemeKaydet() {
   if (kopru) return;
@@ -96,16 +96,22 @@ function ilerlemeKaydet() {
 const SEVIYE_LISTESI = SEVIYELER.filter(s => GOREVLER.some(g => g.sev === s));
 const sonrakiSeviye = sev => SEVIYE_LISTESI[SEVIYE_LISTESI.indexOf(sev) + 1] || null;
 const seviyeGorevleri = (sev, bolumId) => GOREVLER.filter(g => g.sev === sev && (!bolumId || g.b === bolumId));
+// Çeviri çizim anında t(d.ad) ile alınır (modül yüklenirken dil henüz seçilmemiştir)
 const DIGER = [
-  { id: 'mesleki', ad: t('Mesleki dil'), ikon: '💼' },
-  { id: 'sbs_k', ad: t('Seviye sınavı: kelime'), ikon: '🔤' },
-  { id: 'sbs_c', ad: t('Seviye sınavı: cümle kurma'), ikon: '🧩' },
-  { id: 'kaynak', ad: t('Kaynaklar'), ikon: '📚' },
+  { id: 'mesleki', ad: 'Mesleki dil', ikon: '💼' },
+  { id: 'sbs_k', ad: 'Seviye sınavı: kelime', ikon: '🔤' },
+  { id: 'sbs_c', ad: 'Seviye sınavı: cümle kurma', ikon: '🧩' },
+  { id: 'kaynak', ad: 'Kaynaklar', ikon: '📚' },
 ];
 
-const ANAHTAR = 'agacTaslak.secim2';
-let secim = JSON.parse(localStorage.getItem(ANAHTAR) || 'null') || { tur: 'bolum', sev: 'A1', id: 'temel' };
-const kaydet = () => localStorage.setItem(ANAHTAR, JSON.stringify(secim));
+const ESKI_ANAHTAR = 'agacTaslak.secim2';
+const VARSAYILAN_SECIM = { tur: 'bolum', sev: 'A1', id: 'temel' };
+const secimAnahtari = () => {
+  const pid = kopru?.profilId?.();
+  return pid ? `${ESKI_ANAHTAR}.${pid}` : ESKI_ANAHTAR;
+};
+let secim = { ...VARSAYILAN_SECIM };
+const kaydet = () => localStorage.setItem(secimAnahtari(), JSON.stringify(secim));
 
 // Kitabın düğümleri kitapAc'ta kurulur (sitede her açılışta yeniden)
 let yan, baslik, kaydir, ayrinti, pencere;
@@ -303,7 +309,7 @@ function kartlarCiz(sev, liste) {
     const aktif = secim.tur === tur && secim.id === o.id;
     return h('button', { type: 'button', class: `kart${aktif ? ' aktif' : ''}`, onclick: () => sec({ tur, id: o.id }) },
       h('b', {}, o.baslik || o.ad),
-      h('span', { class: 'soluk kucuk' }, liste === 'okumalar' ? t('{0} soru · {1} kalıp', [o.sorular?.length || 0, Object.keys(o.kaliplar || {}).length]) : `${o.kelimeler.length} kelime`));
+      h('span', { class: 'soluk kucuk' }, liste === 'okumalar' ? t('{0} soru · {1} kalıp', [o.sorular?.length || 0, Object.keys(o.kaliplar || {}).length]) : t('{0} kelime', [o.kelimeler.length])));
   })));
 }
 
@@ -507,7 +513,7 @@ function ayrintiBolum(sev, bolumId) {
 function ayrintiDiger(id) {
   if (id === 'mesleki') {
     return [
-      h('h2', {}, '💼 Mesleki dil'),
+      h('h2', {}, '💼 ', t('Mesleki dil')),
       ...Object.entries(MESLEKI_ALANLAR).map(([aid, a]) => {
         const sorular = MESLEKI_SORULAR.filter(q => q.konu === aid);
         return h('details', { class: 'alan-blok' },
@@ -531,7 +537,7 @@ function ayrintiDiger(id) {
     ];
   }
   return [
-    h('h2', {}, '📚 Kaynaklar'),
+    h('h2', {}, '📚 ', t('Kaynaklar')),
     h('ul', { class: 'kaynaklar' }, Object.entries(KAYNAKLAR).map(([kisa, k]) =>
       h('li', {}, h('b', {}, kisa), ' · ', k.url ? h('a', { href: k.url, target: '_blank', rel: 'noopener' }, k.ad) : k.ad, h('div', { class: 'kucuk soluk' }, k.ne)))),
   ];
@@ -563,6 +569,7 @@ function hepsiniCiz() {
 
 // ---------- görev penceresi ve test ----------
 const TUR_BOYU = 10;
+let testSuruyor = false;
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && pencere?.isConnected && !pencere.hidden) pencereKapat();
 });
@@ -588,6 +595,8 @@ function dogruMu(q, cevap) {
 const dogruMetin = q => (q.t === 'mc' ? q.c[q.a] : q.a[0]);
 
 function pencereKapat() {
+  if (testSuruyor && !confirm(t('Testten çıkmak istediğine emin misin? Bu deneme kaydedilmez.'))) return;
+  testSuruyor = false;
   pencere.hidden = true;
   pencere.replaceChildren();
   hepsiniCiz();
@@ -605,6 +614,7 @@ function pencereKutu(g, ...icerik) {
 
 // 1. Giriş: kural, örnek, Başla
 function pencereAc(id) {
+  testSuruyor = false;
   const g = GOREV[id];
   const d = durum(id);
   // durum() ile aynı kural: kişinin seviyesinin altındaki ön koşul geçilmiş sayılır
@@ -648,6 +658,7 @@ function vurgula(metin) {
   return String(metin).split(/\[\[(.+?)\]\]/).map((p, i) => (i % 2 ? h('mark', { class: 'vurgu' }, p) : p));
 }
 function dersGoster(g, i) {
+  testSuruyor = false;
   const ders = DERSLER[g.id];
   const kart = ders[i];
   const son = i === ders.length - 1;
@@ -708,6 +719,7 @@ function dersGoster(g, i) {
 
 // 2. Test: sorular tek tek, yanlışlar sonda bir kez daha
 function testBaslat(id) {
+  testSuruyor = true;
   const g = GOREV[id];
   const tur = karistir(gorevSorulari[id]).slice(0, TUR_BOYU);
   const durumT = { sira: tur.slice(), i: 0, ilkDogru: 0, toplam: tur.length, yanlislar: [], tekrar: false };
@@ -833,6 +845,7 @@ function soruGoster(g, ts) {
 
 // 3. Sonuç: geçtiyse görev biter, açılan görevler parlar
 function sonucGoster(g, ts) {
+  testSuruyor = false;
   const onceAcik = new Set(GOREVLER.filter(x => durum(x.id) !== 'kilitli').map(x => x.id));
   const gecti = ts.ilkDogru >= Math.ceil(ts.toplam * GECME_ORANI);
   const eski = ilerleme[g.id] || {};
@@ -871,11 +884,15 @@ function ilerlemeSifirla() {
 // kopruNesnesi: sitedeyse window.ingKopru, tek başına (agac.html) null.
 export function kitapAc(kapsayici, kopruNesnesi = null) {
   kopru = kopruNesnesi;
+  testSuruyor = false;
   ilerleme = kopru ? kopru.gorevIlerleme() : JSON.parse(localStorage.getItem(ILERLEME_ANAHTAR) || '{}');
   profilSeviye = kopru?.profilSeviye?.() || null;
-  // Modül sayfa ömrü boyunca bir kez yüklenir; dışarıdan (Yol haritası "Göreve git") yazılan seçim her açılışta yeniden okunur
-  try { secim = JSON.parse(localStorage.getItem(ANAHTAR) || 'null') || secim; } catch { /* bozuk kayıt: eskisi kalsın */ }
-  if (secim.tur === 'diger' && secim.id === 'mesleki' && kopru?.meslekiAcik && !kopru.meslekiAcik()) secim = { tur: 'bolum', sev: 'A1', id: 'temel' };
+  // Modül sayfa ömrü boyunca bir kez yüklenir; dışarıdan (Yol haritası "Göreve git") yazılan seçim her açılışta yeniden okunur.
+  // Profile göre anahtar yoksa ilk açılışta eski genel anahtardan okunur.
+  const anahtar = secimAnahtari();
+  const ham = localStorage.getItem(anahtar) || (anahtar !== ESKI_ANAHTAR ? localStorage.getItem(ESKI_ANAHTAR) : null);
+  try { secim = JSON.parse(ham || 'null') || { ...VARSAYILAN_SECIM }; } catch { secim = { ...VARSAYILAN_SECIM }; }
+  if (secim.tur === 'diger' && secim.id === 'mesleki' && kopru?.meslekiAcik && !kopru.meslekiAcik()) secim = { ...VARSAYILAN_SECIM };
   const kok = kapsayici.shadowRoot || kapsayici.attachShadow({ mode: 'open' });
   yan = h('nav', { class: 'kitap-yan', 'aria-label': t('Seviyeler ve listeler') });
   baslik = h('div', { class: 'kitap-baslik' });
