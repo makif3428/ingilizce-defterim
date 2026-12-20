@@ -5,39 +5,39 @@ Hepsi özgün; gerçek ÖSYM sorusu değil. Zorluk onayı için. Cevaplar ve aç
 
 ## Kelime
 
-**1.** (B2) Although the newly developed antiviral compound showed strong efficacy in laboratory cultures, clinical trials had to be suspended because several participants experienced ---- reactions affecting liver function.
+**1.** (B2) Several amphibian species that once thrived in the wetlands have ---- as drainage projects destroyed their breeding grounds.
 
-- A) negligible
-- B) deliberate
-- C) adverse
-- D) redundant
-- E) tentative
+- A) passed away
+- B) died down
+- C) died out
+- D) run out
+- E) dried up
 
-**2.** (C1) Economists warn that prolonged periods of high inflation tend to ---- household purchasing power, forcing low-income families to cut back on essential expenditures.
+**2.** (C1) Critics warn that the sudden relaxation of environmental standards could ---- decades of progress in restoring the river ecosystem.
 
-- A) erode
-- B) bolster
-- C) rectify
-- D) foster
-- E) compile
+- A) underline
+- B) underpin
+- C) undermine
+- D) undergo
+- E) undertake
 
 ## Gramer
 
-**3.** (B2) By the time the archaeological team secured funding to excavate the ancient harbor, rising sea levels ---- much of the outer stone pier.
+**3.** (B2) Had the regulators ---- the early warning signs in 2006, the financial crisis of 2008 ---- so severe.
 
-- A) have submerged
-- B) will have submerged
-- C) are submerging
-- D) had already submerged
-- E) would submerge
+- A) heeded / would not have been
+- B) heeded / had not been
+- C) have heeded / would not have been
+- D) heeding / would not have been
+- E) heeded / will not have been
 
-**4.** (C1) ---- the substantial investments made in coastal barrier systems over the past decade, several low-lying urban districts remain highly vulnerable to storm surges.
+**4.** (C1) The longitudinal study, ---- over fifteen years and involving more than 3,000 participants, found that children ---- in bilingual households tend to switch between tasks more efficiently.
 
-- A) Whereas
-- B) Notwithstanding
-- C) Owing to
-- D) Even though
-- E) In case of
+- A) conducting / raised
+- B) conducted / raised
+- C) which was conducted / who raised
+- D) being conducted / are raised
+- E) conducted / raising
 
 ## Cloze test
 
@@ -101,11 +101,11 @@ Hepsi özgün; gerçek ÖSYM sorusu değil. Zorluk onayı için. Cevaplar ve aç
 
 **11.** (B2) According to the passage, how did dry-stone terraces benefit hillside ecosystems beyond making agriculture possible?
 
-- A) They relied on waterproof mortar to store excess rainwater in underground reservoirs.
-- B) They slowed rainwater runoff to limit soil erosion and offered microhabitats for various organisms.
-- C) They prevented seasonal frost from forming on high-altitude slopes during winter months.
-- D) They redirected mountain streams away from valleys to eliminate the possibility of drought.
-- E) They encouraged rural migration back to mountainous areas throughout the twentieth century.
+- A) They allowed rainwater to flow quickly off the slopes, carrying nutrients into the valleys, while their crevices sheltered insects and reptiles.
+- B) They slowed rainwater runoff, which limited soil erosion, and their crevices sheltered insects, reptiles, and drought-resistant plants.
+- C) They slowed rainwater runoff and limited soil erosion, and their mortar-filled gaps sheltered insects and reptiles.
+- D) They held stones in place through seasonal frost, which limited soil loss and sheltered drought-resistant plants.
+- E) They slowed runoff and limited erosion, while their dense root systems held the stones together and sheltered reptiles.
 
 **12.** (C1) What can be inferred from the passage about the current attitude of environmental planners toward dry-stone terraces?
 
@@ -143,11 +143,11 @@ Lead Engineer: I appreciate that. Having an extra four weeks will allow us to ru
 
 **15.** (B2) Although having a wide range of options is generally assumed to increase consumer satisfaction, psychological experiments reveal that excessive choice frequently leads to decision fatigue and regret.
 
-- A) Psychological experiments confirm that consumers feel most satisfied when retailers continually expand the variety of products on offer.
-- B) Decision fatigue occurs only when consumers are forced to choose from a limited number of unfamiliar products.
+- A) Despite the common belief that abundant options make buyers happier, studies in psychology show that too many alternatives invariably result in mental exhaustion and dissatisfaction.
+- B) Although many people believe that abundant options make buyers happier, studies in psychology show that limited choice frequently causes mental exhaustion and regret.
 - C) Despite the common belief that abundant options make buyers happier, studies in psychology show that too many alternatives often result in mental exhaustion and dissatisfaction.
-- D) Consumers rarely experience regret after purchasing an item, provided that they have been given enough time to evaluate every available option.
-- E) Because psychological studies have proven that variety reduces buyer satisfaction, most retailers have begun limiting their product lines.
+- D) Just as people generally assume, psychological experiments confirm that a wide range of options raises satisfaction, although it occasionally leads to decision fatigue.
+- E) Despite the common belief that abundant options make buyers happier, psychologists have found that excessive choice leads to decision fatigue only when consumers regret an earlier decision.
 
 **16.** (C1) Were it not for the meticulous weather logs kept by nineteenth-century merchant vessels, modern climatologists would lack crucial baseline data for reconstructing historical ocean temperatures.
 
@@ -162,10 +162,10 @@ Lead Engineer: I appreciate that. Having an extra four weeks will allow us to ru
 **17.** (B2) Noise pollution is often dismissed as a mere urban nuisance, yet prolonged exposure to high traffic volumes has measurable physiological consequences. Medical studies link chronic environmental noise to elevated stress hormones, disrupted sleep cycles, and an increased incidence of hypertension. ----. In response to these findings, several municipal governments have begun resurfacing major roadways with porous asphalt that absorbs tire sound and expanding vegetated buffer zones along highways. Early evaluations suggest that such infrastructural adjustments can lower neighborhood noise levels noticeably without restricting traffic flow.
 
 - A) Moreover, researchers have observed that children attending schools near busy transport corridors frequently exhibit slower reading comprehension and reduced concentration.
-- B) By contrast, rural villages rarely invest in paved roadways because agricultural machinery operates mainly during daylight hours.
-- C) Electric vehicles, however, generate considerably more engine noise at low speeds than conventional diesel trucks do.
-- D) Consequently, many urban residents prefer to purchase apartments directly overlooking expressways to shorten their daily commute.
-- E) Nevertheless, porous asphalt has already been banned in most coastal cities due to its inability to withstand heavy rainfall.
+- B) Nevertheless, noise barriers along highways have proved ineffective, since sound waves pass freely through dense vegetation.
+- C) By contrast, noise from railways and aircraft is regarded as harmless because exposure to it is brief and irregular.
+- D) Consequently, most municipalities have banned heavy vehicles from residential streets, which has eliminated the noise problem entirely.
+- E) Therefore, residents exposed to traffic noise typically adapt within a few months, and their stress hormone levels return to normal.
 
 **18.** (C1) Humanity currently generates more recorded information in a single day than earlier civilizations produced over entire centuries. Paradoxically, archivists warn that the twenty-first century could become a digital dark age, leaving future historians with fewer surviving records than we possess from ancient clay tablets. ----. Even when physical storage drives remain intact, the proprietary software and specialized hardware required to decode older file formats often vanish within a few decades. To prevent widespread cultural amnesia, digital preservation initiatives must continuously migrate collections onto open, standardized platforms rather than relying on static storage.
 
@@ -177,7 +177,7 @@ Lead Engineer: I appreciate that. Having an extra four weeks will allow us to ru
 
 ## Anlam bütünlüğünü bozan cümle
 
-**19.** (B2) (I) In recent years, biomedical research has revealed that the trillions of microorganisms inhabiting the human digestive tract play a crucial role in regulating immune function. (II) Modern food packaging industries invest heavily in vacuum-sealing technologies to prevent airborne microbes from spoiling supermarket produce during transit. (III) These beneficial bacteria help break down complex dietary fibers into short-chain fatty acids that strengthen the intestinal lining and curb chronic inflammation. (IV) Conversely, diets dominated by heavily processed foods and low in plant diversity tend to reduce microbial variety, leaving the host more susceptible to metabolic disorders. (V) Consequently, nutritionists increasingly emphasize fiber-rich, minimally processed meals as a practical strategy for sustaining a resilient gut ecosystem.
+**19.** (B2) (I) Antibiotic resistance emerges when bacteria exposed to a drug survive and pass on the traits that protected them. (II) Antibiotics have saved millions of lives since penicillin was introduced, and they remain among the most cost-effective drugs in modern medicine. (III) Every unnecessary prescription, whether for a viral infection or a minor ailment, gives resistant strains a further chance to dominate. (IV) For this reason, hospitals increasingly rely on stewardship programmes that restrict prescriptions to confirmed bacterial infections. (V) Such programmes have been shown to slow the spread of resistant strains without compromising patient care.
 
 - A) I
 - B) II
@@ -185,7 +185,7 @@ Lead Engineer: I appreciate that. Having an extra four weeks will allow us to ru
 - D) IV
 - E) V
 
-**20.** (C1) (I) As commercial launches have multiplied over the past decade, low Earth orbit has become increasingly congested with defunct satellites and fragmented rocket stages. (II) Because objects in this region travel at velocities exceeding seven kilometers per second, even a paint fleck or a millimeter-sized metal shard can inflict severe damage on an active spacecraft. (III) Deep-space telescopes stationed far beyond Earth's atmosphere have enabled astronomers to detect faint exoplanets orbiting distant stars with remarkable precision. (IV) Worse still, each high-speed collision generates thousands of additional fragments, raising the specter of a self-sustaining chain reaction that could render key orbital altitudes unusable. (V) To avert this scenario, space agencies are now developing international guidelines that require operators to deorbit retired satellites within a few years of mission completion.
+**20.** (C1) (I) Urban heat islands form because dark asphalt and concrete absorb solar radiation during the day and release it slowly at night. (II) Densely built districts can therefore stay several degrees warmer than the surrounding countryside, a gap that is widest on calm summer nights. (III) This extra warmth raises electricity demand for cooling and increases heat-related illness among elderly residents. (IV) Dark surfaces are also favoured by architects, who value the sleek, modern appearance they give to office towers. (V) To counter the effect, planners are introducing reflective roofing materials and expanding tree cover in the hottest neighbourhoods.
 
 - A) I
 - B) II
@@ -197,23 +197,23 @@ Lead Engineer: I appreciate that. Having an extra four weeks will allow us to ru
 
 ## Cevaplar ve açıklamalar
 
-1. **C** (yds_kelime_001) — 'Adverse' olumsuz ve zararlı anlamına gelir; klinik deneylerin durdurulma nedenini açıklayan 'adverse reactions' kalıbını tamamlar. En güçlü çeldirici 'negligible' (önemsiz) ise deneylerin askıya alınmasıyla anlamsal olarak çelişir.
-2. **A** (yds_kelime_002) — 'Erode' zamanla aşındırmak ve zayıflatmak anlamına gelir; yüksek enflasyonun alım gücünü azaltmasıyla tam örtüşür. En güçlü çeldirici 'bolster' (güçlendirmek) cümlenin gerektirdiği olumsuz etkiyle zıttır.
-3. **D** (yds_gramer_001) — 'By the time' bağlacı geçmiş zaman ('secured') ile kullanıldığında daha önce tamamlanmış eylemi göstermek için Past Perfect ('had already submerged') gerekir. En güçlü çeldirici 'have submerged' şimdiki zaman bağlantısı kurduğu için geçmiş zaman uyumuyla çelişir.
-4. **B** (yds_gramer_002) — Boşluktan sonra tam cümle değil bir isim öbeği ('the substantial investments made...') geldiği ve anlamca zıtlık kurulduğu için 'rağmen' anlamındaki 'Notwithstanding' edatı doğrudur. En güçlü çeldirici 'Even though' aynı anlamı taşısa da ardından özne ve yüklem içeren tam cümle gerektirir.
+1. **C** (yds_kelime_001) — 'Die out' (nesli tükenmek) türler için kullanılan deyimsel fiildir. 'Pass away' yalnız insanlar için, 'die down' ise bir şeyin yatışması (rüzgâr, tartışma) için kullanılır; 'dry up' sulak alanın kendisi için uygun olurdu, türler için değil.
+2. **C** (yds_kelime_002) — 'Undermine' (temelini sarsmak, boşa çıkarmak) cümledeki uyarı tonuna uyar. En güçlü çeldirici 'underpin' (temel oluşturmak, desteklemek) anlamca ters, 'underline' vurgulamak demektir ve 'progress' ile kurulan ilişkiyi karşılamaz.
+3. **A** (yds_gramer_001) — Üçüncü tip koşulun devrik biçimi: 'Had + özne + V3, ... would (not) have + V3'. 'Had the regulators heeded ..., the crisis would not have been ...'. 'Had not been' ana cümlede 'would' eksik olduğu için, 'have heeded' ise devrik yapıda 'had' ile birleşemeyeceği için yanlıştır.
+4. **B** (yds_gramer_002) — İlk boşluk edilgen ortaç ('conducted', 'study' ile edilgen ilişki), ikinci boşluk 'children' sıfatlaştıran edilgen ortaç ('raised'; çocuklar yetiştirilir). 'conducted / raising' ikinci boşlukta etken ortaçla anlamı bozar, 'are raised' ise 'tend' ile yan yana ikinci bir yüklem oluşturur.
 5. **E** (yds_cloze_001) — 'Play a vital role in + V-ing' kalıbı 'bir şeyde hayati rol oynamak' anlamında yalnızca 'in' edatıyla kullanılır. Türkçedeki 'için' çağrışımıyla en güçlü çeldirici olan 'for' bu kalıpla dilbilgisel olarak uyuşmaz.
 6. **C** (yds_cloze_002) — Önceki cümlede derin uyku eksikliğinin bilgi bütünleştirmeyi azalttığı belirtilmiş, bu cümlede ise bunun sonucu olarak uzmanların önerisi aktarıldığından 'Consequently' (bu nedenle) doğrudur. En güçlü çeldirici 'Nevertheless' zıtlık bildirdiği için neden-sonuç akışıyla çelişir.
 7. **B** (yds_cumle_001) — 'While' bağlacı zıtlık kurduğundan maliyetlerdeki düşüşe karşılık süregelen şebeke entegrasyonu zorluğunu belirten B seçeneği doğrudur. En güçlü çeldirici olan E seçeneği maliyet düşüşünün olumlu sonucunu aktardığı için zıtlık ilişkisi oluşturmaz.
 8. **E** (yds_cumle_002) — Tüccarların ilkel pusulalara ve kıyı işaretlerine mecbur kalmasının nedeni boylam belirleme yöntemlerinin henüz geliştirilmemiş olmasıdır (E). En güçlü çeldirici A seçeneği ise hassas kronometrelerin varlığını varsaydığı için ana cümledeki zorunlulukla çelişir.
 9. **A** (yds_ceviri_001) — 'Although' bağlacının kurduğu zıtlık, 'increasingly shows' yüklemi ve 'stress-related cardiovascular risks' öbeği yalnızca A seçeneğinde eksiksiz karşılanmıştır. En güçlü çeldirici C seçeneği yan cümle ile ana cümlenin yerini değiştirerek zıtlığın yönünü tersine çevirmektedir.
 10. **D** (yds_ceviri_002) — Neden-sonuç ilişkisi ('Since'), edilgen yapı ('have been exposed to') ve maliyet düşürmek yerine dayanıklılığı güçlendirme karşıtlığı yalnızca D seçeneğinde doğru aktarılmıştır. En güçlü çeldirici B seçeneği ise maliyet düşürme ile dayanıklılığı güçlendirme öğelerinin yerini değiştirerek anlamı bozmaktadır.
-11. **B** (yds_okuma_001) — Metinde harçsız taş terasların yüzey akışını yavaşlatarak toprak erozyonunu azalttığı ve taş aralıklarının böcek, sürüngen ve bitkiler için mikro yaşam alanları oluşturduğu açıkça belirtilmiştir (B). En güçlü çeldirici A seçeneği ise metindeki 'harçsız' ('without mortar') bilgisiyle doğrudan çelişir.
+11. **B** (yds_okuma_001) — Metinde duvarlar yüzey akışını yavaşlatıp erozyonu azaltıyor, taşlar arasındaki aralıklar böcek, sürüngen ve kuraklığa dayanıklı bitkilere barınak oluyor (B). A suyun hızlı akıp besinleri götürdüğünü söyler (metinle ters), C 'harçlı' aralıktan söz eder (duvarlar harçsız), D ve E'de donma ve kök, metinde duvarları yıkan etkenlerdir.
 12. **D** (yds_okuma_002) — Metnin sonunda çevre planlamacılarının terasları yalnızca kültürel kalıntı olarak görmeyip su havzalarını dengelemek, ani sel riskini azaltmak ve kırsal mirası korumak için restore ettikleri vurgulanmaktadır (D). En güçlü çeldirici B seçeneği ise köklerin taşları yerinden oynatarak duvarları yıktığı bilgisiyle çelişir.
 13. **E** (yds_diyalog_001) — Danışman 'Bu mantıklı' deyip dışlama ölçütlerini (exclusion criteria) belgelemesini istiyor; bu ancak öğrencinin veriyi bilinçli ölçütlerle elediği E ile uyumlu. En güçlü çeldirici A: sunucuya hiç kaydedilmeyen yanıtlar 'dışlanmış' değil kayıptır, belgelenecek bir ölçüt de yoktur.
 14. **A** (yds_diyalog_002) — Yöneticinin geçişi bir ay erteleme kararı ve mühendisin 'ek dört hafta kapsamlı stres testlerine olanak tanıyacak' yanıtı, boşlukta geçişi aceleye getirmenin test süresini ortadan kaldırıp risk yaratacağının belirtildiğini gösterir (A). En güçlü çeldirici D seçeneği geçişi tamamen gereksiz bulduğu için sonraki aya planlanmasıyla çelişir.
-15. **C** (yds_yakin_001) — Özgün cümledeki yaygın varsayım ('generally assumed') ile aşırı seçeneğin yol açtığı karar yorgunluğu ve pişmanlık ilişkisi yalnızca C seçeneğinde doğru eşdeğer ifadelerle aktarılmıştır. En güçlü çeldirici E seçeneği ise özgün cümlede yer almayan 'perakendecilerin ürün yelpazesini daralttığı' sonucunu ekleyerek anlamı genişletmektedir.
+15. **C** (yds_yakin_001) — Yaygın varsayıma karşı, aşırı seçeneğin sık (often/frequently) karar yorgunluğu ve pişmanlığa yol açtığı C'de doğru aktarılmış. A 'invariably' (her zaman) ile abartıyor, B sınırlı seçeneğin soruna yol açtığını söyleyerek yönü ters çeviriyor, D varsayımı doğruluyor, E ise neden-sonuç ilişkisini tersine çeviriyor.
 16. **E** (yds_yakin_002) — 'Were it not for...' devrik koşul yapısı 19. yüzyıl ticaret gemilerinin titiz kayıtları sayesinde günümüz iklim bilimcilerinin önemli referans verilere sahip olduğunu belirtir ve bu anlam E seçeneğindeki 'owe ... to' yapısıyla eksiksiz karşılanır. En güçlü çeldirici D seçeneği ise kayıtların işe yaramadığını ileri sürerek özgün cümleyle çelişir.
-17. **A** (yds_paragraf_001) — Boşluktan önce gürültünün sağlık bulguları verilmiş, sonrasında ise 'bu bulgulara yanıt olarak' ('In response to these findings') belediyelerin aldığı önlemlere geçilmiştir; A seçeneği 'Moreover' ile çocukların öğrenme becerilerine dair ek araştırma bulgusu ekleyerek akışı tamamlar. En güçlü çeldirici E seçeneği ise sonraki cümledeki gözenekli asfalt uygulamasıyla çelişir.
+17. **A** (yds_paragraf_001) — Boşluk, gürültünün sağlık etkilerine bir bulgu daha ekleyip ('these findings') sonraki önlemlere zemin hazırlamalı: A. B yeşil tamponların işe yaramadığını söyleyerek sonraki cümleyle çelişir, C başka bir kaynağı zararsız saydığından akışı koparır, D sorunun bittiğini söyleyerek sonrasındaki 'early evaluations' ile uyuşmaz, E kronik etki bilgisini yalanlar.
 18. **D** (yds_paragraf_002) — Boşluktan sonraki 'Even when physical storage drives remain intact' (fiziksel depolama birimleri sağlam kalsa bile) ifadesi, boşlukta dijital medyanın fiziksel olarak hızla bozulduğunun belirtilmesini gerektirir (D). En güçlü çeldirici A seçeneği ise yalnızca kil tabletlere odaklanarak dijital depolama birimleriyle bağlantı kuramaz.
-19. **B** (yds_anlam_001) — Paragraf insan bağırsak mikrobiyotasının bağışıklık ve beslenmeyle ilişkisini anlatmaktadır; II. cümle ise süpermarket ürünlerinin vakumlu ambalajlanmasına geçerek bütünlüğü bozar. En güçlü çeldirici olan III. cümle ise 'These beneficial bacteria' ifadesiyle doğrudan I. cümledeki bağırsak mikroorganizmalarına bağlandığı için paragrafın ayrılmaz parçasıdır.
-20. **C** (yds_anlam_002) — Paragraf alçak Dünya yörüngesindeki uzay enkazının oluşturduğu çarpışma riskini ve buna karşı geliştirilen önlemleri işlemektedir; III. cümle ise derin uzay teleskoplarının ötegezegen keşiflerine geçerek akışı koparır. En güçlü çeldirici IV. cümle ise 'Worse still' ile II. cümledeki yüksek hızlı çarpışma tehdidini doğrudan genişletmektedir.
+19. **B** (yds_anlam_001) — Paragraf direncin nasıl yayıldığını ve nasıl önlendiğini anlatıyor. II antibiyotiklerin yararını överek bu akıştan (neden, sonuç, önlem) ayrılıyor; çıkarılınca III 'Every unnecessary prescription' doğrudan I'e bağlanır. En güçlü çeldirici III: 'prescription' geçse de direnç savını sürdürür.
+20. **D** (yds_anlam_002) — Paragraf kent ısı adasının nedenini, sonucunu ve çözümünü anlatıyor. IV koyu yüzeylerden söz etse de estetik bir noktaya kayar ve savı sürdürmez; çıkarılınca V 'the effect' ile III'e bağlanır. En güçlü çeldirici II: 'therefore' ile I'in sonucunu verir.
