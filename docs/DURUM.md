@@ -1,7 +1,17 @@
 # İngilizce Defterim: durum ve devir notu
 
-Son güncelleme: 2026-12-17 20:35 (Akif'in Claude'u). Akif'in limiti bittiğinde işi Karpuz devralsın diye yazıldı.
+Son güncelleme: 2026-12-20 17:30 (Akif'in Claude'u). Akif'in limiti bittiğinde işi Karpuz devralsın diye yazıldı.
 Kod bilgisi `CLAUDE.md`'de; burada ne yapıldı, nerede kalındı ve sırada ne var yazıyor.
+
+## 2026-12-20: YDS hazırlık bölümü, SBS istatistikleri, yeni desteler
+- **Sürümler:** `app.js?v=56`, `style.css?v=22`, `yds.js?v=1`, `yds_sorular.js?v=1`, `yds_desteler.js?v=1`, `sbs-istatistik.js?v=1`, `desteler.js?v=5`, `dil.js?v=2`, `dil-en.js?v=2`, `agac.js?v=18`, `sw.js` `defter-v27`. Migration `20261220_ing_yds` uygulandı.
+- **YDS (`#/yds`, `yds.js`):** pratik (40), tek bölüm (10), deneme (80 soru, 180 dk, yarıda kalınca sürer), sonuç + puan grafiği. Sorular özgün: `yds_sorular.js` 20 örnek + 160 pratik + `deneme1` 80. Yeni deneme `set: 'deneme2'` ile eklenir; her bölümün sayısı tam olunca kendiliğinden görünür. Yanlış doğruyu götürmez (isteğe bağlı açılır). Ses yok.
+- **Sayım:** cevaplar `kaynak: 'yds'`, hedefe, seriye ve yarışa sayılır [Akif]; yanlışlar tekrar kutusuna girer. Deneme sonucu `'yds-sonuc'`, hiçbir sayıya girmez.
+- **Görünürlük:** `ing_profiller.yds`: boş = otomatik (B1 ve üstü), 'acik', 'kapali'; yönetici panelinden değişir.
+- **YDS kelimeleri:** `yds_desteler.js`, 995 kelime, 34 deste, sınavlarda kaç kez çıktığıyla. Ayrıca `desteler.js`'e 8 genel deste.
+- **Yönetici paneli:** SBS istatistikleri (`sbs-istatistik.js`, `#/yonetici/<profil>/sbs`).
+- **Temizlik:** sitedeki ölü Gemini kodu silindi (edge function duruyor, toplu ses oradan yükleniyor).
+- **Bekleyen sesler:** `docs/ses-bekleyen-deste.json` (480), `docs/ses-bekleyen-yds.json` (1990) ve aşağıdaki 16 ses.
 
 ## Nerede kaldık (2026-12-17 20:35)
 - **Canlıda:** `defter-v26`, `app.js?v=55`. #25 (PR #58), Belinay hazırlığı (#57) ve sesler (#59, #60) birleşti. Belinay profili A1'de, bu akşam kullanmaya başlıyor.
@@ -70,7 +80,7 @@ Akif'in kararları köşeli parantezde (2026-12-16).
 - ~~SRS kutu 1 önceliği~~ [2026-12-17 yapıldı].
 - Şıklı soru oranı hâlâ yüksek (#3).
 - #27 [2026-12-17: madde madde gözden geçirildi, kapatıldı; durum issue yorumunda]. PIN düz metin Akif kararıyla yapılmayacak.
-- Edge function `ing-yapay-zeka`: Gemini kısımları (çeviri/kelime kontrolü) artık kullanılmıyor (#34), ama **toplu Kokoro ses yüklemesi bu function'dan geçiyor, function silinmez**. Ölü Gemini kodunun temizlenmesi Akif'in kararına bağlı.
+- Edge function `ing-yapay-zeka`: Gemini kısımları (çeviri/kelime kontrolü) artık kullanılmıyor (#34), ama **toplu Kokoro ses yüklemesi bu function'dan geçiyor, function silinmez**. Sitedeki ölü Gemini kodu 2026-12-20'de temizlendi.
 - Backlog: #10 ebeveynler için kolay mod, #11 aile meydan okuması.
 
 ## Devralırken

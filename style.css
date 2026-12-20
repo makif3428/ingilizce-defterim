@@ -246,3 +246,47 @@ select.hedef-sec { width: auto; min-height: 36px; padding: 6px 10px; }
 .yol-mini .btnler { margin-top: 0; }
 .yol-mini .btn { flex: 1; text-align: center; }
 .yol-olcut li { align-items: flex-start; }
+
+/* ---------- YDS hazırlık (yds.js) ---------- */
+.soru-metin { white-space: pre-line; }
+.yds-baglanti { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; text-decoration: none; color: inherit; }
+.yds-parca { background: var(--kart); border: 1px solid var(--cizgi); border-left: 4px solid var(--yesil); border-radius: 10px; padding: 14px 16px; margin: 12px 0 14px; font-size: 1.03rem; line-height: 1.7; }
+.yds-parca p { margin: 0 0 .7em; }
+.yds-parca p:last-child { margin-bottom: 0; }
+.yds-bosluk { font-weight: 700; color: var(--soluk); white-space: nowrap; }
+.yds-bosluk.simdi { color: var(--yesil); background: var(--yesil-acik); border-radius: 6px; padding: 0 5px; }
+.yds-soru { font-size: 1.08rem; line-height: 1.55; margin: 12px 0 14px; }
+.yds-sik { display: flex; align-items: baseline; gap: 10px; width: 100%; }
+.yds-harf { flex: none; width: 1.4em; color: var(--soluk); }
+.yds-sik.secili { border-color: var(--yesil); background: var(--yesil-acik); font-weight: 600; }
+.yds-ust { position: sticky; top: 0; z-index: 4; display: flex; justify-content: space-between; align-items: center; gap: 8px; background: var(--kagit); padding: 10px 0; border-bottom: 1px solid var(--cizgi); margin-bottom: 8px; }
+.yds-ust-sag { display: flex; align-items: center; gap: 10px; }
+.yds-no { font-weight: 700; }
+.yds-saat { font-variant-numeric: tabular-nums; font-size: 1.1rem; }
+.yds-saat.az { color: var(--kirmizi); }
+.yds-mini { min-height: 36px; padding: 6px 14px; font-size: .9rem; }
+.yds-gezin { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 16px; }
+.yds-gezin .btn { padding: 12px 6px; font-size: .92rem; }
+.btn.yds-isaretli { background: var(--sari-acik); color: var(--sari); }
+.btn:disabled { opacity: .45; cursor: default; }
+.yds-grup { margin-bottom: 14px; }
+.yds-izgara { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 8px; margin-top: 6px; }
+.yds-hucre { display: inline-grid; place-items: center; min-height: 44px; border: 1.5px solid var(--cizgi); border-radius: 10px; background: var(--kart); cursor: pointer; font-weight: 600; }
+.yds-hucre.dolu { background: var(--yesil-acik); border-color: var(--yesil); color: var(--yesil); }
+.yds-hucre.isaretli { border-color: var(--sari); background: var(--sari-acik); color: var(--sari); }
+.yds-hucre.simdi { outline: 3px solid rgba(47, 93, 80, .35); }
+.yds-aciklama .yds-hucre { min-height: 14px; min-width: 14px; width: 14px; height: 14px; border-radius: 4px; vertical-align: middle; cursor: default; }
+.yds-kurallar { margin: 0 0 10px; padding-left: 20px; line-height: 1.55; }
+.yds-chipler { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.yds-chip { border: 1.5px solid var(--cizgi); background: var(--kart); border-radius: 99px; padding: 6px 14px; cursor: pointer; min-height: 36px; }
+.yds-chip.aktif { background: var(--yesil); color: var(--kagit); border-color: var(--yesil); }
+.yds-incele { border: 1px solid var(--cizgi); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; background: var(--kart); }
+.yds-incele > summary { cursor: pointer; line-height: 1.4; }
+.yds-incele.yanlis > summary b { color: var(--kirmizi); }
+.yds-incele.dogru > summary b { color: var(--yesil); }
+.yds-sikliste { list-style: none; padding: 0; margin: 0 0 8px; }
+.yds-sikliste li { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; padding: 8px 10px; border-radius: 8px; margin-bottom: 4px; border: 1px solid var(--cizgi); }
+.yds-sikliste li.dogru { background: var(--yesil-acik); border-color: var(--yesil); }
+.yds-sikliste li.yanlis { background: var(--kirmizi-acik); border-color: var(--kirmizi); }
+.yds-grafik { width: 100%; height: auto; max-width: 480px; display: block; }
+@media (max-width: 420px) { .yds-gezin .btn { font-size: .85rem; padding: 12px 2px; } .yds-parca { padding: 12px; } }
