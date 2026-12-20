@@ -605,6 +605,40 @@ async function haftalikYaris() {
   return sonuc;
 }
 
+// Leitner kutu hesabı (saf işlev). Vadesi gelmemiş (eski.sonraki > bugunTarih) soruda doğru cevap
+// (ipuçlu olsa da) kutuyu ve sonraki tarihini değiştirmez; yanlış her zaman 1. kutuya ve yarına alır.
+function kutuHesapla(eski, dogru, { profil, soru_id, konu, ipucu = 0, yalnizYanlis = false, bugunTarih, gunEkleFn, zaman }) {
+  if (eski) {
+    if (!dogru) {
+      return { ...eski, kutu: 1, sonraki: gunEkleFn(1), yanlis_sayisi: eski.yanlis_sayisi + 1, guncelleme: zaman };
+    }
+    if (eski.sonraki > bugunTarih) {
+      return { ...eski, dogru_sayisi: eski.dogru_sayisi + 1, guncelleme: zaman };
+    }
+    if (ipucu) {
+      // İpucuyla bilinen soru kutuda ilerlemez, yakında tekrar sorulur
+      return { ...eski, sonraki: gunEkleFn(ARALIK[eski.kutu]), dogru_sayisi: eski.dogru_sayisi + 1, guncelleme: zaman };
+    }
+    const kutu = Math.min(eski.kutu + 1, 6);
+    return { ...eski, kutu, sonraki: gunEkleFn(ARALIK[kutu]), dogru_sayisi: eski.dogru_sayisi + 1, guncelleme: zaman };
+  }
+  if (dogru && ipucu) {
+    // İpucuyla bilinen soru kutuda ilerlemez, yakında tekrar sorulur
+    return { profil, soru_id, konu, kutu: 1, sonraki: gunEkleFn(1), yanlis_sayisi: 0, dogru_sayisi: 1, guncelleme: zaman };
+  }
+  if (dogru && yalnizYanlis) {
+    // YDS: ilk seferde doğru bilinen soru kutuya girmez, yalnız yanlışlar tekrar edilir
+    return null;
+  }
+  if (!dogru) {
+    // İlk kez yanlış yapılan soru tekrar kutusuna girer
+    return { profil, soru_id, konu, kutu: 1, sonraki: gunEkleFn(1), yanlis_sayisi: 1, dogru_sayisi: 0, guncelleme: zaman };
+  }
+  // İlk seferde doğru bilinen soru da 2. kutuya girer: 3 gün sonra bir kez daha sorulur,
+  // böylece şıkta şansla bilinen yapı da yeniden sınanır (hakem raporu 2026-12-14)
+  return { profil, soru_id, konu, kutu: 2, sonraki: gunEkleFn(ARALIK[2]), yanlis_sayisi: 0, dogru_sayisi: 1, guncelleme: zaman };
+}
+
 async function cevapKaydet(q, dogru, verilen, kaynak, { kutusuz = false, ipucu = 0, yalnizYanlis = false } = {}) {
   const profil = S.profil.id;
   // Zaman cihazda alınır: internetsiz çözülen soru da çözüldüğü güne sayılır.
@@ -615,28 +649,10 @@ async function cevapKaydet(q, dogru, verilen, kaynak, { kutusuz = false, ipucu =
   if (sayilir && bugunCozulen() === gunlukHedef()) setTimeout(() => toast(t('🎯 Günlük hedefine ulaştın: {0} soru!', [gunlukHedef()])), 400);
   const yazmalar = [{ tip: 'cevap', satir: { istemci_id: yeniKimlik(), profil, soru_id: q.id, konu: q.konu, dogru, verilen: String(verilen ?? '').slice(0, 200), kaynak, zaman } }];
 
-  const eski = kutusuz ? null : S.kutular.get(q.id);
-  let yeni = null;
-  if (kutusuz) {
-    // okuma ve dinleme soruları tekrar kutusuna girmez
-  } else if (dogru && ipucu) {
-    // İpucuyla bilinen soru kutuda ilerlemez, yakında tekrar sorulur
-    yeni = eski ? { ...eski, sonraki: gunEkle(ARALIK[eski.kutu]), dogru_sayisi: eski.dogru_sayisi + 1, guncelleme: new Date().toISOString() }
-      : { profil, soru_id: q.id, konu: q.konu, kutu: 1, sonraki: gunEkle(1), yanlis_sayisi: 0, dogru_sayisi: 1, guncelleme: new Date().toISOString() };
-  } else if (eski) {
-    const kutu = dogru ? Math.min(eski.kutu + 1, 6) : 1;
-    yeni = { ...eski, kutu, sonraki: gunEkle(dogru ? ARALIK[kutu] : 1),
-      yanlis_sayisi: eski.yanlis_sayisi + (dogru ? 0 : 1), dogru_sayisi: eski.dogru_sayisi + (dogru ? 1 : 0), guncelleme: new Date().toISOString() };
-  } else if (dogru && yalnizYanlis) {
-    // YDS: ilk seferde doğru bilinen soru kutuya girmez, yalnız yanlışlar tekrar edilir
-  } else if (!dogru) {
-    // İlk kez yanlış yapılan soru tekrar kutusuna girer
-    yeni = { profil, soru_id: q.id, konu: q.konu, kutu: 1, sonraki: gunEkle(1), yanlis_sayisi: 1, dogru_sayisi: 0, guncelleme: new Date().toISOString() };
-  } else {
-    // İlk seferde doğru bilinen soru da 2. kutuya girer: 3 gün sonra bir kez daha sorulur,
-    // böylece şıkta şansla bilinen yapı da yeniden sınanır (hakem raporu 2026-12-14)
-    yeni = { profil, soru_id: q.id, konu: q.konu, kutu: 2, sonraki: gunEkle(ARALIK[2]), yanlis_sayisi: 0, dogru_sayisi: 1, guncelleme: new Date().toISOString() };
-  }
+  // kutusuz: okuma, dinleme ve oturum sonu tekrar soruları tekrar kutusuna girmez
+  const yeni = kutusuz ? null : kutuHesapla(S.kutular.get(q.id), dogru, {
+    profil, soru_id: q.id, konu: q.konu, ipucu, yalnizYanlis, bugunTarih: bugun(), gunEkleFn: gunEkle, zaman,
+  });
   if (yeni) {
     S.kutular.set(q.id, yeni);
     yazmalar.push({ tip: 'kutu', satir: yeni });
