@@ -2134,7 +2134,7 @@ function sbsSinav(D, devam = null) {
       h('div', { class: 'ilerleme-cubuk' }, h('i', { style: `width:${(i / sorular.length) * 100}%` })),
       ...govde,
       h('div', { class: 'btnler' }, h('button', { class: 'btn ikincil tam', onclick: () => kaydet(false, null) }, t('Bilmiyorum'))),
-      h('button', { class: 'btn hayalet tam', onclick: () => { if (confirm(t('Sınavdan çıkılsın mı? Cevapların kaydedilmez ve sınav hakkın gitmez.'))) { sbsYarimSil(profilId0); location.hash = '#/sbs'; } } }, t('Sınavdan çık')),
+      h('button', { class: 'btn hayalet tam', onclick: () => { if (confirm(t('Sınavdan çıkılsın mı? Cevapların kaydedilmez ve sınav hakkın gitmez.'))) { sbsYarimSil(profilId0); if (location.hash === '#/sbs') sayfaSbs(); else location.hash = '#/sbs'; } } }, t('Sınavdan çık')),
     ));
   }
 
