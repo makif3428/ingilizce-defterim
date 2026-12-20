@@ -11,7 +11,7 @@ EN = {}
 for m in re.finditer(r'^  ("(?:[^"\\]|\\.)*"): ("(?:[^"\\]|\\.)*"),$', en_src, re.M):
     EN[json.loads(m.group(1))] = json.loads(m.group(2))
 kullanilan = set()
-for ad in ['app.js', 'agac.js', 'yol.js', 'karsilama.js']:
+for ad in ['app.js', 'agac.js', 'yol.js', 'karsilama.js', 'yds.js']:
     kaynak = (kok / ad).read_text(encoding='utf-8')
     for m in re.finditer(r"\bt\('((?:[^'\\]|\\.)*)'", kaynak):
         anahtar = re.sub(r'\\(.)', lambda x: '\n' if x.group(1) == 'n' else x.group(1), m.group(1))
