@@ -173,18 +173,22 @@ export function ceviriEsit(a, b) {
 }
 
 // ---------- yazım hatası toleransı ----------
-// Harf farkı sayısı (Levenshtein)
+// Harf farkı sayısı (Damerau-Levenshtein: yan yana iki harfin yer değişmesi 1 fark sayılır)
 function harfFarki(a, b) {
-  const d = Array.from({ length: b.length + 1 }, (_, j) => j);
-  for (let i = 1; i <= a.length; i++) {
-    let onceki = d[0]; d[0] = i;
-    for (let j = 1; j <= b.length; j++) {
-      const t = d[j];
-      d[j] = Math.min(d[j] + 1, d[j - 1] + 1, onceki + (a[i - 1] === b[j - 1] ? 0 : 1));
-      onceki = t;
+  const m = a.length, n = b.length;
+  const d = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+  for (let i = 0; i <= m; i++) d[i][0] = i;
+  for (let j = 0; j <= n; j++) d[0][j] = j;
+  for (let i = 1; i <= m; i++) {
+    for (let j = 1; j <= n; j++) {
+      const mly = a[i - 1] === b[j - 1] ? 0 : 1;
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + mly);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+        d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+      }
     }
   }
-  return d[b.length];
+  return d[m][n];
 }
 // Küçük yazım hatasına tolerans: kelimede 4+ harfte 1, 8+ harfte 2; cümlede (kelime sayısı aynıysa) 12+ harfte 1, 30+ harfte 2
 export function yakinCevap(verilen, kabuller, normalize, cumle) {
@@ -194,6 +198,52 @@ export function yakinCevap(verilen, kabuller, normalize, cumle) {
     const tol = cumle ? (n.length >= 30 ? 2 : n.length >= 12 ? 1 : 0) : (n.length >= 8 ? 2 : n.length >= 4 ? 1 : 0);
     if (cumle && v.split(' ').length !== n.split(' ').length) continue; // eksik/fazla kelime yazım hatası değildir
     if (tol && harfFarki(v, n) <= tol) return k;
+  }
+  return null;
+}
+
+const OLUMSUZ_EK = ['ir', 'un', 'in', 'im', 'il', 'dis', 'non', 'mis'];
+function olumsuzEkFarki(a, b) {
+  if (a === b) return false;
+  const [kisa, uzun] = a.length < b.length ? [a, b] : [b, a];
+  return kisa.length > 0 && OLUMSUZ_EK.some(ek => uzun === ek + kisa || uzun === ek + '-' + kisa);
+}
+
+// Sorular ve kelime destelerinden bilinen İngilizce kelimeler kümesini kurar.
+export function bilinenKur(sorular = [], desteler = []) {
+  const kume = new Set();
+  const tr = /[çğıöşüİÇĞÖŞÜ]/;
+  const ekle = (m, trAtla) => {
+    if (!m || (trAtla && tr.test(m))) return;
+    for (const w of ceviriNormal(m).split(' ')) if (w && !tr.test(w)) kume.add(w);
+  };
+  for (const q of sorular) {
+    const liste = q.t === 'mc' ? q.c : q.a;
+    if (Array.isArray(liste)) for (const c of liste) ekle(c, true);
+  }
+  for (const d of desteler) {
+    if (!Array.isArray(d.kelimeler)) continue;
+    for (const [en, , ornek] of d.kelimeler) { ekle(en, false); ekle(ornek, false); }
+  }
+  return kume;
+}
+
+// Çeviri veya kelime tekrarında küçük yazım hatasını kabul eder, ama bilinen başka bir kelimeyi
+// ("rain" ↔ "rains", "seek" ↔ "week") ya da baştaki olumsuzluk eki farkını ("reversible" ↔ "irreversible") reddeder.
+export function yazimHatasi(verilen, kabuller, normalize, cumle, bilinen) {
+  const v = normalize(verilen);
+  if (!v) return null;
+  const vk = v.split(' ');
+  const biliniyor = w => !!bilinen && (bilinen.has(w) || bilinen.has(ceviriNormal(w)));
+  for (const k of kabuller) {
+    const n = normalize(k);
+    if (v === n || !yakinCevap(verilen, [k], normalize, cumle)) continue;
+    const nk = n.split(' ');
+    if (vk.length === nk.length) {
+      if (vk.every((w, i) => w === nk[i] || (!olumsuzEkFarki(w, nk[i]) && !biliniyor(w)))) return k;
+    } else if (!olumsuzEkFarki(v, n) && !biliniyor(v) && !(bilinen && vk.every(biliniyor))) {
+      return k;
+    }
   }
   return null;
 }

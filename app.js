@@ -4,7 +4,7 @@ const { createClient } = window.supabase;
 import { SUPABASE_URL, SUPABASE_KEY } from './config.js';
 import { KONULAR, SEVIYELER, TUM_SORULAR, SORU } from './sorular.js?v=14';
 import { SBS_SORULAR, BECERILER } from './sbs_sorular.js?v=4';
-import { ceviriNormal, ceviriEsit, yazNormal, yakinCevap } from './ceviri.js?v=6';
+import { ceviriNormal, ceviriEsit, yazNormal, yakinCevap, yazimHatasi, bilinenKur } from './ceviri.js?v=6';
 import { OKUMALAR, OKUMA } from './okuma.js?v=8';
 import { DESTELER, DESTE } from './desteler.js?v=5';
 import { MESLEKI_ALANLAR, MESLEKI_SORULAR, MESLEKI_DESTELER } from './mesleki.js?v=4';
@@ -31,6 +31,9 @@ for (const q of GOREV_SORULARI) SORU[q.id] = q;
 // SBS'nin kendi soru havuzu var; pratik havuzu (160 soru) SBS'de çıkmaz.
 // Görev kitabının soruları da günlük çalışmaya ve zayıf konulara girer.
 const HAVUZ = [...TUM_SORULAR, ...GOREV_SORULARI];
+// Bilinen İngilizce kelimeler kümesi ilk yazım hatası kontrolünde kurulur (sorular + kelime desteleri, YDS dahil).
+let bilinenKume = null;
+const bilinenKelimeler = () => (bilinenKume ||= bilinenKur(Object.values(SORU), Object.values(DESTE)));
 
 // İnternet yokken beklemesin: yeniden deneme kapalı, istek 10 sn'de kesilir,
 // telefon zaten çevrimdışıysa hiç denenmez. Bekleyen yazmalar kuyrukta zaten tekrar denenir.
@@ -633,7 +636,7 @@ function oturum({ baslik, sorular, kaynak, donus = { href: '#/', ad: t('Ana sayf
         girdi.disabled = true; kontrol.hidden = true;
         ip.dugme.hidden = true;
         if (q.a.some(x => ceviriEsit(x, girdi.value))) return sonuc(true, girdi.value);
-        const yakin = yakinCevap(girdi.value, q.a, ceviriNormal, true);
+        const yakin = yazimHatasi(girdi.value, q.a, ceviriNormal, true, bilinenKelimeler());
         if (yakin) return sonuc(true, girdi.value, t('Neredeyse tam! Küçük bir yazım farkı var. Doğru yazımı: {0}', [yakin]));
         geri.replaceChildren(h('div', { class: 'geri-bildirim', style: 'background:var(--sari-acik)' },
           h('b', {}, t('Bu cevap listemde yok. Örnek doğru cevap:')),
@@ -1535,7 +1538,7 @@ function kelimeTekrar({ enCok = 20, sonra = null, ust = '' } = {}) {
     const form = h('form', { onsubmit: e => {
       e.preventDefault(); if (bitti || !girdi.value.trim()) return;
       const tam = normal(girdi.value) === normal(beklenen) || (!kokIpucu && normal(girdi.value) === normal(k.en));
-      const yakin = !tam && yakinCevap(girdi.value, [beklenen], normal, false);
+      const yakin = !tam && yazimHatasi(girdi.value, [beklenen], normal, false, bilinenKelimeler());
       sonuclandir(tam || !!yakin, girdi.value, !!yakin);
     } }, girdi, ip.yazi, h('div', { class: 'btnler' }, bilmiyorum, kontrol, ip.dugme));
     const soru = yer

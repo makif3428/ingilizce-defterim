@@ -9,7 +9,7 @@ import { DERSLER } from './agac-dersler.js?v=4';
 import { DETAYLI_DERSLER } from './agac-detayli.js?v=3';
 import { KONULAR, SEVIYELER, TUM_SORULAR } from './sorular.js?v=14';
 import { SBS_SORULAR, BECERILER } from './sbs_sorular.js?v=4';
-import { ceviriNormal, ceviriEsit, yazNormal, yakinCevap } from './ceviri.js?v=6';
+import { ceviriNormal, ceviriEsit, yazNormal, yakinCevap, yazimHatasi, bilinenKur } from './ceviri.js?v=6';
 import { OKUMALAR } from './okuma.js?v=8';
 import { DESTELER } from './desteler.js?v=5';
 import { MESLEKI_ALANLAR, MESLEKI_SORULAR, MESLEKI_DESTELER } from './mesleki.js?v=4';
@@ -575,24 +575,14 @@ function karistir(dizi) {
   }
   return a;
 }
-// Sitenin İngilizce cevaplarında geçen kelimeler. Çeviride "beatiful" yazım hatasıdır, ama "like" yerine
-// "likes" gerçek bir kelimedir, yani dilbilgisi hatasıdır: ikincisi hoş görülmez.
-const BILINEN = new Set([...TUM_SORULAR, ...YENI_SORULAR]
-  .flatMap(q => (q.t === 'mc' ? q.c : q.a)).flatMap(c => ceviriNormal(c).split(' ')));
-// Çeviride küçük yazım hatası varsa doğru yazımı döndürür, yoksa null
-function yazimHatasi(q, cevap) {
-  if (q.t !== 'cevir') return null;
-  const verilen = ceviriNormal(cevap).split(' ');
-  for (const k of q.a) {
-    if (!yakinCevap(cevap, [k], ceviriNormal, true)) continue;
-    const dogru = ceviriNormal(k).split(' ');
-    if (verilen.every((v, i) => v === dogru[i] || !BILINEN.has(v))) return k;
-  }
-  return null;
-}
+// Sitenin İngilizce cevaplarında ve kelime destelerinde geçen kelimeler (ilk kullanımda kurulur).
+// Çeviride "beatiful" yazım hatasıdır, ama "like" yerine "likes" gerçek bir kelimedir: hoş görülmez.
+let bilinenKume = null;
+const bilinenKelimeler = () => (bilinenKume ||= bilinenKur([...TUM_SORULAR, ...YENI_SORULAR], [...DESTELER, ...MESLEKI_DESTELER]));
+const ceviriYazim = (q, cevap) => (q.t === 'cevir' ? yazimHatasi(cevap, q.a, ceviriNormal, true, bilinenKelimeler()) : null);
 function dogruMu(q, cevap) {
   if (q.t === 'mc') return cevap === q.a;
-  if (q.t === 'cevir') return q.a.some(k => ceviriEsit(k, cevap)) || !!yazimHatasi(q, cevap);
+  if (q.t === 'cevir') return q.a.some(k => ceviriEsit(k, cevap)) || !!ceviriYazim(q, cevap);
   return q.a.some(k => yazNormal(k) === yazNormal(cevap));
 }
 const dogruMetin = q => (q.t === 'mc' ? q.c[q.a] : q.a[0]);
@@ -727,15 +717,15 @@ function testBaslat(id) {
 function soruGoster(g, ts) {
   const q = ts.sira[ts.i];
   const kalan = ts.sira.length;
-  let cevaplandi = false;
+  let cevaplandi = false, kararBekliyor = false;
   const geri = h('div', { class: 'geri-bildirim' });
   const ileri = h('button', { type: 'button', class: 'btn', hidden: '', onclick: () => sonraki() }, t('Devam'));
+  let kontrolBtn = null;
 
-  function bitir(cevap, girdi) {
+  function kaydetVeGoster(dogru, cevap, girdi, yazim = null) {
     if (cevaplandi) return;
     cevaplandi = true;
-    const dogru = dogruMu(q, cevap);
-    const yazim = dogru && q.t === 'cevir' && !q.a.some(k => ceviriEsit(k, cevap)) ? yazimHatasi(q, cevap) : null;
+    kararBekliyor = false;
     const azKaldi = !dogru && q.t === 'yaz' && yakinCevap(cevap, q.a, yazNormal, false);
     if (kopru) kopru.cevap(q, dogru, q.t === 'mc' ? q.c[cevap] : cevap, { tekrar: ts.tekrar, gorev: g.id });
     if (!ts.tekrar) {
@@ -743,12 +733,14 @@ function soruGoster(g, ts) {
       else ts.yanlislar.push(q);
     }
     if (girdi) girdi.disabled = true;
+    if (kontrolBtn) kontrolBtn.hidden = true;
     govde.querySelectorAll('.sik').forEach((b, yer) => {
       const i = sira[yer];
       b.disabled = true;
       if (i === q.a) b.classList.add('dogru');
       else if (i === cevap) b.classList.add('yanlis');
     });
+    geri.style.cssText = '';
     geri.className = `geri-bildirim ${dogru ? 'dogru' : 'yanlis'}`;
     geri.replaceChildren(...[
       h('b', {}, dogru ? t('Doğru') : t('Yanlış')),
@@ -758,6 +750,31 @@ function soruGoster(g, ts) {
       q.ac ? h('div', { class: 'kucuk' }, q.ac) : null].filter(Boolean));
     ileri.hidden = false;
     ileri.focus();
+  }
+
+  function bitir(cevap, girdi) {
+    if (cevaplandi || kararBekliyor) return;
+    if (q.t === 'cevir') {
+      if (q.a.some(k => ceviriEsit(k, cevap))) return kaydetVeGoster(true, cevap, girdi);
+      const yazim = ceviriYazim(q, cevap);
+      if (yazim) return kaydetVeGoster(true, cevap, girdi, yazim);
+      kararBekliyor = true;
+      if (girdi) girdi.disabled = true;
+      if (kontrolBtn) kontrolBtn.hidden = true;
+      geri.className = 'geri-bildirim';
+      geri.style.cssText = 'background:#fff7e3;border-left:5px solid var(--sari)';
+      geri.replaceChildren(...[
+        h('b', {}, t('Bu cevap listemde yok. Örnek doğru cevap:')),
+        h('div', { style: 'font-family:Georgia,serif;font-size:1.1rem;margin:6px 0' }, q.a[0]),
+        q.a.length > 1 ? h('div', { class: 'kucuk soluk' }, t('Başka doğrular: ') + q.a.slice(1, 3).join(' · ')) : null,
+        h('p', { class: 'kucuk', style: 'margin:8px 0 0' }, t('Senin cevabın da aynı anlamda ve dilbilgisi doğru mu?')),
+        h('div', { class: 'dugmeler', style: 'margin-top:10px' },
+          h('button', { type: 'button', class: 'btn ikincil', style: 'flex:1', onclick: () => kaydetVeGoster(false, cevap, girdi) }, t('Yanlış yaptım')),
+          h('button', { type: 'button', class: 'btn', style: 'flex:1', onclick: () => kaydetVeGoster(true, cevap, girdi) }, t('Benimki de doğruydu'))),
+      ].filter(Boolean));
+      return;
+    }
+    kaydetVeGoster(dogruMu(q, cevap), cevap, girdi);
   }
 
   function sonraki() {
@@ -785,17 +802,18 @@ function soruGoster(g, ts) {
   } else {
     const girdi = h('input', { type: 'text', class: 'girdi', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', placeholder: q.t === 'cevir' ? t('İngilizcesini yaz') : t('Boşluğa geleni yaz') });
     const gonder = () => {
-      if (!girdi.value.trim()) return;
+      if (cevaplandi || kararBekliyor || !girdi.value.trim()) return;
       bitir(girdi.value, girdi);
     };
     girdi.addEventListener('keydown', e => {
       if (e.key === 'Enter') {
         e.preventDefault();
         if (cevaplandi) sonraki();
-        else gonder();
+        else if (!kararBekliyor) gonder();
       }
     });
-    cevapAlani = h('div', { class: 'yaz-alani' }, girdi, h('button', { type: 'button', class: 'btn ikincil', onclick: gonder }, t('Kontrol et')));
+    kontrolBtn = h('button', { type: 'button', class: 'btn ikincil', onclick: gonder }, t('Kontrol et'));
+    cevapAlani = h('div', { class: 'yaz-alani' }, girdi, kontrolBtn);
     setTimeout(() => girdi.focus(), 0);
   }
   const ilerlemeCubugu = ts.tekrar
