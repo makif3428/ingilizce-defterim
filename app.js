@@ -12,6 +12,7 @@ import { GOREVLER, BOLUMLER } from './agac-veri.js?v=1';
 import { t, yuzdeYaz, dilLocale, dilAyarla, dilKod, dilSecimi, dilSecimiYaz, dilBelirle } from './dil.js?v=2';
 import { yolKur } from './yol.js?v=2';
 import { ydsKur } from './yds.js?v=1';
+import { sbsIstatistikKur } from './sbs-istatistik.js?v=1';
 import { karsilamaKur } from './karsilama.js?v=2';
 import { YENI_SORULAR } from './agac-sorular.js?v=7';
 import { ESLEME } from './agac-esleme.js?v=2';
@@ -2208,7 +2209,7 @@ function sbsSinav(D, devam = null) {
 }
 
 // ---------- yönetici ----------
-async function sayfaYonetici(altSayfa) {
+async function sayfaYonetici(altSayfa, bolum) {
   setKabuk(false);
   const geri = h('a', { href: S.profil ? '#/' : '#/secim', class: 'kucuk' }, S.profil ? '← Siteye dön' : '← Profil seçimi');
   if (!S.yoneticiSifre) {
@@ -2233,7 +2234,7 @@ async function sayfaYonetici(altSayfa) {
       const { data: an, error: e2 } = await sb.rpc('ing_yonetici_giris', { sifre: sifre.value });
       if (e2) { hata.textContent = e2.message; return; }
       S.yoneticiSifre = sifre.value; S.yoneticiAnahtar = an;
-      sayfaYonetici(altSayfa);
+      sayfaYonetici(altSayfa, bolum);
     } },
       h('h2', {}, var_ ? 'Yönetici girişi' : 'Yönetici şifresini belirle'),
       var_ ? null : h('p', { class: 'soluk kucuk' }, 'İlk kez giriliyor. Bu şifreyi sadece sen bileceksin; en az 6 karakter.'),
@@ -2249,12 +2250,17 @@ async function sayfaYonetici(altSayfa) {
   // Tek bir kişinin ayrıntılı ilerlemesi
   if (altSayfa && S.profiller.some(p => p.id === altSayfa)) {
     ekrana(h('p', { class: 'bos' }, t('Yükleniyor…')));
+    if (bolum === 'sbs') {
+      const icerik = await SBS_ISTAT.yukle(altSayfa);
+      return ekrana(h('section', {}, h('a', { href: '#/yonetici', class: 'kucuk' }, '← Yönetici paneli'),
+        h('h1', { style: 'margin-top:10px' }, `${S.profiller.find(p => p.id === altSayfa).ad} · SBS`), ...icerik));
+    }
     const V = await veriYukle(altSayfa);
     return ekrana(h('section', {}, h('a', { href: '#/yonetici', class: 'kucuk' }, '← Yönetici paneli'),
       h('h1', { style: 'margin-top:10px' }, `${V.profil.ad} · ilerleme`), ...ilerlemeGorunumu(V)));
   }
 
-  const { data: pinListe, error: pinHata } = await sb.rpc('ing_pin_listele', { sifre: S.yoneticiSifre });
+  const [{ data: pinListe, error: pinHata }, sbsOzet] = await Promise.all([sb.rpc('ing_pin_listele', { sifre: S.yoneticiSifre }), SBS_ISTAT.hepsininOzeti()]);
   if (pinHata) toast(pinHata.message);
   const pinler = new Map((pinListe || []).map(x => [x.profil, x]));
   const pinKaydet = async (p, yeni, mesaj) => {
@@ -2328,7 +2334,9 @@ async function sayfaYonetici(altSayfa) {
           const { error } = await sb.rpc('ing_sbs_sifirla', { sifre: S.yoneticiSifre, p_profil: p.id, p_tam: true });
           if (error) return toast(error.message);
           toast(`${p.ad}: sonraki SBS 40 soruluk tam sınav`); sayfaYonetici();
-        } }, 'Aç + tam sınav yap')));
+        } }, 'Aç + tam sınav yap')),
+      h('p', { class: 'soluk kucuk', style: 'margin:10px 0 0' }, sbsOzet.error ? 'SBS sonuçları okunamadı.' : SBS_ISTAT.ozet(sbsOzet.sinavlar.get(p.id) || [])),
+      h('a', { class: 'btn ikincil', style: 'margin-top:8px', href: `#/yonetici/${p.id}/sbs` }, 'SBS istatistikleri'));
     return h('div', { class: 'kart' },
       h('h2', {}, p.ad, p.pinli ? ' 🔒' : ''),
       h('label', {}, 'Seviye'), sec,
@@ -2400,10 +2408,13 @@ const KARSILAMA = karsilamaKur({ h, S, toast, t });
 const YDS = ydsKur({ S, h, ekrana, toast, karistir, t, cevapKaydet, SORU, DESTE, sb, yaz, yeniKimlik, sevSira, satirCubuk, dilLocale,
   ekliSayi: d => { const ekli = ekliCiftler(); return d.kelimeler.filter(k => ekli.has(ciftAnahtar(k[0], k[1]))).length; } });
 
+// ---------- yönetici: SBS istatistikleri (sbs-istatistik.js) ----------
+const SBS_ISTAT = sbsIstatistikKur({ h, sb, hepsiniCek, satirCubuk, konuAdi, SBS_SORULAR, BECERILER, SEVIYELER, SBS_GECME });
+
 // ---------- yönlendirme ----------
 function yonlendir() {
-  const [r, p] = location.hash.replace(/^#\/?/, '').split('/');
-  if (r === 'yonetici') { dilUygula('tr'); return sayfaYonetici(p); }
+  const [r, p, alt] = location.hash.replace(/^#\/?/, '').split('/');
+  if (r === 'yonetici') { dilUygula('tr'); return sayfaYonetici(p, alt); }
   dilUygula();
   if (r === 'secim' || !S.profil) return sayfaSecim();
   if (!S.profil.seviye) return seviyeSecEkrani();
