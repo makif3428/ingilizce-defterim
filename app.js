@@ -639,7 +639,7 @@ function kutuHesapla(eski, dogru, { profil, soru_id, konu, ipucu = 0, yalnizYanl
   return { profil, soru_id, konu, kutu: 2, sonraki: gunEkleFn(ARALIK[2]), yanlis_sayisi: 0, dogru_sayisi: 1, guncelleme: zaman };
 }
 
-async function cevapKaydet(q, dogru, verilen, kaynak, { kutusuz = false, ipucu = 0, yalnizYanlis = false } = {}) {
+async function cevapKaydet(q, dogru, verilen, kaynak, { kutusuz = false, ipucu = 0, yalnizYanlis = false, toplu = null } = {}) {
   const profil = S.profil.id;
   // Zaman cihazda alınır: internetsiz çözülen soru da çözüldüğü güne sayılır.
   const zaman = new Date().toISOString();
@@ -657,6 +657,7 @@ async function cevapKaydet(q, dogru, verilen, kaynak, { kutusuz = false, ipucu =
     S.kutular.set(q.id, yeni);
     yazmalar.push({ tip: 'kutu', satir: yeni });
   }
+  if (toplu) { toplu.push(...yazmalar); return; }
   return yaz(...yazmalar);
 }
 
@@ -833,12 +834,12 @@ function oturum({ baslik, sorular, kaynak, donus = { href: '#/', ad: t('Ana sayf
 
     let cevapAlani;
     if (q.t === 'mc') {
-      const sira = karistir(q.c.map((_, idx) => idx));
+      const sira = q.yds ? q.c.map((_, idx) => idx) : karistir(q.c.map((_, idx) => idx));
       const dugmeler = sira.map(idx => h('button', { class: 'sik', type: 'button', onclick: () => {
         dugmeler.forEach((d, k) => { d.disabled = true; if (sira[k] === q.a) d.classList.add('dogru'); });
         if (idx !== q.a) dugmeler[sira.indexOf(idx)].classList.add('yanlis');
         sonuc(idx === q.a, q.c[idx]);
-      } }, q.c[idx]));
+      } }, q.yds ? `${String.fromCharCode(65 + idx)}) ${q.c[idx]}` : q.c[idx]));
       cevapAlani = h('div', { class: 'siklar' }, dugmeler);
     } else if (q.t === 'cevir') {
       // Çeviri: kabul listesinde yoksa örnek cevabı göster, kişi kendisi karar versin
@@ -1587,7 +1588,9 @@ const CIFT_ANLAMLI = (() => {
   // Anlamlardan ikisinin ortak kelimesi yoksa gerçekten ayrı anlamdır; "uyumak / uyku; uyumak" değildir
   const sozcuk = t => new Set(t.split(/[\s,;/()….'-]+/).filter(Boolean));
   const ayri = t => [...t].some((x, i) => [...t].slice(i + 1).some(y => { const a = sozcuk(x); return ![...sozcuk(y)].some(w => a.has(w)); }));
-  return new Set([...anlam].filter(([, t]) => t.size > 1 && ayri(t)).map(([k]) => k));
+  // YDS desteleri dinamik yüklenir; diğer destelerle gerçekten ayrı anlam taşıyan çiftler elle eklenir
+  const ydsAyri = ['make up', 'measure', 'switch']; // ötekilerde (apply, withdraw...) YDS anlamı diğer destedekini de içerir, ayrı sayılmaz
+  return new Set([...[...anlam].filter(([, t]) => t.size > 1 && ayri(t)).map(([k]) => k), ...ydsAyri]);
 })();
 const ciftAnahtar = (en, tr) => {
   const k = String(en).trim().toLowerCase();

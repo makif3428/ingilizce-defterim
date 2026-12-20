@@ -161,7 +161,7 @@ export const YDS_DESTELER = [
     ['regulation', 'düzenleme, yönetmelik, kural', 'Stricter environmental regulation forced local factories to filter their industrial exhaust gases.', 2],
     ['remnant', 'kalıntı, artık', 'Archaeologists discovered a stone remnant of the ancient harbor beneath the modern city.', 2],
   ] },
-  { id: 'yds_06', sev: 'B2', yds: true, ad: 'YDS 6: 2 kez çıkan fiiller', kelimeler: [
+  { id: 'yds_06', sev: 'B2', yds: true, ad: 'YDS 6: 2 kez çıkan isim ve fiiller', kelimeler: [
     ['requirement', 'gereklilik, koşul, şart', 'Passing an academic English exam is a strict requirement for graduate admission here.', 2],
     ['resemblance', 'benzerlik, andırma', 'The new electric vehicle bears a striking resemblance to classic sports cars.', 2],
     ['substitution', 'ikame, yerine koyma, değiştirme', 'The substitution of synthetic fibers for cotton reduced overall textile production costs.', 2],
@@ -193,7 +193,7 @@ export const YDS_DESTELER = [
     ['hamper', 'engellemek, aksatmak, güçleştirmek', 'Severe winter storms frequently hamper rescue operations in remote mountain villages.', 2],
     ['maintain', 'sürdürmek, korumak, iddia etmek', 'Cities must regularly invest in bridges to maintain safe transportation infrastructure.', 2],
   ] },
-  { id: 'yds_07', sev: 'B2', yds: true, ad: 'YDS 7: 2 kez çıkan phrasal verb', kelimeler: [
+  { id: 'yds_07', sev: 'B2', yds: true, ad: 'YDS 7: 2 kez çıkan fiil ve phrasal verb', kelimeler: [
     ['mitigate', 'hafifletmek, azaltmak, yatıştırmak', 'Planting urban trees helps mitigate the intense heat inside crowded metropolitan areas.', 2],
     ['penetrate', 'nüfuz etmek, delip geçmek, içine işlemek', 'Sunlight cannot easily penetrate the dense canopy of mature tropical rainforests.', 2],
     ['protect', 'korumak, muhafaza etmek, savunmak', 'Strict maritime laws were enacted to protect endangered whales from commercial fishing.', 2],
@@ -225,7 +225,7 @@ export const YDS_DESTELER = [
     ['root out', 'kökünü kazımak, tamamen ortadan kaldırmak', 'The new regulatory body promised to root out corruption across public procurement contracts.', 2],
     ['run into', 'karşılaşmak, rastlamak', 'Construction crews ran into unexpected geological problems while drilling the mountain tunnel.', 2],
   ] },
-  { id: 'yds_08', sev: 'B2', yds: true, ad: 'YDS 8: 2 kez çıkan sıfatlar', kelimeler: [
+  { id: 'yds_08', sev: 'B2', yds: true, ad: 'YDS 8: 2 kez çıkan phrasal verb ve sıfatlar', kelimeler: [
     ['run out of', 'tüketmek, bitirmek, kalmamak', 'Several rural towns could run out of clean drinking water before autumn arrives.', 2],
     ['scale down', 'küçültmek, azaltmak, daraltmak', 'Following weak quarterly sales, the airline decided to scale down its expansion plans.', 2],
     ['set off', 'tetiklemek, başlatmak, yola çıkmak', 'The central bank\'s sudden interest rate hike set off sharp declines across global markets.', 2],
@@ -257,7 +257,7 @@ export const YDS_DESTELER = [
     ['misleading', 'yanıltıcı, aldatıcı', 'Regulators fined the company for publishing misleading claims about its dietary supplement.', 2],
     ['notorious', 'kötü şöhretli, adı çıkmış', 'That narrow mountain highway is notorious for causing severe winter traffic delays.', 2],
   ] },
-  { id: 'yds_09', sev: 'B2', yds: true, ad: 'YDS 9: 2 kez çıkan zarflar', kelimeler: [
+  { id: 'yds_09', sev: 'B2', yds: true, ad: 'YDS 9: 2 kez çıkan sıfat ve zarflar', kelimeler: [
     ['obsolete', 'modası geçmiş, eskimiş, kullanımdan kalkmış', 'Rapid advances in cloud storage quickly made magnetic backup tapes completely obsolete.', 2],
     ['profitable', 'kârlı, kazançlı, verimli', 'Expanding into solar energy proved highly profitable for the regional utility company.', 2],
     ['prominent', 'önde gelen, belirgin, tanınmış', 'Several prominent economists urged central banks to adopt more transparent interest policies.', 2],
@@ -513,7 +513,7 @@ export const YDS_DESTELER = [
     ['variation', 'değişim, farklılık, çeşitlilik', 'Scientists observed significant seasonal variation in rainfall levels across the northern river basin.', 1],
     ['visibility', 'görüş mesafesi, görünürlük', 'Dense coastal fog reduced visibility on the highway to fewer than twenty meters.', 1],
   ] },
-  { id: 'yds_17', sev: 'B2', yds: true, ad: 'YDS 17: tek çıkan fiiller 1', kelimeler: [
+  { id: 'yds_17', sev: 'B2', yds: true, ad: 'YDS 17: tek çıkan isim ve fiiller', kelimeler: [
     ['vulnerability', 'savunmasızlık, kırılganlık, hassasiyet', 'The recent cyberattack exposed the banking network\'s vulnerability to outdated password security systems.', 1],
     ['withdrawal', 'geri çekilme, para çekme, yoksunluk', 'The company announced its complete withdrawal from coal mining to meet climate targets.', 1],
     ['absorb', 'emmek, soğurmak, özümsemek', 'Oceans absorb a substantial share of the excess heat trapped by greenhouse gases.', 1],
@@ -545,7 +545,7 @@ export const YDS_DESTELER = [
     ['condemn', 'kınamak, mahkum etmek, ayıplamak', 'International observers strongly condemned the sudden restrictions placed on independent newspapers before the election.', 1],
     ['conduct', 'yürütmek, yapmak, yönetmek', 'Marine biologists will conduct an underwater survey to assess coral recovery after the heatwave.', 1],
   ] },
-  { id: 'yds_18', sev: 'B2', yds: true, ad: 'YDS 18: tek çıkan fiiller 2', kelimeler: [
+  { id: 'yds_18', sev: 'B2', yds: true, ad: 'YDS 18: tek çıkan fiiller 1', kelimeler: [
     ['confine', 'sınırlandırmak, kısıtlamak, hapsetmek', 'Health authorities tried to confine the outbreak to a single district through rapid testing.', 1],
     ['confirm', 'doğrulamak, onaylamak, teyit etmek', 'Laboratory tests confirmed that the water supply met all safety standards for public consumption.', 1],
     ['conquer', 'fethetmek, yenmek, üstesinden gelmek', 'Ancient armies marched across the desert to conquer neighboring kingdoms.', 1],
@@ -577,7 +577,7 @@ export const YDS_DESTELER = [
     ['distinguish', 'ayırt etmek, farkını görmek', 'Young children gradually learn to distinguish reliable information from exaggerated online advertisements.', 1],
     ['distribute', 'dağıtmak, paylaştırmak', 'Aid organizations worked quickly to distribute clean water and food after the flood.', 1],
   ] },
-  { id: 'yds_19', sev: 'B2', yds: true, ad: 'YDS 19: tek çıkan fiiller 3', kelimeler: [
+  { id: 'yds_19', sev: 'B2', yds: true, ad: 'YDS 19: tek çıkan fiiller 2', kelimeler: [
     ['earn', 'kazanmak, hak etmek', 'Skilled engineers typically earn higher salaries as demand for clean technology grows.', 1],
     ['elucidate', 'açıklığa kavuşturmak, aydınlatmak', 'The researchers added several charts to elucidate the complex relationship between inflation and wages.', 1],
     ['embrace', 'benimsemek, kucaklamak, kabul etmek', 'Many traditional universities now embrace online courses to reach students living in remote regions.', 1],
@@ -609,7 +609,7 @@ export const YDS_DESTELER = [
     ['justify', 'haklı çıkarmak, gerekçelendirmek, doğrulamak', 'The research team struggled to justify the high cost of the experimental laboratory equipment.', 1],
     ['lead', 'yol açmak, öncülük etmek, yönetmek', 'Chronic sleep deprivation can lead to impaired concentration and weaker immune function.', 1],
   ] },
-  { id: 'yds_20', sev: 'B2', yds: true, ad: 'YDS 20: tek çıkan fiiller 4', kelimeler: [
+  { id: 'yds_20', sev: 'B2', yds: true, ad: 'YDS 20: tek çıkan fiiller 3', kelimeler: [
     ['magnify', 'büyütmek, abartmak, şiddetlendirmek', 'An electron microscope can magnify tiny viral particles thousands of times beyond human sight.', 1],
     ['manifest', 'göstermek, ortaya koymak, belirmek', 'Chronic stress often manifests in physical symptoms such as headaches and fatigue.', 1],
     ['object', 'itiraz etmek, karşı çıkmak', 'Local residents strongly objected to the proposal to build a highway nearby.', 1],
@@ -641,7 +641,7 @@ export const YDS_DESTELER = [
     ['regulate', 'düzenlemek, denetlemek, ayarlamak', 'Strict national agencies regulate food safety standards to protect consumers from contamination.', 1],
     ['rehearse', 'prova yapmak, tekrarlamak', 'Emergency crews regularly rehearse evacuation procedures so they can respond quickly during earthquakes.', 1],
   ] },
-  { id: 'yds_21', sev: 'B2', yds: true, ad: 'YDS 21: tek çıkan fiiller 5', kelimeler: [
+  { id: 'yds_21', sev: 'B2', yds: true, ad: 'YDS 21: tek çıkan fiiller 4', kelimeler: [
     ['reject', 'reddetmek, geri çevirmek, kabul etmemek', 'The committee decided to reject the proposal because the budget estimates were unrealistic.', 1],
     ['renew', 'yenilemek, tazelemek, uzatmak', 'Foreign residents must renew their work permits annually through the local immigration office.', 1],
     ['resign', 'istifa etmek, görevden ayrılmak', 'The transport minister chose to resign following public criticism over delayed railway repairs.', 1],
@@ -673,7 +673,7 @@ export const YDS_DESTELER = [
     ['unify', 'birleştirmek, bütünleştirmek', 'The newly elected leader promised to unify the divided regions through shared infrastructure.', 1],
     ['upgrade', 'geliştirmek, yükseltmek, yenilemek', 'The municipality plans to upgrade its aging water pipes before the summer drought.', 1],
   ] },
-  { id: 'yds_22', sev: 'B2', yds: true, ad: 'YDS 22: tek çıkan phrasal verb 1', kelimeler: [
+  { id: 'yds_22', sev: 'B2', yds: true, ad: 'YDS 22: tek çıkan fiil ve phrasal verb', kelimeler: [
     ['validate', 'doğrulamak, geçerliliğini onaylamak, onaylamak', 'Independent laboratories repeated the experiment to validate the research team\'s original findings.', 1],
     ['verify', 'doğrulamak, teyit etmek, kanıtlamak', 'Journalists must verify every statistical claim with primary sources before publishing an article.', 1],
     ['violate', 'ihlal etmek, çiğnemek, bozmak', 'Factories that dump untreated waste into rivers violate national environmental protection laws.', 1],
@@ -705,7 +705,7 @@ export const YDS_DESTELER = [
     ['convert into', 'dönüştürmek, çevirmek', 'The historic train station was carefully converted into a public art museum.', 1],
     ['count upon', 'güvenmek, bel bağlamak', 'Emergency teams can always count upon local volunteers during severe winter storms.', 1],
   ] },
-  { id: 'yds_23', sev: 'B2', yds: true, ad: 'YDS 23: tek çıkan phrasal verb 2', kelimeler: [
+  { id: 'yds_23', sev: 'B2', yds: true, ad: 'YDS 23: tek çıkan phrasal verb 1', kelimeler: [
     ['cut down', 'azaltmak, kısmak, kesmek', 'The company decided to cut down travel expenses after its annual profits dropped.', 1],
     ['descend from', 'soyundan gelmek, türemek', 'Genetic evidence shows that modern domestic dogs descended from ancient wild wolves.', 1],
     ['dispense with', 'vazgeçmek, bırakmak, olmadan idare etmek', 'The committee decided to dispense with formal introductions and begin the debate.', 1],
@@ -737,7 +737,7 @@ export const YDS_DESTELER = [
     ['grow out of', '-den kaynaklanmak, büyüyüp bırakmak', 'The regional research network grew out of a small university exchange program.', 1],
     ['hand out', 'dağıtmak, vermek', 'Volunteers will hand out informative brochures to visitors before the science conference begins.', 1],
   ] },
-  { id: 'yds_24', sev: 'B2', yds: true, ad: 'YDS 24: tek çıkan phrasal verb 3', kelimeler: [
+  { id: 'yds_24', sev: 'B2', yds: true, ad: 'YDS 24: tek çıkan phrasal verb 2', kelimeler: [
     ['hold back', 'engellemek, geri tutmak, gizlemek', 'High borrowing costs continue to hold back expansion plans across small manufacturing firms.', 1],
     ['hold up', 'geciktirmek, aksatmak, desteklemek', 'Heavy winter snowstorms held up rail shipments along the northern corridor for hours.', 1],
     ['identify with', 'özdeşleşmek, empati kurmak', 'Many young readers easily identify with characters struggling to balance ambition and family.', 1],
@@ -769,7 +769,7 @@ export const YDS_DESTELER = [
     ['range against', 'karşısında yer almak, karşı cephe almak', 'Several powerful industry groups were ranged against the new climate legislation.', 1],
     ['refer to', 'atıfta bulunmak, bahsetmek, başvurmak', 'Researchers frequently refer to earlier clinical studies when designing a new experiment.', 1],
   ] },
-  { id: 'yds_25', sev: 'B2', yds: true, ad: 'YDS 25: tek çıkan phrasal verb 4', kelimeler: [
+  { id: 'yds_25', sev: 'B2', yds: true, ad: 'YDS 25: tek çıkan phrasal verb 3', kelimeler: [
     ['refrain from', 'kaçınmak, sakınmak, kendini tutmak', 'Participants were asked to refrain from drinking coffee before the blood pressure test.', 1],
     ['relate to', 'ilişkili olmak, bağlantılı olmak, empati kurmak', 'The first chapter discusses economic factors that directly relate to declining rural populations.', 1],
     ['result in', 'sonuçlanmak, yol açmak, neden olmak', 'Prolonged drought in the valley may result in severe crop failures.', 1],

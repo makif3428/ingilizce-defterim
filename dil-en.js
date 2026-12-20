@@ -533,7 +533,7 @@ export const EN = {
   "seviye": "level",
   "yeni": "new",
   "100 üzerinden": "out of 100",
-  "2026 YDS kılavuzuna göre sınav saat 10.00ten sonra binaya girilmez; ilk 135 dakika ve son 15 dakika salondan çıkılmaz. Bunlar yalnız bilgi, sitede zorlanmaz.": "According to the 2026 YDS guide, you cannot enter the building after 10:00, and you cannot leave the room during the first 135 minutes and the last 15 minutes. This is only information; the site does not enforce it.",
+  "2026 YDS kılavuzuna göre sınav saat 10.00'dan sonra binaya girilmez; ilk 135 dakika ve son 15 dakika salondan çıkılmaz. Bunlar yalnız bilgi, sitede zorlanmaz.": "According to the 2026 YDS guide, you cannot enter the building after 10:00, and you cannot leave the room during the first 135 minutes and the last 15 minutes. This is only information; the site does not enforce it.",
   "4 yanlış 1 doğruyu götürdü": "4 wrong answers cancelled 1 correct",
   "4 yanlış 1 doğruyu götürsün": "4 wrong answers cancel 1 correct",
   "Anlam bütünlüğünü bozan cümle": "Irrelevant sentence",
