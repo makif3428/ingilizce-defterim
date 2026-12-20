@@ -14,7 +14,7 @@ import { yolKur } from './yol.js?v=3';
 import { ydsKur } from './yds.js?v=2';
 import { sbsIstatistikKur } from './sbs-istatistik.js?v=1';
 import { karsilamaKur } from './karsilama.js?v=2';
-import { YENI_SORULAR } from './agac-sorular.js?v=7';
+import { YENI_SORULAR } from './agac-sorular.js?v=8';
 import { ESLEME } from './agac-esleme.js?v=2';
 // Mesleki sorular ve desteler arama tablolarına girer (tekrar kutusu ve deste sayfası için)
 // ama genel havuza ve konu listesine girmez: yalnız Mesleki dil sayfasından çalışılır.
@@ -1393,7 +1393,7 @@ async function sayfaGorevKitabi() {
   window.addEventListener('resize', boyla);
   window.addEventListener('hashchange', () => window.removeEventListener('resize', boyla), { once: true });
   try {
-    const { kitapAc } = await import('./agac.js?v=20');
+    const { kitapAc } = await import('./agac.js?v=21');
     if (kap.isConnected) kitapAc(kap, window.ingKopru);
   } catch (e) {
     kap.replaceChildren(h('div', { class: 'kart' }, h('p', {}, t('Görev kitabı yüklenemedi. İnternete bağlanıp sayfayı yenile.'))));
