@@ -7,7 +7,7 @@
 //   'Review {0} word|Review {0} words'.
 // Kapsam dışı (bilerek Türkçe): sorular, konu anlatımları, ders kartları, çeviri istemleri, yönetici paneli,
 // profil seçilmeden önceki ekranlar.
-import { EN } from './dil-en.js?v=2';
+import { EN } from './dil-en.js?v=3';
 
 const SEVIYE_EN = ['B1', 'B2', 'C1'];
 let kod = 'tr';

@@ -54,12 +54,12 @@ export function ydsKur(ctx) {
     if (V.hazir) return;
     V.hazir = true;
     try {
-      const m = await import('./yds_sorular.js?v=1');
+      const m = await import('./yds_sorular.js?v=2');
       V.parcalar = m.YDS_PARCALAR || {};
       V.sorular = (m.YDS_SORULAR || []).filter(q => q && q.id && q.t === 'mc' && Array.isArray(q.c) && Number.isInteger(q.a) && BOLUMLER.some(b => b.id === q.bolum));
     } catch (e) { console.info('YDS soruları yüklenmedi:', e?.message || e); }
     try {
-      const m = await import('./yds_desteler.js?v=1');
+      const m = await import('./yds_desteler.js?v=2');
       V.desteler = (m.YDS_DESTELER || []).filter(d => d && d.id && Array.isArray(d.kelimeler));
     } catch (e) { console.info('YDS desteleri yüklenmedi:', e?.message || e); }
     const sayac = {};
