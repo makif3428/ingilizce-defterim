@@ -3,6 +3,13 @@
 Son güncelleme: 2026-12-20 17:30 (Akif'in Claude'u). Akif'in limiti bittiğinde işi Karpuz devralsın diye yazıldı.
 Kod bilgisi `CLAUDE.md`'de; burada ne yapıldı, nerede kalındı ve sırada ne var yazıyor.
 
+## 2026-12-20: giriş denemeleri, yönetici oturumu, yerel kütüphane
+- **Sürümler:** `app.js?v=57`, `sw.js` `defter-v28`. Migration `20261220_ing_guvenlik`.
+- **Yönetici girişi:** şifreyi yalnız `ing_yonetici_giris` kontrol eder, jsonb döner (`tamam`, `kalan`, `kilit`, `anahtar`, `bitis`). Öteki yönetici fonksiyonları `x-ing-anahtar` başlığındaki 12 saatlik '*' anahtarına bakar; istemci `yonRpc()` kullanır, şifreyi saklamaz.
+- **Kademeli kilit:** PIN ve yönetici girişinde 5 yanlışta 5 dk, sonra 30 dk, sonra hep 2 saat. Doğru girişte ya da son yanlıştan 24 saat sonra sıfırlanır. PIN'i yalnız `ing_pin_kontrol` karşılaştırır.
+- **Kaldırılan profiller** yalnız yönetici oturumunda görünür. anon/authenticated TRUNCATE izni kalktı.
+- **Supabase kütüphanesi** depoda: `kutuphane/supabase-2.120.0.js` (npm paketiyle aynı, MIT).
+
 ## 2026-12-20: YDS hazırlık bölümü, SBS istatistikleri, yeni desteler
 - **Sürümler:** `app.js?v=56`, `style.css?v=22`, `yds.js?v=1`, `yds_sorular.js?v=1`, `yds_desteler.js?v=1`, `sbs-istatistik.js?v=1`, `desteler.js?v=5`, `dil.js?v=2`, `dil-en.js?v=2`, `agac.js?v=18`, `sw.js` `defter-v27`. Migration `20261220_ing_yds` uygulandı.
 - **YDS (`#/yds`, `yds.js`):** pratik (40), tek bölüm (10), deneme (80 soru, 180 dk, yarıda kalınca sürer), sonuç + puan grafiği. Sorular özgün: `yds_sorular.js` 20 örnek + 160 pratik + `deneme1` 80. Yeni deneme `set: 'deneme2'` ile eklenir; her bölümün sayısı tam olunca kendiliğinden görünür. Yanlış doğruyu götürmez (isteğe bağlı açılır). Ses yok.
@@ -11,19 +18,19 @@ Kod bilgisi `CLAUDE.md`'de; burada ne yapıldı, nerede kalındı ve sırada ne 
 - **YDS kelimeleri:** `yds_desteler.js`, 995 kelime, 34 deste, sınavlarda kaç kez çıktığıyla. Ayrıca `desteler.js`'e 8 genel deste.
 - **Yönetici paneli:** SBS istatistikleri (`sbs-istatistik.js`, `#/yonetici/<profil>/sbs`).
 - **Temizlik:** sitedeki ölü Gemini kodu silindi (edge function duruyor, toplu ses oradan yükleniyor).
-- **Bekleyen sesler:** `docs/ses-bekleyen-deste.json` (480), `docs/ses-bekleyen-yds.json` (1990) ve aşağıdaki 16 ses.
+- **Bekleyen sesler:** `docs/ses-bekleyen-deste.json` (480), `docs/ses-bekleyen-yds.json` (1990). Eski 16 ses 2026-12-20'de yüklendi, `docs/ses-bekleyen.json` boş. YDS kelimeleri de seslendirilecek, zamanını Akif söyleyecek [Akif, 2026-12-20].
 
 ## Nerede kaldık (2026-12-17 20:35)
-- **Canlıda:** `defter-v26`, `app.js?v=55`. #25 (PR #58), Belinay hazırlığı (#57) ve sesler (#59, #60) birleşti. Belinay profili A1'de, bu akşam kullanmaya başlıyor.
+- **Canlıda:** `defter-v26`, `app.js?v=55`. #25 (PR #58), A1 hazırlığı (#57) ve sesler (#59, #60) birleşti.
 - **Devam düğmesi (canlıda, `app.js?v=55`, `defter-v26`):** Günlük akışta yarım kalıp sürdürülen gramer oturumunun sonunda artık "Devam: <sonraki adım>" düğmesi çıkıyor. Kayda `gunluk` işareti konuyor, kalan adımlar (`gunlukAdimlari` / `gunlukKos`) o anki duruma göre yeniden kuruluyor.
-- **Bekleyen 16 ses** (`docs/ses-bekleyen.json`): önce `a1_8` (Ece/Waiter diyaloğu, A1'deki tek sessiz okuma; konuşmacı adlarından sonra duraklama yok, "Ece" yanlış okunuyor). Ardından kantin metni ("8:00 am", "ayran"), geçmiş zaman "read", "use up" ve Gemini'nin itiraz ettiği 12 B1+ metin. Bunlar dinlenmedi, karar Claude + Gemini'nin. Hat: `kokoro-ses` skill'i, `uret_kokoro.py` içindeki `TELAFFUZ` tablosu.
+- **16 ses** (önce bekleyenler): 2026-12-20'de yeniden üretilip kovaya yüklendi.
 - **Test profilleri:** Deneme-MAK ve Deneme-SK'nın SBS kilidi 0'a alındı (Akif). Deneme-MAK'taki 0/40 test kaydı bilerek duruyor.
 
 ## 2026-12-17: İngilizce arayüz (#25)
 B1 ve üstü profillerde arayüz İngilizce (A1-A2 Türkçe). `dil.js` + `dil-en.js` (anahtar = Türkçe metin), `tools/dil-kontrol.py` eksik/yanlış çeviriyi bulur. İlerleme sayfasında "Arayüz dili: Otomatik / Türkçe / English" (profil başına, localStorage). app.js, agac.js, yol.js, karsilama.js metinleri taşındı; içerik, ders/kural metinleri, konu-deste-görev adları, yönetici paneli ve profil seçilmeden önceki ekranlar bilerek Türkçe. Yeni sürümler: `app.js?v=55`, `agac.js?v=17`, `yol.js?v=2`, `karsilama.js?v=2`, `dil.js?v=1`, `dil-en.js?v=1`, `sw.js` `defter-v26`.
 
-## 2026-12-17: Belinay hazırlığı (#56)
-Belinay (A1'den başlıyor) siteyi kullanmaya başlamadan önce yapılanlar. Hepsi Sonnet alt oturumlarında yapıldı, birleşik hâli yerelde denendi.
+## 2026-12-17: A1 kullanıcı hazırlığı (#56)
+A1'den başlayan bir kullanıcı siteye girmeden önce yapılanlar. Hepsi Sonnet alt oturumlarında yapıldı, birleşik hâli yerelde denendi.
 | Ne | Ayrıntı |
 |---|---|
 | A1 kullanıcı turu | Telefonda (375 px) baştan sona gezildi. Düzeltilenler: oturum sonunda "Ana sayfaya dön" ve alttaki "Bugün" aynı adrese gittiği için hiçbir şey yapmıyordu (`app.js`, aynı adrese giden bağlantı sayfayı yeniden çizer); Yol haritasındaki "Göreve git" eski seçimde kalıyordu (`agac.js` her açılışta seçimi yeniden okur); kelime tekrarında sesi olmayan her kartta çıkan uyarı kalktı; üst çubuk tek satır; "Kayıt gönderiliyor" şeridi içeriği itmiyor. #27'nin acil maddesi canlıda doğrulandı (hedef, seri, "Bugün N soru" ve görev ilerlemesi yenilemeden güncelleniyor). Boş geçmişli A1 kullanıcının ilk açılışı da denendi. |
@@ -35,7 +42,7 @@ Belinay (A1'den başlıyor) siteyi kullanmaya başlamadan önce yapılanlar. Hep
 | SBS soru havuzu | `sbs_sorular.js` +80 soru (Gemini yazdı, Sonnet denetledi): A2 +10, B1 +30, B2 +30, C1 +10 (A1 12, A2 52, B1 72, B2 72, C1 52; toplam 260). Yeni sorular her seviyenin sonuna eklendi, eski kimlikler değişmedi. Çalışma, çeviri, görev soruları ve eski SBS sorularıyla benzerlik kontrolünden geçti (ikizler değiştirildi). SBS ekranında ses olmadığı için ses gerekmez. |
 | Ses | `docs/ses-bekleyen.json`'daki 591 ses Kokoro → Whisper → Gemini hattından geçti: 575'i kovada (563 + Akif'in onayladığı 12), 16'sı listede kaldı: 4'ü Akif'e göre yanlış (yeniden üretilecek), 12'sine Claude + Gemini karar verecek. `uret_kokoro.py`'ye `TELAFFUZ` tablosu eklendi (ekran metni aynı, seslendirilen yazılış farklı). |
 
-Profil: `belinay` A1'e alındı (Akif'in kararı). Test profilleri profil seçiminde ve yarışta görünür kalıyor (Akif'in kararı).
+Test profilleri profil seçiminde görünür, haftalık yarışta görünmez (Akif'in kararı, 2026-12-20).
 
 ## 2026-12-15/16 gecesi canlıya çıkanlar
 | PR | Issue | Ne |
@@ -61,10 +68,10 @@ Supabase'e uygulanan migration'lar: `20261215_ing_kelime_kaynak` (kaynak kısıt
 Akif'in kararları köşeli parantezde (2026-12-16).
 
 ### Sırada
-1. **Kalan 16 ses** [2026-12-17: 591'in 575'i kovada; kalanlar yukarıda "Nerede kaldık"ta. Uzun dinleme listesi Akif'e verilmez, Claude + Gemini karar verir]. Hat: `kokoro-ses` skill'i.
+1. **Bekleyen sesler:** 480 genel deste + 1990 YDS (11'i ortak); zamanını Akif söyler. Hat: `kokoro-ses` skill'i.
 2. **Görevlere sesli dinleme soruları** eklenecek (soru türü); sesleri sonra üretilip eklenecek. Bütün görev sorularının seslendirilmesine gerek yok.
 3. ~~Detaylı derslerde kalan yumuşatmalar~~ [2026-12-17: A1/A2 ve siz/sen yapıldı; B1+ derslerinde istenirse ikinci tur].
-4. **Soru havuzunu büyütmek** [Akif 2026-12-17: Belinay kullanırken yapılacak]: çalışma soruları A1–A2 ve B1–B2 (yazmalı/çeviri ağırlıklı), görev başına soru 10 → 15-20 (yoklamada ezber olmasın). Sesleri hattan geçecek.
+4. **Soru havuzunu büyütmek** [Akif 2026-12-17: site kullanılırken yapılacak]: çalışma soruları A1–A2 ve B1–B2 (yazmalı/çeviri ağırlıklı), görev başına soru 10 → 15-20 (yoklamada ezber olmasın). Sesleri hattan geçecek.
 5. **İçerik üretiminin devamı**: görev havuzları küçük, yeni kelime desteleri (aday kelime kontrolüne göre), 8 doğrulanamayan kaynak işareti. [Akif: Gemini üretir, Sonnet hafifçe denetler]
 
 ### Rafta / sonraya

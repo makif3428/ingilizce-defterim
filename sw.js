@@ -3,19 +3,18 @@
 
    - Kendi dosyalarımız: önce internet, olmazsa telefondaki kopya. Böylece
      güncelleme yapınca herkese yeni sürüm iner; internet yoksa son kopya açılır.
-   - Supabase kütüphanesi (jsDelivr, sabit sürüm): önce telefondaki kopya.
+   - Supabase kütüphanesi de kendi dosyamızdır (kutuphane/, sabit sürüm).
    - Supabase veri istekleri hiç önbelleğe alınmaz; internetsiz yazılanlar
      app.js'teki kuyrukta bekler.
    Dosya listesi değişirse SURUM'ü artır; eski önbellek silinir. */
 
-const SURUM = 'defter-v27';
+const SURUM = 'defter-v28';
 // Hazır sesler (Supabase kovası, mp3): önce telefondaki kopya. Sürüm değişse de silinmez; dosya adı içeriğin özetidir.
 const SES_ONBELLEK = 'defter-sesler';
 const SES_YOLU = '/storage/v1/object/public/ing-sesler/';
-const KUTUPHANE = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js';
 
 const DOSYALAR = [
-  './', './index.html', './style.css', './app.js', './config.js',
+  './', './index.html', './style.css', './app.js', './config.js', './kutuphane/supabase-2.120.0.js',
   './sorular.js', './sbs_sorular.js', './pratik_ek.js', './pratik_ek2.js', './pratik_ek3.js', './pratik_ek4.js', './pratik_ek5.js', './ceviri.js', './okuma.js', './desteler.js', './mesleki.js',
   './agac.html', './agac.css', './agac.js', './agac-veri.js', './agac-sorular.js', './agac-esleme.js', './agac-dersler.js', './agac-detayli.js', './yol.js', './yds.js', './yds_sorular.js', './yds_desteler.js', './sbs-istatistik.js', './karsilama.js', './dil.js', './dil-en.js',
   './icon.svg', './manifest.webmanifest',
@@ -37,7 +36,6 @@ self.addEventListener('install', event => {
       const yanit = await fetch(d, { cache: 'no-cache' });
       if (yanit.ok) await onbellek.put(anahtar(d), yanit);
     }));
-    await Promise.allSettled([onbellek.add(new Request(KUTUPHANE, { mode: 'cors' }))]);
     await self.skipWaiting();
   })());
 });
@@ -54,14 +52,6 @@ self.addEventListener('fetch', event => {
   const istek = event.request;
   if (istek.method !== 'GET') return;
   const url = new URL(istek.url);
-
-  if (istek.url === KUTUPHANE) {
-    event.respondWith(caches.match(KUTUPHANE).then(kayit => kayit || fetch(istek).then(yanit => {
-      if (yanit.ok) { const kopya = yanit.clone(); caches.open(SURUM).then(o => o.put(KUTUPHANE, kopya)); }
-      return yanit;
-    })));
-    return;
-  }
 
   if (url.pathname.startsWith(SES_YOLU) && /\.(mp3|wav)$/.test(url.pathname) && !istek.headers.has('range')) {
     event.respondWith(caches.open(SES_ONBELLEK).then(o => o.match(istek.url).then(kayit => kayit || fetch(istek).then(yanit => {

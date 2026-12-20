@@ -91,8 +91,8 @@ const S = {
   profiller: [],            // [{id, ad, seviye}]
   profil: null,             // seçili profil
   cevaplar: [], kutular: new Map(), kelimeler: [],
-  yoneticiSifre: null,      // yalnız bu sekmede, bellekte
-  yoneticiAnahtar: null,    // yönetici panelinde tüm profilleri okumak için (bellekte)
+  yoneticiAnahtar: null,    // yönetici oturumu (12 saat, yalnız bu sekmede, bellekte); şifre saklanmaz
+  yoneticiBitis: null,
 };
 
 // ---------- yardımcılar ----------
@@ -2209,10 +2209,20 @@ function sbsSinav(D, devam = null) {
 }
 
 // ---------- yönetici ----------
+const yoneticiAcik = () => !!S.yoneticiAnahtar && new Date(S.yoneticiBitis) > new Date();
+function yoneticiCik() { S.yoneticiAnahtar = null; S.yoneticiBitis = null; S.kaldirilanlar = []; }
+// Yönetici işlemleri: yetki "x-ing-anahtar" başlığındaki oturum anahtarından gelir, şifre yalnız girişte gönderilir.
+async function yonRpc(ad, p = {}) {
+  const r = await sb.rpc(ad, { sifre: '', ...p });
+  if (r.error?.message !== 'Yönetici şifresi yanlış') return r;
+  yoneticiCik(); sayfaYonetici();
+  return { data: null, error: { message: 'Yönetici oturumu bitti, yeniden giriş yap.' } };
+}
 async function sayfaYonetici(altSayfa, bolum) {
   setKabuk(false);
   const geri = h('a', { href: S.profil ? '#/' : '#/secim', class: 'kucuk' }, S.profil ? '← Siteye dön' : '← Profil seçimi');
-  if (!S.yoneticiSifre) {
+  if (!yoneticiAcik()) {
+    yoneticiCik();
     ekrana(h('p', { class: 'bos' }, t('Yükleniyor…')));
     const { data: var_, error } = await sb.rpc('ing_yonetici_var');
     if (agHatasi(error)) { cevrimdisiOl(true); return internetGerekli('Yönetici paneli', 'Seviye, sıfırlama ve SBS ayarları sunucuda değiştiği için yönetici paneli internet ister.'); }
@@ -2227,13 +2237,20 @@ async function sayfaYonetici(altSayfa, bolum) {
         const { error: e1 } = await sb.rpc('ing_yonetici_kur', { sifre: sifre.value });
         if (e1) { hata.textContent = e1.message; return; }
         toast('Yönetici şifresi belirlendi');
-      } else {
-        const { data: tamam } = await sb.rpc('ing_yonetici_dogrula', { sifre: sifre.value });
-        if (!tamam) { hata.textContent = 'Şifre yanlış.'; return; }
       }
-      const { data: an, error: e2 } = await sb.rpc('ing_yonetici_giris', { sifre: sifre.value });
-      if (e2) { hata.textContent = e2.message; return; }
-      S.yoneticiSifre = sifre.value; S.yoneticiAnahtar = an;
+      const girisBtn = form.querySelector('[type=submit]');
+      girisBtn.disabled = true; // çift dokunuş iki deneme hakkı yemesin
+      const { data: g, error: e2 } = await sb.rpc('ing_yonetici_giris', { sifre: sifre.value });
+      girisBtn.disabled = false;
+      if (e2) { hata.textContent = agHatasi(e2) ? 'Yönetici girişi için internet gerekli.' : e2.message; return; }
+      if (!g.tamam) {
+        sifre.value = '';
+        hata.textContent = g.kilit
+          ? `Çok fazla yanlış deneme. Kilit ${tarihSaat(g.kilit)} olunca açılır.`
+          : `Şifre yanlış. ${g.kalan} deneme hakkın kaldı.`;
+        return;
+      }
+      S.yoneticiAnahtar = g.anahtar; S.yoneticiBitis = g.bitis;
       sayfaYonetici(altSayfa, bolum);
     } },
       h('h2', {}, var_ ? 'Yönetici girişi' : 'Yönetici şifresini belirle'),
@@ -2260,11 +2277,12 @@ async function sayfaYonetici(altSayfa, bolum) {
       h('h1', { style: 'margin-top:10px' }, `${V.profil.ad} · ilerleme`), ...ilerlemeGorunumu(V)));
   }
 
-  const [{ data: pinListe, error: pinHata }, sbsOzet] = await Promise.all([sb.rpc('ing_pin_listele', { sifre: S.yoneticiSifre }), SBS_ISTAT.hepsininOzeti()]);
+  const [{ data: pinListe, error: pinHata }, sbsOzet] = await Promise.all([yonRpc('ing_pin_listele'), SBS_ISTAT.hepsininOzeti()]);
   if (pinHata) toast(pinHata.message);
+  if (!yoneticiAcik()) return; // oturum bu sırada bitti: giriş ekranı açıldı
   const pinler = new Map((pinListe || []).map(x => [x.profil, x]));
   const pinKaydet = async (p, yeni, mesaj) => {
-    const { error } = await sb.rpc('ing_pin_ayarla', { sifre: S.yoneticiSifre, p_profil: p.id, p_pin: yeni });
+    const { error } = await yonRpc('ing_pin_ayarla', { p_profil: p.id, p_pin: yeni });
     if (error) return toast(error.message);
     toast(mesaj); sayfaYonetici();
   };
@@ -2296,7 +2314,7 @@ async function sayfaYonetici(altSayfa, bolum) {
   };
   const meslekiKutusu = p => h('label', { class: 'onay-satir' },
     h('input', { type: 'checkbox', checked: p.mesleki !== false, onchange: async e => {
-      const { error } = await sb.rpc('ing_mesleki_ayarla', { sifre: S.yoneticiSifre, p_profil: p.id, p_acik: e.target.checked });
+      const { error } = await yonRpc('ing_mesleki_ayarla', { p_profil: p.id, p_acik: e.target.checked });
       if (error) { e.target.checked = !e.target.checked; return toast(error.message); }
       p.mesleki = e.target.checked; if (S.profil?.id === p.id) S.profil.mesleki = p.mesleki;
       toast(`${p.ad}: mesleki dil ${p.mesleki ? 'görünür' : 'gizli'}`);
@@ -2304,7 +2322,7 @@ async function sayfaYonetici(altSayfa, bolum) {
 
   const kartlar = S.profiller.map(p => {
     const sec = h('select', { 'aria-label': `${p.ad} seviyesi`, onchange: async e => {
-      const { error } = await sb.rpc('ing_seviye_ayarla', { sifre: S.yoneticiSifre, p_profil: p.id, p_seviye: e.target.value });
+      const { error } = await yonRpc('ing_seviye_ayarla', { p_profil: p.id, p_seviye: e.target.value });
       if (error) return toast(error.message);
       p.seviye = e.target.value; if (S.profil?.id === p.id) S.profil.seviye = p.seviye;
       toast(`${p.ad}: seviye ${p.seviye}`);
@@ -2319,19 +2337,19 @@ async function sayfaYonetici(altSayfa, bolum) {
       h('div', { style: 'display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px' },
         h('span', {}, 'Kaç günde bir:'), gun,
         h('button', { class: 'btn ikincil', type: 'button', onclick: async () => {
-          const { error } = await sb.rpc('ing_sbs_sure_ayarla', { sifre: S.yoneticiSifre, p_profil: p.id, p_gun: Number(gun.value) });
+          const { error } = await yonRpc('ing_sbs_sure_ayarla', { p_profil: p.id, p_gun: Number(gun.value) });
           if (error) return toast(error.message);
           toast(`${p.ad}: SBS ${gun.value} günde bir`); sayfaYonetici();
         } }, t('Kaydet'))),
       acilisMetni,
       h('div', { class: 'btnler' },
         h('button', { class: 'btn ikincil', type: 'button', onclick: async () => {
-          const { error } = await sb.rpc('ing_sbs_sifirla', { sifre: S.yoneticiSifre, p_profil: p.id, p_tam: false });
+          const { error } = await yonRpc('ing_sbs_sifirla', { p_profil: p.id, p_tam: false });
           if (error) return toast(error.message);
           toast(`${p.ad}: SBS şimdi açık`); sayfaYonetici();
         } }, "SBS'yi şimdi aç"),
         h('button', { class: 'btn hayalet', type: 'button', onclick: async () => {
-          const { error } = await sb.rpc('ing_sbs_sifirla', { sifre: S.yoneticiSifre, p_profil: p.id, p_tam: true });
+          const { error } = await yonRpc('ing_sbs_sifirla', { p_profil: p.id, p_tam: true });
           if (error) return toast(error.message);
           toast(`${p.ad}: sonraki SBS 40 soruluk tam sınav`); sayfaYonetici();
         } }, 'Aç + tam sınav yap')),
@@ -2341,12 +2359,12 @@ async function sayfaYonetici(altSayfa, bolum) {
       h('h2', {}, p.ad, p.pinli ? ' 🔒' : ''),
       h('label', {}, 'Seviye'), sec,
       p.kendi_seviye ? h('p', { class: 'soluk kucuk', style: 'margin:6px 0 0' }, 'Seviyesini kendisi seçer; çok zorlanırsa bir alt seviyeye dönmesi önerilir.') : null,
-      pinKutusu(p), meslekiKutusu(p), YDS.yoneticiKutusu(p, (pr, v) => sb.rpc('ing_yds_ayarla', { sifre: S.yoneticiSifre, p_profil: pr.id, p_deger: v })), sbsKutu,
+      pinKutusu(p), meslekiKutusu(p), YDS.yoneticiKutusu(p, (pr, v) => yonRpc('ing_yds_ayarla', { p_profil: pr.id, p_deger: v })), sbsKutu,
       h('div', { class: 'btnler' },
         h('a', { class: 'btn', href: `#/yonetici/${p.id}` }, 'İlerlemesine bak'),
         h('button', { class: 'btn hayalet', onclick: async () => {
           if (!confirm(`${p.ad} adlı kişinin tüm cevapları ve tekrar kutusu silinecek (kelimeleri kalır). Geri alınamaz. Emin misin?`)) return;
-          const { error } = await sb.rpc('ing_ilerleme_sifirla', { sifre: S.yoneticiSifre, p_profil: p.id });
+          const { error } = await yonRpc('ing_ilerleme_sifirla', { p_profil: p.id });
           if (error) return toast(error.message);
           if (S.profil?.id === p.id) Object.assign(S, await veriYukle(p.id));
           toast(`${p.ad}: ilerleme sıfırlandı`);
@@ -2358,7 +2376,7 @@ async function sayfaYonetici(altSayfa, bolum) {
   });
   // Kaldırılan profiller: geri al ya da tamamen sil
   async function profilYonet(p, islem, mesaj) {
-    const { error } = await sb.rpc('ing_profil_yonet', { sifre: S.yoneticiSifre, p_profil: p.id, p_islem: islem });
+    const { error } = await yonRpc('ing_profil_yonet', { p_profil: p.id, p_islem: islem });
     if (error) return toast(agHatasi(error) ? 'İnternet gerekli' : error.message);
     if (islem !== 'geri' && S.profil?.id === p.id) { localStorage.removeItem(PROFIL_ANAHTAR); S.profil = null; }
     toast(mesaj); sayfaYonetici();
@@ -2382,7 +2400,7 @@ async function sayfaYonetici(altSayfa, bolum) {
     e.preventDefault();
     const pin = yPin.value.trim();
     if (pin && !/^[0-9]{4}$/.test(pin)) return toast('PIN 4 rakam olmalı');
-    const { error } = await sb.rpc('ing_profil_ekle', { sifre: S.yoneticiSifre, p_ad: yAd.value.trim(), p_pin: pin || null, p_mesleki: yMes.checked });
+    const { error } = await yonRpc('ing_profil_ekle', { p_ad: yAd.value.trim(), p_pin: pin || null, p_mesleki: yMes.checked });
     if (error) return toast(error.message);
     toast(`${yAd.value.trim()} eklendi. İlk girişte seviyesini kendisi seçecek.`); sayfaYonetici();
   } },
@@ -2394,7 +2412,7 @@ async function sayfaYonetici(altSayfa, bolum) {
   ekrana(h('section', {}, geri,
     h('h1', { style: 'margin-top:10px' }, 'Yönetici paneli'),
     yarisKarti(), ...kartlar, yeniProfil, kaldirilanKart,
-    h('button', { class: 'btn ikincil tam', onclick: () => { S.yoneticiSifre = null; S.yoneticiAnahtar = null; location.hash = S.profil ? '#/' : '#/secim'; } }, 'Yönetici çıkışı')));
+    h('button', { class: 'btn ikincil tam', onclick: () => { yoneticiCik(); location.hash = S.profil ? '#/' : '#/secim'; } }, 'Yönetici çıkışı')));
 }
 
 // ---------- yol haritası ve tekrar (yol.js) ----------
