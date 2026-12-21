@@ -50,9 +50,10 @@ export function ydsKur(ctx) {
   }
 
   // ---------- veri ----------
-  async function hazirla() {
-    if (V.hazir) return;
-    V.hazir = true;
+  // Tek sefer yüklenir; aynı anda gelen çağrılar aynı sözü bekler (yarım yüklenmiş veriyle devam edilmez).
+  let hazirSoz = null;
+  const hazirla = () => (hazirSoz ||= yukle());
+  async function yukle() {
     try {
       const m = await import('./yds_sorular.js?v=2');
       V.parcalar = m.YDS_PARCALAR || {};
@@ -72,6 +73,8 @@ export function ydsKur(ctx) {
       SORU[q.id] = { ...q, yds: true, s: metin ? metin + '\n\n' + q.s : q.s };
     }
     for (const d of V.desteler) DESTE[d.id] = { ...d, yds: true };
+    V.hazir = true;
+    ctx.yuklendi?.(); // app.js: soru/deste kümesine bağlı önbellekleri sıfırlar
   }
 
   const bolumSorulari = (bolum, kume) => V.sorular.filter(q => q.bolum === bolum && kume(q.set));

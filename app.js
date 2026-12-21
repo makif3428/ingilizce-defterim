@@ -784,6 +784,14 @@ function yarimOturum() {
   } catch { return null; }
 }
 const yarimSil = () => localStorage.removeItem(yarimAnahtar());
+// YDS verisi bu profilde gerekli mi: bölüm açıksa ya da profilin YDS soru kimlikli kutusu, cevabı ya da yarım oturumu varsa
+function ydsGerekli() {
+  if (YDS.acik()) return true;
+  if ([...S.kutular.keys()].some(id => String(id).startsWith('yds_'))) return true;
+  if (S.cevaplar.some(c => String(c.soru_id).startsWith('yds_'))) return true;
+  try { if ((localStorage.getItem(yarimAnahtar()) || '').includes('"yds_')) return true; } catch { /* yok say */ }
+  return false;
+}
 function yarimDevam(v) {
   let sonra = null;
   if (v.gunluk) { // günlük akışın kalan adımları o anki duruma göre yeniden kurulur
@@ -995,6 +1003,8 @@ async function profilSec(id) {
   try {
     Object.assign(S, await veriYukle(id));
     yedekle();
+    // YDS dosyaları (~474 KB) yalnız gerektiğinde inir; gerekiyorsa kutu, yarım oturum ve istatistik YDS kimliğini tanısın diye beklenir
+    if (ydsGerekli()) await YDS.hazirla();
   } catch (err) {
     return ekrana(h('div', { class: 'kart' }, h('h2', {}, 'Bir sorun oldu'), h('p', {}, String(err.message || err)),
       h('button', { class: 'btn', onclick: () => location.reload() }, t('Tekrar dene'))));
@@ -1710,8 +1720,8 @@ function kelimeEkleYerel(liste) {
 function sayfaDeste(id) {
   const d = DESTE[id];
   if (!d) { location.hash = '#/kelimeler'; return; }
-  // Destenin kelime seslerini arka planda önceden indir: 🔊'ye basınca beklemeden çalsın
-  if (sesVar) d.kelimeler.forEach(k => hazirSes(k[0]));
+  // İlk birkaç kelimenin sesi arka planda önceden iner; ötekiler 🔊'ye basılınca iner (30 isteği birden atmayalım)
+  if (sesVar) d.kelimeler.slice(0, 5).forEach(k => hazirSes(k[0]));
   const ekli = ekliCiftler();
   const kalan = d.kelimeler.filter(k => !ekli.has(ciftAnahtar(k[0], k[1])));
   const ekle = async (liste, dugme) => {
@@ -2567,6 +2577,7 @@ async function sayfaYonetici(altSayfa, bolum) {
   }
 
   await profilleriYukle();
+  await YDS.hazirla(); // yönetici istatistikleri YDS sorularını ve kimliklerini tanısın
   // Tek bir kişinin ayrıntılı ilerlemesi
   if (altSayfa && S.profiller.some(p => p.id === altSayfa)) {
     ekrana(h('p', { class: 'bos' }, t('Yükleniyor…')));
@@ -2726,7 +2737,7 @@ const YOL = yolKur({ S, h, ekrana, oturum, toast, karistir, sevSira, konuSev, SO
 const KARSILAMA = karsilamaKur({ h, S, toast, t });
 
 // ---------- YDS hazırlık (yds.js) ----------
-const YDS = ydsKur({ S, h, ekrana, toast, karistir, t, cevapKaydet, SORU, DESTE, sb, yaz, yeniKimlik, sevSira, satirCubuk, dilLocale,
+const YDS = ydsKur({ yuklendi: () => { bilinenKume = null; }, S, h, ekrana, toast, karistir, t, cevapKaydet, SORU, DESTE, sb, yaz, yeniKimlik, sevSira, satirCubuk, dilLocale,
   ekliSayi: d => { const ekli = ekliCiftler(); return d.kelimeler.filter(k => ekli.has(ciftAnahtar(k[0], k[1]))).length; } });
 
 // ---------- yönetici: SBS istatistikleri (sbs-istatistik.js) ----------
@@ -2772,7 +2783,7 @@ function yonlendir() {
   if (r === 'sbs') return sayfaSbs();
   if (r === 'dinle') return sayfaDinle();
   if (r === 'konus') return sayfaKonus();
-  if (r === 'deste') return sayfaDeste(p);
+  if (r === 'deste') return String(p).startsWith('yds_') ? YDS.hazirla().then(() => sayfaDeste(p)) : sayfaDeste(p);
   if (r === 'okuma') return p ? sayfaOkuma(p) : sayfaOkumalar();
     return sayfaBugun();
 }
@@ -2846,7 +2857,6 @@ document.getElementById('degistir').addEventListener('click', async () => {
       h('p', {}, agHatasi(err) ? 'İnternet yok. Siteyi bu cihazda bir kez internetle açman gerekiyor, sonra internetsiz de çalışır.' : String(err.message || err)),
       h('button', { class: 'btn', onclick: () => location.reload() }, t('Tekrar dene'))));
   }
-  await YDS.hazirla(); // soru ve deste dosyaları (yoksa sessizce atlanır); tekrar kutusu YDS sorularını tanısın
   const kayitli = localStorage.getItem(PROFIL_ANAHTAR);
   if (kayitli && S.profiller.some(p => p.id === kayitli) && !location.hash.startsWith('#/yonetici')) return profilSec(kayitli);
   yonlendir();

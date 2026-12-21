@@ -1,8 +1,10 @@
 /* İngilizce Defterim — service worker
    Görevi: siteyi internetsiz de açılabilir kılmak.
 
-   - Kendi dosyalarımız: önce internet, olmazsa telefondaki kopya. Böylece
-     güncelleme yapınca herkese yeni sürüm iner; internet yoksa son kopya açılır.
+   - Kendi dosyalarımız: önce internet (zayıf internette ZAMAN_ASIMI sonra telefondaki kopya),
+     olmazsa telefondaki kopya. Böylece güncelleme yapınca herkese yeni sürüm iner.
+   - ?v=N ekli modüller değişmez sayılır: tam adresiyle kayıtlıysa doğrudan kopyadan verilir.
+     Açık sayfa eski sürümdeyken yeni dosya karışmasın diye her sürüm kendi adresiyle saklanır.
    - Supabase kütüphanesi de kendi dosyamızdır (kutuphane/, sabit sürüm).
    - Supabase veri istekleri hiç önbelleğe alınmaz; internetsiz yazılanlar
      app.js'teki kuyrukta bekler.
@@ -11,6 +13,7 @@
 const SURUM = 'defter-v34';
 // Hazır sesler (Supabase kovası, mp3): önce telefondaki kopya. Sürüm değişse de silinmez; dosya adı içeriğin özetidir.
 const SES_ONBELLEK = 'defter-sesler';
+const ZAMAN_ASIMI = 4000; // ms: ağ bu sürede yanıt vermezse telefondaki kopya verilir
 const SES_YOLU = '/storage/v1/object/public/ing-sesler/';
 
 const DOSYALAR = [
@@ -31,11 +34,18 @@ const anahtar = url => {
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const onbellek = await caches.open(SURUM);
-    // Tek dosya inmezse kurulumun tamamı çökmesin.
-    await Promise.allSettled(DOSYALAR.map(async d => {
-      const yanit = await fetch(d, { cache: 'no-cache' });
-      if (yanit.ok) await onbellek.put(anahtar(d), yanit);
-    }));
+    // Yarım iner de kurulum başarılı sayılırsa eski sürümün önbelleği silinir ve site yarım dosyayla kalır.
+    // Bu yüzden tek dosya bile inmezse kurulum başarısız olur: eski sürüm çalışmaya devam eder, tarayıcı sonra yeniden dener.
+    try {
+      await Promise.all(DOSYALAR.map(async d => {
+        const yanit = await fetch(d, { cache: 'no-cache' });
+        if (!yanit.ok) throw new Error(d + ' ' + yanit.status);
+        await onbellek.put(anahtar(d), yanit);
+      }));
+    } catch (e) {
+      await caches.delete(SURUM);
+      throw e;
+    }
     await self.skipWaiting();
   })());
 });
@@ -43,7 +53,8 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     const adlar = await caches.keys();
-    await Promise.all(adlar.filter(ad => ad !== SURUM && ad !== SES_ONBELLEK).map(ad => caches.delete(ad)));
+    // Yalnız bu sitenin önbellekleri ('defter-' ile başlayanlar) silinir; sesler ve başka sitelerinkiler kalır.
+    await Promise.all(adlar.filter(ad => ad.startsWith('defter-') && ad !== SURUM && ad !== SES_ONBELLEK).map(ad => caches.delete(ad)));
     await self.clients.claim();
   })());
 });
@@ -63,12 +74,28 @@ self.addEventListener('fetch', event => {
 
   // Supabase ve diğer dış adresler doğrudan ağa gider.
   if (url.origin !== self.location.origin) return;
-
-  const k = anahtar(istek.url);
-  event.respondWith(
-    fetch(istek).then(yanit => {
-      if (yanit.ok) { const kopya = yanit.clone(); caches.open(SURUM).then(o => o.put(k, kopya)).catch(() => {}); }
-      return yanit;
-    }).catch(async () => (await caches.match(k)) || (istek.mode === 'navigate' ? caches.match(anahtar('./')) : Response.error()))
-  );
+  event.respondWith(dosyaVer(istek, url));
 });
+
+async function dosyaVer(istek, url) {
+  const k = anahtar(istek.url);
+  const surumlu = url.searchParams.has('v');
+  const onbellek = await caches.open(SURUM);
+  // ?v=N'li modülün o sürümü kayıtlıysa doğrudan ver: karışık sürüm olmaz, ağ da beklenmez.
+  if (surumlu) { const tam = await onbellek.match(istek.url); if (tam) return tam; }
+  const kayit = () => onbellek.match(k).then(y => y || (istek.mode === 'navigate' ? onbellek.match(anahtar('./')) : undefined));
+  const ag = fetch(istek).then(yanit => {
+    if (yanit.ok) {
+      onbellek.put(k, yanit.clone()).catch(() => {});
+      if (surumlu) onbellek.put(istek.url, yanit.clone()).catch(() => {});
+    }
+    return yanit;
+  });
+  try {
+    // Ağ yavaşsa ve kopya varsa kopya verilir; ağ yanıtı yine de arkada önbelleğe yazılır.
+    const yavas = new Promise(coz => setTimeout(() => coz(null), ZAMAN_ASIMI)).then(async () => (await kayit()) || ag);
+    return await Promise.race([ag, yavas]);
+  } catch {
+    return (await kayit()) || Response.error();
+  }
+}
