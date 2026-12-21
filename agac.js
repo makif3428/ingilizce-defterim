@@ -1,7 +1,7 @@
 // Görev kitabı taslak sayfası (#15). Sitenin geri kalanından bağımsız.
 // Sol panel: seviyeler (A1–C1) ve altında konu aileleri, okuma ve kelime;
 // seviyeye girmeyenler (mesleki dil, seviye sınavı, kaynaklar) kendi listelerinde.
-import { t } from './dil.js?v=3';
+import { t } from './dil.js?v=4';
 import { KAYNAKLAR, BOLUMLER, GOREVLER } from './agac-veri.js?v=1';
 import { ESLEME } from './agac-esleme.js?v=2';
 import { YENI_SORULAR } from './agac-sorular.js?v=7';

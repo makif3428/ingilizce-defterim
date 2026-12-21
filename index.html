@@ -12,24 +12,41 @@
   <meta name="apple-mobile-web-app-title" content="İngilizce Defterim">
   <meta name="application-name" content="İngilizce Defterim">
   <meta name="mobile-web-app-capable" content="yes">
-  <link rel="stylesheet" href="style.css?v=22">
+  <link rel="stylesheet" href="style.css?v=23">
 </head>
 <body>
   <header class="ust" id="ust" hidden>
     <a href="#/" class="logo"><span class="logo-isaret">Aa</span> İngilizce Defterim</a>
-    <span class="kim-alan"><span id="kim"></span> · <button class="cikis" id="degistir" type="button">Değiştir</button></span>
+    <span class="kim-alan"><span id="kim"></span></span>
   </header>
   <div id="durum" class="durum" role="status" hidden></div>
   <main id="ana" aria-live="polite"></main>
-  <nav class="alt" id="alt" hidden>
+  <nav class="alt" id="alt" aria-label="Ana menü" hidden>
     <a href="#/" data-r="">Bugün</a>
     <a href="#/konular" data-r="konular">Görevler</a>
     <a href="#/kelimeler" data-r="kelimeler">Kelimeler</a>
-    <a href="#/sbs" data-r="sbs">SBS</a>
-    <a href="#/ilerleme" data-r="ilerleme">İlerleme</a>
+    <button type="button" id="menu-dugme" aria-expanded="false" aria-controls="menu-panel" aria-haspopup="dialog"><span aria-hidden="true">☰</span> <span class="menu-yazi">Menü</span></button>
   </nav>
+  <div class="menu-perde" id="menu-perde" hidden>
+    <div class="menu-panel" id="menu-panel" role="dialog" aria-modal="true" aria-labelledby="menu-baslik">
+      <div class="menu-bas">
+        <b class="menu-baslik" id="menu-baslik">Menü</b>
+        <button type="button" class="menu-kapat" id="menu-kapat" aria-label="Kapat">✕</button>
+      </div>
+      <div class="menu-liste">
+        <a href="#/tekrar" data-r="tekrar">Tekrar</a>
+        <a href="#/yol" data-r="yol">Yol haritası</a>
+        <a href="#/yds" data-r="yds" id="menu-yds" hidden>YDS</a>
+        <a href="#/sbs" data-r="sbs">SBS</a>
+        <a href="#/ilerleme" data-r="ilerleme">İlerleme</a>
+      </div>
+      <div class="menu-ayrac">
+        <button type="button" class="menu-degistir" id="degistir">Profil değiştir</button>
+      </div>
+    </div>
+  </div>
   <noscript>Bu site için JavaScript gerekli.</noscript>
   <script src="kutuphane/supabase-2.120.0.js"></script>
-  <script type="module" src="app.js?v=58"></script>
+  <script type="module" src="app.js?v=59"></script>
 </body>
 </html>

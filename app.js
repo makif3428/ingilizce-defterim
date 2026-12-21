@@ -9,7 +9,7 @@ import { OKUMALAR, OKUMA } from './okuma.js?v=8';
 import { DESTELER, DESTE } from './desteler.js?v=5';
 import { MESLEKI_ALANLAR, MESLEKI_SORULAR, MESLEKI_DESTELER } from './mesleki.js?v=4';
 import { GOREVLER, BOLUMLER } from './agac-veri.js?v=1';
-import { t, yuzdeYaz, dilLocale, dilAyarla, dilKod, dilSecimi, dilSecimiYaz, dilBelirle } from './dil.js?v=3';
+import { t, yuzdeYaz, dilLocale, dilAyarla, dilKod, dilSecimi, dilSecimiYaz, dilBelirle } from './dil.js?v=4';
 import { yolKur } from './yol.js?v=3';
 import { ydsKur } from './yds.js?v=2';
 import { sbsIstatistikKur } from './sbs-istatistik.js?v=1';
@@ -1146,9 +1146,16 @@ function altSeviyeKarti() {
 // ---------- arayüz dili (dil.js) ----------
 // Profilin seçimi (Otomatik / Türkçe / English) ve seviyesi dili belirler; profil yokken ve yönetici panelinde Türkçe.
 function kabukDil() {
-  const m = { '': 'Bugün', konular: 'Görevler', kelimeler: 'Kelimeler', sbs: 'SBS', ilerleme: 'İlerleme' };
-  document.querySelectorAll('.alt a').forEach(a => { if (m[a.dataset.r] !== undefined) a.textContent = t(m[a.dataset.r]); });
-  document.getElementById('degistir').textContent = t('Değiştir');
+  const m = {
+    '': t('Bugün'), konular: t('Görevler'), kelimeler: t('Kelimeler'),
+    sbs: t('SBS'), ilerleme: t('İlerleme'), tekrar: t('Tekrar'), yol: t('Yol haritası'),
+  };
+  document.querySelectorAll('#alt a, #menu-panel a').forEach(a => { if (m[a.dataset.r] !== undefined) a.textContent = m[a.dataset.r]; });
+  document.getElementById('alt').setAttribute('aria-label', t('Ana menü'));
+  document.querySelector('#menu-dugme .menu-yazi').textContent = t('Menü');
+  document.getElementById('menu-baslik').textContent = t('Menü');
+  document.getElementById('menu-kapat').setAttribute('aria-label', t('Kapat'));
+  document.getElementById('degistir').textContent = t('Profil değiştir');
   const logo = document.querySelector('.logo');
   if (logo?.lastChild?.nodeType === 3) logo.lastChild.textContent = ' ' + t('İngilizce Defterim');
   document.title = t('İngilizce Defterim');
@@ -1167,10 +1174,41 @@ function dilKarti() {
     h('p', { class: 'soluk kucuk', style: 'margin:8px 0 0' }, t('Sadece arayüz (düğmeler, menüler, uyarılar) değişir; konu anlatımları ve açıklamalar Türkçe kalır.')));
 }
 
+const MENU_ROTA = new Set(['sbs', 'ilerleme', 'yds', 'tekrar', 'yol']);
+const menuPerde = document.getElementById('menu-perde');
+const menuPanel = document.getElementById('menu-panel');
+const menuDugme = document.getElementById('menu-dugme');
+let menuAcik = false;
+
+function menuAc() {
+  if (menuAcik) return;
+  menuAcik = true;
+  document.getElementById('menu-yds').hidden = !YDS.acik();
+  menuPerde.hidden = false;
+  menuDugme.setAttribute('aria-expanded', 'true');
+  document.body.classList.add('menu-acik');
+  try { history.pushState({ menu: true }, '', location.href); } catch { /* yok say */ }
+  const hedef = menuPanel.querySelector('a.aktif:not([hidden])')
+    || menuPanel.querySelector('a:not([hidden])')
+    || menuPanel.querySelector('button:not([hidden])');
+  hedef?.focus();
+}
+
+function menuKapat({ gecmis = true, odak = true } = {}) {
+  if (!menuAcik) return;
+  menuAcik = false;
+  menuPerde.hidden = true;
+  menuDugme.setAttribute('aria-expanded', 'false');
+  document.body.classList.remove('menu-acik');
+  if (odak && !document.getElementById('alt').hidden) menuDugme.focus();
+  if (gecmis && history.state?.menu) history.back();
+}
+
 function setKabuk(acik) {
   document.getElementById('ust').hidden = !acik;
   document.getElementById('alt').hidden = !acik;
   if (acik) document.getElementById('kim').textContent = S.profil?.ad || '';
+  else if (menuAcik) menuKapat({ gecmis: !!history.state?.menu, odak: false });
 }
 
 // ---------- sayfalar ----------
@@ -1355,7 +1393,7 @@ async function sayfaGorevKitabi() {
   window.addEventListener('resize', boyla);
   window.addEventListener('hashchange', () => window.removeEventListener('resize', boyla), { once: true });
   try {
-    const { kitapAc } = await import('./agac.js?v=19');
+    const { kitapAc } = await import('./agac.js?v=20');
     if (kap.isConnected) kitapAc(kap, window.ingKopru);
   } catch (e) {
     kap.replaceChildren(h('div', { class: 'kart' }, h('p', {}, t('Görev kitabı yüklenemedi. İnternete bağlanıp sayfayı yenile.'))));
@@ -2665,6 +2703,7 @@ const SBS_ISTAT = sbsIstatistikKur({ h, sb, hepsiniCek, satirCubuk, konuAdi, SBS
 
 // ---------- yönlendirme ----------
 function yonlendir() {
+  if (menuAcik) menuKapat({ gecmis: false, odak: false });
   const [r, p, alt] = location.hash.replace(/^#\/?/, '').split('/');
   if (r === 'yonetici') { dilUygula('tr'); return sayfaYonetici(p, alt); }
   dilUygula();
@@ -2672,8 +2711,24 @@ function yonlendir() {
   if (!S.profil.seviye) return seviyeSecEkrani();
   setKabuk(true);
   if (r !== 'okuma') akis = null; // günlük akıştan başka sayfaya çıkıldı
-  document.querySelectorAll('.alt a').forEach(a => a.classList.toggle('aktif',
-    a.dataset.r === (r || '') || ((r === 'konu' || r === 'mesleki') && a.dataset.r === 'konular') || (r === 'kelime-tekrar' && a.dataset.r === 'kelimeler') || ((r === 'okuma' || r === 'dinle' || r === 'konus' || r === 'yds') && a.dataset.r === '') || (r === 'deste' && a.dataset.r === 'kelimeler')));
+  const aktifRota = r === 'konular' || r === 'konu' || r === 'mesleki' ? 'konular'
+    : r === 'kelimeler' || r === 'kelime-tekrar' || r === 'deste' ? 'kelimeler'
+    : MENU_ROTA.has(r) ? r
+    : '';
+  const menuSecili = MENU_ROTA.has(aktifRota);
+  document.getElementById('menu-yds').hidden = !YDS.acik();
+  document.querySelectorAll('#alt a').forEach(a => {
+    const secili = a.dataset.r === aktifRota;
+    a.classList.toggle('aktif', secili);
+    if (secili) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
+  menuDugme.classList.toggle('aktif', menuSecili);
+  if (menuSecili) menuDugme.setAttribute('aria-current', 'true'); else menuDugme.removeAttribute('aria-current');
+  document.querySelectorAll('#menu-panel a').forEach(a => {
+    const secili = a.dataset.r === aktifRota;
+    a.classList.toggle('aktif', secili);
+    if (secili) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
   if (r === 'konular') return sayfaGorevKitabi();
   if (r === 'yds') return YDS.sayfa(p);
   if (r === 'yol') return YOL.sayfaYol();
@@ -2691,6 +2746,40 @@ function yonlendir() {
     return sayfaBugun();
 }
 window.addEventListener('hashchange', yonlendir);
+window.addEventListener('popstate', () => { if (menuAcik) menuKapat({ gecmis: false, odak: true }); });
+menuDugme.addEventListener('click', () => (menuAcik ? menuKapat({ gecmis: true, odak: true }) : menuAc()));
+document.getElementById('menu-kapat').addEventListener('click', () => menuKapat({ gecmis: true, odak: true }));
+menuPerde.addEventListener('click', e => { if (e.target === menuPerde) menuKapat({ gecmis: true, odak: true }); });
+menuPanel.addEventListener('click', e => {
+  const a = e.target.closest?.('a[href^="#"]');
+  if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  e.preventDefault();
+  const hedef = a.getAttribute('href'), simdi = location.hash || '#/';
+  const ayni = hedef === simdi || (hedef === '#/' && simdi === '#');
+  const gecmiste = menuAcik && !!history.state?.menu;
+  menuKapat({ gecmis: false, odak: false });
+  if (ayni) {
+    if (gecmiste) history.back();
+    yonlendir();
+  } else if (gecmiste) {
+    location.replace(hedef);
+  } else {
+    location.hash = hedef;
+  }
+});
+document.addEventListener('keydown', e => {
+  if (!menuAcik) return;
+  if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); menuKapat({ gecmis: true, odak: true }); return; }
+  if (e.key !== 'Tab') return;
+  const odaklar = [...menuPanel.querySelectorAll('a, button')].filter(el => !el.hidden && !el.disabled);
+  if (!odaklar.length) return;
+  const ilk = odaklar[0], son = odaklar[odaklar.length - 1];
+  if (e.shiftKey) {
+    if (document.activeElement === ilk || !menuPanel.contains(document.activeElement)) { e.preventDefault(); son.focus(); }
+  } else if (document.activeElement === son || !menuPanel.contains(document.activeElement)) {
+    e.preventDefault(); ilk.focus();
+  }
+}, true);
 // Zaten o adresteyken aynı adrese giden bağlantı (ör. oturum sonunda "Ana sayfaya dön", alt menüde "Bugün")
 // hashchange üretmez; sayfa takılı kalırdı. Burada elle yeniden çizilir.
 document.addEventListener('click', e => {
@@ -2701,9 +2790,12 @@ document.addEventListener('click', e => {
 });
 
 document.getElementById('degistir').addEventListener('click', async () => {
+  const gecmiste = menuAcik && !!history.state?.menu;
+  menuKapat({ gecmis: false, odak: false });
   const id = S.profil?.id;
   localStorage.removeItem(PROFIL_ANAHTAR);
-  S.profil = null; dilUygula(); location.hash = '#/secim';
+  S.profil = null; dilUygula();
+  if (gecmiste) location.replace('#/secim'); else location.hash = '#/secim';
   // Aynı cihazı kullanan biri başka profile PIN'siz geçemesin: anahtar unutulur.
   // Gönderilmemiş kaydı varsa anahtar, kayıtlar gidene kadar kalır (internet gelince kuyruk gidip anahtar silinir).
   // Profil listesi internetsiz yüklenemediyse anahtarın varlığı PIN'li olduğunu gösterir.
