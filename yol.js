@@ -61,8 +61,15 @@ export function yolKur(ctx) {
       else { const q = gramerSorusu(c); if (q) { tur = 'gramer'; sev = konuSev(q); } }
       if (tur) liste[tur].push({ dogru: !!c.dogru, s: sev ? sevSira(sev) : -1 });
     }
+    // Son 1000 cevaptan eski cevaplar S.eski.konular'da (konu başına son 10) özetlidir; ham pencerede 30'dan az cevap kalan
+    // beceri bunlarla tamamlanır, yoksa çok çalışmış ama son 1000 cevapta o beceriyi az çözen kişi "Az veri" görürdü (#76).
+    const eskiKonu = S.eski?.konular || {};
+    const eskiSon = tur => (tur === 'gramer'
+      ? Object.entries(eskiKonu).filter(([id]) => !MESLEKI_ALANLAR[id] && (KONULAR[id] || String(id).startsWith('gorev_'))).flatMap(([, e]) => e.son || [])
+      : eskiKonu[tur]?.son || []);
     const sonuc = {};
-    for (const [tur, hepsi] of Object.entries(liste)) {
+    for (const [tur, ham] of Object.entries(liste)) {
+      const hepsi = ham.length >= 30 ? ham : [...ham, ...eskiSon(tur).slice(0, 30 - ham.length).map(d => ({ dogru: !!d, s: -1 }))];
       let l = hepsi;
       if (tur !== 'kelime') {
         const yakin = hepsi.filter(x => x.s === cur || x.s === cur - 1);
@@ -398,5 +405,5 @@ export function yolKur(ctx) {
       h('a', { class: 'btn hayalet tam', href: '#/yol' }, t('🧭 Yol haritasına dön'))));
   }
 
-  return { sayfaYol, sayfaTekrar, bugunKarti, ozetKarti };
+  return { sayfaYol, sayfaTekrar, bugunKarti, ozetKarti, beceriDurumu };
 }

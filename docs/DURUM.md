@@ -3,6 +3,12 @@
 Son güncelleme: 2026-12-21 19:30 (Akif'in Claude'u). Akif'in limiti bittiğinde işi Karpuz devralsın diye yazıldı.
 Kod bilgisi `CLAUDE.md`'de; burada ne yapıldı, nerede kalındı ve sırada ne var yazıyor.
 
+## 2026-12-21: hız ve erişilebilirlik (#77, #78)
+- **Sürümler:** `app.js?v=64`, `style.css?v=24`, `agac.js?v=25`, `agac.css?v=14`, `yds.js?v=3`, `yol.js?v=4`, `kutu.js?v=1`, `sw.js` `defter-v35`. Migration yok.
+- **#77:** YDS dosyaları yalnız gereken profilde iner. Ağ 4 saniyede yanıt vermezse önbellekteki kopya açılır; yarım kurulum eski önbelleği silmez.
+- **#78:** Kontrast en az 4,5; duyuru yalnız geri bildirim alanlarında; görev penceresinde odak içeride kalır; dokunma alanları 44 px; iPhone simgesi eklendi.
+- **#79:** Kutu hesabı `kutu.js`'e ayrıldı ve testleri yazıldı. **#76:** Yol haritası son 1000 cevaptan eskisini de sayar.
+
 ## 2026-12-21: tekrar dengesi, günlük hedef, yönetici çıkışı, 99 soru
 - **Sürümler:** `app.js?v=63`, `agac.js?v=24`, `sorular.js?v=16`, `ceviri.js?v=8`, `agac-sorular.js?v=11`, `agac-detayli.js?v=4`, `sbs_sorular.js?v=5`, `pratik_ek.js?v=3`, `sw.js` `defter-v34`.
 - **#70 [Akif]:** Günlük tur 15 soru kalır. Geciken tekrar 10'u aşınca en çok 13 tekrar + en az 2 yeni soru gelir (`gunlukPay()`).

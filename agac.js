@@ -114,7 +114,8 @@ let secim = { ...VARSAYILAN_SECIM };
 const kaydet = () => localStorage.setItem(secimAnahtari(), JSON.stringify(secim));
 
 // Kitabın düğümleri kitapAc'ta kurulur (sitede her açılışta yeniden)
-let yan, baslik, kaydir, ayrinti, pencere;
+let yan, baslik, kaydir, ayrinti, pencere, kitapKutusu;
+let acanOdak = null; // pencere açılmadan önce odaktaki düğme: kapanınca odak ona döner
 
 // Sitenin içindeyken okuma, deste, mesleki dil ve seviye sınavı sitenin kendi sayfalarında açılır
 // (burada cevaplı liste olarak gösterilmez; seviye sınavının cevapları da görünmez).
@@ -285,8 +286,9 @@ function agacCiz(sev, bolumId) {
       type: 'button',
       class: `gorev ${d}${soluk ? ' siradaki' : ''}${g.sev !== sev ? ' baska-seviye' : ''}${yeniAcilan.has(g.id) ? ' parla' : ''}${secim.tur === 'gorev' && secim.id === g.id ? ' secili' : ''}`,
       style: `left:${m.x}px;top:${m.y}px`,
-      title: g.ogretir,
+      title: g.ogretir, 'data-gorev-id': g.id,
       onclick: () => {
+        acanOdak = { gorev: g.id, el: null }; // sec() çizimi yeniler; kapanınca odak bu görevin düğmesine döner
         sec({ tur: 'gorev', id: g.id });
         pencereAc(g.id);
       },
@@ -599,7 +601,33 @@ function pencereKapat() {
   testSuruyor = false;
   pencere.hidden = true;
   pencere.replaceChildren();
+  if (kitapKutusu) kitapKutusu.inert = false;
   hepsiniCiz();
+  // Odak, pencereyi açan görev düğmesine (çizim yenilendiği için kimliğiyle bulunur) ya da açan düğmeye döner
+  const kok = pencere.getRootNode(), a = acanOdak; acanOdak = null;
+  const hedef = (a?.gorev && kok.querySelector?.(`.gorev[data-gorev-id="${a.gorev}"]`)) || (a?.el?.isConnected ? a.el : null);
+  hedef?.focus();
+}
+
+// Pencere açılınca arkadaki kitap etkisiz olur (odak içeride kalır) ve odak pencereye alınır.
+function pencereGoster() {
+  const kok = pencere.getRootNode();
+  if (pencere.hidden && !acanOdak) {
+    const a = kok.activeElement;
+    acanOdak = a && a !== kok.host ? { gorev: a.dataset?.gorevId || null, el: a } : null;
+  }
+  pencere.hidden = false;
+  if (kitapKutusu) kitapKutusu.inert = true;
+  if (!pencere.contains(kok.activeElement)) (pencere.querySelector('.btn:not([disabled]), .sik, button:not([disabled])') || pencere.querySelector('[role=dialog]'))?.focus();
+}
+function pencereOdakTuzagi(e) {
+  if (e.key !== 'Tab' || pencere.hidden) return;
+  const kok = pencere.getRootNode();
+  const odaklar = [...pencere.querySelectorAll('a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])')].filter(el => !el.disabled && !el.hidden && el.offsetParent !== null);
+  if (!odaklar.length) { e.preventDefault(); return; }
+  const ilk = odaklar[0], son = odaklar[odaklar.length - 1], simdi = kok.activeElement;
+  if (e.shiftKey && (simdi === ilk || !pencere.contains(simdi))) { e.preventDefault(); son.focus(); }
+  else if (!e.shiftKey && (simdi === son || !pencere.contains(simdi))) { e.preventDefault(); ilk.focus(); }
 }
 
 function pencereKutu(g, ...icerik) {
@@ -648,7 +676,7 @@ function pencereAc(id) {
           DERSLER[id] && d !== 'tamam'
             ? h('button', { type: 'button', class: 'btn', onclick: () => dersGoster(g, 0) }, t('Derse başla'))
             : h('button', { type: 'button', class: 'btn', onclick: basla }, d === 'tamam' ? t('Tekrar çöz') : eksik.length ? t('Yine de başla') : t('Başla'))))));
-  pencere.hidden = false;
+  pencereGoster();
   pencere.querySelector('.btn:not([disabled])')?.focus();
 }
 
@@ -666,7 +694,7 @@ function dersGoster(g, i) {
   let deneKalan = kart.dene ? kart.dene.length : 0;
   if (deneKalan) ileri.disabled = true;
   const deneSorusu = q => {
-    const ipucu = h('div', { class: 'geri-bildirim' });
+    const ipucu = h('div', { class: 'geri-bildirim', 'aria-live': 'polite' });
     const siklar = h('div', { class: 'siklar-btn yan' }, karistir(q.c.map((_, j) => j)).map(j => h('button', {
       type: 'button',
       class: 'sik',
@@ -713,7 +741,7 @@ function dersGoster(g, i) {
         !son ? h('button', { type: 'button', class: 'link', onclick: () => testBaslat(g.id) }, t('Dersi atla')) : null,
         ileri)));
   pencere.replaceChildren(pencereKutu(g, govde));
-  pencere.hidden = false;
+  pencereGoster();
   if (!ileri.disabled) ileri.focus();
 }
 
@@ -730,7 +758,7 @@ function soruGoster(g, ts) {
   const q = ts.sira[ts.i];
   const kalan = ts.sira.length;
   let cevaplandi = false, kararBekliyor = false;
-  const geri = h('div', { class: 'geri-bildirim' });
+  const geri = h('div', { class: 'geri-bildirim', 'aria-live': 'polite' });
   const ileri = h('button', { type: 'button', class: 'btn', hidden: '', onclick: () => sonraki() }, t('Devam'));
   let kontrolBtn = null;
 
@@ -840,7 +868,7 @@ function soruGoster(g, ts) {
     geri,
     h('div', { class: 'pencere-alt sag' }, ileri));
   pencere.replaceChildren(pencereKutu(g, govde));
-  pencere.hidden = false;
+  pencereGoster();
 }
 
 // 3. Sonuç: geçtiyse görev biter, açılan görevler parlar
@@ -902,9 +930,11 @@ export function kitapAc(kapsayici, kopruNesnesi = null) {
   pencere.addEventListener('click', e => {
     if (e.target === pencere) pencereKapat();
   });
+  pencere.addEventListener('keydown', pencereOdakTuzagi);
+  kitapKutusu = h('div', { class: 'kitap' + (kopru ? ' gomulu' : '') }, yan, h('section', { class: 'kitap-sag' }, baslik, kaydir), ayrinti);
   kok.replaceChildren(
-    h('link', { rel: 'stylesheet', href: 'agac.css?v=13' }),
-    h('div', { class: 'kitap' + (kopru ? ' gomulu' : '') }, yan, h('section', { class: 'kitap-sag' }, baslik, kaydir), ayrinti),
+    h('link', { rel: 'stylesheet', href: 'agac.css?v=14' }),
+    kitapKutusu,
     pencere);
   hepsiniCiz();
 }

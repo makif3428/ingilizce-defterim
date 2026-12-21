@@ -1,23 +1,29 @@
 /* İngilizce Defterim — service worker
    Görevi: siteyi internetsiz de açılabilir kılmak.
 
-   - Kendi dosyalarımız: önce internet, olmazsa telefondaki kopya. Böylece
-     güncelleme yapınca herkese yeni sürüm iner; internet yoksa son kopya açılır.
+   - Kendi dosyalarımız: önce internet (zayıf internette ZAMAN_ASIMI sonra telefondaki kopya),
+     olmazsa telefondaki kopya. Böylece güncelleme yapınca herkese yeni sürüm iner.
+   - ?v=N ekli modüller değişmez sayılır: tam adresiyle kayıtlıysa doğrudan kopyadan verilir.
+     Açık sayfa eski sürümdeyken yeni dosya karışmasın diye her sürüm kendi adresiyle saklanır.
    - Supabase kütüphanesi de kendi dosyamızdır (kutuphane/, sabit sürüm).
    - Supabase veri istekleri hiç önbelleğe alınmaz; internetsiz yazılanlar
      app.js'teki kuyrukta bekler.
    Dosya listesi değişirse SURUM'ü artır; eski önbellek silinir. */
 
-const SURUM = 'defter-v34';
+const SURUM = 'defter-v35';
 // Hazır sesler (Supabase kovası, mp3): önce telefondaki kopya. Sürüm değişse de silinmez; dosya adı içeriğin özetidir.
 const SES_ONBELLEK = 'defter-sesler';
+const ZAMAN_ASIMI = 4000; // ms: ağ bu sürede yanıt vermezse telefondaki kopya verilir
+// Ağ bir kez zaman aşımına uğrayınca bir süre beklenmez: yoksa birbirini çağıran modüllerin her halkası 4 sn daha bekletir.
+const YAVAS_SURE = 30000;
+let yavasBitis = 0;
 const SES_YOLU = '/storage/v1/object/public/ing-sesler/';
 
 const DOSYALAR = [
   './', './index.html', './style.css', './app.js', './config.js', './kutuphane/supabase-2.120.0.js',
-  './sorular.js', './sbs_sorular.js', './pratik_ek.js', './pratik_ek2.js', './pratik_ek3.js', './pratik_ek4.js', './pratik_ek5.js', './ceviri.js', './okuma.js', './desteler.js', './mesleki.js',
+  './kutu.js', './sorular.js', './sbs_sorular.js', './pratik_ek.js', './pratik_ek2.js', './pratik_ek3.js', './pratik_ek4.js', './pratik_ek5.js', './ceviri.js', './okuma.js', './desteler.js', './mesleki.js',
   './agac.html', './agac.css', './agac.js', './agac-veri.js', './agac-sorular.js', './agac-esleme.js', './agac-dersler.js', './agac-detayli.js', './yol.js', './yds.js', './yds_sorular.js', './yds_desteler.js', './sbs-istatistik.js', './karsilama.js', './dil.js', './dil-en.js',
-  './icon.svg', './manifest.webmanifest',
+  './icon.svg', './apple-touch-icon.png', './manifest.webmanifest',
 ];
 
 // ?v=14 gibi sürüm ekleri anahtardan atılır: her dosyanın tek kopyası tutulur.
@@ -31,11 +37,18 @@ const anahtar = url => {
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const onbellek = await caches.open(SURUM);
-    // Tek dosya inmezse kurulumun tamamı çökmesin.
-    await Promise.allSettled(DOSYALAR.map(async d => {
-      const yanit = await fetch(d, { cache: 'no-cache' });
-      if (yanit.ok) await onbellek.put(anahtar(d), yanit);
-    }));
+    // Yarım iner de kurulum başarılı sayılırsa eski sürümün önbelleği silinir ve site yarım dosyayla kalır.
+    // Bu yüzden tek dosya bile inmezse kurulum başarısız olur: eski sürüm çalışmaya devam eder, tarayıcı sonra yeniden dener.
+    try {
+      await Promise.all(DOSYALAR.map(async d => {
+        const yanit = await fetch(d, { cache: 'no-cache' });
+        if (!yanit.ok) throw new Error(d + ' ' + yanit.status);
+        await onbellek.put(anahtar(d), yanit);
+      }));
+    } catch (e) {
+      await caches.delete(SURUM);
+      throw e;
+    }
     await self.skipWaiting();
   })());
 });
@@ -43,7 +56,8 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     const adlar = await caches.keys();
-    await Promise.all(adlar.filter(ad => ad !== SURUM && ad !== SES_ONBELLEK).map(ad => caches.delete(ad)));
+    // Yalnız bu sitenin önbellekleri ('defter-' ile başlayanlar) silinir; sesler ve başka sitelerinkiler kalır.
+    await Promise.all(adlar.filter(ad => ad.startsWith('defter-') && ad !== SURUM && ad !== SES_ONBELLEK).map(ad => caches.delete(ad)));
     await self.clients.claim();
   })());
 });
@@ -63,12 +77,34 @@ self.addEventListener('fetch', event => {
 
   // Supabase ve diğer dış adresler doğrudan ağa gider.
   if (url.origin !== self.location.origin) return;
-
-  const k = anahtar(istek.url);
-  event.respondWith(
-    fetch(istek).then(yanit => {
-      if (yanit.ok) { const kopya = yanit.clone(); caches.open(SURUM).then(o => o.put(k, kopya)).catch(() => {}); }
-      return yanit;
-    }).catch(async () => (await caches.match(k)) || (istek.mode === 'navigate' ? caches.match(anahtar('./')) : Response.error()))
-  );
+  event.respondWith(dosyaVer(istek, url));
 });
+
+async function dosyaVer(istek, url) {
+  const k = anahtar(istek.url);
+  const surumlu = url.searchParams.has('v');
+  const onbellek = await caches.open(SURUM);
+  // ?v=N'li modülün o sürümü kayıtlıysa doğrudan ver: karışık sürüm olmaz, ağ da beklenmez.
+  if (surumlu) { const tam = await onbellek.match(istek.url); if (tam) return tam; }
+  const kayit = () => onbellek.match(k).then(y => y || (istek.mode === 'navigate' ? onbellek.match(anahtar('./')) : undefined));
+  const ag = fetch(istek).then(yanit => {
+    if (yanit.ok) {
+      onbellek.put(k, yanit.clone()).catch(() => {});
+      if (surumlu) onbellek.put(istek.url, yanit.clone()).catch(() => {});
+    }
+    return yanit;
+  });
+  try {
+    // Ağ yavaşsa ve kopya varsa kopya verilir; ağ yanıtı yine de arkada önbelleğe yazılır.
+    const bekleme = Date.now() < yavasBitis ? 0 : ZAMAN_ASIMI;
+    let agGeldi = false; ag.then(() => { agGeldi = true; }, () => { agGeldi = true; });
+    const yavas = new Promise(coz => setTimeout(() => coz(null), bekleme)).then(async () => {
+      const kopya = await kayit();
+      if (kopya && !agGeldi && bekleme) yavasBitis = Date.now() + YAVAS_SURE;
+      return kopya || ag;
+    });
+    return await Promise.race([ag, yavas]);
+  } catch {
+    return (await kayit()) || Response.error();
+  }
+}
