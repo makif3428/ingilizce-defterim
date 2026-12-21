@@ -1317,6 +1317,16 @@ function zayifPratik(idler) {
   oturum({ baslik: t('Zayıf konular'), sorular: karistir(sorular).slice(0, 10), kaynak: 'pratik', yeniden: () => zayifPratik(idler) });
 }
 
+// #70: günün gramer turu OTURUM_BOYU soru olarak kalır. Vadesi gelen tekrar GECIKEN_ESIK'e kadar eskisi gibi
+// (en çok 10 tekrar, en az 5 yeni); eşiği aşınca tekrar payı 13'e kadar çıkar, yeni soru buna göre azalır.
+// Yeni soru hiç sıfırlanmaz (en az 2): tamamen kesilirse yeni konu öğrenilmez ve çalışma tekrar yığınından ibaret kalır;
+// 2 soru akışı canlı tutar, yığın yine de her gün erir.
+const GECIKEN_ESIK = 10, TEKRAR_TAVAN = 13, EN_AZ_YENI = 2;
+function gunlukPay(bekleyen) {
+  if (bekleyen <= GECIKEN_ESIK) { const tekrar = bekleyen; return { tekrar, yeni: Math.max(OTURUM_BOYU - tekrar, 5) }; }
+  const tekrar = Math.min(bekleyen, TEKRAR_TAVAN);
+  return { tekrar, yeni: Math.max(OTURUM_BOYU - tekrar, EN_AZ_YENI) };
+}
 // Günlük akış: gramer tekrarı -> kelime tekrarı -> günün okuması (boş adım atlanır)
 // sorular verilmezse (yarım kalan gramer adımı sürdürülürken) yalnız gramerden sonraki adımlar kurulur
 function gunlukAdimlari(sorular) {
@@ -1335,8 +1345,10 @@ function gunlukKos(adimlar, n, kaydir = 0) {
 }
 function gunlukBaslat() {
   akis = null;
-  const vade = vadeSirala(vadesiGelen(S.kutular)).slice(0, 10).map(k => SORU[k.soru_id]);
-  const yeni = yeniSorular(Math.max(OTURUM_BOYU - vade.length, 5));
+  const tumVade = vadeSirala(vadesiGelen(S.kutular));
+  const { tekrar, yeni: yeniAdet } = gunlukPay(tumVade.length);
+  const vade = tumVade.slice(0, tekrar).map(k => SORU[k.soru_id]);
+  const yeni = yeniSorular(yeniAdet);
   const adimlar = gunlukAdimlari(karistir([...vade, ...yeni]));
   if (!adimlar.length) return toast(t('Şu an sorulacak soru kalmadı. Yarın yeni tekrarların olacak!'));
   gunlukKos(adimlar, 0);
