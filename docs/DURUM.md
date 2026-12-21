@@ -12,7 +12,7 @@ Kod bilgisi `CLAUDE.md`'de; burada ne yapıldı, nerede kalındı ve sırada ne 
 - **#65:** Kalan 25 göreve 99 soru; bütün görevlerde en az 15 soru var. **#74:** eski sorulardaki hatalar düzeltildi.
 
 ## 2026-12-21: altyapı (#79, #80, #81)
-- **Testler (#79):** `node --test tests/` (31 test, paket kurulumu yok): cevap karşılaştırma, soru dosyalarında içerik denetimi, `?v=` tutarlılığı, söz dizimi, `dil-kontrol.py`. PR'larda `.github/workflows/test.yml` çalıştırır. Tekrar kutusu mantığı `app.js` içinde olduğu için henüz test yok; `app.js`'ten ayrılınca eklenecek.
+- **Testler (#79):** `node --test "tests/*.test.mjs"` (31 test, paket kurulumu yok): cevap karşılaştırma, soru dosyalarında içerik denetimi, `?v=` tutarlılığı, söz dizimi, `dil-kontrol.py`. PR'larda `.github/workflows/test.yml` çalıştırır. Tekrar kutusu mantığı `app.js` içinde olduğu için henüz test yok; `app.js`'ten ayrılınca eklenecek.
 - **Şema (#80):** `supabase/schema/00_baslangic.sql`, canlıdan salt okunur çıkarıldı; boş projede migration'lardan önce çalışır, canlıya uygulanmaz.
 - **Belgeler (#81):** `CLAUDE.md` güncel koda göre düzeltildi, bekleyen ses sayıları listelere yönlendirildi.
 

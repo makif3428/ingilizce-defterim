@@ -5,7 +5,7 @@ Repo: https://github.com/makif3428/ingilizce-defterim · Roadmap: GitHub Project
 **Güncel durum, son yapılanlar ve yapılacaklar: `docs/DURUM.md`** (işe başlamadan oku).
 
 ## Mimari
-- Derlemesiz statik site: `index.html` + ES modülleri. Derleme ve paket yöneticisi yok; testler yalnız Node'un kendi aracıyla (`node --test tests/`, aşağıda).
+- Derlemesiz statik site: `index.html` + ES modülleri. Derleme ve paket yöneticisi yok; testler yalnız Node'un kendi aracıyla (`node --test "tests/*.test.mjs"`, aşağıda).
 - `app.js` ana uygulama (~2800 satır: arayüz, oturumlar, günlük akış, Leitner, kuyruk, ses, Supabase). `style.css` stiller. `config.js` Supabase URL ve publishable anahtar (gizli değil). `sw.js` service worker. `manifest.webmanifest`, `icon.svg`.
 - İçerik dosyaları (veri; mantık yok):
   - `sorular.js`: KONULAR (A1-C1 konu ve kural metinleri), SEVIYE_TESTI, PRATIK; `TUM_SORULAR` hepsini birleştirir (+ `pratik_ek.js` EK, `pratik_ek2.js` EK2, `pratik_ek3.js` EK3, `pratik_ek4.js` EK4, `ceviri.js` CEVIRI; `pratik_ek5.js` YAZMALI şıklı soruları yazmalıya çevirir, kimlik aynı kalır).
@@ -49,5 +49,5 @@ Repo: https://github.com/makif3428/ingilizce-defterim · Roadmap: GitHub Project
 - İşe başlamadan `git pull`. `app.js`'ye aynı anda iki büyük iş açılmaz (çakışır); içerik dosyaları paralel çalışılabilir (ör. desteler bölünerek).
 - PR'ı öteki kişinin Claude'u gözden geçirir. Birleşen her şey canlıya gider; bu yüzden birleştirmeden önce `?v=N` ve `SURUM` artışlarını kontrol et.
 - Yerelde önizleme: `py -3 -m http.server 5181` (Windows), sonra http://localhost:5181. Modüller `file://` ile çalışmaz.
-- **Testler:** `node --test tests/` (Node 22+; paket kurulumu yok, ~10 sn). Kapsam: cevap karşılaştırma (`ceviri.js`), bütün soru dosyalarında içerik denetimi (yinelenen kimlik, aralık dışı cevap, aynı şık, tanımsız konu/görev), `?v=` sürüm tutarlılığı ve `sw.js` listesi, söz dizimi, `tools/dil-kontrol.py` (Python gerekir). PR açılınca `.github/workflows/test.yml` aynısını çalıştırır; kırmızıysa birleştirme. Yeni içerik dosyası ya da soru türü eklenince `tests/icerik.test.mjs` güncellenir.
+- **Testler:** `node --test "tests/*.test.mjs"` (Node 22+; paket kurulumu yok, ~10 sn). Kapsam: cevap karşılaştırma (`ceviri.js`), bütün soru dosyalarında içerik denetimi (yinelenen kimlik, aralık dışı cevap, aynı şık, tanımsız konu/görev), `?v=` sürüm tutarlılığı ve `sw.js` listesi, söz dizimi, `tools/dil-kontrol.py` (Python gerekir). PR açılınca `.github/workflows/test.yml` aynısını çalıştırır; kırmızıysa birleştirme. Yeni içerik dosyası ya da soru türü eklenince `tests/icerik.test.mjs` güncellenir.
 - Sözdizimi için ayrıca `node --check` gerekmez, testler bütün `.js` dosyalarını denetler.
