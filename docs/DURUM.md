@@ -3,6 +3,11 @@
 Son güncelleme: 2026-12-21 19:30 (Akif'in Claude'u). Akif'in limiti bittiğinde işi Karpuz devralsın diye yazıldı.
 Kod bilgisi `CLAUDE.md`'de; burada ne yapıldı, nerede kalındı ve sırada ne var yazıyor.
 
+## 2026-12-21: altyapı (#79, #80, #81)
+- **Testler (#79):** `node --test tests/` (30 test, paket kurulumu yok): cevap karşılaştırma, soru dosyalarında içerik denetimi, `?v=` tutarlılığı, söz dizimi, `dil-kontrol.py`. PR'larda `.github/workflows/test.yml` çalıştırır. Tekrar kutusu mantığı `app.js` içinde olduğu için henüz test yok; `app.js`'ten ayrılınca eklenecek.
+- **Şema (#80):** `supabase/schema/00_baslangic.sql`, canlıdan salt okunur çıkarıldı; boş projede migration'lardan önce çalışır, canlıya uygulanmaz.
+- **Belgeler (#81):** `CLAUDE.md` güncel koda göre düzeltildi, bekleyen ses sayıları listelere yönlendirildi.
+
 ## 2026-12-21: hata düzeltmeleri, ☰ menü, 611 yeni görev sorusu
 - **Sürümler:** `app.js?v=62`, `agac.js?v=23`, `agac-sorular.js?v=10`, `style.css?v=23`, `sw.js` `defter-v33`. Migration yok.
 - **Hatalar (PR 82):** #68, #69, #71, #72, #73, #75 bitti. #70 ve #76'nın kalan kısımlarının kararları issue yorumlarında [Akif].
@@ -24,7 +29,7 @@ Kod bilgisi `CLAUDE.md`'de; burada ne yapıldı, nerede kalındı ve sırada ne 
 - **YDS kelimeleri:** `yds_desteler.js`, 995 kelime, 34 deste, sınavlarda kaç kez çıktığıyla. Ayrıca `desteler.js`'e 8 genel deste.
 - **Yönetici paneli:** SBS istatistikleri (`sbs-istatistik.js`, `#/yonetici/<profil>/sbs`).
 - **Temizlik:** sitedeki ölü Gemini kodu silindi (edge function duruyor, toplu ses oradan yükleniyor).
-- **Bekleyen sesler:** `docs/ses-bekleyen-deste.json` (480), `docs/ses-bekleyen-yds.json` (1990). Eski 16 ses 2026-12-20'de yüklendi, `docs/ses-bekleyen.json` boş. YDS kelimeleri de seslendirilecek, zamanını Akif söyleyecek [Akif, 2026-12-20].
+- **Bekleyen sesler:** `docs/ses-bekleyen-deste.json` ve `docs/ses-bekleyen-yds.json` (sayı için listelere bak; iki listede ortak kayıtlar var). Eski 16 ses 2026-12-20'de yüklendi, `docs/ses-bekleyen.json` boş. YDS kelimeleri de seslendirilecek, zamanını Akif söyleyecek [Akif, 2026-12-20].
 
 ## Nerede kaldık (2026-12-17 20:35)
 - **Canlıda:** `defter-v26`, `app.js?v=55`. #25 (PR #58), A1 hazırlığı (#57) ve sesler (#59, #60) birleşti.
@@ -74,7 +79,7 @@ Supabase'e uygulanan migration'lar: `20261215_ing_kelime_kaynak` (kaynak kısıt
 Akif'in kararları köşeli parantezde (2026-12-16).
 
 ### Sırada
-1. **Bekleyen sesler:** 480 genel deste + 1990 YDS (11'i ortak); zamanını Akif söyler. Hat: `kokoro-ses` skill'i.
+1. **Bekleyen sesler:** `docs/ses-bekleyen-deste.json` + `docs/ses-bekleyen-yds.json` (kayıt sayısı listelere bakılarak sayılır, bazıları iki listede ortak); zamanını Akif söyler. Hat: `kokoro-ses` skill'i.
 2. **Görevlere sesli dinleme soruları** eklenecek (soru türü); sesleri sonra üretilip eklenecek. Bütün görev sorularının seslendirilmesine gerek yok.
 3. ~~Detaylı derslerde kalan yumuşatmalar~~ [2026-12-17: A1/A2 ve siz/sen yapıldı; B1+ derslerinde istenirse ikinci tur].
 4. **Soru havuzunu büyütmek** [Akif 2026-12-17: site kullanılırken yapılacak]: çalışma soruları A1–A2 ve B1–B2 (yazmalı/çeviri ağırlıklı), görev başına soru 10 → 15-20 (yoklamada ezber olmasın). Sesleri hattan geçecek.
