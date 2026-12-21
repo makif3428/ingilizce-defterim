@@ -11,6 +11,7 @@ import { MESLEKI_ALANLAR, MESLEKI_SORULAR, MESLEKI_DESTELER } from './mesleki.js
 import { GOREVLER, BOLUMLER } from './agac-veri.js?v=1';
 import { t, yuzdeYaz, dilLocale, dilAyarla, dilKod, dilSecimi, dilSecimiYaz, dilBelirle } from './dil.js?v=4';
 import { yolKur } from './yol.js?v=3';
+import { ARALIK, OTURUM_BOYU, kutuHesapla, gunlukPay } from './kutu.js?v=1';
 import { ydsKur } from './yds.js?v=2';
 import { sbsIstatistikKur } from './sbs-istatistik.js?v=1';
 import { karsilamaKur } from './karsilama.js?v=2';
@@ -87,9 +88,6 @@ const sb = createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: fa
 const ana = document.getElementById('ana');
 const PROFIL_ANAHTAR = 'ingDefter.profil';
 
-// Leitner kutuları: kutu numarası → kaç gün sonra tekrar
-const ARALIK = { 1: 1, 2: 3, 3: 7, 4: 14, 5: 30, 6: 60 };
-const OTURUM_BOYU = 15;
 
 const S = {
   profiller: [],            // [{id, ad, seviye}]
@@ -603,40 +601,6 @@ async function haftalikYaris() {
   const sonuc = Object.fromEntries(S.profiller.filter(p => p.yarista !== false).map(p => [p.id, { cozulen: 0, dogru: 0 }]));
   for (const r of data || []) if (sonuc[r.profil]) sonuc[r.profil] = { cozulen: r.cozulen, dogru: r.dogru };
   return sonuc;
-}
-
-// Leitner kutu hesabı (saf işlev). Vadesi gelmemiş (eski.sonraki > bugunTarih) soruda doğru cevap
-// (ipuçlu olsa da) kutuyu ve sonraki tarihini değiştirmez; yanlış her zaman 1. kutuya ve yarına alır.
-function kutuHesapla(eski, dogru, { profil, soru_id, konu, ipucu = 0, yalnizYanlis = false, bugunTarih, gunEkleFn, zaman }) {
-  if (eski) {
-    if (!dogru) {
-      return { ...eski, kutu: 1, sonraki: gunEkleFn(1), yanlis_sayisi: eski.yanlis_sayisi + 1, guncelleme: zaman };
-    }
-    if (eski.sonraki > bugunTarih) {
-      return { ...eski, dogru_sayisi: eski.dogru_sayisi + 1, guncelleme: zaman };
-    }
-    if (ipucu) {
-      // İpucuyla bilinen soru kutuda ilerlemez, yakında tekrar sorulur
-      return { ...eski, sonraki: gunEkleFn(ARALIK[eski.kutu]), dogru_sayisi: eski.dogru_sayisi + 1, guncelleme: zaman };
-    }
-    const kutu = Math.min(eski.kutu + 1, 6);
-    return { ...eski, kutu, sonraki: gunEkleFn(ARALIK[kutu]), dogru_sayisi: eski.dogru_sayisi + 1, guncelleme: zaman };
-  }
-  if (dogru && ipucu) {
-    // İpucuyla bilinen soru kutuda ilerlemez, yakında tekrar sorulur
-    return { profil, soru_id, konu, kutu: 1, sonraki: gunEkleFn(1), yanlis_sayisi: 0, dogru_sayisi: 1, guncelleme: zaman };
-  }
-  if (dogru && yalnizYanlis) {
-    // YDS: ilk seferde doğru bilinen soru kutuya girmez, yalnız yanlışlar tekrar edilir
-    return null;
-  }
-  if (!dogru) {
-    // İlk kez yanlış yapılan soru tekrar kutusuna girer
-    return { profil, soru_id, konu, kutu: 1, sonraki: gunEkleFn(1), yanlis_sayisi: 1, dogru_sayisi: 0, guncelleme: zaman };
-  }
-  // İlk seferde doğru bilinen soru da 2. kutuya girer: 3 gün sonra bir kez daha sorulur,
-  // böylece şıkta şansla bilinen yapı da yeniden sınanır (hakem raporu 2026-12-14)
-  return { profil, soru_id, konu, kutu: 2, sonraki: gunEkleFn(ARALIK[2]), yanlis_sayisi: 0, dogru_sayisi: 1, guncelleme: zaman };
 }
 
 async function cevapKaydet(q, dogru, verilen, kaynak, { kutusuz = false, ipucu = 0, yalnizYanlis = false, toplu = null, tur = false } = {}) {
@@ -1327,16 +1291,6 @@ function zayifPratik(idler) {
   oturum({ baslik: t('Zayıf konular'), sorular: karistir(sorular).slice(0, 10), kaynak: 'pratik', yeniden: () => zayifPratik(idler) });
 }
 
-// #70: günün gramer turu OTURUM_BOYU soru olarak kalır. Vadesi gelen tekrar GECIKEN_ESIK'e kadar eskisi gibi
-// (en çok 10 tekrar, en az 5 yeni); eşiği aşınca tekrar payı 13'e kadar çıkar, yeni soru buna göre azalır.
-// Yeni soru hiç sıfırlanmaz (en az 2): tamamen kesilirse yeni konu öğrenilmez ve çalışma tekrar yığınından ibaret kalır;
-// 2 soru akışı canlı tutar, yığın yine de her gün erir.
-const GECIKEN_ESIK = 10, TEKRAR_TAVAN = 13, EN_AZ_YENI = 2;
-function gunlukPay(bekleyen) {
-  if (bekleyen <= GECIKEN_ESIK) { const tekrar = bekleyen; return { tekrar, yeni: Math.max(OTURUM_BOYU - tekrar, 5) }; }
-  const tekrar = Math.min(bekleyen, TEKRAR_TAVAN);
-  return { tekrar, yeni: Math.max(OTURUM_BOYU - tekrar, EN_AZ_YENI) };
-}
 // Günlük akış: gramer tekrarı -> kelime tekrarı -> günün okuması (boş adım atlanır)
 // sorular verilmezse (yarım kalan gramer adımı sürdürülürken) yalnız gramerden sonraki adımlar kurulur
 function gunlukAdimlari(sorular) {
