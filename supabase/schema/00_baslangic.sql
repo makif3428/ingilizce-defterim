@@ -457,10 +457,7 @@ grant execute on function public.ing_seviye_ayarla(text, text, text) to anon, au
 grant execute on function public.ing_yonetici_kur(text) to anon, authenticated;
 grant execute on function public.ing_yonetici_var() to anon, authenticated;
 
--- Canlıda ACL'si hiç ayarlanmamış (varsayılan: PUBLIC çalıştırabilir) olanlar; burada da varsayılan bırakıldı.
--- Hepsi içeride yönetici doğrulaması ya da ing_izinli_profiller() denetimi yapar:
---   ing_izinli_profiller, ing_mesleki_ayarla, ing_pin_ayarla (migration), ing_pin_listele, ing_profil_ekle, ing_seviye_sec,
---   ing_giris (migration), ing_haftalik_yaris (migration)
+-- Burada anılmayan fonksiyonlar varsayılan yetkide kalır; yetki denetimi fonksiyonun içindedir.
 
 -- ---------- ses kovası ----------
 -- Herkese açık okuma (public = true); yazma yalnız service role / edge function ile.

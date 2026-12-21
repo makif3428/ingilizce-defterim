@@ -1,5 +1,5 @@
-import { EK } from './pratik_ek.js?v=2';
-import { CEVIRI } from './ceviri.js?v=7';
+import { EK } from './pratik_ek.js?v=3';
+import { CEVIRI } from './ceviri.js?v=8';
 import { EK2 } from './pratik_ek2.js?v=3';
 import { EK3 } from './pratik_ek3.js?v=5';
 import { EK4 } from './pratik_ek4.js?v=2';

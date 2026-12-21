@@ -3,6 +3,13 @@
 Son güncelleme: 2026-12-21 19:30 (Akif'in Claude'u). Akif'in limiti bittiğinde işi Karpuz devralsın diye yazıldı.
 Kod bilgisi `CLAUDE.md`'de; burada ne yapıldı, nerede kalındı ve sırada ne var yazıyor.
 
+## 2026-12-21: tekrar dengesi, günlük hedef, yönetici çıkışı, 99 soru
+- **Sürümler:** `app.js?v=63`, `agac.js?v=24`, `sorular.js?v=16`, `ceviri.js?v=8`, `agac-sorular.js?v=11`, `agac-detayli.js?v=4`, `sbs_sorular.js?v=5`, `pratik_ek.js?v=3`, `sw.js` `defter-v34`.
+- **#70 [Akif]:** Günlük tur 15 soru kalır. Geciken tekrar 10'u aşınca en çok 13 tekrar + en az 2 yeni soru gelir (`gunlukPay()`).
+- **#76 [Akif]:** "Yanlışlarımı tekrar çöz" günlük hedefe sayılır, yarışa ve istatistiğe girmez (`kaynak: 'tekrar'`, `soru_id` sonunda `~t`).
+- **Yönetici çıkışı:** Migration `20261221_ing_yonetici_cikis`; uygulanmamışsa da çıkış çalışır.
+- **#65:** Kalan 25 göreve 99 soru; bütün görevlerde en az 15 soru var. **#74:** eski sorulardaki hatalar düzeltildi.
+
 ## 2026-12-21: altyapı (#79, #80, #81)
 - **Testler (#79):** `node --test tests/` (30 test, paket kurulumu yok): cevap karşılaştırma, soru dosyalarında içerik denetimi, `?v=` tutarlılığı, söz dizimi, `dil-kontrol.py`. PR'larda `.github/workflows/test.yml` çalıştırır. Tekrar kutusu mantığı `app.js` içinde olduğu için henüz test yok; `app.js`'ten ayrılınca eklenecek.
 - **Şema (#80):** `supabase/schema/00_baslangic.sql`, canlıdan salt okunur çıkarıldı; boş projede migration'lardan önce çalışır, canlıya uygulanmaz.
