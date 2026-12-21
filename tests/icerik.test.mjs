@@ -58,6 +58,15 @@ test('soru kimlikleri bütün dosyalarda benzersiz', () => {
   sorunYoksa(assert, s, 'Yinelenen kimlik');
 });
 
+// Veritabanı sınırı: ing_cevaplar ve ing_kutular 40 (yanlış turunda sona '~t' eklenir, o yüzden 38), ing_sbs_cevaplar 20
+test('soru kimlikleri veritabanı sınırına sığıyor', () => {
+  const uzun = [
+    ...DOSYALAR.flatMap(d => d.liste).filter(q => q.id.length > 38),
+    ...SBS_SORULAR.filter(q => q.id.length > 20),
+  ].map(q => q.id);
+  assert.deepEqual(uzun, []);
+});
+
 test('şıklı sorular: cevap aralıkta, şıklar dolu ve birbirinden farklı', () => {
   const s = [];
   for (const { ad, liste } of DOSYALAR) {

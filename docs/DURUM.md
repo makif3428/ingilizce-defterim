@@ -8,10 +8,11 @@ Kod bilgisi `CLAUDE.md`'de; burada ne yapıldı, nerede kalındı ve sırada ne 
 - **#70 [Akif]:** Günlük tur 15 soru kalır. Geciken tekrar 10'u aşınca en çok 13 tekrar + en az 2 yeni soru gelir (`gunlukPay()`).
 - **#76 [Akif]:** "Yanlışlarımı tekrar çöz" günlük hedefe sayılır, yarışa ve istatistiğe girmez (`kaynak: 'tekrar'`, `soru_id` sonunda `~t`).
 - **Yönetici çıkışı:** Migration `20261221_ing_yonetici_cikis`; uygulanmamışsa da çıkış çalışır.
+- **Tekrar kutusu:** Kimliği 20 karakterden uzun görev sorularının kutusu kaydedilmiyordu; migration `20261221_ing_kutu_kimlik` sınırı 40'a çıkarır.
 - **#65:** Kalan 25 göreve 99 soru; bütün görevlerde en az 15 soru var. **#74:** eski sorulardaki hatalar düzeltildi.
 
 ## 2026-12-21: altyapı (#79, #80, #81)
-- **Testler (#79):** `node --test tests/` (30 test, paket kurulumu yok): cevap karşılaştırma, soru dosyalarında içerik denetimi, `?v=` tutarlılığı, söz dizimi, `dil-kontrol.py`. PR'larda `.github/workflows/test.yml` çalıştırır. Tekrar kutusu mantığı `app.js` içinde olduğu için henüz test yok; `app.js`'ten ayrılınca eklenecek.
+- **Testler (#79):** `node --test tests/` (31 test, paket kurulumu yok): cevap karşılaştırma, soru dosyalarında içerik denetimi, `?v=` tutarlılığı, söz dizimi, `dil-kontrol.py`. PR'larda `.github/workflows/test.yml` çalıştırır. Tekrar kutusu mantığı `app.js` içinde olduğu için henüz test yok; `app.js`'ten ayrılınca eklenecek.
 - **Şema (#80):** `supabase/schema/00_baslangic.sql`, canlıdan salt okunur çıkarıldı; boş projede migration'lardan önce çalışır, canlıya uygulanmaz.
 - **Belgeler (#81):** `CLAUDE.md` güncel koda göre düzeltildi, bekleyen ses sayıları listelere yönlendirildi.
 
