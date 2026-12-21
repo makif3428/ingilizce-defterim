@@ -2503,7 +2503,17 @@ function sbsSinav(D, devam = null) {
 
 // ---------- yönetici ----------
 const yoneticiAcik = () => !!S.yoneticiAnahtar && new Date(S.yoneticiBitis) > new Date();
-function yoneticiCik() { S.yoneticiAnahtar = null; S.yoneticiBitis = null; S.kaldirilanlar = []; }
+function yoneticiCik({ sunucuda = false } = {}) {
+  const anahtar = S.yoneticiAnahtar;
+  S.yoneticiAnahtar = null; S.yoneticiBitis = null; S.kaldirilanlar = [];
+  // Çıkışta anahtar sunucuda da iptal edilir. Yalnız bu anahtar gönderilir; internet ya da fonksiyon yoksa sessizce geçilir, çıkış beklemez.
+  if (sunucuda && anahtar && navigator.onLine !== false) {
+    try {
+      fetch(`${SUPABASE_URL}/rest/v1/rpc/ing_yonetici_cikis`, { method: 'POST', keepalive: true,
+        headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY, 'Content-Type': 'application/json', 'x-ing-anahtar': anahtar }, body: '{}' }).catch(() => {});
+    } catch { /* sessiz */ }
+  }
+}
 // Yönetici işlemleri: yetki "x-ing-anahtar" başlığındaki oturum anahtarından gelir, şifre yalnız girişte gönderilir.
 async function yonRpc(ad, p = {}) {
   const r = await sb.rpc(ad, { sifre: '', ...p });
@@ -2705,7 +2715,7 @@ async function sayfaYonetici(altSayfa, bolum) {
   ekrana(h('section', {}, geri,
     h('h1', { style: 'margin-top:10px' }, 'Yönetici paneli'),
     yarisKarti(), ...kartlar, yeniProfil, kaldirilanKart,
-    h('button', { class: 'btn ikincil tam', onclick: () => { yoneticiCik(); location.hash = S.profil ? '#/' : '#/secim'; } }, 'Yönetici çıkışı')));
+    h('button', { class: 'btn ikincil tam', onclick: () => { yoneticiCik({ sunucuda: true }); location.hash = S.profil ? '#/' : '#/secim'; } }, 'Yönetici çıkışı')));
 }
 
 // ---------- yol haritası ve tekrar (yol.js) ----------
