@@ -123,7 +123,7 @@ export const PRATIK = [
   { id: 'tp3', konu: 'there_plural', t: 'yaz', s: 'I need two ___ (box).', a: ['boxes'], ac: '-x ile biten: -es (boxes).' },
   { id: 'tp4', konu: 'there_plural', t: 'mc', s: 'How many ___ are there in your class?', c: ['person', 'peoples', 'people', 'a people'], a: 2, ac: 'person → people.' },
   // possessive
-  { id: 'po1', konu: 'possessive', t: 'mc', s: 'The dog is eating ___ food.', c: ['it\'s', 'its', 'it', 'his'], a: 1, ac: 'its = onun (sahiplik). it\'s = it is.' },
+  { id: 'po1', konu: 'possessive', t: 'mc', s: 'The dog is eating ___ food.', c: ['it\'s', 'its', 'it', 'itself'], a: 1, ac: 'its = onun (sahiplik). it\'s = it is.' },
   { id: 'po2', konu: 'possessive', t: 'mc', s: 'We love ___ new house.', c: ['us', 'our', 'we', 'ours'], a: 1, ac: 'we → our + isim.' },
   { id: 'po3', konu: 'possessive', t: 'mc', s: 'This is ___ bag.', c: ['Ayşe', 'Ayşe\'s', 'Ayşes', 'of Ayşe'], a: 1, ac: 'İnsanla sahiplik: \'s.' },
   { id: 'po4', konu: 'possessive', t: 'yaz', s: 'They love ___ (they) children very much.', a: ['their'], ac: 'they → their.' },
@@ -171,7 +171,7 @@ export const PRATIK = [
   { id: 'pp1', konu: 'present_perfect', t: 'mc', s: 'I have worked here ___ five years.', c: ['since', 'for', 'ago', 'during'], a: 1, ac: 'Süre: for.' },
   { id: 'pp2', konu: 'present_perfect', t: 'mc', s: 'I ___ him yesterday.', c: ['have seen', 'saw', 'have saw', 'seen'], a: 1, ac: '"yesterday" belli geçmiş zaman: past simple (saw).' },
   { id: 'pp3', konu: 'present_perfect', t: 'yaz', s: 'She ___ (never / be) to Paris.', a: ['has never been', '\'s never been'], ac: 'Deneyim: has never been.' },
-  { id: 'pp4', konu: 'present_perfect', t: 'mc', s: 'Have you finished your work ___?', c: ['already', 'yet', 'still', 'ago'], a: 1, ac: 'Soru ve olumsuzda "yet", sonda.' },
+  { id: 'pp4', konu: 'present_perfect', t: 'mc', s: 'I haven\'t finished my work ___.', c: ['already', 'yet', 'still', 'ago'], a: 1, ac: 'Olumsuz present perfect cümlede "yet" cümlenin sonuna gelir: haven\'t finished ... yet.' },
   // past continuous
   { id: 'pq1', konu: 'past_continuous', t: 'yaz', s: 'At 8 pm yesterday, we ___ (have) dinner.', a: ['were having'], ac: 'Belli bir geçmiş anda süren: were having.' },
   { id: 'pq2', konu: 'past_continuous', t: 'mc', s: 'While she ___, she cut her finger.', c: ['cooked', 'was cooking', 'is cooking', 'cooks'], a: 1, ac: 'While + süren olay: was cooking.' },
@@ -210,7 +210,7 @@ export const PRATIK = [
   // modals past
   { id: 'mp1', konu: 'modals_past', t: 'mc', s: 'She ___ been at home. I saw her at the cinema.', c: ['must have', 'can\'t have', 'should have', 'might have'], a: 1, ac: 'İmkânsız: can\'t have.' },
   { id: 'mp2', konu: 'modals_past', t: 'mc', s: 'I don\'t know where my phone is. I ___ left it in the taxi.', c: ['might have', 'should have', 'can\'t have', 'must'], a: 0, ac: 'Olasılık: might have.' },
-  { id: 'mp3', konu: 'modals_past', t: 'yaz', s: 'You failed. You ___ (study) harder. (should)', a: ['should have studied'], ac: 'Eleştiri: should have + V3.' },
+  { id: 'mp3', konu: 'modals_past', t: 'yaz', s: 'You failed. You ___ (study) harder. (should)', a: ['should have studied', 'should\'ve studied'], ac: 'Eleştiri: should have + V3.' },
   { id: 'mp4', konu: 'modals_past', t: 'mc', s: 'He looks very happy. He ___ passed the exam.', c: ['must have', 'can\'t have', 'shouldn\'t have', 'needn\'t have'], a: 0, ac: 'Güçlü tahmin: must have.' },
   // used to
   { id: 'ut1', konu: 'used_to', t: 'mc', s: 'I\'m not ___ to driving on the left.', c: ['use', 'used', 'using', 'uses'], a: 1, ac: 'be used to + -ing = alışkın olmak.' },
