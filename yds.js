@@ -162,7 +162,7 @@ export function ydsKur(ctx) {
     function goster() {
       const q = sorular[i]; let cevaplandi = false;
       durdur();
-      const geri = h('div'); const devam = h('button', { class: 'btn tam', hidden: true, onclick: () => { i++; i >= sorular.length ? bitir() : goster(); } }, t('Devam'));
+      const geri = h('div', { 'aria-live': 'polite' }); const devam = h('button', { class: 'btn tam', hidden: true, onclick: () => { i++; i >= sorular.length ? bitir() : goster(); } }, t('Devam'));
       const dugmeler = q.c.map((c, idx) => h('button', { class: 'sik yds-sik', type: 'button', onclick: () => {
         if (cevaplandi) return; cevaplandi = true;
         const dogru = idx === q.a;

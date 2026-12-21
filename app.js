@@ -137,7 +137,7 @@ function ipucuMetni(cevap, adim) {
 const ipucuAdimSayisi = cevap => cevap.includes(' ') ? (cevap.split(' ').length > 6 ? 3 : cevap.split(' ').length > 3 ? 2 : 1) : (cevap.length > 6 ? 3 : cevap.length > 3 ? 2 : 1);
 function ipucuAlani(cevap, kullan) {
   let adim = 0; const enCok = ipucuAdimSayisi(cevap);
-  const yazi = h('div', { class: 'ipucu', hidden: true });
+  const yazi = h('div', { class: 'ipucu', hidden: true, 'aria-live': 'polite' });
   const dugme = h('button', { class: 'btn hayalet', type: 'button', onclick: () => {
     adim++; kullan(adim); yazi.hidden = false; yazi.textContent = t('İpucu: ') + ipucuMetni(cevap, adim);
     if (adim >= enCok) dugme.disabled = true; else dugme.textContent = t('Bir ipucu daha');
@@ -831,7 +831,7 @@ function oturum({ baslik, sorular, kaynak, donus = { href: '#/', ad: t('Ana sayf
     if (i >= kuyruk.length) return bitir();
     const { q, tekrar } = kuyruk[i];
     let cevaplandi = false, ipucu = 0;
-    const geri = h('div');
+    const geri = h('div', { 'aria-live': 'polite' });
     const devam = h('button', { class: 'btn tam', hidden: true, onclick: () => { i++; goster(); } }, t('Devam'));
 
     function sonuc(dogru, verilen, not) {
@@ -1808,7 +1808,7 @@ function kelimeTekrar({ enCok = 20, sonra = null, ust = '' } = {}) {
     const ip = ipucuAlani(beklenen, n => { ipucu = n; });
     const kontrol = h('button', { class: 'btn', type: 'submit', style: 'flex:1' }, t('Kontrol et'));
     const bilmiyorum = h('button', { class: 'btn ikincil', type: 'button', onclick: () => sonuclandir(false, '') }, t('Bilmiyorum'));
-    const geri = h('div');
+    const geri = h('div', { 'aria-live': 'polite' });
     const devam = h('button', { class: 'btn tam', hidden: true, onclick: () => { i++; goster(); } }, t('Devam'));
     function sonuclandir(dogru, verilen, yakin) {
       if (bitti) return; bitti = true;
@@ -1893,7 +1893,7 @@ function sayfaDinle() {
     const kontrol = h('button', { class: 'btn', type: 'submit', style: 'flex:1' }, t('Kontrol et'));
     const ip = ipucuAlani(d.cumle, n => { ipucu = n; });
     const atla = h('button', { class: 'btn ikincil', type: 'button', onclick: () => { if (bitti) return; bitti = true; clearTimeout(otomatikSes); oynatici.pause(); i++; goster(); } }, t('Atla'));
-    const geri = h('div');
+    const geri = h('div', { 'aria-live': 'polite' });
     const devam = h('button', { class: 'btn tam', hidden: true, onclick: () => { i++; goster(); } }, t('Devam'));
     const form = h('form', { onsubmit: e => {
       e.preventDefault(); if (bitti || !girdi.value.trim()) return; bitti = true;
@@ -1979,7 +1979,7 @@ function sayfaKonus() {
     const d = liste[i]; let enIyi = null, dinliyor = false, tanima = null;
     const cumle = h('p', { class: 'konus-cumle' }, d.cumle);
     const durum = h('p', { class: 'soluk kucuk ortala', style: 'min-height:1.4em;margin:8px 0 0' }, t('Mikrofona dokun ve cümleyi sesli oku.'));
-    const sonucAlani = h('div');
+    const sonucAlani = h('div', { 'aria-live': 'polite' });
     const ileri = h('button', { class: 'btn tam', onclick: () => sonraki() }, t('Atla'));
     const mikrofon = h('button', { class: 'mikrofon', type: 'button', 'aria-label': t('Söyle'), onclick: () => dinle() }, '🎤');
     function goruntule(p, duyulan) {
@@ -2081,7 +2081,7 @@ function sayfaOkuma(id) {
   });
   const duzMetin = o.metin.replace(/[[\]]/g, '');
   const cevaplar = new Array(o.sorular.length).fill(null);
-  const sonucAlani = h('div');
+  const sonucAlani = h('div', { 'aria-live': 'polite' });
   const sorular = o.sorular.map((s, n) => {
     const sira = karistir(s.c.map((_, k) => k));
     const dugmeler = sira.map(k => h('button', { class: 'sik', type: 'button', onclick: () => {
