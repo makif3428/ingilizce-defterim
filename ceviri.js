@@ -32,7 +32,7 @@ export const CEVIRI = [
   // modals
   C('cv21', 'modals', 'İngilizce konuşabiliyor musun?', ['Can you speak English'], 'Yetenek: Can you + yalın fiil.'),
   C('cv22', 'modals', 'Burada sigara içmemelisin. (yasak)', ['You must not smoke here', 'You cannot smoke here', 'You mustn\'t smoke here', 'You can\'t smoke here'], 'Yasak: mustn\'t / can\'t.'),
-  C('cv23', 'modals', 'Yarın erken kalkmak zorunda değilim.', ['I do not have to get up early tomorrow', 'I do not have to wake up early tomorrow', 'Tomorrow I do not have to get up early'], 'Gerek yok: don\'t have to.'),
+  C('cv23', 'modals', 'Yarın erken kalkmak zorunda değilim.', ['I do not have to get up early tomorrow', 'I do not have to wake up early tomorrow', 'Tomorrow I do not have to get up early', 'Tomorrow I do not have to wake up early', 'I do not need to get up early tomorrow', 'I do not need to wake up early tomorrow', 'Tomorrow I do not need to get up early', 'Tomorrow I do not need to wake up early', 'I need not get up early tomorrow'], 'Gerek yok: don\'t have to.'),
   C('cv24', 'modals', 'Doktora gitmelisin.', ['You should go to the doctor', 'You should see a doctor', 'You should go to a doctor', 'You should go to the doctor\'s'], 'Tavsiye: should.'),
   // present_perfect
   C('cv25', 'present_perfect', 'Hiç Paris\'e gittin mi?', ['Have you ever been to Paris', 'Have you ever been to Paris before', 'Have you been to Paris before', 'Have you ever visited Paris', 'Have you visited Paris before', 'Have you ever gone to Paris'], 'Deneyim: Have you ever been to…'),
