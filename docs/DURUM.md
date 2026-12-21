@@ -1,7 +1,13 @@
 # İngilizce Defterim: durum ve devir notu
 
-Son güncelleme: 2026-12-20 17:30 (Akif'in Claude'u). Akif'in limiti bittiğinde işi Karpuz devralsın diye yazıldı.
+Son güncelleme: 2026-12-21 19:30 (Akif'in Claude'u). Akif'in limiti bittiğinde işi Karpuz devralsın diye yazıldı.
 Kod bilgisi `CLAUDE.md`'de; burada ne yapıldı, nerede kalındı ve sırada ne var yazıyor.
+
+## 2026-12-21: hata düzeltmeleri, ☰ menü, 611 yeni görev sorusu
+- **Sürümler:** `app.js?v=62`, `agac.js?v=23`, `agac-sorular.js?v=10`, `style.css?v=23`, `sw.js` `defter-v33`. Migration yok.
+- **Hatalar (PR 82):** #68, #69, #71, #72, #73, #75 bitti. #70 ve #76'nın kalan kısımlarının kararları issue yorumlarında [Akif].
+- **Alt menü (PR 83, #67):** Bugün, Görevler, Kelimeler, ☰ Menü. Menü sırası: Tekrar, Yol haritası, YDS, SBS, İlerleme, Profil değiştir [Akif].
+- **Görev soruları (#65):** 60 göreve 611 yeni soru (PR 84-86'nın içeriği). A2-B2 parçasındaki 387 sorunun hepsi okundu, 31'i düzeltildi. Yeni soruların sesi yok, `docs/ses-bekleyen.json`'a da henüz eklenmedi; ses işleri şimdilik rafta [Akif].
 
 ## 2026-12-20: giriş denemeleri, yönetici oturumu, yerel kütüphane
 - **Sürümler:** `app.js?v=57`, `sw.js` `defter-v28`. Migration `20261220_ing_guvenlik`.
