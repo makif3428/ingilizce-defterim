@@ -54,12 +54,12 @@ export function ydsKur(ctx) {
     if (V.hazir) return;
     V.hazir = true;
     try {
-      const m = await import('./yds_sorular.js?v=1');
+      const m = await import('./yds_sorular.js?v=2');
       V.parcalar = m.YDS_PARCALAR || {};
       V.sorular = (m.YDS_SORULAR || []).filter(q => q && q.id && q.t === 'mc' && Array.isArray(q.c) && Number.isInteger(q.a) && BOLUMLER.some(b => b.id === q.bolum));
     } catch (e) { console.info('YDS soruları yüklenmedi:', e?.message || e); }
     try {
-      const m = await import('./yds_desteler.js?v=1');
+      const m = await import('./yds_desteler.js?v=2');
       V.desteler = (m.YDS_DESTELER || []).filter(d => d && d.id && Array.isArray(d.kelimeler));
     } catch (e) { console.info('YDS desteleri yüklenmedi:', e?.message || e); }
     const sayac = {};
@@ -267,7 +267,7 @@ export function ydsKur(ctx) {
         h('p', { class: 'soluk kucuk', style: 'margin:6px 0 0' }, t('Gerçek sınavda bu yok; yalnız denemek istersen.'))),
       h('div', { class: 'kart yds-bilgi' },
         h('h3', {}, t('Gerçek sınav günü (bilgi)')),
-        h('p', { class: 'soluk kucuk' }, t('2026 YDS kılavuzuna göre sınav saat 10.00ten sonra binaya girilmez; ilk 135 dakika ve son 15 dakika salondan çıkılmaz. Bunlar yalnız bilgi, sitede zorlanmaz.'))),
+        h('p', { class: 'soluk kucuk' }, t('2026 YDS kılavuzuna göre sınav saat 10.00\'dan sonra binaya girilmez; ilk 135 dakika ve son 15 dakika salondan çıkılmaz. Bunlar yalnız bilgi, sitede zorlanmaz.'))),
       hazirlar.length
         ? h('div', {}, ...hazirlar.map(x => h('button', { class: 'btn tam', style: 'margin-bottom:10px', onclick: () => {
           if (yarim && !confirm(t('Yarım kalan deneme silinip yenisi başlasın mı?'))) return;
@@ -290,11 +290,19 @@ export function ydsKur(ctx) {
   function sinav(devam, kume, negatif = false) {
     const d = devam || { id: yeniKimlik(), set: kume.id, sira: kume.sorular.map(q => q.id), cevap: {}, isaret: [], i: 0, harcanan: 0, negatif, zaman: Date.now() };
     const Q = d.sira.map(id => QID[id]);
-    let sonTik = Date.now(), bitti = false, saat = null, sayac = 0;
+    const MAX_TIK = 5000; // visibilitychange gelmeden sayfa donarsa tek seferde eklenecek üst sınır (ms)
+    let sonTik = Date.now(), gizli = document.hidden, bitti = false, saat = null, sayac = 0;
     const kaydet = () => { if (bitti) return; d.zaman = Date.now(); try { localStorage.setItem(yarimAnahtar(), JSON.stringify(d)); } catch { /* depolama dolu */ } };
     const kalan = () => SURE_DK * 60000 - d.harcanan;
-    const say = () => { const n = Date.now(); if (!document.hidden) d.harcanan += n - sonTik; sonTik = n; };
-    const gorunurluk = () => { say(); if (!document.hidden) sonTik = Date.now(); };
+    const ekle = n => { if (!gizli) d.harcanan += Math.min(Math.max(0, n - sonTik), MAX_TIK); sonTik = n; };
+    const say = () => {
+      const n = Date.now();
+      if (document.hidden !== gizli) {
+        if (document.hidden) { ekle(n); gizli = true; kaydet(); }
+        else { gizli = false; sonTik = n; }
+      } else ekle(n);
+    };
+    const gorunurluk = () => say();
     document.addEventListener('visibilitychange', gorunurluk);
     const temizle = () => { clearInterval(aralik); document.removeEventListener('visibilitychange', gorunurluk); };
     const aralik = setInterval(() => {
@@ -366,13 +374,15 @@ export function ydsKur(ctx) {
         negatif: d.negatif ? 1 : 0, bolum: sonuc.bolum, sira: d.sira, cevap: d.cevap, isaret: d.isaret };
       gecmisEkle(kayit);
       // Cevaplanan her soru kaydedilir (hedef, seri, yarış); kutuya yalnız yanlışlar ve kutuda bekleyen doğrular girer. Sonuç kaydı: yds-sonuc.
+      const toplu = [];
       for (const q of Q) {
         const v = d.cevap[q.id]; if (v == null) continue;
         const dogru = v === q.a;
-        cevapKaydet(q, dogru, q.c[v], 'yds', { yalnizYanlis: true });
+        cevapKaydet(q, dogru, q.c[v], 'yds', { yalnizYanlis: true, toplu });
       }
-      yaz({ tip: 'cevap', satir: { istemci_id: d.id, profil: S.profil.id, soru_id: ('yds:' + d.set).slice(0, 40), konu: 'yds_deneme', dogru: sonuc.puan >= 50,
+      toplu.push({ tip: 'cevap', satir: { istemci_id: d.id, profil: S.profil.id, soru_id: ('yds:' + d.set).slice(0, 40), konu: 'yds_deneme', dogru: sonuc.puan >= 50,
         verilen: [sonuc.puan, sonuc.d, sonuc.y, sonuc.b, kayit.sure, kayit.negatif].join('|'), kaynak: 'yds-sonuc', zaman: new Date(kayit.zaman).toISOString() } });
+      yaz(...toplu);
       sonucEkrani(kayit, sureBitti);
     }
 

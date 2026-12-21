@@ -2,16 +2,16 @@
 // telefonda saklıyor, böylece site internetsiz de açılıyor.
 const { createClient } = window.supabase;
 import { SUPABASE_URL, SUPABASE_KEY } from './config.js';
-import { KONULAR, SEVIYELER, TUM_SORULAR, SORU } from './sorular.js?v=14';
+import { KONULAR, SEVIYELER, TUM_SORULAR, SORU } from './sorular.js?v=15';
 import { SBS_SORULAR, BECERILER } from './sbs_sorular.js?v=4';
-import { ceviriNormal, ceviriEsit, yazNormal, yakinCevap } from './ceviri.js?v=6';
+import { ceviriNormal, ceviriEsit, yazNormal, yakinCevap, yazimHatasi, bilinenKur } from './ceviri.js?v=7';
 import { OKUMALAR, OKUMA } from './okuma.js?v=8';
 import { DESTELER, DESTE } from './desteler.js?v=5';
 import { MESLEKI_ALANLAR, MESLEKI_SORULAR, MESLEKI_DESTELER } from './mesleki.js?v=4';
 import { GOREVLER, BOLUMLER } from './agac-veri.js?v=1';
-import { t, yuzdeYaz, dilLocale, dilAyarla, dilKod, dilSecimi, dilSecimiYaz, dilBelirle } from './dil.js?v=2';
-import { yolKur } from './yol.js?v=2';
-import { ydsKur } from './yds.js?v=1';
+import { t, yuzdeYaz, dilLocale, dilAyarla, dilKod, dilSecimi, dilSecimiYaz, dilBelirle } from './dil.js?v=3';
+import { yolKur } from './yol.js?v=3';
+import { ydsKur } from './yds.js?v=2';
 import { sbsIstatistikKur } from './sbs-istatistik.js?v=1';
 import { karsilamaKur } from './karsilama.js?v=2';
 import { YENI_SORULAR } from './agac-sorular.js?v=7';
@@ -31,6 +31,9 @@ for (const q of GOREV_SORULARI) SORU[q.id] = q;
 // SBS'nin kendi soru havuzu var; pratik havuzu (160 soru) SBS'de çıkmaz.
 // Görev kitabının soruları da günlük çalışmaya ve zayıf konulara girer.
 const HAVUZ = [...TUM_SORULAR, ...GOREV_SORULARI];
+// Bilinen İngilizce kelimeler kümesi ilk yazım hatası kontrolünde kurulur (sorular + kelime desteleri, YDS dahil).
+let bilinenKume = null;
+const bilinenKelimeler = () => (bilinenKume ||= bilinenKur(Object.values(SORU), Object.values(DESTE)));
 
 // İnternet yokken beklemesin: yeniden deneme kapalı, istek 10 sn'de kesilir,
 // telefon zaten çevrimdışıysa hiç denenmez. Bekleyen yazmalar kuyrukta zaten tekrar denenir.
@@ -63,8 +66,9 @@ function anahtarYaz(id, data) {
   cikisListesiYaz(cikisBekleyen().filter(x => x !== id));
 }
 function cikisAnahtarlariniTemizle() {
+  const guncel = kuyrukOku();
   const kalan = cikisBekleyen().filter(id => {
-    if (id === S.profil?.id || kuyruk.some(i => kuyrukProfili(i) === id)) return true;
+    if (id === S.profil?.id || guncel.some(i => kuyrukProfili(i) === id)) return true;
     anahtarSil(id); return false;
   });
   cikisListesiYaz(kalan);
@@ -225,29 +229,123 @@ function soruMetni(s) {
 // İnternet yoksa kuyrukta bekler; bağlantı gelince sırayla gider.
 // Cevaplar ve kelimeler istemci_id taşır: aynı satır iki kez gönderilse de bir kez yazılır.
 const KUYRUK_ANAHTAR = 'ingDefter.kuyruk';
+const KUYRUK_KILIT = 'ingDefter.kuyrukKilit';
 const REDDEDILEN_ANAHTAR = 'ingDefter.reddedilen';
 const PROFILLER_ANAHTAR = 'ingDefter.profiller';
 const yedekAnahtar = id => 'ingDefter.yedek.' + id;
-const kuyruk = (() => { try { return JSON.parse(localStorage.getItem(KUYRUK_ANAHTAR) || '[]'); } catch { return []; } })();
+const KILIT_SURE = 20000;
+const YENIDEN_ARALIK = [5000, 15000, 30000, 60000, 120000, 180000];
+const GECICI_PG = /^(08|40|53|55|57|58)[0-9A-Z]{3}$/i;
+const GECICI_PGRST = /^PGRST00[0-3]$/;
+const KURTARILABILIR_TIP = new Set(['cevap', 'kelime']);
 let cevrimdisi = false;
+let geciciBekliyor = false;
 let gonderim = null;
+let tekrarIste = false;
+let yenidenZaman = null;
+let yenidenAdim = 0;
+let bellekKuyruk = null;
 // PostgREST veritabanı hatalarında kod verir; kodsuz hata bağlantı sorunudur.
-const agHatasi = e => e && !e.code;
+const agHatasi = e => !!(e && !e.code);
+function geciciSunucuHatasi(e, status) {
+  if (!e || e.code === '42501') return false;
+  const s = Number(status ?? e.status ?? e.statusCode);
+  if ((s >= 500 && s < 600) || s === 408 || s === 429) return true;
+  const kod = String(e.code || '');
+  return GECICI_PG.test(kod) || GECICI_PGRST.test(kod);
+}
 const yeniKimlik = () => crypto.randomUUID ? crypto.randomUUID()
   : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => { const r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); });
+const SEKME_ID = yeniKimlik();
 
-function kuyrukKaydet() { try { localStorage.setItem(KUYRUK_ANAHTAR, JSON.stringify(kuyruk)); } catch { /* depolama dolu */ } }
+function kayitKimligi(i) {
+  if (!i || typeof i !== 'object') return 'bozuk:' + String(i);
+  if (i.kid) return i.kid;
+  try { return 'eski:' + JSON.stringify(i); } catch { return 'eski:' + String(i); }
+}
+function kuyrukOku() {
+  if (bellekKuyruk) return [...bellekKuyruk];
+  try {
+    const l = JSON.parse(localStorage.getItem(KUYRUK_ANAHTAR) || '[]');
+    return Array.isArray(l) ? l.filter(Boolean) : [];
+  } catch { return []; }
+}
+function kuyrukYaz(liste) {
+  try {
+    localStorage.setItem(KUYRUK_ANAHTAR, JSON.stringify(liste));
+    bellekKuyruk = null;
+  } catch { bellekKuyruk = [...liste]; /* depolama dolu */ }
+}
+function kuyrugaEkle(islemler) {
+  const eklenecek = islemler.map(i => (i && typeof i === 'object' ? { ...i, kid: i.kid || yeniKimlik() } : i));
+  const guncel = kuyrukOku();
+  const varOlan = new Set(guncel.map(kayitKimligi));
+  for (const i of eklenecek) {
+    const k = kayitKimligi(i);
+    if (!varOlan.has(k)) { guncel.push(i); varOlan.add(k); }
+  }
+  kuyrukYaz(guncel);
+}
+function kuyruktanSil(kimlik) {
+  const guncel = kuyrukOku();
+  const idx = guncel.findIndex(i => kayitKimligi(i) === kimlik);
+  if (idx >= 0) { guncel.splice(idx, 1); kuyrukYaz(guncel); }
+}
+function kuyruktanProfilSil(profilId) {
+  const guncel = kuyrukOku().filter(i => kuyrukProfili(i) !== profilId);
+  kuyrukYaz(guncel);
+}
+function kilitOku() {
+  try { return JSON.parse(localStorage.getItem(KUYRUK_KILIT) || 'null'); } catch { return null; }
+}
+function kilitYenile() {
+  try { localStorage.setItem(KUYRUK_KILIT, JSON.stringify({ sahip: SEKME_ID, bitis: Date.now() + KILIT_SURE })); } catch { /* yok say */ }
+}
+async function lsKilitliCalistir(fn) {
+  const son = Date.now() + KILIT_SURE;
+  while (true) {
+    const mevcut = kilitOku();
+    if (!mevcut || mevcut.sahip === SEKME_ID || mevcut.bitis <= Date.now()) {
+      kilitYenile();
+      break;
+    }
+    if (Date.now() >= son) { kilitYenile(); break; }
+    await new Promise(r => setTimeout(r, 30));
+  }
+  try { return await fn(kilitYenile); }
+  finally {
+    try { if (kilitOku()?.sahip === SEKME_ID) localStorage.removeItem(KUYRUK_KILIT); } catch { /* yok say */ }
+  }
+}
+function kilitliCalistir(fn) {
+  if (typeof navigator !== 'undefined' && navigator.locks?.request) {
+    return navigator.locks.request('ingDefter.kuyruk', () => fn(() => {}));
+  }
+  return lsKilitliCalistir(fn);
+}
+function yenidenDenePlanla() {
+  if (yenidenZaman) return;
+  const bekle = YENIDEN_ARALIK[Math.min(yenidenAdim, YENIDEN_ARALIK.length - 1)];
+  yenidenAdim++;
+  yenidenZaman = setTimeout(() => { yenidenZaman = null; if (kuyrukOku().length) kuyruguGonder(); }, bekle);
+}
+function yenidenDeneSifirla() {
+  if (yenidenZaman) { clearTimeout(yenidenZaman); yenidenZaman = null; }
+  yenidenAdim = 0;
+}
 
 function durumGuncelle() {
   const el = document.getElementById('durum');
   if (!el) return;
-  const n = kuyruk.length;
+  const n = kuyrukOku().length;
   const bekleyen = n ? t(' · {0} kayıt bekliyor', [n]) : '';
   el.hidden = !cevrimdisi && !n;
-  el.className = 'durum' + (cevrimdisi ? '' : ' gonderiliyor');
-  el.textContent = cevrimdisi ? t('İnternet yok, çalışmaya devam edebilirsin{0}', [bekleyen]) : t('{0} kayıt gönderiliyor…', [n]);
+  el.className = 'durum' + (cevrimdisi || geciciBekliyor ? '' : ' gonderiliyor');
+  el.textContent = cevrimdisi
+    ? t('İnternet yok, çalışmaya devam edebilirsin{0}', [bekleyen])
+    : (geciciBekliyor ? t('Sunucu geçici olarak yanıt vermiyor, tekrar denenecek{0}', [bekleyen]) : t('{0} kayıt gönderiliyor…', [n]));
 }
-function cevrimdisiOl(durum) { cevrimdisi = durum; durumGuncelle(); }
+function cevrimdisiOl(durum) { cevrimdisi = durum; if (durum) geciciBekliyor = false; durumGuncelle(); }
 
 // Bu profilin son halini cihaza yaz: internetsiz açılışta buradan okunur.
 function yedekle() {
@@ -256,6 +354,27 @@ function yedekle() {
     localStorage.setItem(yedekAnahtar(S.profil.id), JSON.stringify({
       profil: S.profil, cevaplar: S.cevaplar, eski: S.eski, kutular: [...S.kutular.values()], kelimeler: S.kelimeler }));
   } catch { /* depolama dolu: yedek eski kalır */ }
+}
+
+function islemGecerliMi(i) {
+  if (!i || typeof i !== 'object' || typeof i.tip !== 'string') return false;
+  if (i.tip === 'cevap' || i.tip === 'kutu') return !!(i.satir && typeof i.satir === 'object');
+  if (i.tip === 'kelime') return Array.isArray(i.satirlar);
+  if (i.tip === 'kelime-duzenle') return !!(i.degisen && typeof i.degisen === 'object' && (i.id || i.istemci_id));
+  if (i.tip === 'kelime-sil' || i.tip === 'kelime-tekrar') return !!(i.id || i.istemci_id);
+  return true;
+}
+function kuyrukHedefleri(i) {
+  const p = kuyrukProfili(i) || '';
+  if (i?.tip === 'kutu') return ['kutu:' + p + ':' + (i.satir?.soru_id ?? '')];
+  if (i?.tip === 'kelime') return (i.satirlar || []).filter(s => s?.istemci_id).map(s => 'kelime:' + p + ':ic:' + s.istemci_id);
+  if (i?.tip === 'kelime-duzenle' || i?.tip === 'kelime-sil' || i?.tip === 'kelime-tekrar') {
+    const h = [];
+    if (i.id) h.push('kelime:' + p + ':id:' + i.id);
+    if (i.istemci_id) h.push('kelime:' + p + ':ic:' + i.istemci_id);
+    return h.length ? h : ['kelime:' + p + ':?'];
+  }
+  return [];
 }
 
 function islemCalistir(i) {
@@ -278,54 +397,134 @@ function reddedileniSakla(islem, error) {
   console.warn('Kuyruktaki kayıt sunucuda reddedildi, ayrı listeye alındı:', islem, error);
   try {
     const liste = JSON.parse(localStorage.getItem(REDDEDILEN_ANAHTAR) || '[]');
-    liste.push({ islem, hata: error?.message || String(error), zaman: new Date().toISOString() });
+    const kayitIslem = islem && typeof islem === 'object' ? { ...islem, kurtarildi: true } : islem;
+    liste.push({ islem: kayitIslem, hata: error?.message || String(error), zaman: new Date().toISOString(), kurtarildi: true });
     localStorage.setItem(REDDEDILEN_ANAHTAR, JSON.stringify(liste.slice(-200)));
   } catch { /* depolama dolu */ }
 }
 
+function kurtarilabilirMi(kayit) {
+  const i = kayit?.islem;
+  if (!i || typeof i !== 'object' || !KURTARILABILIR_TIP.has(i.tip)) return false;
+  if (kayit.kurtarildi || i.kurtarildi) return false;
+  if (i.tip === 'cevap') return Boolean(i.satir?.istemci_id);
+  if (i.tip === 'kelime') return Array.isArray(i.satirlar) && i.satirlar.length > 0 && i.satirlar.every(s => s?.istemci_id);
+  return false;
+}
+function islemIstemciImzasi(i) {
+  if (i?.tip === 'cevap' && i.satir?.istemci_id) return 'cevap:' + i.satir.istemci_id;
+  if (i?.tip === 'kelime' && Array.isArray(i.satirlar)) return 'kelime:' + i.satirlar.map(s => s?.istemci_id || '').join(',');
+  return null;
+}
+// Eski reddedilen listesindeki yalnız cevap ve kelime kayıtları (istemci_id ile iki kez yazılmaz) açılışta bir kez geri alınır.
+function reddedilenleriKurtar() {
+  // Ağ beklemez, kilitsiz çalışır (açılışı başka sekmenin gönderimi bekletmesin); iki sekme de çalıştırsa
+  // aynı istemci_id kuyrukta bir kez durur ve sunucuya iki kez yazılmaz.
+  let liste;
+  try { liste = JSON.parse(localStorage.getItem(REDDEDILEN_ANAHTAR) || '[]'); } catch { return; }
+  if (!Array.isArray(liste) || !liste.length) return;
+  const mevcutImza = new Set(kuyrukOku().map(islemIstemciImzasi).filter(Boolean));
+  const kurtarilan = [];
+  const kalan = [];
+  let degisti = false;
+  for (const kayit of liste) {
+    if (!kurtarilabilirMi(kayit)) { kalan.push(kayit); continue; }
+    degisti = true;
+    const imza = islemIstemciImzasi(kayit.islem);
+    if (imza && mevcutImza.has(imza)) continue;
+    if (imza) mevcutImza.add(imza);
+    kurtarilan.push({ ...kayit.islem, kid: yeniKimlik(), kurtarildi: true });
+  }
+  if (!degisti) return;
+  if (kurtarilan.length) kuyrugaEkle(kurtarilan);
+  try {
+    if (kalan.length) localStorage.setItem(REDDEDILEN_ANAHTAR, JSON.stringify(kalan));
+    else localStorage.removeItem(REDDEDILEN_ANAHTAR);
+  } catch { /* depolama dolu */ }
+  durumGuncelle();
+}
+
 function kuyruguGonder() {
-  gonderim ||= (async () => {
+  if (gonderim) { tekrarIste = true; return gonderim; }
+  gonderim = kilitliCalistir(async kilitTazele => {
+    geciciBekliyor = false;
     // PIN'i bu cihazda geçersiz olan profillerin kayıtları atlanır, sırası gelince (profil açılınca) gider.
     const bekleyenProfil = new Set();
-    let i = 0;
-    while (i < kuyruk.length) {
-      const islem = kuyruk[i];
-      const profil = kuyrukProfili(islem);
-      if (bekleyenProfil.has(profil)) { i++; continue; }
-      let error;
-      try { ({ error } = await islemCalistir(islem)); } catch (e) { error = { message: String(e) }; }
-      if (agHatasi(error)) { cevrimdisiOl(true); return; }
-      if (error?.code === '42501') {
-        if (profil === S.profil?.id) { pinGerekti(profil); return; }
-        bekleyenProfil.add(profil); i++; continue;
+    const atlanan = new Set();
+    const engelliHedef = new Set();
+    let geciciVar = false;
+    let ardisikGecici = 0;
+    do {
+      tekrarIste = false;
+      while (true) {
+        const liste = kuyrukOku();
+        const islem = liste.find(x => {
+          const k = kayitKimligi(x);
+          if (atlanan.has(k)) return false;
+          if (bekleyenProfil.has(kuyrukProfili(x))) return false;
+          return !kuyrukHedefleri(x).some(h => engelliHedef.has(h));
+        });
+        if (!islem) break;
+        kilitTazele();
+        const kimlik = kayitKimligi(islem);
+        if (!islemGecerliMi(islem)) {
+          reddedileniSakla(islem, { message: 'Bozuk kuyruk kaydı' });
+          kuyruktanSil(kimlik); durumGuncelle();
+          continue;
+        }
+        const profil = kuyrukProfili(islem);
+        let error, status;
+        try { ({ error, status } = (await islemCalistir(islem)) || {}); } catch (e) { error = { message: String(e) }; }
+        if (error?.code === '42501') {
+          if (profil === S.profil?.id) { pinGerekti(profil); return; }
+          bekleyenProfil.add(profil); atlanan.add(kimlik); continue;
+        }
+        if (geciciSunucuHatasi(error, status)) {
+          cevrimdisi = false; geciciBekliyor = true; geciciVar = true;
+          atlanan.add(kimlik);
+          for (const h of kuyrukHedefleri(islem)) engelliHedef.add(h);
+          ardisikGecici++;
+          const durum = Number(status ?? error.status ?? error.statusCode);
+          if (durum === 429) { ardisikGecici = 2; break; }
+          if (ardisikGecici >= 2) break;
+          continue;
+        }
+        if (agHatasi(error)) { cevrimdisiOl(true); yenidenDenePlanla(); return; }
+        if (error) reddedileniSakla(islem, error);
+        else { ardisikGecici = 0; yenidenAdim = 0; }
+        kuyruktanSil(kimlik); durumGuncelle();
       }
-      if (error) reddedileniSakla(islem, error);
-      kuyruk.splice(i, 1); kuyrukKaydet(); durumGuncelle();
+    } while (tekrarIste && ardisikGecici < 2);
+    if (geciciVar) { durumGuncelle(); yenidenDenePlanla(); }
+    else {
+      geciciBekliyor = false;
+      if (!kuyrukOku().length) yenidenDeneSifirla();
+      cevrimdisiOl(false);
     }
-    cevrimdisiOl(false);
     cikisAnahtarlariniTemizle();
-  })().finally(() => { gonderim = null; });
+  }).finally(() => { gonderim = null; });
   return gonderim;
 }
 
 // Kuyruktaki kaydın hangi profile ait olduğu
-const kuyrukProfili = i => i.satir?.profil || i.satirlar?.[0]?.profil || i.profil || S.profil?.id;
+const kuyrukProfili = i => i?.satir?.profil || i?.satirlar?.[0]?.profil || i?.profil || S.profil?.id;
 // Sunucu kaydı PIN yüzünden reddetti (PIN değişmiş ya da anahtar süresi dolmuş): kayıtlar bekler, PIN sorulur
 function pinGerekti(profilId) {
   anahtarSil(profilId);
   const el = document.getElementById('durum');
-  if (el) { el.hidden = false; el.className = 'durum'; el.textContent = t('{0} kayıt bekliyor: göndermek için PIN\'ini yeniden gir.', [kuyruk.length]); }
+  if (el) { el.hidden = false; el.className = 'durum'; el.textContent = t('{0} kayıt bekliyor: göndermek için PIN\'ini yeniden gir.', [kuyrukOku().length]); }
   const p = S.profiller.find(x => x.id === profilId);
   if (p && S.profil?.id === profilId) pinEkrani(p, t('Kayıtlarını göndermek için PIN\'ini yeniden gir.'));
 }
 
 function yaz(...islemler) {
-  kuyruk.push(...islemler); kuyrukKaydet(); yedekle(); durumGuncelle();
+  kuyrugaEkle(islemler); yedekle(); durumGuncelle();
+  if (yenidenZaman) { clearTimeout(yenidenZaman); yenidenZaman = null; }
   return kuyruguGonder();
 }
 
-window.addEventListener('online', () => kuyruguGonder());
-setInterval(() => { if (kuyruk.length) kuyruguGonder(); }, 30000);
+window.addEventListener('online', () => { yenidenDeneSifirla(); kuyruguGonder(); });
+window.addEventListener('storage', e => { if (e.key === KUYRUK_ANAHTAR) durumGuncelle(); });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(e => console.warn('Service worker kurulamadı', e));
 
 async function profilleriYukle() {
@@ -333,13 +532,15 @@ async function profilleriYukle() {
   if (error) {
     const yedek = JSON.parse(localStorage.getItem(PROFILLER_ANAHTAR) || 'null');
     if (!agHatasi(error) || !yedek) throw error;
-    S.profiller = yedek; cevrimdisiOl(true); return;
+    S.profiller = yedek; cevrimdisiOl(true);
+    if (kuyrukOku().length) yenidenDenePlanla();
+    return;
   }
   // Kaldırılan profiller listede görünmez, yalnız yönetici panelinde durur
   S.profiller = data.filter(p => !p.silindi);
   S.kaldirilanlar = data.filter(p => p.silindi);
   cevrimdisiOl(false);
-  if (kuyruk.length) kuyruguGonder();
+  if (kuyrukOku().length) kuyruguGonder();
   try { localStorage.setItem(PROFILLER_ANAHTAR, JSON.stringify(S.profiller)); } catch { /* yok say */ }
 }
 
@@ -369,7 +570,7 @@ async function hepsiniCek(fabrika) {
 async function veriYukle(profilId) {
   // Önce bekleyen kayıtlar gitsin ki sunucudan gelen veri onları da içersin.
   await kuyruguGonder();
-  if (kuyruk.some(i => kuyrukProfili(i) === profilId)) return yedektenYukle(profilId);
+  if (kuyrukOku().some(i => kuyrukProfili(i) === profilId)) return yedektenYukle(profilId);
   const [rp, ku, ke, gs] = await Promise.all([
     // Son 1000 cevap ham, daha eskisi sunucuda tek özete katlanır (#36)
     sb.rpc('ing_cevap_gecmisi', { p_profil: profilId, p_tz: Intl.DateTimeFormat().resolvedOptions().timeZone }),
@@ -404,7 +605,41 @@ async function haftalikYaris() {
   return sonuc;
 }
 
-async function cevapKaydet(q, dogru, verilen, kaynak, { kutusuz = false, ipucu = 0, yalnizYanlis = false } = {}) {
+// Leitner kutu hesabı (saf işlev). Vadesi gelmemiş (eski.sonraki > bugunTarih) soruda doğru cevap
+// (ipuçlu olsa da) kutuyu ve sonraki tarihini değiştirmez; yanlış her zaman 1. kutuya ve yarına alır.
+function kutuHesapla(eski, dogru, { profil, soru_id, konu, ipucu = 0, yalnizYanlis = false, bugunTarih, gunEkleFn, zaman }) {
+  if (eski) {
+    if (!dogru) {
+      return { ...eski, kutu: 1, sonraki: gunEkleFn(1), yanlis_sayisi: eski.yanlis_sayisi + 1, guncelleme: zaman };
+    }
+    if (eski.sonraki > bugunTarih) {
+      return { ...eski, dogru_sayisi: eski.dogru_sayisi + 1, guncelleme: zaman };
+    }
+    if (ipucu) {
+      // İpucuyla bilinen soru kutuda ilerlemez, yakında tekrar sorulur
+      return { ...eski, sonraki: gunEkleFn(ARALIK[eski.kutu]), dogru_sayisi: eski.dogru_sayisi + 1, guncelleme: zaman };
+    }
+    const kutu = Math.min(eski.kutu + 1, 6);
+    return { ...eski, kutu, sonraki: gunEkleFn(ARALIK[kutu]), dogru_sayisi: eski.dogru_sayisi + 1, guncelleme: zaman };
+  }
+  if (dogru && ipucu) {
+    // İpucuyla bilinen soru kutuda ilerlemez, yakında tekrar sorulur
+    return { profil, soru_id, konu, kutu: 1, sonraki: gunEkleFn(1), yanlis_sayisi: 0, dogru_sayisi: 1, guncelleme: zaman };
+  }
+  if (dogru && yalnizYanlis) {
+    // YDS: ilk seferde doğru bilinen soru kutuya girmez, yalnız yanlışlar tekrar edilir
+    return null;
+  }
+  if (!dogru) {
+    // İlk kez yanlış yapılan soru tekrar kutusuna girer
+    return { profil, soru_id, konu, kutu: 1, sonraki: gunEkleFn(1), yanlis_sayisi: 1, dogru_sayisi: 0, guncelleme: zaman };
+  }
+  // İlk seferde doğru bilinen soru da 2. kutuya girer: 3 gün sonra bir kez daha sorulur,
+  // böylece şıkta şansla bilinen yapı da yeniden sınanır (hakem raporu 2026-12-14)
+  return { profil, soru_id, konu, kutu: 2, sonraki: gunEkleFn(ARALIK[2]), yanlis_sayisi: 0, dogru_sayisi: 1, guncelleme: zaman };
+}
+
+async function cevapKaydet(q, dogru, verilen, kaynak, { kutusuz = false, ipucu = 0, yalnizYanlis = false, toplu = null } = {}) {
   const profil = S.profil.id;
   // Zaman cihazda alınır: internetsiz çözülen soru da çözüldüğü güne sayılır.
   const zaman = new Date().toISOString();
@@ -414,32 +649,15 @@ async function cevapKaydet(q, dogru, verilen, kaynak, { kutusuz = false, ipucu =
   if (sayilir && bugunCozulen() === gunlukHedef()) setTimeout(() => toast(t('🎯 Günlük hedefine ulaştın: {0} soru!', [gunlukHedef()])), 400);
   const yazmalar = [{ tip: 'cevap', satir: { istemci_id: yeniKimlik(), profil, soru_id: q.id, konu: q.konu, dogru, verilen: String(verilen ?? '').slice(0, 200), kaynak, zaman } }];
 
-  const eski = kutusuz ? null : S.kutular.get(q.id);
-  let yeni = null;
-  if (kutusuz) {
-    // okuma ve dinleme soruları tekrar kutusuna girmez
-  } else if (dogru && ipucu) {
-    // İpucuyla bilinen soru kutuda ilerlemez, yakında tekrar sorulur
-    yeni = eski ? { ...eski, sonraki: gunEkle(ARALIK[eski.kutu]), dogru_sayisi: eski.dogru_sayisi + 1, guncelleme: new Date().toISOString() }
-      : { profil, soru_id: q.id, konu: q.konu, kutu: 1, sonraki: gunEkle(1), yanlis_sayisi: 0, dogru_sayisi: 1, guncelleme: new Date().toISOString() };
-  } else if (eski) {
-    const kutu = dogru ? Math.min(eski.kutu + 1, 6) : 1;
-    yeni = { ...eski, kutu, sonraki: gunEkle(dogru ? ARALIK[kutu] : 1),
-      yanlis_sayisi: eski.yanlis_sayisi + (dogru ? 0 : 1), dogru_sayisi: eski.dogru_sayisi + (dogru ? 1 : 0), guncelleme: new Date().toISOString() };
-  } else if (dogru && yalnizYanlis) {
-    // YDS: ilk seferde doğru bilinen soru kutuya girmez, yalnız yanlışlar tekrar edilir
-  } else if (!dogru) {
-    // İlk kez yanlış yapılan soru tekrar kutusuna girer
-    yeni = { profil, soru_id: q.id, konu: q.konu, kutu: 1, sonraki: gunEkle(1), yanlis_sayisi: 1, dogru_sayisi: 0, guncelleme: new Date().toISOString() };
-  } else {
-    // İlk seferde doğru bilinen soru da 2. kutuya girer: 3 gün sonra bir kez daha sorulur,
-    // böylece şıkta şansla bilinen yapı da yeniden sınanır (hakem raporu 2026-12-14)
-    yeni = { profil, soru_id: q.id, konu: q.konu, kutu: 2, sonraki: gunEkle(ARALIK[2]), yanlis_sayisi: 0, dogru_sayisi: 1, guncelleme: new Date().toISOString() };
-  }
+  // kutusuz: okuma, dinleme ve oturum sonu tekrar soruları tekrar kutusuna girmez
+  const yeni = kutusuz ? null : kutuHesapla(S.kutular.get(q.id), dogru, {
+    profil, soru_id: q.id, konu: q.konu, ipucu, yalnizYanlis, bugunTarih: bugun(), gunEkleFn: gunEkle, zaman,
+  });
   if (yeni) {
     S.kutular.set(q.id, yeni);
     yazmalar.push({ tip: 'kutu', satir: yeni });
   }
+  if (toplu) { toplu.push(...yazmalar); return; }
   return yaz(...yazmalar);
 }
 
@@ -568,6 +786,16 @@ function yarimDevam(v) {
   oturum({ baslik: v.baslik, sorular: [], kaynak: v.kaynak, donus: v.donus, kutusuz: v.kutusuz, sonra, gunluk: !!v.gunluk, devam: v });
 }
 
+function konuBilgi(id) {
+  if (KONULAR[id]) return KONULAR[id];
+  if (MESLEKI_ALANLAR[id]) return MESLEKI_ALANLAR[id];
+  if (String(id).startsWith('gorev_')) {
+    const g = GOREV[id.slice(6)];
+    if (g) return { ad: g.ad, kural: g.ogretir };
+  }
+  return null;
+}
+
 function oturum({ baslik, sorular, kaynak, donus = { href: '#/', ad: t('Ana sayfaya dön') }, yeniden = null, kutusuz = false, bitince = null, sonra = null, gunluk = false, devam = null }) {
   const kuyruk = devam ? devam.sira.map(([id, tekrar]) => ({ q: SORU[id], tekrar })) : sorular.map(q => ({ q, tekrar: false }));
   const toplam = devam ? devam.toplam : kuyruk.length;
@@ -602,11 +830,11 @@ function oturum({ baslik, sorular, kaynak, donus = { href: '#/', ad: t('Ana sayf
       }
       durumKaydet(i + 1);
       const kutu = h('div', { class: 'geri-bildirim ' + (dogru ? 'dogru' : 'yanlis') },
-        h('b', {}, dogru ? (ipucu ? t('İpucuyla doğru! Bu soru yakında tekrar gelecek.') : t('Doğru!')) : t('Doğrusu: {0}', [dogruCevap(q)])),
+        h('b', {}, dogru ? (ipucu ? t('İpucuyla doğru! Bu soru kutuda ilerlemez, tekrar sorulacak.') : t('Doğru!')) : t('Doğrusu: {0}', [dogruCevap(q)])),
         not ? h('div', { class: 'not' }, not) : null, q.ac,
         sesVar && !q.yds ? h('div', { class: 'btnler', style: 'margin-top:8px' }, sesDugmesi(tamCumle(q), t('🔊 Cümleyi dinle'))) : null);
-      const konu = KONULAR[q.konu] || MESLEKI_ALANLAR[q.konu];
-      if (!dogru && konu && (yanlisKonu[q.konu] >= 2 || q.t !== 'mc') && !kuralGosterildi.has(q.konu)) {
+      const konu = konuBilgi(q.konu);
+      if (!dogru && konu?.kural && (yanlisKonu[q.konu] >= 2 || q.t !== 'mc') && !kuralGosterildi.has(q.konu)) {
         kuralGosterildi.add(q.konu);
         kutu.append(h('div', { class: 'kural-kutu' }, h('b', {}, t('Kural: {0}', [konu.ad])), konu.kural));
       }
@@ -616,12 +844,12 @@ function oturum({ baslik, sorular, kaynak, donus = { href: '#/', ad: t('Ana sayf
 
     let cevapAlani;
     if (q.t === 'mc') {
-      const sira = karistir(q.c.map((_, idx) => idx));
+      const sira = q.yds ? q.c.map((_, idx) => idx) : karistir(q.c.map((_, idx) => idx));
       const dugmeler = sira.map(idx => h('button', { class: 'sik', type: 'button', onclick: () => {
         dugmeler.forEach((d, k) => { d.disabled = true; if (sira[k] === q.a) d.classList.add('dogru'); });
         if (idx !== q.a) dugmeler[sira.indexOf(idx)].classList.add('yanlis');
         sonuc(idx === q.a, q.c[idx]);
-      } }, q.c[idx]));
+      } }, q.yds ? `${String.fromCharCode(65 + idx)}) ${q.c[idx]}` : q.c[idx]));
       cevapAlani = h('div', { class: 'siklar' }, dugmeler);
     } else if (q.t === 'cevir') {
       // Çeviri: kabul listesinde yoksa örnek cevabı göster, kişi kendisi karar versin
@@ -633,7 +861,7 @@ function oturum({ baslik, sorular, kaynak, donus = { href: '#/', ad: t('Ana sayf
         girdi.disabled = true; kontrol.hidden = true;
         ip.dugme.hidden = true;
         if (q.a.some(x => ceviriEsit(x, girdi.value))) return sonuc(true, girdi.value);
-        const yakin = yakinCevap(girdi.value, q.a, ceviriNormal, true);
+        const yakin = yazimHatasi(girdi.value, q.a, ceviriNormal, true, bilinenKelimeler());
         if (yakin) return sonuc(true, girdi.value, t('Neredeyse tam! Küçük bir yazım farkı var. Doğru yazımı: {0}', [yakin]));
         geri.replaceChildren(h('div', { class: 'geri-bildirim', style: 'background:var(--sari-acik)' },
           h('b', {}, t('Bu cevap listemde yok. Örnek doğru cevap:')),
@@ -659,7 +887,7 @@ function oturum({ baslik, sorular, kaynak, donus = { href: '#/', ad: t('Ana sayf
       setTimeout(() => girdi.focus(), 50);
     }
 
-    const konu = KONULAR[q.konu] || MESLEKI_ALANLAR[q.konu];
+    const etiket = q.konu ? konuEtiket(q.konu) : '';
     const tekrarSorusu = S.kutular.has(q.id);
     ekrana(h('section', {},
       h('div', { class: 'soru-ust' }, h('span', {}, baslik),
@@ -670,7 +898,7 @@ function oturum({ baslik, sorular, kaynak, donus = { href: '#/', ad: t('Ana sayf
             if (bitti || confirm(t('Oturumu bitirmek istediğine emin misin? Cevapladıkların kaydedildi.'))) bitir();
           } }, '✕'))),
       h('div', { class: 'ilerleme-cubuk' }, h('i', { style: `width:${(bitenler / toplam) * 100}%` })),
-      h('span', { class: 'rozet' + (tekrarSorusu ? ' sari' : '') }, (tekrarSorusu ? t('Tekrar sorusu · ') : '') + (konu?.ad || '')),
+      h('span', { class: 'rozet' + (tekrarSorusu ? ' sari' : '') }, (tekrarSorusu ? t('Tekrar sorusu · ') : '') + etiket),
       tekrar ? h('p', { class: 'tekrar-not' }, t('🔁 Bu soruyu az önce yanlış yaptın, bir daha dene.')) : null,
       q.t === 'cevir' ? h('p', { class: 'soluk kucuk', style: 'margin:10px 0 -10px' }, t('İngilizceye çevir:')) : null,
       soruMetni(q.s),
@@ -681,7 +909,7 @@ function oturum({ baslik, sorular, kaynak, donus = { href: '#/', ad: t('Ana sayf
   function bitir() {
     yarimSil();
     const oran = bitenler ? Math.round((dogruSay / bitenler) * 100) : 0;
-    const konular = [...new Set(yanlislar.map(q => q.konu))];
+    const konular = [...new Set(yanlislar.map(q => q.konu))].map(konuBilgi).filter(k => k?.kural);
     const ek = bitince ? bitince({ dogruSay, bitenler, yanlislar, sorular }) : null;
     ekrana(h('section', {},
       h('div', { class: 'kart ortala' },
@@ -690,8 +918,7 @@ function oturum({ baslik, sorular, kaynak, donus = { href: '#/', ad: t('Ana sayf
         h('p', { class: 'soluk' }, bitenler ? t('%{0} doğru. Yanlış yaptıkların yarın tekrar karşına çıkacak.', [oran]) : '')),
       ek,
       konular.length ? h('div', { class: 'kart' }, h('h3', {}, t('Bunlara bir göz at')),
-        ...konular.map(k => KONULAR[k] ? h('div', { class: 'kural-kutu' }, h('b', {}, KONULAR[k].ad), KONULAR[k].kural)
-          : MESLEKI_ALANLAR[k] ? h('div', { class: 'kural-kutu' }, h('b', {}, MESLEKI_ALANLAR[k].ad), MESLEKI_ALANLAR[k].kural) : null)) : null,
+        ...konular.map(k => h('div', { class: 'kural-kutu' }, h('b', {}, k.ad), k.kural))) : null,
       altSeviyeKarti(),
       sonra ? h('button', { class: 'btn tam', style: 'margin-bottom:10px', onclick: () => sonra.git() }, t('Devam: {0}', [sonra.ad])) : null,
       yanlislar.length ? h('button', { class: 'btn ' + (sonra ? 'ikincil ' : '') + 'tam', style: 'margin-bottom:10px', onclick: () =>
@@ -819,7 +1046,7 @@ function pinEkrani(p, not) {
     if (data.tamam) {
       anahtarYaz(p.id, data);
       document.removeEventListener('keydown', klavye);
-      if (kuyruk.length) kuyruguGonder();
+      if (kuyrukOku().length) kuyruguGonder();
       return profilSec(p.id);
     }
     if (data.pinsiz) return profilSec(p.id);
@@ -962,7 +1189,7 @@ function hedefKarti() {
     if (error) { e.target.value = String(hedef); return toast(agHatasi(error) ? t('Hedefi değiştirmek için internet gerekli') : t('Hedef kaydedilemedi')); }
     S.profil.gunluk_hedef = yeni; toast(t('Günlük hedef: {0} soru', [yeni])); sayfaBugun();
   } }, [5, 10, 15, 20, 30, 50].map(n => h('option', { value: n, selected: n === hedef }, t('{0} soru', [n]))));
-  const sr = seri(S.cevaplar, S.eski);
+  const sr = seri(asilCevaplar(), S.eski);
   return h('div', { class: 'kart' },
     h('div', { class: 'hedef-ust' },
       h('div', {}, h('h3', { style: 'margin:0' }, cozulen >= hedef ? t('Bugünkü hedef tamam 🎯') : t('Günlük hedef')),
@@ -1083,6 +1310,7 @@ window.ingKopru = {
     if (!S.profil) return;
     cevapKaydet({ id: 'gorev:' + id, konu: 'gorev' }, gecti, `${dogruSayisi}/${toplam}`, GOREV_SONUC, { kutusuz: true });
   },
+  profilId: () => S.profil?.id || null,
   profilSeviye: () => S.profil?.seviye || null,
   meslekiAcik: () => S.profil?.mesleki !== false,
   git(hash) { location.hash = hash; },
@@ -1099,7 +1327,7 @@ window.ingKopru = {
   },
 };
 
-// Görev kitabındaki durum (agac.js'teki kuralın aynısı): biten görev 'tamam'; ön koşulları bitmiş ya da
+// Görev kitabındaki durum (agac.js'teki kuralın aynısı): biten görev 'tamam'; sert ön koşulları bitmiş ya da
 // kişinin seviyesinin altında kalan görev 'acik'; kişinin seviyesinin altındaki görev ön koşul olarak geçilmiş sayılır.
 const GOREV = Object.fromEntries(GOREVLER.map(g => [g.id, g]));
 const soruGorevi = q => (GOREV[ESLEME[q.id]] ? ESLEME[q.id] : q.gorev || GOREVLER.find(g => g.eski === q.konu)?.id);
@@ -1108,7 +1336,7 @@ function gorevDurumu() {
   const altta = id => sevSira(GOREV[id].sev) < sevSira(S.profil.seviye);
   const d = {};
   for (const g of GOREVLER) d[g.id] = il[g.id]?.tamam ? 'tamam'
-    : altta(g.id) || g.on.every(([o]) => il[o]?.tamam || altta(o)) ? 'acik' : 'kilitli';
+    : altta(g.id) || g.on.every(([o, tur]) => tur !== 's' || il[o]?.tamam || altta(o)) ? 'acik' : 'kilitli';
   return d;
 }
 
@@ -1127,7 +1355,7 @@ async function sayfaGorevKitabi() {
   window.addEventListener('resize', boyla);
   window.addEventListener('hashchange', () => window.removeEventListener('resize', boyla), { once: true });
   try {
-    const { kitapAc } = await import('./agac.js?v=18');
+    const { kitapAc } = await import('./agac.js?v=19');
     if (kap.isConnected) kitapAc(kap, window.ingKopru);
   } catch (e) {
     kap.replaceChildren(h('div', { class: 'kart' }, h('p', {}, t('Görev kitabı yüklenemedi. İnternete bağlanıp sayfayı yenile.'))));
@@ -1370,7 +1598,9 @@ const CIFT_ANLAMLI = (() => {
   // Anlamlardan ikisinin ortak kelimesi yoksa gerçekten ayrı anlamdır; "uyumak / uyku; uyumak" değildir
   const sozcuk = t => new Set(t.split(/[\s,;/()….'-]+/).filter(Boolean));
   const ayri = t => [...t].some((x, i) => [...t].slice(i + 1).some(y => { const a = sozcuk(x); return ![...sozcuk(y)].some(w => a.has(w)); }));
-  return new Set([...anlam].filter(([, t]) => t.size > 1 && ayri(t)).map(([k]) => k));
+  // YDS desteleri dinamik yüklenir; diğer destelerle gerçekten ayrı anlam taşıyan çiftler elle eklenir
+  const ydsAyri = ['make up', 'measure', 'switch']; // ötekilerde (apply, withdraw...) YDS anlamı diğer destedekini de içerir, ayrı sayılmaz
+  return new Set([...[...anlam].filter(([, t]) => t.size > 1 && ayri(t)).map(([k]) => k), ...ydsAyri]);
 })();
 const ciftAnahtar = (en, tr) => {
   const k = String(en).trim().toLowerCase();
@@ -1535,7 +1765,7 @@ function kelimeTekrar({ enCok = 20, sonra = null, ust = '' } = {}) {
     const form = h('form', { onsubmit: e => {
       e.preventDefault(); if (bitti || !girdi.value.trim()) return;
       const tam = normal(girdi.value) === normal(beklenen) || (!kokIpucu && normal(girdi.value) === normal(k.en));
-      const yakin = !tam && yakinCevap(girdi.value, [beklenen], normal, false);
+      const yakin = !tam && yazimHatasi(girdi.value, [beklenen], normal, false, bilinenKelimeler());
       sonuclandir(tam || !!yakin, girdi.value, !!yakin);
     } }, girdi, ip.yazi, h('div', { class: 'btnler' }, bilmiyorum, kontrol, ip.dugme));
     const soru = yer
@@ -1582,26 +1812,27 @@ function sayfaDinle() {
   if (!sesVar) return ekrana(h('div', { class: 'kart' }, h('h2', {}, t('Bu tarayıcı sesli okumayı desteklemiyor')),
     h('p', {}, t('Telefonda Chrome ya da Safari ile açmayı dene.')), h('a', { class: 'btn', href: '#/' }, t('Ana sayfa'))));
   const liste = dinlemeHavuzu();
-  let i = 0, dogruSay = 0;
+  let i = 0, dogruSay = 0, cevaplanan = 0;
   function goster() {
     if (i >= liste.length) return ekrana(h('div', { class: 'kart ortala' }, h('h1', {}, t('Dinleme bitti')),
-      h('div', { class: 'seviye-buyuk' }, `${dogruSay}/${liste.length}`),
+      h('div', { class: 'seviye-buyuk' }, `${dogruSay}/${cevaplanan}`),
       h('p', { class: 'soluk' }, t('Yanlış yazdığın cümleler sonraki dinlemelerde yine karşına çıkar.')),
       h('div', { class: 'btnler' }, h('a', { class: 'btn ikincil', href: '#/', style: 'flex:1' }, t('Ana sayfa')),
         h('button', { class: 'btn', style: 'flex:1', onclick: sayfaDinle }, t('Yeni 10 cümle')))));
-    const d = liste[i]; let ipucu = 0, bitti = false;
+    const d = liste[i]; let ipucu = 0, bitti = false, otomatikSes = 0;
     const girdi = h('textarea', { rows: 2, autocomplete: 'off', autocapitalize: 'sentences', spellcheck: 'false', placeholder: t('Duyduğunu yaz'), 'aria-label': t('Duyduğun cümle') });
     const kontrol = h('button', { class: 'btn', type: 'submit', style: 'flex:1' }, t('Kontrol et'));
     const ip = ipucuAlani(d.cumle, n => { ipucu = n; });
+    const atla = h('button', { class: 'btn ikincil', type: 'button', onclick: () => { if (bitti) return; bitti = true; clearTimeout(otomatikSes); oynatici.pause(); i++; goster(); } }, t('Atla'));
     const geri = h('div');
     const devam = h('button', { class: 'btn tam', hidden: true, onclick: () => { i++; goster(); } }, t('Devam'));
     const form = h('form', { onsubmit: e => {
       e.preventDefault(); if (bitti || !girdi.value.trim()) return; bitti = true;
-      girdi.disabled = true; kontrol.hidden = true; ip.dugme.hidden = true;
+      girdi.disabled = true; kontrol.hidden = true; ip.dugme.hidden = true; atla.hidden = true;
       const tam = ceviriNormal(girdi.value) === ceviriNormal(d.cumle);
       const yakin = !tam && yakinCevap(girdi.value, [d.cumle], ceviriNormal, true);
       const dogru = tam || !!yakin;
-      if (dogru) dogruSay++;
+      cevaplanan++; if (dogru) dogruSay++;
       cevapKaydet({ id: d.id, konu: d.konu }, dogru, girdi.value, 'dinle', { kutusuz: true });
       // Eksik ya da yanlış yazılan kelimeleri işaretle
       const yazilan = new Set(ceviriNormal(girdi.value).split(' '));
@@ -1614,7 +1845,7 @@ function sayfaDinle() {
         h('p', { class: 'dikte' }, isaretli),
         !tam ? h('p', { class: 'kucuk soluk', style: 'margin:0' }, t('Kırmızı kelimeler senin yazdığında yok ya da farklı.')) : null));
       devam.hidden = false; devam.focus();
-    } }, girdi, ip.yazi, h('div', { class: 'btnler' }, kontrol, ip.dugme));
+    } }, girdi, ip.yazi, h('div', { class: 'btnler' }, kontrol, ip.dugme, atla));
     ekrana(h('section', {},
       h('div', { class: 'soru-ust' }, h('span', {}, t('Dinle ve yaz')), h('span', {}, `${i + 1} / ${liste.length}`)),
       h('div', { class: 'ilerleme-cubuk' }, h('i', { style: `width:${(i / liste.length) * 100}%` })),
@@ -1623,8 +1854,8 @@ function sayfaDinle() {
         h('div', { class: 'btnler', style: 'justify-content:center;margin-top:8px' },
           h('button', { class: 'btn ikincil', type: 'button', onclick: () => seslendir(d.cumle, 0.6) }, t('🐢 Yavaş dinle')))),
       form, geri, h('div', { class: 'btnler' }, devam),
-      h('button', { class: 'btn hayalet tam', onclick: () => { i = liste.length; goster(); } }, t('Bitir'))));
-    setTimeout(() => { seslendir(d.cumle); girdi.focus(); }, 250);
+      h('button', { class: 'btn hayalet tam', onclick: () => { clearTimeout(otomatikSes); oynatici.pause(); i = liste.length; goster(); } }, t('Bitir'))));
+    otomatikSes = setTimeout(() => { seslendir(d.cumle); girdi.focus(); }, 250);
   }
   if (!liste.length) return ekrana(h('p', { class: 'bos' }, t('Şu an dinlenecek cümle yok.')));
   goster();
@@ -1695,20 +1926,24 @@ function sayfaKonus() {
       window.speechSynthesis?.cancel?.(); oynatici.pause();
       tanima = new TanimaSinifi();
       tanima.lang = 'en-US'; tanima.interimResults = false; tanima.maxAlternatives = 3;
+      let durumYazildi = false;
       tanima.onresult = e => {
+        durumYazildi = true;
         const alternatifler = [...e.results[0]].map(r => r.transcript);
         const enIyiBu = alternatifler.map(t => ({ t, p: konusmaPuani(d.cumle, t) })).sort((x, y) => y.p.oran - x.p.oran)[0];
         if (!enIyi || enIyiBu.p.oran > enIyi.p.oran) enIyi = enIyiBu;
         goruntule(enIyiBu.p, enIyiBu.t);
+        durum.textContent = t('İstersen tekrar söyleyebilirsin.');
         ileri.textContent = t('Sonraki');
       };
       tanima.onerror = e => {
+        durumYazildi = true;
         durum.textContent = e.error === 'not-allowed' || e.error === 'service-not-allowed' ? t('Mikrofon izni verilmedi. Tarayıcı ayarlarından izin ver.')
           : e.error === 'no-speech' ? t('Ses duyamadım, tekrar dene.') : e.error === 'network' ? t('Konuşma tanıma için internet gerekiyor.') : t('Bir sorun oldu, tekrar dene.');
       };
-      tanima.onend = () => { dinliyor = false; mikrofon.classList.remove('dinliyor'); if (durum.textContent === 'Dinliyorum…') durum.textContent = enIyi ? t('İstersen tekrar söyleyebilirsin.') : t('Ses duyamadım, tekrar dene.'); };
+      tanima.onend = () => { dinliyor = false; mikrofon.classList.remove('dinliyor'); if (!durumYazildi) durum.textContent = enIyi ? t('İstersen tekrar söyleyebilirsin.') : t('Ses duyamadım, tekrar dene.'); };
       dinliyor = true; mikrofon.classList.add('dinliyor'); durum.textContent = t('Dinliyorum…');
-      try { tanima.start(); } catch { dinliyor = false; mikrofon.classList.remove('dinliyor'); durum.textContent = t('Mikrofon başlatılamadı, tekrar dene.'); }
+      try { tanima.start(); } catch { dinliyor = false; durumYazildi = true; mikrofon.classList.remove('dinliyor'); durum.textContent = t('Mikrofon başlatılamadı, tekrar dene.'); }
     }
     function sonraki() {
       tanima?.abort?.();
@@ -1826,7 +2061,7 @@ function ilerlemeGorunumu(V) {
     const n = gunSay[g] || 0;
     return h('span', { class: n >= 30 ? 'd3' : n >= 10 ? 'd2' : n > 0 ? 'd1' : '', title: t('{0}: {1} soru', [g, n]) });
   });
-  const enCokYanlis = [...V.kutular.values()].filter(k => SORU[k.soru_id]).sort((a, b) => b.yanlis_sayisi - a.yanlis_sayisi).slice(0, 5);
+  const enCokYanlis = [...V.kutular.values()].filter(k => SORU[k.soru_id] && k.yanlis_sayisi > 0).sort((a, b) => b.yanlis_sayisi - a.yanlis_sayisi).slice(0, 5);
   return [
     h('div', { class: 'istatlar' },
       h('div', { class: 'istat' }, h('b', {}, V.profil?.seviye || '–'), h('span', {}, t('seviye'))),
@@ -1908,8 +2143,7 @@ function kaldirKarti() {
         return;
       }
       // Bu cihazdaki izleri temizle
-      for (let i = kuyruk.length - 1; i >= 0; i--) if (kuyrukProfili(kuyruk[i]) === p.id) kuyruk.splice(i, 1);
-      kuyrukKaydet();
+      kuyruktanProfilSil(p.id);
       anahtarSil(p.id); localStorage.removeItem(yedekAnahtar(p.id)); localStorage.removeItem(PROFIL_ANAHTAR);
       S.profil = null;
       await profilleriYukle().catch(() => {});
@@ -2134,7 +2368,7 @@ function sbsSinav(D, devam = null) {
       h('div', { class: 'ilerleme-cubuk' }, h('i', { style: `width:${(i / sorular.length) * 100}%` })),
       ...govde,
       h('div', { class: 'btnler' }, h('button', { class: 'btn ikincil tam', onclick: () => kaydet(false, null) }, t('Bilmiyorum'))),
-      h('button', { class: 'btn hayalet tam', onclick: () => { if (confirm(t('Sınavdan çıkılsın mı? Cevapların kaydedilmez ve sınav hakkın gitmez.'))) { sbsYarimSil(profilId0); location.hash = '#/sbs'; } } }, t('Sınavdan çık')),
+      h('button', { class: 'btn hayalet tam', onclick: () => { if (confirm(t('Sınavdan çıkılsın mı? Cevapların kaydedilmez ve sınav hakkın gitmez.'))) { sbsYarimSil(profilId0); if (location.hash === '#/sbs') sayfaSbs(); else location.hash = '#/sbs'; } } }, t('Sınavdan çık')),
     ));
   }
 
@@ -2475,13 +2709,14 @@ document.getElementById('degistir').addEventListener('click', async () => {
   // Profil listesi internetsiz yüklenemediyse anahtarın varlığı PIN'li olduğunu gösterir.
   if (id && (S.profiller.find(p => p.id === id)?.pinli || localStorage.getItem(ANAHTAR_ON + id))) {
     cikisListesiYaz([...new Set([...cikisBekleyen(), id])]);
-    if (kuyruk.length) await kuyruguGonder();
+    if (kuyrukOku().length) await kuyruguGonder();
     cikisAnahtarlariniTemizle();
   }
 });
 
 (async function basla() {
   ekrana(h('p', { class: 'bos' }, t('Yükleniyor…')));
+  await reddedilenleriKurtar();
   cikisAnahtarlariniTemizle();
   try { await profilleriYukle(); } catch (err) {
     return ekrana(h('div', { class: 'kart' }, h('h2', {}, 'Bağlanılamadı'),
