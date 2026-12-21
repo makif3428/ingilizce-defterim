@@ -639,15 +639,17 @@ function kutuHesapla(eski, dogru, { profil, soru_id, konu, ipucu = 0, yalnizYanl
   return { profil, soru_id, konu, kutu: 2, sonraki: gunEkleFn(ARALIK[2]), yanlis_sayisi: 0, dogru_sayisi: 1, guncelleme: zaman };
 }
 
-async function cevapKaydet(q, dogru, verilen, kaynak, { kutusuz = false, ipucu = 0, yalnizYanlis = false, toplu = null } = {}) {
+async function cevapKaydet(q, dogru, verilen, kaynak, { kutusuz = false, ipucu = 0, yalnizYanlis = false, toplu = null, tur = false } = {}) {
   const profil = S.profil.id;
+  // Yanlış turu (#76): kaynak 'tekrar', soru_id işaretli; kutu ve istatistik zaten dışarıda
+  const sid = tur && kaynak === 'tekrar' && q.id.length + TUR_SONEK.length <= 40 ? q.id + TUR_SONEK : q.id;
   // Zaman cihazda alınır: internetsiz çözülen soru da çözüldüğü güne sayılır.
   const zaman = new Date().toISOString();
   // Bellekteki liste de hemen güncellenir: günlük hedef, seri ve görev ilerlemesi sayfa yenilenmeden doğru kalsın
-  S.cevaplar.unshift({ soru_id: q.id, konu: q.konu, dogru, kaynak, zaman, verilen: String(verilen ?? '').slice(0, 200) });
-  const sayilir = kaynak !== 'tekrar' && kaynak !== GOREV_SONUC && kaynak !== YDS_SONUC;
+  S.cevaplar.unshift({ soru_id: sid, konu: q.konu, dogru, kaynak, zaman, verilen: String(verilen ?? '').slice(0, 200) });
+  const sayilir = (kaynak !== 'tekrar' || sid !== q.id) && kaynak !== GOREV_SONUC && kaynak !== YDS_SONUC;
   if (sayilir && bugunCozulen() === gunlukHedef()) setTimeout(() => toast(t('🎯 Günlük hedefine ulaştın: {0} soru!', [gunlukHedef()])), 400);
-  const yazmalar = [{ tip: 'cevap', satir: { istemci_id: yeniKimlik(), profil, soru_id: q.id, konu: q.konu, dogru, verilen: String(verilen ?? '').slice(0, 200), kaynak, zaman } }];
+  const yazmalar = [{ tip: 'cevap', satir: { istemci_id: yeniKimlik(), profil, soru_id: sid, konu: q.konu, dogru, verilen: String(verilen ?? '').slice(0, 200), kaynak, zaman } }];
 
   // kutusuz: okuma, dinleme ve oturum sonu tekrar soruları tekrar kutusuna girmez
   const yeni = kutusuz ? null : kutuHesapla(S.kutular.get(q.id), dogru, {
@@ -669,6 +671,11 @@ const GOREV_SONUC = 'gorev-sonuc';
 // YDS cevapları (kaynak 'yds') hedefe, seriye ve yarışa sayılır (Akif 2026-12-20); deneme sonucu kaydı ('yds-sonuc') soru cevabı değildir
 const YDS_SONUC = 'yds-sonuc';
 const asilCevaplar = () => S.cevaplar.filter(c => c.kaynak !== 'tekrar' && c.kaynak !== GOREV_SONUC && c.kaynak !== YDS_SONUC);
+// #76: "Yanlışlarımı tekrar çöz" turundaki cevaplar kaynak 'tekrar' yazılır (haftalık yarışa ve istatistiğe girmez, kaynak
+// kısıtı değişmez) ama soru_id'nin sonuna '~t' eklenir; yalnız günlük hedef bunları da sayar. Oturum sonundaki otomatik tekrarlar işaretsizdir.
+const TUR_SONEK = '~t';
+const turCevabi = c => c.kaynak === 'tekrar' && String(c.soru_id).endsWith(TUR_SONEK);
+const hedefCevaplari = () => S.cevaplar.filter(c => (c.kaynak !== 'tekrar' && c.kaynak !== GOREV_SONUC && c.kaynak !== YDS_SONUC) || turCevabi(c));
 // S.eski: son 1000 cevaptan eski her şeyin sunucu özeti (ing_cevap_gecmisi); yoksa (eski yol) null.
 // eskiKonular: eski.konular; ham cevapların üstüne eklenir, son 10 cevap eksikse eski özetten tamamlanır.
 function konuIstat(cevaplar, eskiKonular) {
@@ -730,7 +737,7 @@ function seri(cevaplar, eski) {
 const vadesiGelen = kutular => [...kutular.values()].filter(k => k.sonraki <= bugun() && SORU[k.soru_id]);
 // Vadesi gelenler arasında öncelik: küçük kutu önce (1. kutu = yeni yanlışlar), aynı kutuda en eski vade önce; eşitlikte rastgele
 const vadeSirala = liste => karistir(liste).sort((a, b) => (a.kutu || 1) - (b.kutu || 1) || (a.sonraki < b.sonraki ? -1 : a.sonraki > b.sonraki ? 1 : 0));
-const bugunCozulen = () => asilCevaplar().filter(c => tarihStr(new Date(c.zaman)) === bugun()).length;
+const bugunCozulen = () => hedefCevaplari().filter(c => tarihStr(new Date(c.zaman)) === bugun()).length;
 
 function yeniSorular(adet) {
   const seviye = sevSira(S.profil.seviye);
@@ -783,7 +790,7 @@ function yarimDevam(v) {
     const kalan = gunlukAdimlari(null);
     if (kalan.length) sonra = { ad: kalan[0].ad, git: () => gunlukKos(kalan, 0, 1) };
   }
-  oturum({ baslik: v.baslik, sorular: [], kaynak: v.kaynak, donus: v.donus, kutusuz: v.kutusuz, sonra, gunluk: !!v.gunluk, devam: v });
+  oturum({ baslik: v.baslik, sorular: [], kaynak: v.kaynak, donus: v.donus, kutusuz: v.kutusuz, sonra, gunluk: !!v.gunluk, yanlisTuru: !!v.yanlisTuru, devam: v });
 }
 
 function konuBilgi(id) {
@@ -796,7 +803,7 @@ function konuBilgi(id) {
   return null;
 }
 
-function oturum({ baslik, sorular, kaynak, donus = { href: '#/', ad: t('Ana sayfaya dön') }, yeniden = null, kutusuz = false, bitince = null, sonra = null, gunluk = false, devam = null }) {
+function oturum({ baslik, sorular, kaynak, donus = { href: '#/', ad: t('Ana sayfaya dön') }, yeniden = null, kutusuz = false, bitince = null, sonra = null, gunluk = false, devam = null, yanlisTuru = false }) {
   const kuyruk = devam ? devam.sira.map(([id, tekrar]) => ({ q: SORU[id], tekrar })) : sorular.map(q => ({ q, tekrar: false }));
   const toplam = devam ? devam.toplam : kuyruk.length;
   let i = devam?.i || 0, dogruSay = devam?.dogruSay || 0, bitenler = devam?.bitenler || 0;
@@ -806,7 +813,7 @@ function oturum({ baslik, sorular, kaynak, donus = { href: '#/', ad: t('Ana sayf
   const durumKaydet = sonraki => {
     if (!kaydedilebilir || !S.profil) return;
     try {
-      localStorage.setItem(yarimAnahtar(), JSON.stringify({ baslik, kaynak, donus, kutusuz, gunluk, toplam, i: sonraki, dogruSay, bitenler, yanlisKonu,
+      localStorage.setItem(yarimAnahtar(), JSON.stringify({ baslik, kaynak, donus, kutusuz, gunluk, yanlisTuru, toplam, i: sonraki, dogruSay, bitenler, yanlisKonu,
         yanlislar: yanlislar.map(q => q.id), sira: kuyruk.map(({ q, tekrar }) => [q.id, tekrar]), zaman: Date.now() }));
     } catch { /* yer yoksa devam kaydı tutulmaz */ }
   };
@@ -823,7 +830,9 @@ function oturum({ baslik, sorular, kaynak, donus = { href: '#/', ad: t('Ana sayf
       if (cevaplandi) return; cevaplandi = true;
       if (!tekrar) { bitenler++; if (dogru) dogruSay++; else yanlislar.push(q); }
       // Oturum sonundaki tekrar kutuyu ilerletmez: yanlış yapılan soru yine yarın gelir
-      cevapKaydet(q, dogru, verilen, tekrar ? 'tekrar' : kaynak, { ipucu, kutusuz: tekrar || kutusuz });
+      // Yanlışlarımı tekrar çöz turu: günlük hedefe sayılır, yarışa ve istatistiğe girmez (#76)
+      if (yanlisTuru && !tekrar) cevapKaydet(q, dogru, verilen, 'tekrar', { ipucu, kutusuz: true, tur: true });
+      else cevapKaydet(q, dogru, verilen, tekrar ? 'tekrar' : kaynak, { ipucu, kutusuz: tekrar || kutusuz });
       if (!dogru) {
         yanlisKonu[q.konu] = (yanlisKonu[q.konu] || 0) + 1;
         if (!tekrar) kuyruk.push({ q, tekrar: true }); // oturum sonunda bir kez daha
@@ -922,7 +931,7 @@ function oturum({ baslik, sorular, kaynak, donus = { href: '#/', ad: t('Ana sayf
       altSeviyeKarti(),
       sonra ? h('button', { class: 'btn tam', style: 'margin-bottom:10px', onclick: () => sonra.git() }, t('Devam: {0}', [sonra.ad])) : null,
       yanlislar.length ? h('button', { class: 'btn ' + (sonra ? 'ikincil ' : '') + 'tam', style: 'margin-bottom:10px', onclick: () =>
-        oturum({ baslik, sorular: karistir([...yanlislar]), kaynak, donus, yeniden, kutusuz: true, sonra, gunluk }) }, t('Yanlışlarımı tekrar çöz ({0})', [yanlislar.length])) : null,
+        oturum({ baslik, sorular: karistir([...yanlislar]), kaynak, donus, yeniden, kutusuz: true, sonra, gunluk, yanlisTuru: true }) }, t('Yanlışlarımı tekrar çöz ({0})', [yanlislar.length])) : null,
       yeniden ? h('button', { class: 'btn ' + (yanlislar.length ? 'ikincil ' : '') + 'tam', style: 'margin-bottom:10px', onclick: () => yeniden() }, t('Bu konuyu tekrar çöz')) : null,
       h('a', { class: 'btn hayalet tam', href: donus.href }, donus.ad),
     ));
@@ -1214,7 +1223,7 @@ function setKabuk(acik) {
 // ---------- sayfalar ----------
 function hedefKarti() {
   const hedef = gunlukHedef(); const cozulen = bugunCozulen();
-  const gunSay = gunSayilari(asilCevaplar(), S.eski);
+  const gunSay = gunSayilari(hedefCevaplari(), S.eski);
   const gunAd = [t('Pz'), t('Pt'), t('Sa'), t('Ça'), t('Pe'), t('Cu'), t('Ct')];
   const son7 = Array.from({ length: 7 }, (_, i) => gunEkle(i - 6)).map(g => {
     const n = gunSay[g] || 0;
@@ -1308,6 +1317,16 @@ function zayifPratik(idler) {
   oturum({ baslik: t('Zayıf konular'), sorular: karistir(sorular).slice(0, 10), kaynak: 'pratik', yeniden: () => zayifPratik(idler) });
 }
 
+// #70: günün gramer turu OTURUM_BOYU soru olarak kalır. Vadesi gelen tekrar GECIKEN_ESIK'e kadar eskisi gibi
+// (en çok 10 tekrar, en az 5 yeni); eşiği aşınca tekrar payı 13'e kadar çıkar, yeni soru buna göre azalır.
+// Yeni soru hiç sıfırlanmaz (en az 2): tamamen kesilirse yeni konu öğrenilmez ve çalışma tekrar yığınından ibaret kalır;
+// 2 soru akışı canlı tutar, yığın yine de her gün erir.
+const GECIKEN_ESIK = 10, TEKRAR_TAVAN = 13, EN_AZ_YENI = 2;
+function gunlukPay(bekleyen) {
+  if (bekleyen <= GECIKEN_ESIK) { const tekrar = bekleyen; return { tekrar, yeni: Math.max(OTURUM_BOYU - tekrar, 5) }; }
+  const tekrar = Math.min(bekleyen, TEKRAR_TAVAN);
+  return { tekrar, yeni: Math.max(OTURUM_BOYU - tekrar, EN_AZ_YENI) };
+}
 // Günlük akış: gramer tekrarı -> kelime tekrarı -> günün okuması (boş adım atlanır)
 // sorular verilmezse (yarım kalan gramer adımı sürdürülürken) yalnız gramerden sonraki adımlar kurulur
 function gunlukAdimlari(sorular) {
@@ -1326,8 +1345,10 @@ function gunlukKos(adimlar, n, kaydir = 0) {
 }
 function gunlukBaslat() {
   akis = null;
-  const vade = vadeSirala(vadesiGelen(S.kutular)).slice(0, 10).map(k => SORU[k.soru_id]);
-  const yeni = yeniSorular(Math.max(OTURUM_BOYU - vade.length, 5));
+  const tumVade = vadeSirala(vadesiGelen(S.kutular));
+  const { tekrar, yeni: yeniAdet } = gunlukPay(tumVade.length);
+  const vade = tumVade.slice(0, tekrar).map(k => SORU[k.soru_id]);
+  const yeni = yeniSorular(yeniAdet);
   const adimlar = gunlukAdimlari(karistir([...vade, ...yeni]));
   if (!adimlar.length) return toast(t('Şu an sorulacak soru kalmadı. Yarın yeni tekrarların olacak!'));
   gunlukKos(adimlar, 0);
@@ -2482,7 +2503,17 @@ function sbsSinav(D, devam = null) {
 
 // ---------- yönetici ----------
 const yoneticiAcik = () => !!S.yoneticiAnahtar && new Date(S.yoneticiBitis) > new Date();
-function yoneticiCik() { S.yoneticiAnahtar = null; S.yoneticiBitis = null; S.kaldirilanlar = []; }
+function yoneticiCik({ sunucuda = false } = {}) {
+  const anahtar = S.yoneticiAnahtar;
+  S.yoneticiAnahtar = null; S.yoneticiBitis = null; S.kaldirilanlar = [];
+  // Çıkışta anahtar sunucuda da iptal edilir. Yalnız bu anahtar gönderilir; internet ya da fonksiyon yoksa sessizce geçilir, çıkış beklemez.
+  if (sunucuda && anahtar && navigator.onLine !== false) {
+    try {
+      fetch(`${SUPABASE_URL}/rest/v1/rpc/ing_yonetici_cikis`, { method: 'POST', keepalive: true,
+        headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY, 'Content-Type': 'application/json', 'x-ing-anahtar': anahtar }, body: '{}' }).catch(() => {});
+    } catch { /* sessiz */ }
+  }
+}
 // Yönetici işlemleri: yetki "x-ing-anahtar" başlığındaki oturum anahtarından gelir, şifre yalnız girişte gönderilir.
 async function yonRpc(ad, p = {}) {
   const r = await sb.rpc(ad, { sifre: '', ...p });
@@ -2684,7 +2715,7 @@ async function sayfaYonetici(altSayfa, bolum) {
   ekrana(h('section', {}, geri,
     h('h1', { style: 'margin-top:10px' }, 'Yönetici paneli'),
     yarisKarti(), ...kartlar, yeniProfil, kaldirilanKart,
-    h('button', { class: 'btn ikincil tam', onclick: () => { yoneticiCik(); location.hash = S.profil ? '#/' : '#/secim'; } }, 'Yönetici çıkışı')));
+    h('button', { class: 'btn ikincil tam', onclick: () => { yoneticiCik({ sunucuda: true }); location.hash = S.profil ? '#/' : '#/secim'; } }, 'Yönetici çıkışı')));
 }
 
 // ---------- yol haritası ve tekrar (yol.js) ----------
