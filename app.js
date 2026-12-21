@@ -10,9 +10,9 @@ import { DESTELER, DESTE } from './desteler.js?v=5';
 import { MESLEKI_ALANLAR, MESLEKI_SORULAR, MESLEKI_DESTELER } from './mesleki.js?v=4';
 import { GOREVLER, BOLUMLER } from './agac-veri.js?v=1';
 import { t, yuzdeYaz, dilLocale, dilAyarla, dilKod, dilSecimi, dilSecimiYaz, dilBelirle } from './dil.js?v=4';
-import { yolKur } from './yol.js?v=3';
+import { yolKur } from './yol.js?v=4';
 import { ARALIK, OTURUM_BOYU, kutuHesapla, gunlukPay } from './kutu.js?v=1';
-import { ydsKur } from './yds.js?v=2';
+import { ydsKur } from './yds.js?v=3';
 import { sbsIstatistikKur } from './sbs-istatistik.js?v=1';
 import { karsilamaKur } from './karsilama.js?v=2';
 import { YENI_SORULAR } from './agac-sorular.js?v=11';
@@ -1378,7 +1378,7 @@ async function sayfaGorevKitabi() {
   window.addEventListener('resize', boyla);
   window.addEventListener('hashchange', () => window.removeEventListener('resize', boyla), { once: true });
   try {
-    const { kitapAc } = await import('./agac.js?v=24');
+    const { kitapAc } = await import('./agac.js?v=25');
     if (kap.isConnected) kitapAc(kap, window.ingKopru);
   } catch (e) {
     kap.replaceChildren(h('div', { class: 'kart' }, h('p', {}, t('Görev kitabı yüklenemedi. İnternete bağlanıp sayfayı yenile.'))));

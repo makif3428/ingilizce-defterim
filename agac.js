@@ -933,7 +933,7 @@ export function kitapAc(kapsayici, kopruNesnesi = null) {
   pencere.addEventListener('keydown', pencereOdakTuzagi);
   kitapKutusu = h('div', { class: 'kitap' + (kopru ? ' gomulu' : '') }, yan, h('section', { class: 'kitap-sag' }, baslik, kaydir), ayrinti);
   kok.replaceChildren(
-    h('link', { rel: 'stylesheet', href: 'agac.css?v=13' }),
+    h('link', { rel: 'stylesheet', href: 'agac.css?v=14' }),
     kitapKutusu,
     pencere);
   hepsiniCiz();
