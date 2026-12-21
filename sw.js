@@ -14,6 +14,9 @@ const SURUM = 'defter-v35';
 // Hazır sesler (Supabase kovası, mp3): önce telefondaki kopya. Sürüm değişse de silinmez; dosya adı içeriğin özetidir.
 const SES_ONBELLEK = 'defter-sesler';
 const ZAMAN_ASIMI = 4000; // ms: ağ bu sürede yanıt vermezse telefondaki kopya verilir
+// Ağ bir kez zaman aşımına uğrayınca bir süre beklenmez: yoksa birbirini çağıran modüllerin her halkası 4 sn daha bekletir.
+const YAVAS_SURE = 30000;
+let yavasBitis = 0;
 const SES_YOLU = '/storage/v1/object/public/ing-sesler/';
 
 const DOSYALAR = [
@@ -93,7 +96,13 @@ async function dosyaVer(istek, url) {
   });
   try {
     // Ağ yavaşsa ve kopya varsa kopya verilir; ağ yanıtı yine de arkada önbelleğe yazılır.
-    const yavas = new Promise(coz => setTimeout(() => coz(null), ZAMAN_ASIMI)).then(async () => (await kayit()) || ag);
+    const bekleme = Date.now() < yavasBitis ? 0 : ZAMAN_ASIMI;
+    let agGeldi = false; ag.then(() => { agGeldi = true; }, () => { agGeldi = true; });
+    const yavas = new Promise(coz => setTimeout(() => coz(null), bekleme)).then(async () => {
+      const kopya = await kayit();
+      if (kopya && !agGeldi && bekleme) yavasBitis = Date.now() + YAVAS_SURE;
+      return kopya || ag;
+    });
     return await Promise.race([ag, yavas]);
   } catch {
     return (await kayit()) || Response.error();

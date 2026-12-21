@@ -66,6 +66,15 @@ test('ağ yavaşsa önbellekteki kopya verilir; kopya yoksa ağ beklenir', async
   assert.equal(await (await o2.sonuc()).text(), 'ağdan');
 });
 
+test('ağ bir kez zaman aşımına uğrayınca sonraki dosyalar yeniden beklemez', async () => {
+  const surum = /const SURUM = '([^']+)'/.exec(KAYNAK)[1];
+  const e = ortam({ ag: () => new Promise(() => {}), onbellekler: { [surum]: { [ORIGIN + '/a.js']: 'a', [ORIGIN + '/b.js']: 'b' } } });
+  const iste = async ad => { const bas = performance.now(); const o = e.olay(new Request(ORIGIN + ad)); e.olaylar.fetch(o); return [await (await o.sonuc()).text(), performance.now() - bas]; };
+  const [a, ilk] = await iste('/a.js'), [b, ikinci] = await iste('/b.js?v=2');
+  assert.equal(a + b, 'ab');
+  assert.ok(ilk >= 35 && ikinci < 30, `ilk ${ilk} ms, ikinci ${ikinci} ms`);
+});
+
 test('ağ hızlıysa ağdan gelen verilir ve önbelleğe yazılır', async () => {
   const surum = /const SURUM = '([^']+)'/.exec(KAYNAK)[1];
   const e = ortam({ ag: async () => tamam('yeni'), onbellekler: { [surum]: { [ORIGIN + '/style.css']: 'eski' } } });
