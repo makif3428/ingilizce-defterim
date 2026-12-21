@@ -91,7 +91,7 @@ export const EK = [
   Y('pv5', 'passive', 'This song ___ (write) by a famous singer in 1985.', ['was written'], 'Geçmiş edilgen: was + V3 (written).'),
   M('pv6', 'passive', 'Cheese ___ from milk.', ['makes', 'is made', 'made', 'is making'], 1, 'Genel edilgen: is made.'),
   M('pv7', 'passive', 'The windows ___ every week.', ['clean', 'are cleaned', 'cleaned', 'are cleaning'], 1, 'Çoğul + geniş zaman edilgen: are cleaned.'),
-  Y('pv8', 'passive', 'The results ___ (announce) tomorrow.', ['will be announced'], 'Gelecek edilgen: will be + V3.'),
+  Y('pv8', 'passive', 'The results ___ (announce) tomorrow.', ['will be announced', '\'ll be announced', 'are going to be announced'], 'Gelecek edilgen: will be + V3.'),
   M('pv9', 'passive', 'Our car ___ last night.', ['stole', 'was stolen', 'has stolen', 'is stolen'], 1, 'Araba kendisi çalmadı, çalındı: was stolen (edilgen geçmiş).'),
   M('pv10', 'passive', D, ['The cake was ate by the children.', 'The cake was eaten by the children.', 'The cake eaten by the children.', 'The cake was eating by the children.'], 1, 'was + V3 (eaten).'),
   M('pv11', 'passive', 'The Mona Lisa ___ by Leonardo da Vinci.', ['painted', 'was painted', 'is painting', 'has painted'], 1, 'Edilgen geçmiş: was painted.'),
