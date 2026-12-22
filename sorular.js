@@ -3,7 +3,7 @@ import { CEVIRI } from './ceviri.js?v=8';
 import { EK2 } from './pratik_ek2.js?v=3';
 import { EK3 } from './pratik_ek3.js?v=5';
 import { EK4 } from './pratik_ek4.js?v=2';
-import { YAZMALI } from './pratik_ek5.js?v=1';
+import { YAZMALI } from './pratik_ek5.js?v=2';
 // Soru bankası.
 // t: 'mc' (şıklı) ya da 'yaz' (cevabı yaz). a: mc'de doğru şıkkın sırası (0'dan), yaz'da kabul edilen cevaplar.
 // ac: cevaptan sonra gösterilen kısa Türkçe açıklama.

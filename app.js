@@ -2,7 +2,7 @@
 // telefonda saklıyor, böylece site internetsiz de açılıyor.
 const { createClient } = window.supabase;
 import { SUPABASE_URL, SUPABASE_KEY } from './config.js';
-import { KONULAR, SEVIYELER, TUM_SORULAR, SORU } from './sorular.js?v=16';
+import { KONULAR, SEVIYELER, TUM_SORULAR, SORU } from './sorular.js?v=17';
 import { SBS_SORULAR, BECERILER } from './sbs_sorular.js?v=5';
 import { ceviriNormal, ceviriEsit, yazNormal, yakinCevap, yazimHatasi, bilinenKur } from './ceviri.js?v=8';
 import { OKUMALAR, OKUMA } from './okuma.js?v=9';
