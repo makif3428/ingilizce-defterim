@@ -3,12 +3,20 @@
 Son güncelleme: 2026-12-22 (Akif'in Claude'u). Akif'in limiti bittiğinde işi Karpuz devralsın diye yazıldı.
 Kod bilgisi `CLAUDE.md`'de; burada ne yapıldı, nerede kalındı ve sırada ne var yazıyor.
 
-## Nerede kaldık (2026-12-22 19:20)
-- **Canlıda:** `defter-v42`, `app.js?v=72`. Akşam çıkanlar: sıfat-zarf görevi (PR 102), A1-A2 görev testlerine dinleme soruları (#64). Ondan önce: hakemden kalan içerik + yazma ve mülakat (PR 96), son 41 ses (PR 97), yeni tasarım + görev kilidi (PR 98), anlamsız çeviri cevabı (PR 99). Yarım kalan iş yok.
+## Nerede kaldık (2026-12-22 19:35)
+- **Canlıda:** `defter-v43`, `app.js?v=73`. Akşam çıkanlar: yerleştirme sınavında ek soru, sıfat-zarf görevi (PR 102), A1-A2 görev testlerine dinleme soruları (#64). Ondan önce: hakemden kalan içerik + yazma ve mülakat (PR 96), son 41 ses (PR 97), yeni tasarım + görev kilidi (PR 98), anlamsız çeviri cevabı (PR 99). Yarım kalan iş yok.
 - **Karpuz'a:** Kilit artık herkes için geçerli; dün açık görünen üst seviye görevler kilitli olabilir. Biten görevler ve ilerleme duruyor. Renkler Akif'in sonraki kararına kadar böyle kalacak.
 - **Mikrofon:** Akif yaklaşık bir hafta önce telefonda denedi, çalışıyordu; yeni tasarımdan sonra yeniden denenmedi.
 - **Bilinen:** Beklenen cevapla neredeyse hiç ortak kelimesi olmayan doğru çeviri ("Don't worry" yerine "No problem") sorulmadan yanlış sayılır; çıkarsa kabul listesine eklenir. SBS sınavında alt menü hâlâ görünüyor.
 - **Açık işler:** #64 (dinleme soruları A1-A2'de canlıda; tutarsa B1 ve üstü), #81 (belgeler), #9, #10, #11.
+
+## 2026-12-22: yerleştirme sınavında ek soru
+- **Sürümler:** `app.js?v=73`, `sbs-kural.js?v=1`, `sbs_sorular.js?v=7`, `agac.js?v=33`, `dil.js?v=8`, `sw.js` `defter-v43`. Migration yok.
+- **Kural [Akif]:** Bir seviyede 8'de 4 ya da 5 doğru sınırdır; o seviyeden 8 soru daha gelir (A1'de havuz küçük, 4), 16'da 10 ile geçilir. Kural `sbs-kural.js`'te, testli.
+- **Neden:** Simülasyonda doğru yerleşme %72'den %79'a çıkıyor, iki ve üstü sapma %1,8'den %0,6'ya iniyor; ortalama 45 soru. Öğrenci oranları varsayım, gerçek veriyle ölçülmedi.
+- **Kayıt:** Geçici sunucu hatasında sonuç cihazda kalır, yeniden gönderilir. Sunucu reddederse ekranda yeni seviye gösterilmez.
+- **Sorular:** `sB1g10`, `sB2g13`, `sB2c12` değişti; `sA2c3` ve `sC1c2` ikinci geçerli sıralamayı da kabul eder.
+- **Kalan:** Seviyesi şüpheli görünen 20 küsur SBS sorusu (yargı, ölçüm değil). Yönetici panelinde "SBS'yi şimdi aç", açılmış tam sınavı iptal eder.
 
 ## 2026-12-22: görev testlerine dinleme soruları (#64)
 - **Sürümler:** `app.js?v=72`, `agac.js?v=32`, `agac.css?v=16`, `dil.js?v=7`, `agac-dinleme.js?v=1`, `agac-test.js?v=1`, `sw.js` `defter-v42`. Migration yok.
