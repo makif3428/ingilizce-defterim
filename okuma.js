@@ -59,7 +59,7 @@ export const OKUMALAR = [
     sorular: [
       { s: 'Why didn\'t Zeynep answer the call?', c: ['She was asleep', 'Her phone had no battery', 'She lost her phone'], a: 1 },
       { s: 'What does Zeynep offer to do?', c: ['Help with the cake', 'Buy the drinks', 'Clean the house'], a: 0 },
-      { s: 'Why does Zeynep want to bring her cousin?', c: ['Her cousin loves parties', 'Her cousin doesn\'t know anyone there', 'Her cousin is Ela\'s friend'], a: 1 },
+      { s: 'Why does Zeynep want to bring her cousin?', c: ['Her cousin wants to help Ela with the cake', 'Her cousin doesn\'t know anyone there', 'Her cousin is Ela\'s friend'], a: 1 },
     ],
   },
   {
@@ -67,7 +67,7 @@ export const OKUMALAR = [
     metin: 'Last week I had my first job interview. I was very nervous, so I [woke up early] and practised my answers in front of the mirror. I [got there] fifteen minutes before the interview. The manager was friendly and asked me about my studies. When she asked "Why do you want this job?", I [took a deep breath] and answered slowly. After the interview, I felt much better. Two days later they called me. I [got the job]! I start next Monday, and I [can\'t wait].',
     kaliplar: { 'woke up early': 'erken uyandım', 'got there': 'oraya vardım', 'took a deep breath': 'derin bir nefes aldım', 'got the job': 'işi aldım', "can't wait": 'sabırsızlanıyorum' },
     sorular: [
-      { s: 'What did the writer do to prepare?', c: ['Read a book about jobs', 'Practised answers in front of the mirror', 'Called the manager'], a: 1 },
+      { s: 'What did the writer do to prepare?', c: ['Read a book about job interviews at night', 'Practised answers in front of the mirror', 'Called the manager'], a: 1 },
       { s: 'How was the manager?', c: ['Friendly', 'Angry', 'Late'], a: 0 },
       { s: 'When does the writer start the job?', c: ['Today', 'In two days', 'Next Monday'], a: 2 },
     ],
@@ -89,7 +89,7 @@ export const OKUMALAR = [
     sorular: [
       { s: 'What does the writer do with the time saved from traffic?', c: ['Sleeps longer', 'Exercises and cooks', 'Works extra hours'], a: 1 },
       { s: 'Why was working in the kitchen a problem?', c: ['It was too cold', 'The fridge distracted the writer', 'The internet was slow'], a: 1 },
-      { s: 'What does the writer miss about the office?', c: ['The free coffee', 'Chatting with colleagues', 'The big desk'], a: 1 },
+      { s: 'What does the writer miss about the office?', c: ['The free coffee', 'Chatting with colleagues', 'Working at a bigger desk'], a: 1 },
     ],
   },
   {
@@ -109,7 +109,7 @@ export const OKUMALAR = [
     sorular: [
       { s: 'How many times did the writer fail the test?', c: ['Once', 'Twice', 'Three times'], a: 1 },
       { s: 'What did the instructor say?', c: ['The writer should stop driving', 'Many good drivers fail at first', 'The test was unfair'], a: 1 },
-      { s: 'What did failing teach the writer?', c: ['To drive faster', 'To stay calm under pressure', 'To change instructors'], a: 1 },
+      { s: 'What did failing teach the writer?', c: ['To drive faster on busy roads', 'To stay calm under pressure', 'To change instructors'], a: 1 },
     ],
   },
   {
@@ -129,7 +129,7 @@ export const OKUMALAR = [
     sorular: [
       { s: 'What happened to productivity in several trials?', c: ['It fell sharply', 'It stayed the same or rose', 'It was not measured'], a: 1 },
       { s: 'Why might the model not work for hospitals?', c: ['They cannot close on Fridays', 'Doctors prefer long weeks', 'It is too expensive'], a: 0 },
-      { s: 'What risk do critics mention?', c: ['People may cram five days of work into four', 'Salaries will fall', 'Offices will close'], a: 0 },
+      { s: 'What risk do critics mention?', c: ['People may cram five days of work into four', 'Salaries will fall', 'Companies may close their offices permanently'], a: 0 },
     ],
   },
   {
@@ -149,7 +149,7 @@ export const OKUMALAR = [
     sorular: [
       { s: 'How often does Tom go to the sports centre?', c: ['Every day', 'Three times a week', 'Once a week'], a: 1 },
       { s: 'Who plays table tennis with Tom?', c: ['His father', 'His teacher', 'His brother'], a: 2 },
-      { s: 'What do Tom and Sam do after the game?', c: ['They have a shower and walk home', 'They swim in the pool', 'They go to work'], a: 0 },
+      { s: 'What do Tom and Sam do after the game?', c: ['They have a shower and walk home', 'They swim in the pool', 'They take the bus and go to work'], a: 0 },
     ],
   },
   {
@@ -179,7 +179,7 @@ export const OKUMALAR = [
     sorular: [
       { s: 'What is good about Oliver\'s new flat?', c: ['It is closer to the city centre', 'It is bigger than his old place', 'It already has light walls'], a: 0 },
       { s: 'Who helped Oliver with the heavy boxes on Friday?', c: ['His sister Emma', 'Two of his friends', 'His new neighbours'], a: 1 },
-      { s: 'What is Oliver going to do this weekend?', c: ['Visit Emma', 'Buy new furniture', 'Paint the living room walls'], a: 2 },
+      { s: 'What is Oliver going to do this weekend?', c: ['Visit Emma', 'Buy new furniture for his flat', 'Paint the living room walls'], a: 2 },
     ],
   },
   {
@@ -188,7 +188,7 @@ export const OKUMALAR = [
     kaliplar: { 'turn on': 'açmak (cihazı)', 'make a video call': 'görüntülü arama yapmak', 'wrote down': 'yazdı, not etti', 'set up': 'kurmak, ayarlamak', 'try out': 'denemek' },
     sorular: [
       { s: 'Why was Deniz\'s grandmother worried at first?', c: ['The new phone was too expensive', 'The new phone was more complicated', 'Her sister did not have a phone'], a: 1 },
-      { s: 'What did she write in her small notebook?', c: ['Every step for using the phone', 'Her sister\'s phone number', 'New recipes from the app'], a: 0 },
+      { s: 'What did she write in her small notebook?', c: ['Every step for using the phone', 'Her sister\'s phone number in Izmir', 'New recipes from the app'], a: 0 },
       { s: 'What is Deniz going to do next week?', c: ['Buy another phone', 'Visit Izmir with his grandmother', 'Install a cooking app for her'], a: 2 },
     ],
   },
@@ -197,7 +197,7 @@ export const OKUMALAR = [
     metin: 'Last spring, Mia and Tom spent three days in Amsterdam. On the first morning, they hired bikes because cycling is quicker and cheaper than taxis. Tom felt nervous at first, but he soon [got used to] the busy bike lanes. They rode past old bridges and stopped at a bakery to [have a rest]. Later, it rained, so they [took shelter] in a cosy bookshop near the centre. Overall, they [had a great time]. Next year, they are going to [go back] in summer when the weather is warmer.',
     kaliplar: { 'got used to': 'alıştı', 'have a rest': 'dinlenmek', 'took shelter': 'sığındılar', 'had a great time': 'harika vakit geçirdiler', 'go back': 'geri dönmek, tekrar gitmek' },
     sorular: [
-      { s: 'Why did Mia and Tom hire bikes?', c: ['There were no taxis', 'Cycling is quicker and cheaper than taxis', 'They wanted to join a race'], a: 1 },
+      { s: 'Why did Mia and Tom hire bikes?', c: ['There were no taxis', 'Cycling is quicker and cheaper than taxis', 'They wanted to enter a local cycling race'], a: 1 },
       { s: 'Where did they go when it rained?', c: ['To a bakery', 'To their hotel', 'Into a bookshop'], a: 2 },
       { s: 'When are they going to return to Amsterdam?', c: ['Next summer', 'Next spring', 'Next weekend'], a: 0 },
     ],
@@ -208,7 +208,7 @@ export const OKUMALAR = [
     kaliplar: { 'woke up': 'uyandım', 'on time': 'zamanında', 'showed me around': 'bana etrafı gezdirdi', 'got on well': 'iyi anlaştım', 'take a break': 'mola vermek', 'looking forward to': 'dört gözle bekliyorum' },
     sorular: [
       { s: 'Why did the writer leave home early?', c: ['Because the design office was very far away.', 'Because the writer did not want to be late.', 'Because Selin asked the team to meet at six o\'clock.'], a: 1 },
-      { s: 'What did the writer do in the afternoon?', c: ['The writer bought a new laptop and a notebook.', 'The writer went to a team meeting with five people.', 'The writer learned about the email system and a future project.'], a: 2 },
+      { s: 'What did the writer do in the afternoon?', c: ['The writer bought a new laptop and a notebook for the office desk.', 'The writer went to a team meeting with five people.', 'The writer learned about the email system and a future project.'], a: 2 },
       { s: 'How did the writer\'s feelings change during the day?', c: ['The writer started the day feeling worried, but ended it feeling excited.', 'The writer felt happy at six o\'clock, but became tired after lunch.', 'The writer liked the building at first, but found the work too difficult.'], a: 0 },
       { s: 'What is the text mainly about?', c: ['How to find a job in a design office.', 'A positive start at a new workplace.', 'The best cafés to visit near the writer\'s office.'], a: 1 },
     ],
@@ -220,7 +220,7 @@ export const OKUMALAR = [
     sorular: [
       { s: 'How did the writer find out where the money was going?', c: ['By asking friends at a restaurant for advice.', 'By checking the prices of new clothes and phones.', 'By making a list of weekly spending.'], a: 2 },
       { s: 'What did the writer change about coffee?', c: ['The writer stopped drinking coffee every day.', 'The writer makes coffee at home and carries it.', 'The writer buys cheaper coffee at a café.'], a: 1 },
-      { s: 'What can we understand about the writer\'s social life now?', c: ['The writer stopped meeting friends in order to save money.', 'The writer still spends time with friends, but in a cheaper way.', 'The writer\'s friends pay for dinner at restaurants now.'], a: 1 },
+      { s: 'What can we understand about the writer\'s social life now?', c: ['The writer has completely stopped seeing friends in order to save money.', 'The writer still spends time with friends, but in a cheaper way.', 'The writer\'s friends pay for dinner at restaurants now.'], a: 1 },
       { s: 'What is the main message of this text?', c: ['Making small daily changes can help you save money.', 'You should never buy coffee or go on holiday.', 'Keeping money in a bank account is safer than using a jar.'], a: 0 },
     ],
   },
@@ -231,7 +231,7 @@ export const OKUMALAR = [
     sorular: [
       { s: 'Why was the writer\'s train ticket cheaper than a flight?', c: ['It was booked three weeks early', 'The writer had a student discount', 'The cabin had no bed'], a: 0 },
       { s: 'What does the writer plan to do if new routes open?', c: ['Move to Zurich next year', 'Stop taking short flights', 'Travel only in summer'], a: 1 },
-      { s: 'According to the text, what is one advantage of overnight rail travel?', c: ['Tickets never need to be booked early', 'Free meals are served in the cabin', 'Passengers arrive directly in the city centre'], a: 2 },
+      { s: 'According to the text, what is one advantage of overnight rail travel?', c: ['Tickets never need to be booked early', 'Free hot meals are served in every sleeper cabin', 'Passengers arrive directly in the city centre'], a: 2 },
     ],
   },
   {
@@ -249,8 +249,8 @@ export const OKUMALAR = [
     metin: 'Every year, millions of old smartphones are thrown away, even though many of them can still be repaired. Recently, the European Union has introduced rules to make phones easier to fix. For example, manufacturers must now keep spare parts available for several years. Many people would gladly [hang on to] their devices if batteries were cheaper to replace. Experts also say buyers should [think twice] before upgrading every year. If repairs become more affordable, fewer phones will [end up] as electronic waste. Meanwhile, local community centres have [set up] workshops where volunteers help residents [figure out] basic tech problems.',
     kaliplar: { 'hang on to': 'elinde tutmak, elden çıkarmamak', 'think twice': 'iyice düşünmek, iki kez düşünmek', 'end up': 'sonunda (bir yere/duruma) düşmek', 'set up': 'kurmak, düzenlemek', 'figure out': 'çözmek, anlamak' },
     sorular: [
-      { s: 'What do the new European rules require companies to do?', c: ['Give away free smartphones every year', 'Keep spare parts available for several years', 'Close official repair shops'], a: 1 },
-      { s: 'What happens at the workshops in local community centres?', c: ['Volunteers help people solve basic tech problems', 'Residents buy the latest phone models', 'Old batteries are collected by companies'], a: 0 },
+      { s: 'What do the new European rules require companies to do?', c: ['Offer customers a free new smartphone every year', 'Keep spare parts available for several years', 'Close official repair shops'], a: 1 },
+      { s: 'What happens at the workshops in local community centres?', c: ['Volunteers help people solve basic tech problems', 'Residents buy the latest phone models', 'Companies collect old batteries from local residents'], a: 0 },
       { s: 'According to the text, what would encourage people to keep their old phones longer?', c: ['Longer warranties on new models', 'Stricter rules on recycling centres', 'Cheaper battery replacements'], a: 2 },
     ],
   },
@@ -282,7 +282,7 @@ export const OKUMALAR = [
       { s: 'Why did the writer change their opinion about keeping a logbook?', c: ['Because the supervisor checked it before every university exam.', 'Because the notes helped solve a sensor problem quickly later on.', 'Because writing in the logbook was faster than fixing machines.'], a: 1 },
       { s: 'What can we infer about how the writer got this internship?', c: ['The writer had to deal with disappointment before being accepted.', 'The writer received an offer from the very first company they contacted.', 'The writer\'s university supervisor arranged the internship in Izmir.'], a: 0 },
       { s: 'What does the word "neat" mean in the text?', c: ['Expensive and difficult to repair.', 'Written quickly in a shared notebook.', 'Clear and simple, without complications.'], a: 2 },
-      { s: 'Why did the writer write this text?', c: ['To complain about how stressful engineering workshops can be.', 'To share what they learned from an internship and encourage other students.', 'To advertise summer jobs at an electric bus company in Izmir.'], a: 1 },
+      { s: 'Why did the writer write this text?', c: ['To complain about how stressful engineering workshops can be.', 'To share what they learned from an internship and encourage other students.', 'To advertise paid summer internship positions at a new electric bus company based in Izmir.'], a: 1 },
     ],
   },
   {
@@ -290,9 +290,9 @@ export const OKUMALAR = [
     metin: 'Across Turkey and southern Europe, you can still walk over stone bridges that Roman, Seljuk, Artuqid and Ottoman builders completed centuries ago. From the famous Malabadi Bridge in Diyarbakır, built by the Artuqids in the 12th century, to small mountain crossings, these structures have survived earthquakes, floods, and heavy snow. While many modern concrete bridges need major repairs after fifty years, old stone ones seem to [stand the test of time]. The secret lies in a simple shape: the arch. If you place heavy weight on a flat beam, it will bend in the middle and may crack. An arch works differently because it pushes the weight outward and downward into the solid ground on each side. As a result, heavy loads actually press the stones more tightly against one another, which helps the whole bridge [hold together]. Even without modern glue or steel, a well-cut stone arch is [built to last]. Builders also thought carefully about water. Many historic bridges have pointed stone pillars that cut through fast rivers and [spread out] the force of a flood. Some arches even include small openings above the water so rising rivers can pass through safely. If modern engineers used only stone today, construction would take too long and cost a fortune. Still, [thanks to] these old masters, today\'s architects have a rich source of ideas, and many [take a closer look] at historic designs when they want to build stronger structures.',
     kaliplar: { 'stand the test of time': 'zamana direnmek', 'hold together': 'bir arada kalmak', 'built to last': 'uzun ömürlü yapılmış', 'spread out': 'dağıtmak', 'thanks to': 'sayesinde', 'take a closer look': 'yakından bakmak' },
     sorular: [
-      { s: 'Why does a stone arch stay strong under heavy weight?', c: ['Because modern builders added steel and glue inside the stones.', 'Because its shape sends the weight outward and pushes the stones tightly together.', 'Because flat stone beams cannot bend in the middle.'], a: 1 },
+      { s: 'Why does a stone arch stay strong under heavy weight?', c: ['Because ancient builders placed strong steel bars and special glue inside the stones.', 'Because its shape sends the weight outward and pushes the stones tightly together.', 'Because flat stone beams cannot bend in the middle.'], a: 1 },
       { s: 'What is the purpose of the small openings in some historic bridges?', c: ['To let floodwater move through the bridge safely.', 'To reduce the amount of money spent on stone.', 'To give travellers a place to cross during heavy snow.'], a: 0 },
-      { s: 'What does the writer imply about modern concrete bridges compared to ancient stone ones?', c: ['Modern concrete bridges are much older than most people think.', 'Modern engineers refuse to learn anything from earlier bridge builders.', 'Modern bridges are quicker and cheaper to build but often need repairs sooner.'], a: 2 },
+      { s: 'What does the writer imply about modern concrete bridges compared to ancient stone ones?', c: ['Modern concrete bridges are much older than most people think.', 'Modern engineers refuse to learn any useful ideas from earlier bridge builders.', 'Modern bridges are quicker and cheaper to build but often need repairs sooner.'], a: 2 },
       { s: 'What is the writer\'s main attitude towards ancient bridge builders?', c: ['Admiring of their clever designs, which are still useful today.', 'Surprised that they worked without steel, but critical of their slow methods.', 'Worried that historic bridges like Malabadi Bridge will soon collapse.'], a: 0 },
     ],
   },
@@ -303,7 +303,7 @@ export const OKUMALAR = [
     sorular: [
       { s: 'Why are environmental campaigners sceptical of major clothing brands?', c: ['Because recycled fabrics are too expensive to produce', 'Because total clothing production has continued to rise', 'Because shoppers refuse to buy recycled garments'], a: 1 },
       { s: 'What is the writer\'s main argument in the text?', c: ['Consumers must change their habits rather than wait for companies', 'Governments should ban cheap clothing shops in city centres', 'Recycled materials will soon eliminate textile waste completely'], a: 0 },
-      { s: 'What does the writer imply about buying fewer clothes?', c: ['It saves less money than most people expect', 'It only works for people who dislike trendy styles', 'Although hard initially, it improves how we shop over time'], a: 2 },
+      { s: 'What does the writer imply about buying fewer clothes?', c: ['It saves less money than most people expect', 'It only appeals to shoppers who already dislike trendy styles', 'Although hard initially, it improves how we shop over time'], a: 2 },
     ],
   },
   {
@@ -313,7 +313,7 @@ export const OKUMALAR = [
     sorular: [
       { s: 'What happened at the table with twenty-four jars of jam?', c: ['More people looked at it, but fewer ended up buying', 'Shoppers ignored it because the jars looked expensive', 'Customers bought more jam than at the smaller table'], a: 0 },
       { s: 'Why does the writer mention browsing streaming catalogues?', c: ['To complain about the quality of modern films', 'To show how the same problem occurs in everyday life', 'To prove that young people watch too much television'], a: 1 },
-      { s: 'What can be inferred about the writer\'s attitude towards having fewer choices?', c: ['It is a frustrating loss of personal freedom', 'It only helps shoppers inside supermarkets', 'It can actually make daily life calmer and clearer'], a: 2 },
+      { s: 'What can be inferred about the writer\'s attitude towards having fewer choices?', c: ['It represents a frustrating loss of personal freedom', 'It only helps shoppers inside supermarkets', 'It can actually make daily life calmer and clearer'], a: 2 },
     ],
   },
   {
@@ -323,7 +323,7 @@ export const OKUMALAR = [
     sorular: [
       { s: 'Why did Selin wait before leaving her accounting job?', c: ['She wanted to save enough money for a year\'s rent first', 'Her friends advised her not to open a ceramic studio', 'She was waiting for a coffee chain to hire her'], a: 0 },
       { s: 'What was the main turning point during Selin\'s difficult first winter?', c: ['Appearing on a popular national television show', 'Hiring three experienced accountants to manage her taxes', 'Receiving a large order from a coffee chain'], a: 2 },
-      { s: 'What does the final sentence suggest about Selin?', c: ['She regrets letting her assistants make the mugs', 'She still values the creative side of her original hobby', 'She plans to stop running the company soon'], a: 1 },
+      { s: 'What does the final sentence suggest about Selin?', c: ['She regrets letting her assistants make the mugs', 'She still values the creative side of her original hobby', 'She plans to step down from running the ceramic brand soon'], a: 1 },
     ],
   },
   {
@@ -331,7 +331,7 @@ export const OKUMALAR = [
     metin: 'During summer heatwaves, city centres often feel several degrees hotter than the surrounding countryside, a phenomenon that climate scientists call the urban heat island effect. Dark tarmac roads and concrete buildings absorb sunlight all afternoon and [give off] trapped heat long after sunset. Studies in a number of European cities have found that tree-lined streets stay noticeably cooler than bare avenues. Beyond offering shade, healthy trees release moisture through their leaves, which naturally lowers air temperatures. Nevertheless, many city councils still [put off] planting projects because they worry about maintenance costs. Urban planners argue that this attitude is short-sighted. Investing in green corridors not only lowers energy bills, but also helps residents [cope with] extreme weather and [brightens up] grey districts, so the money keeps [paying off] for decades.',
     kaliplar: { 'give off': 'yaymak (ısı, koku vb.)', 'put off': 'ertelemek', 'cope with': 'başa çıkmak', 'brightens up': 'canlandırır, renk katar', 'paying off': 'karşılığını vermek, kârlı çıkmak' },
     sorular: [
-      { s: 'According to the text, how do trees cool city streets besides providing shade?', c: ['By blocking strong winds from glass buildings', 'By releasing moisture into the air through their leaves', 'By absorbing heat directly from tarmac roads'], a: 1 },
+      { s: 'According to the text, how do trees cool city streets besides providing shade?', c: ['By blocking strong winds from glass buildings', 'By releasing moisture into the air through their leaves', 'By absorbing trapped heat directly from dark tarmac roads'], a: 1 },
       { s: 'Why are some local councils reluctant to plant more trees?', c: ['They are concerned about the cost of looking after them', 'Residents complain that trees darken city streets', 'Studies show trees do not survive in European summers'], a: 0 },
       { s: 'What is the urban planners\' opinion of councils that delay tree planting?', c: ['They are being sensible with limited public budgets', 'They should plant trees only in the city centre', 'They are failing to see the long-term benefits'], a: 2 },
     ],
@@ -343,7 +343,7 @@ export const OKUMALAR = [
     sorular: [
       { s: 'What is the writer\'s overall attitude towards recommendation algorithms?', c: ['They should be banned because they waste users\' time', 'They are completely useless for finding educational videos', 'They can be useful, provided users remain in control'], a: 2 },
       { s: 'According to media analysts, what is one drawback of personalised feeds?', c: ['They limit the variety of content people encounter', 'They stop people from enjoying historical documentaries', 'They charge users more for unfamiliar topics'], a: 0 },
-      { s: 'Why does the writer mention magazines and friends from years ago?', c: ['To argue that printed magazines are better written than apps', 'To illustrate how people used to discover new interests by chance', 'To prove that young people no longer talk to their friends'], a: 1 },
+      { s: 'Why does the writer mention magazines and friends from years ago?', c: ['To argue that printed magazines were far better written than modern apps', 'To illustrate how people used to discover new interests by chance', 'To prove that young people no longer talk to their friends'], a: 1 },
     ],
   },
   {
@@ -352,7 +352,7 @@ export const OKUMALAR = [
     kaliplar: { 'hold back': 'engellemek, frenlemek', 'came up with': '(fikir) üretti, buldu', 'switch off': 'kafayı dinlendirmek, kendini (ekranlardan) koparmak', 'clear your head': 'kafanı boşaltmak', 'think outside the box': 'alışılmışın dışında düşünmek' },
     sorular: [
       { s: 'What did the British university experiment demonstrate?', c: ['People who did a boring task generated more creative ideas', 'Volunteers who used phones finished tasks more quickly', 'Copying tasks improved participants\' long-term memory'], a: 0 },
-      { s: 'According to the researchers, what happens when the mind wanders?', c: ['It forgets recent problems more easily', 'It creates surprising connections between memories and problems', 'It requires more notifications to stay active'], a: 1 },
+      { s: 'According to the researchers, what happens when the mind wanders?', c: ['It forgets recent problems more easily', 'It creates surprising connections between memories and problems', 'It needs constant phone notifications and stimulation to stay active'], a: 1 },
       { s: 'What is the main purpose of this passage?', c: ['To warn readers that smartphones cause memory loss', 'To criticise public transport delays in Britain', 'To persuade readers that short periods of boredom can be valuable'], a: 2 },
     ],
   },
@@ -361,8 +361,8 @@ export const OKUMALAR = [
     metin: 'For decades, many coastal towns in southern Turkey have depended heavily on July and August. During those months, harbour cafés are packed, yet by late October the streets fall silent. Hotel owners often admit that such a short season makes it hard to [hold on to] skilled staff, as workers leave for winter jobs elsewhere. Lately, however, local councils have begun to [branch out] into year-round tourism. Rather than promoting only beaches, they advertise autumn hiking trails, olive harvests and cycling routes that attract travellers seeking mild weather. In some towns there are signs that off-season bookings are [picking up]. If this trend continues, these towns may finally [strike a balance] between summer crowds and quiet winters, giving families income they can [rely on].',
     kaliplar: { 'hold on to': 'elinde tutmak', 'branch out': 'yeni alanlara açılmak', 'picking up': 'artıyor, canlanıyor', 'strike a balance': 'denge kurmak', 'rely on': 'güvenmek, bel bağlamak' },
     sorular: [
-      { s: 'Why did hotel owners struggle to keep skilled employees?', c: ['Hotels were too crowded during July and August', 'Employees had to find work in other places during winter', 'Local councils discouraged tourism after October'], a: 1 },
-      { s: 'How are coastal towns trying to attract visitors outside summer?', c: ['By lowering hotel prices on crowded beaches', 'By building larger harbour cafés for winter tourists', 'By highlighting outdoor and cultural activities in cooler months'], a: 2 },
+      { s: 'Why did hotel owners struggle to keep skilled employees?', c: ['Hotels were too crowded during July and August', 'Employees had to find work in other places during winter', 'Local councils actively discouraged coastal tourism after October'], a: 1 },
+      { s: 'How are coastal towns trying to attract visitors outside summer?', c: ['By lowering seaside hotel prices near the most popular summer beaches', 'By building larger harbour cafés for winter tourists', 'By highlighting outdoor and cultural activities in cooler months'], a: 2 },
       { s: 'What can be inferred about the writer\'s view of year-round tourism?', c: ['It could provide greater financial stability for local residents', 'It will soon make summer holidays completely unpopular', 'It has already solved every economic problem on the coast'], a: 0 },
     ],
   },
@@ -372,7 +372,7 @@ export const OKUMALAR = [
     kaliplar: { 'fade away': 'yavaş yavaş yok olmak', 'at a glance': 'bir bakışta', 'come at a cost': 'bir bedeli olmak', 'left behind': 'geride bırakılmak', 'taken for granted': 'kanıksanmak', 'strike a balance': 'denge kurmak' },
     sorular: [
       { s: 'According to the writer, why do many people support cashless payments?', c: ['Because banking apps stop commuters from spending too much money.', 'Because digital payments are faster, safer against theft, and easy to monitor.', 'Because coffee shops in big cities have banned coins and banknotes.'], a: 1 },
-      { s: 'What does the writer mean by saying digital purchases create "a detailed map"?', c: ['Payment records can reveal a lot about a person\'s daily movements and habits.', 'Banks use payment apps to give travellers directions around a city.', 'Lawmakers in Sweden have mapped every cash machine in the country.'], a: 0 },
+      { s: 'What does the writer mean by saying digital purchases create "a detailed map"?', c: ['Payment records can reveal a lot about a person\'s daily movements and habits.', 'Banks use payment apps to give travellers directions around a city.', 'Swedish lawmakers have recently mapped every working cash machine across the country.'], a: 0 },
       { s: 'Why does the writer mention Sweden?', c: ['To show that a country can replace cash completely without problems.', 'To prove that Swedish banks are against modern payment technology.', 'To show that keeping some cash services available is still important.'], a: 2 },
       { s: 'Which statement best reflects the writer\'s overall view?', c: ['Contactless payments should be discouraged because they fail during power cuts.', 'Digital payments are useful, but cash should remain an option for everyone.', 'Personal budgeting is the most serious problem caused by going cashless.'], a: 1 },
     ],
@@ -384,7 +384,7 @@ export const OKUMALAR = [
     sorular: [
       { s: 'Why do some critics prefer short, practical courses over traditional university degrees?', c: ['Because traditional degrees are too short to cover engineering and design properly.', 'Because employers no longer hire anyone who has a university diploma.', 'Because workplace tools change so fast that course materials quickly become old.'], a: 2 },
       { s: 'What does the verb "expire" mean in the text?', c: ['To become no longer useful or valid.', 'To become harder to learn online.', 'To cost more money over time.'], a: 0 },
-      { s: 'What does the writer suggest about students who only attend lectures and wait until graduation to gain experience?', c: ['They are likely to find higher-paying leadership roles immediately.', 'They may struggle in the job market even if their university has strong theory courses.', 'They should drop out of university and join a three-month bootcamp instead.'], a: 1 },
+      { s: 'What does the writer suggest about students who only attend lectures and wait until graduation to gain experience?', c: ['They are likely to find higher-paying leadership roles immediately.', 'They may struggle in the job market even if their university has strong theory courses.', 'They should drop out of traditional university degrees and join a three-month bootcamp instead.'], a: 1 },
       { s: 'What is the writer\'s main conclusion?', c: ['Online tutorials will soon replace both universities and short bootcamps.', 'European universities are the only places that prepare graduates well.', 'A degree is still valuable if it is combined with practical experience.'], a: 2 },
     ],
   },
@@ -405,7 +405,7 @@ export const OKUMALAR = [
     sorular: [
       { s: 'Why does the author compare the Antarctic plateau to a library?', c: ['Because international research stations store printed climate archives there.', 'Because scientists have catalogued every volcanic eruption over 800,000 years.', 'Because it preserves sequential evidence of past climates in its ice layers.'], a: 2 },
       { s: 'What do oxygen isotopes inside the ice cores help researchers determine?', c: ['Historical temperature variations over long periods.', 'The exact dates of every ancient volcanic eruption.', 'The rate at which modern Antarctic glaciers are melting.'], a: 0 },
-      { s: 'What conclusion does the ice-core evidence support regarding present-day carbon levels?', c: ['They fall within the normal range of historical natural cycles.', 'They are higher than at any point in the record and have risen unusually fast.', 'They cannot be compared reliably with prehistoric atmospheres.'], a: 1 },
+      { s: 'What conclusion does the ice-core evidence support regarding present-day carbon levels?', c: ['They fall within the normal range of historical natural cycles.', 'They are higher than at any point in the record and have risen unusually fast.', 'They cannot be compared reliably with samples trapped in prehistoric ice layers.'], a: 1 },
     ],
   },
   {
@@ -423,7 +423,7 @@ export const OKUMALAR = [
     metin: 'Walk through the grand galleries of London, Paris or Berlin, and you will encounter marble friezes and bronze sculptures created centuries, sometimes millennia, ago in Anatolia, Greece or West Africa. For generations, encyclopaedic museums have [justified their stewardship] by arguing that universal collections allow global audiences to study human civilisation side by side. Increasingly, however, countries of origin are [pushing back], maintaining that objects removed under colonial rule or dubious permits ought to be returned to their homeland. Rarely does this debate [boil down to] simple legal ownership; at its heart lies a deeper question about cultural memory and dignity. While critics fear that widespread repatriation might [hollow out] major museums, recent partnerships suggest a more constructive path. Long-term loans, digital reconstructions and shared curation demonstrate that preserving heritage need not remain a [zero-sum game] between rival institutions. What ultimately matters is ensuring that these treasures remain accessible to both local communities and curious visitors worldwide.',
     kaliplar: { 'justified their stewardship': '(eserlerin) koruyuculuğunu üstlenmelerini gerekçelendirmek', 'pushing back': 'karşı çıkmak, itiraz etmek', 'boil down to': 'özünde ...-e varmak, ...-den ibaret olmak', 'hollow out': 'içini boşaltmak', 'zero-sum game': 'sıfır toplamlı oyun (bir tarafın kazancının diğerinin kaybı olması)' },
     sorular: [
-      { s: 'On what grounds have major Western museums traditionally defended keeping foreign artefacts?', c: ['They argue that bringing diverse collections together lets global visitors compare civilisations.', 'They claim countries of origin lack any legal records of ownership.', 'They maintain that digital copies are superior to physical relics.'], a: 0 },
+      { s: 'On what grounds have major Western museums traditionally defended keeping foreign artefacts?', c: ['They argue that bringing diverse collections together lets global visitors compare civilisations.', 'They claim countries of origin lack any legal records of ownership.', 'They maintain that high-resolution digital reconstructions are superior to displaying physical relics.'], a: 0 },
       { s: 'According to the passage, why is the repatriation debate more complex than a legal dispute?', c: ['Because international museums cannot afford the cost of shipping fragile stone.', 'Because tourists prefer visiting European capitals rather than archaeological sites.', 'Because it touches on fundamental questions of cultural memory and dignity.'], a: 2 },
       { s: 'Which statement best reflects the author\'s overall stance on the debate?', c: ['Major encyclopaedic museums should close their ancient history wings.', 'Collaborative solutions can honour local heritage without sacrificing global access.', 'Artefacts should remain permanently where they are currently displayed.'], a: 1 },
     ],
@@ -453,7 +453,7 @@ export const OKUMALAR = [
     metin: 'Beyond home and the workplace lies what sociologists call the "third place": informal, welcoming spaces where neighbours gather without agenda or obligation. From Istanbul\'s traditional tea gardens to British public libraries, these venues have long [fostered a sense of] belonging across generations and income brackets. Yet across modern cities, such sanctuaries are quietly disappearing. Soaring commercial rents have forced independent cafés to close, while remaining venues increasingly expect patrons to [pay a premium] merely to linger. At the same time, smartphone screens and on-demand delivery have made staying indoors more tempting than ever. No sooner do residents retreat into private bubbles than social trust begins to [wear thin], leaving urbanites curiously lonely amid millions. Reversing this trend requires more than nostalgia; it demands civic investment in accessible squares, benches and community centres where people can [rub shoulders with] strangers simply for the pleasure of [passing the time].',
     kaliplar: { 'fostered a sense of': '... duygusunu beslemek, geliştirmek', 'pay a premium': 'fazladan / yüksek bir ücret ödemek', 'wear thin': 'giderek zayıflamak, aşınmak', 'rub shoulders with': '... ile bir arada bulunmak, kaynaşmak', 'passing the time': 'vakit geçirmek' },
     sorular: [
-      { s: 'What characterises a "third place" as described in the text?', c: ['A paid co-working space designed for remote professionals.', 'A relaxed communal setting outside home and work where diverse people meet.', 'A digital forum where residents organise neighbourhood deliveries.'], a: 1 },
+      { s: 'What characterises a "third place" as described in the text?', c: ['A subscription-based co-working venue designed specifically for remote workers.', 'A relaxed communal setting outside home and work where diverse people meet.', 'A digital forum where residents organise neighbourhood deliveries.'], a: 1 },
       { s: 'Which two factors are blamed for the shrinking role of third places?', c: ['Strict library rules and a decline in urban population density.', 'Longer working hours and the high price of public transport.', 'Rising property costs and the convenience of staying home with digital services.'], a: 2 },
       { s: 'What does the author suggest is needed to address urban loneliness?', c: ['Funding open, non-commercial public spaces where spontaneous encounters can happen.', 'Encouraging residents to reminisce fondly about historic tea gardens.', 'Banning smartphones inside independent cafés and public libraries.'], a: 0 },
     ],
@@ -463,8 +463,8 @@ export const OKUMALAR = [
     metin: 'Several kilometres beneath the surface of the Pacific, potato-sized metallic nodules rest on the abyssal plain, rich in cobalt, nickel and manganese. Because these metals are indispensable for electric-vehicle batteries and wind turbines, mining consortiums argue that harvesting the seabed is the quickest way to [meet surging demand] while avoiding the deforestation linked to terrestrial mines. Marine biologists, however, [sound the alarm]. Far from being a barren wasteland, the deep ocean harbours slow-growing corals and fragile creatures that scientists have barely begun to catalogue. Were heavy machinery to [churn up] the seabed, sending vast plumes of sediment drifting across it, entire ecosystems could suffer harm lasting decades or longer. It is this tension between two worthy goals, decarbonising the global economy and safeguarding marine biodiversity, that has [divided international opinion]. Until thorough ecological baselines are established, many researchers urge nations to [err on the side of caution] and support a moratorium before commercial extraction begins.',
     kaliplar: { 'meet surging demand': 'hızla artan talebi karşılamak', 'sound the alarm': 'tehlike çanlarını çalmak, uyarmak', 'churn up': 'çalkalayıp kaldırmak, bulandırmak', 'divided international opinion': 'uluslararası kamuoyunu ikiye bölmüş', 'err on the side of caution': 'tedbirli davranmak, ihtiyatı elden bırakmamak' },
     sorular: [
-      { s: 'How do mining consortiums defend extracting metallic nodules from the Pacific seabed?', c: ['They argue that deep-sea sediment plumes actually nourish slow-growing corals.', 'They maintain that terrestrial mines have already run completely out of nickel.', 'They claim seabed metals are essential for green technologies and could spare forests on land.'], a: 2 },
-      { s: 'Why are marine biologists particularly concerned about commercial seabed mining?', c: ['Because it could cause long-lasting damage to poorly understood, fragile marine life.', 'Because deep-sea machinery emits more carbon than land-based vehicles.', 'Because metallic nodules are too expensive to process into batteries.'], a: 0 },
+      { s: 'How do mining consortiums defend extracting metallic nodules from the Pacific seabed?', c: ['They argue that deep-sea sediment plumes actually nourish slow-growing corals.', 'They maintain that existing terrestrial mines have already run completely out of cobalt and nickel.', 'They claim seabed metals are essential for green technologies and could spare forests on land.'], a: 2 },
+      { s: 'Why are marine biologists particularly concerned about commercial seabed mining?', c: ['Because it could cause long-lasting damage to poorly understood, fragile marine life.', 'Because heavy deep-sea machinery emits far more carbon dioxide than land-based mining.', 'Because metallic nodules are too expensive to process into batteries.'], a: 0 },
       { s: 'Why does the author describe deep-sea mining as a "dilemma"?', c: ['Because nations cannot agree on how to divide mining profits equally.', 'Because it pits clean-energy goals directly against ocean conservation.', 'Because electric vehicles require far less cobalt than previously thought.'], a: 1 },
     ],
   },
@@ -828,7 +828,7 @@ export const OKUMALAR = [
     kaliplar: { 'gets to the root of': 'kökenine inmek, temel nedenini çözmek', 'carry out': 'yürütmek, gerçekleştirmek', 'take responsibility for': 'sorumluluğunu üstlenmek', 'comes at a price': 'bir bedeli olmak', 'strike a balance': 'denge kurmak', 'swept under the carpet': 'hasıraltı edilmek, göz ardı edilmek' },
     sorular: [
       { s: 'What does the writer say about locals leaving out food and water?', c: ['It is strongly discouraged by welfare experts.', 'It has already stabilised the stray population.', 'It shows kindness but does not solve the cause.'], a: 2 },
-      { s: 'According to the text, what would have prevented overcrowded shelters?', c: ['Earlier councils funding regular neutering programmes.', 'Residents offering more food to stray animals.', 'Schools teaching animal care decades ago.'], a: 0 },
+      { s: 'According to the text, what would have prevented overcrowded shelters?', c: ['Earlier councils funding regular neutering programmes.', 'Residents offering more food to stray animals.', 'Primary schools teaching animal care lessons decades ago.'], a: 0 },
       { s: 'Why do experts think fewer pets would have been abandoned in the past?', c: ['If veterinary clinics had lowered their prices.', 'If pet registration rules had been enforced.', 'If shelters had accepted every unwanted pet.'], a: 1 },
       { s: 'How could cities improve vaccination and sterilisation drives?', c: ['By relying solely on short-term emergency steps.', 'By asking tourists to donate to city budgets.', 'By working together with local veterinary clinics.'], a: 2 },
       { s: 'How does the article respond to critics who worry about costs?', c: ['Doing nothing also creates safety and health costs.', 'Public funding is unnecessary when volunteers help.', 'Road accidents are unrelated to stray populations.'], a: 0 },
@@ -857,7 +857,7 @@ export const OKUMALAR = [
       { s: 'Why did remote schooling affect families unequally?', c: ['Some parents preferred working irregular shifts.', 'Teachers gave extra homework to quiet pupils.', 'Access to reliable internet and equipment varied.'], a: 2 },
       { s: 'How do digital platforms still help families today?', c: ['Ill pupils watch lessons and parents join online meetings.', 'Headteachers no longer need to organise science labs.', 'Students can avoid speaking aloud in class permanently.'], a: 0 },
       { s: 'How did chat boxes benefit some shy learners?', c: ['They replaced all written homework assignments.', 'They helped them build confidence before speaking.', 'They allowed them to skip group discussions.'], a: 1 },
-      { s: 'What do headteachers say technology cannot replace?', c: ['Informal guidance in corridors, playgrounds and labs.', 'Online consultations scheduled for busy parents.', 'Recorded explanations stored on school websites.'], a: 0 },
+      { s: 'What do headteachers say technology cannot replace?', c: ['Informal guidance in corridors, playgrounds and labs.', 'Online consultations scheduled for busy parents.', 'Recorded lesson explanations saved on school platforms.'], a: 0 },
       { s: 'What approach do education specialists recommend now?', c: ['Returning to full-time online lessons each winter.', 'Removing digital platforms from secondary schools.', 'Combining useful digital tools with in-person teaching.'], a: 2 },
     ],
   },
@@ -905,7 +905,7 @@ export const OKUMALAR = [
     metin: 'Every spring, graduates search job boards only to find roles in media, design and publishing offering \'valuable experience\' instead of pay. Supporters claim companies spend time mentoring newcomers and that short placements help young people [get a foot in the door]. Having watched talented friends refuse placements because they could not cover rent, I find this view hard to accept. In practice, unpaid work fails to [level the playing field]. Only graduates whose families can subsidise months of living costs in major cities can afford to work for free. Others must take unrelated jobs, leaving entire industries filled with people from similar backgrounds. Worse still, many unpaid interns do real work—conducting research, answering clients and managing accounts—that paid staff would otherwise handle. Whenever an organisation benefits from someone\'s labour, fair pay should be a basic rule, not a favour. Employers insist they lack funds for beginners, yet most [find room in the budget] for events and consultancy fees. Paid traineeships would attract wider talent and [bring fresh ideas] to teams. It is time to [do away with] unpaid internships and [recognise the value] of young workers from day one.',
     kaliplar: { 'get a foot in the door': 'ilk adımı atmak, sektöre giriş yapmak', 'level the playing field': 'fırsat eşitliği sağlamak', 'find room in the budget': 'bütçede yer açmak', 'bring fresh ideas': 'taze fikirler getirmek', 'do away with': 'ortadan kaldırmak, son vermek', 'recognise the value': 'değerini takdir etmek' },
     sorular: [
-      { s: 'How do supporters justify unpaid internships?', c: ['Graduates prefer experience to earning rent money.', 'Unpaid interns never carry out real company tasks.', 'Mentoring takes time and placements help start careers.'], a: 2 },
+      { s: 'How do supporters justify unpaid internships?', c: ['Young graduates prefer office experience to earning rent money.', 'Unpaid interns never carry out real company tasks.', 'Mentoring takes time and placements help start careers.'], a: 2 },
       { s: 'What effect do unpaid placements have on industries, according to the writer?', c: ['They limit industries to graduates from similar backgrounds.', 'They prevent wealthy families from living in major cities.', 'They encourage companies to cut consultancy spending.'], a: 0 },
       { s: 'Why is the writer particularly critical of the tasks many interns perform?', c: ['They only observe senior staff without doing anything.', 'They do essential work that normally requires paid staff.', 'They spend too much time searching online job boards.'], a: 1 },
       { s: 'How does the writer counter employers\' claim that they cannot afford wages?', c: ['Companies still manage to spend on events and fees.', 'Universities already subsidise every graduate\'s rent.', 'Beginners require less mentoring than senior workers.'], a: 0 },
@@ -933,7 +933,7 @@ export const OKUMALAR = [
     sorular: [
       { s: 'Why do some shopkeepers object to new bike lanes?', c: ['They dislike seeing cyclists outside local cafés.', 'They worry that losing kerbside parking may reduce sales.', 'They believe delivery lorries will block every junction.'], a: 1 },
       { s: 'What helps encourage beginners and families to start cycling?', c: ['Removing bus routes from busy city centres.', 'Allowing bicycles to use roadside parking bays.', 'Building lanes physically separated from traffic.'], a: 2 },
-      { s: 'What have high-street studies found about small businesses?', c: ['They can still do well because cyclists and walkers stop often.', 'They usually close soon after kerbside parking disappears.', 'They earn more when car lanes are widened for commuters.'], a: 0 },
+      { s: 'What have high-street studies found about small businesses?', c: ['They can still do well because cyclists and walkers stop often.', 'They usually shut down quickly once kerbside parking is removed.', 'They earn more when car lanes are widened for commuters.'], a: 0 },
       { s: 'What kind of cycle lane design do researchers criticise?', c: ['Continuous tracks running beside reliable bus routes.', 'Poorly designed lanes that stop suddenly at junctions.', 'Protected lanes used by families carrying light bags.'], a: 1 },
       { s: 'According to planners, what should accompany new cycling tracks?', c: ['Lower parking charges on every major high street.', 'Bans on private cars entering European cities.', 'Dependable public transport and proper delivery zones.'], a: 2 },
       { s: 'What conclusion are many cities reaching about road space?', c: ['Urban streets should be designed for people, not only cars.', 'Bike networks work best when motorists face no changes.', 'Short car trips cannot be reduced in crowded cities.'], a: 0 },
@@ -1009,7 +1009,7 @@ export const OKUMALAR = [
       { s: 'What do preliminary engineering assessments warn about the Mercer Foundry?', c: ['Its cast-iron columns have already collapsed beyond feasible repair.', 'Further delay would make stabilising the structure financially unviable.', 'Its brick walls cannot safely support modular workspace interiors.'], a: 1 },
       { s: 'What condition is attached to the four-million-pound capital grant?', c: ['All interior partitions must be preserved in their original state.', 'Construction tenders must be awarded before the end of September.', 'Private investors must contribute an equivalent level of funding.'], a: 2 },
       { s: 'Why do prospective commercial tenants object to strict heritage rules?', c: ['Such constraints conflict with modern insulation and accessibility needs.', 'They fear the foundry\'s exterior brickwork will deter visiting clients.', 'They prefer to fund an entirely new complex rather than pay rent.'], a: 0 },
-      { s: 'How does the Board\'s draft blueprint attempt to reconcile opposing views?', c: ['By demolishing the outer shell whilst restoring the timber roof trusses.', 'By preserving the historic exterior whilst fitting adaptable modern interiors.', 'By dividing the complex equally between museums and residential flats.'], a: 1 },
+      { s: 'How does the Board\'s draft blueprint attempt to reconcile opposing views?', c: ['By demolishing the outer shell whilst restoring the timber roof trusses.', 'By preserving the historic exterior whilst fitting adaptable modern interiors.', 'By dividing the foundry complex equally between public galleries and private flats.'], a: 1 },
       { s: 'What does the notice imply about public reaction to the final renovation?', c: ['No single design is likely to please every interested group completely.', 'Local residents overwhelmingly favour commercial tenants over preservationists.', 'Written comments submitted after September will still guide November tenders.'], a: 0 },
       { s: 'When is the deadline for residents to submit written comments on the proposal?', c: ['Shortly after engineering tenders are published in November.', 'Once matching private investment has been formally secured.', 'On 30 September, ahead of the November tender release.'], a: 2 },
     ],
