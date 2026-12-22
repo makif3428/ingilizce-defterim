@@ -13,6 +13,7 @@ import { t, yuzdeYaz, dilLocale, dilAyarla, dilKod, dilSecimi, dilSecimiYaz, dil
 import { yolKur } from './yol.js?v=4';
 import { ARALIK, OTURUM_BOYU, kutuHesapla, gunlukPay } from './kutu.js?v=1';
 import { ydsKur } from './yds.js?v=4';
+import { yazmaKur } from './yazma.js?v=1';
 import { sbsIstatistikKur } from './sbs-istatistik.js?v=1';
 import { karsilamaKur } from './karsilama.js?v=2';
 import { YENI_SORULAR } from './agac-sorular.js?v=12';
@@ -1158,7 +1159,7 @@ function altSeviyeKarti() {
 function kabukDil() {
   const m = {
     '': t('Bugün'), konular: t('Görevler'), kelimeler: t('Kelimeler'),
-    sbs: t('SBS'), ilerleme: t('İlerleme'), tekrar: t('Tekrar'), yol: t('Yol haritası'),
+    sbs: t('SBS'), ilerleme: t('İlerleme'), tekrar: t('Tekrar'), yol: t('Yol haritası'), yazma: t('Yazma ve mülakat'),
   };
   document.querySelectorAll('#alt a, #menu-panel a').forEach(a => { if (m[a.dataset.r] !== undefined) a.textContent = m[a.dataset.r]; });
   document.getElementById('alt').setAttribute('aria-label', t('Ana menü'));
@@ -1184,7 +1185,7 @@ function dilKarti() {
     h('p', { class: 'soluk kucuk', style: 'margin:8px 0 0' }, t('Sadece arayüz (düğmeler, menüler, uyarılar) değişir; konu anlatımları ve açıklamalar Türkçe kalır.')));
 }
 
-const MENU_ROTA = new Set(['sbs', 'ilerleme', 'yds', 'tekrar', 'yol']);
+const MENU_ROTA = new Set(['sbs', 'ilerleme', 'yds', 'tekrar', 'yol', 'yazma']);
 const menuPerde = document.getElementById('menu-perde');
 const menuPanel = document.getElementById('menu-panel');
 const menuDugme = document.getElementById('menu-dugme');
@@ -2721,6 +2722,9 @@ const KARSILAMA = karsilamaKur({ h, S, toast, t });
 const YDS = ydsKur({ yuklendi: () => { bilinenKume = null; }, S, h, ekrana, toast, karistir, t, cevapKaydet, SORU, DESTE, sb, yaz, yeniKimlik, sevSira, satirCubuk, dilLocale,
   ekliSayi: d => { const ekli = ekliCiftler(); return d.kelimeler.filter(k => ekli.has(ciftAnahtar(k[0], k[1]))).length; } });
 
+// ---------- yazma ve mülakat (yazma.js) ----------
+const YAZMA = yazmaKur({ S, h, ekrana, toast, sevSira, SEVIYELER, sesDugmesi, t });
+
 // ---------- yönetici: SBS istatistikleri (sbs-istatistik.js) ----------
 const SBS_ISTAT = sbsIstatistikKur({ h, sb, hepsiniCek, satirCubuk, konuAdi, SBS_SORULAR, BECERILER, SEVIYELER, SBS_GECME });
 
@@ -2756,6 +2760,7 @@ function yonlendir() {
   if (r === 'yds') return YDS.sayfa(p);
   if (r === 'yol') return YOL.sayfaYol();
   if (r === 'tekrar') return YOL.sayfaTekrar();
+  if (r === 'yazma') return YAZMA.sayfa(p);
   if (r === 'konu') return sayfaKonu(p);
   if (r === 'mesleki') return sayfaMesleki();
   if (r === 'kelimeler') return sayfaKelimeler();
