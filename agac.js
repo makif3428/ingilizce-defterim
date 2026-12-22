@@ -2,11 +2,11 @@
 // Sol panel: seviyeler (A1–C1) ve altında konu aileleri, okuma ve kelime;
 // seviyeye girmeyenler (mesleki dil, seviye sınavı, kaynaklar) kendi listelerinde.
 import { t } from './dil.js?v=4';
-import { KAYNAKLAR, BOLUMLER, GOREVLER, kilitAcik } from './agac-veri.js?v=1';
-import { ESLEME } from './agac-esleme.js?v=2';
-import { YENI_SORULAR } from './agac-sorular.js?v=11';
-import { DERSLER } from './agac-dersler.js?v=4';
-import { DETAYLI_DERSLER } from './agac-detayli.js?v=4';
+import { KAYNAKLAR, BOLUMLER, GOREVLER, kilitAcik } from './agac-veri.js?v=2';
+import { ESLEME } from './agac-esleme.js?v=3';
+import { YENI_SORULAR } from './agac-sorular.js?v=12';
+import { DERSLER } from './agac-dersler.js?v=5';
+import { DETAYLI_DERSLER } from './agac-detayli.js?v=5';
 import { KONULAR, SEVIYELER, TUM_SORULAR } from './sorular.js?v=17';
 import { SBS_SORULAR, BECERILER } from './sbs_sorular.js?v=5';
 import { ceviriNormal, ceviriEsit, yazNormal, yakinCevap, yazimHatasi, bilinenKur } from './ceviri.js?v=9';

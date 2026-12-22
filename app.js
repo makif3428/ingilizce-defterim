@@ -8,15 +8,15 @@ import { ceviriNormal, ceviriEsit, yazNormal, yakinCevap, yazimHatasi, bilinenKu
 import { OKUMALAR, OKUMA } from './okuma.js?v=9';
 import { DESTELER, DESTE } from './desteler.js?v=5';
 import { MESLEKI_ALANLAR, MESLEKI_SORULAR, MESLEKI_DESTELER } from './mesleki.js?v=5';
-import { GOREVLER, BOLUMLER, kilitAcik } from './agac-veri.js?v=1';
+import { GOREVLER, BOLUMLER, kilitAcik } from './agac-veri.js?v=2';
 import { t, yuzdeYaz, dilLocale, dilAyarla, dilKod, dilSecimi, dilSecimiYaz, dilBelirle } from './dil.js?v=4';
 import { yolKur } from './yol.js?v=4';
 import { ARALIK, OTURUM_BOYU, kutuHesapla, gunlukPay } from './kutu.js?v=1';
 import { ydsKur } from './yds.js?v=4';
 import { sbsIstatistikKur } from './sbs-istatistik.js?v=1';
 import { karsilamaKur } from './karsilama.js?v=2';
-import { YENI_SORULAR } from './agac-sorular.js?v=11';
-import { ESLEME } from './agac-esleme.js?v=2';
+import { YENI_SORULAR } from './agac-sorular.js?v=12';
+import { ESLEME } from './agac-esleme.js?v=3';
 // Mesleki sorular ve desteler arama tablolarına girer (tekrar kutusu ve deste sayfası için)
 // ama genel havuza ve konu listesine girmez: yalnız Mesleki dil sayfasından çalışılır.
 for (const q of MESLEKI_SORULAR) SORU[q.id] = q;
@@ -1405,7 +1405,7 @@ async function sayfaGorevKitabi() {
   window.addEventListener('resize', boyla);
   window.addEventListener('hashchange', () => window.removeEventListener('resize', boyla), { once: true });
   try {
-    const { kitapAc } = await import('./agac.js?v=26');
+    const { kitapAc } = await import('./agac.js?v=27');
     if (kap.isConnected) kitapAc(kap, window.ingKopru);
   } catch (e) {
     kap.replaceChildren(h('div', { class: 'kart' }, h('p', {}, t('Görev kitabı yüklenemedi. İnternete bağlanıp sayfayı yenile.'))));

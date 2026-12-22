@@ -1,0 +1,428 @@
+{
+  "aciklama": "Görev kitabının yeni görevleri (#15) ve cümlesi değişen zamir soruları. Biçim docs/ses-bekleyen.json ile aynı: her 'metin' Kokoro ile üretilir (ses af_heart, hız 0.95) ve ing-sesler kovasına 'dosya' adıyla yüklenir. Yükleme bitince 'cumleler' boşaltılır.",
+  "ses": "af_heart",
+  "hiz": 0.95,
+  "kova": "ing-sesler",
+  "cumleler": [
+    {
+      "metin": "This is Ali. He is my brother.",
+      "dosya": "10950d7e95894b715a71fd826043cd40a0ac5be9d95e2ca0527da7f747491e1f.mp3"
+    },
+    {
+      "metin": "This present is for him.",
+      "dosya": "67f6b215344ba38abbeef5e935deda455741f49b082cd457e9125b572084ec22.mp3"
+    },
+    {
+      "metin": "Please listen to me.",
+      "dosya": "d6d88cfd356a1a939e6a356763301babd6122e64b323d80d8c8375db40b32b1f.mp3"
+    },
+    {
+      "metin": "This is my new watch. I wear it every day.",
+      "dosya": "e50da8567088620bd5f412945abac41a8c1639ea2dc96af3845db729d9d759ab.mp3"
+    },
+    {
+      "metin": "This is my friend Leyla. She is very nice.",
+      "dosya": "d67911ed45f2ab39999dd25cfd36eee3d1638261bcf1ca8b16ef3bdd8909613d.mp3"
+    },
+    {
+      "metin": "I drink milk every morning.",
+      "dosya": "03f69762067233788860985e2aa09843b897ea49ec63c9e89f4d212ff8baa910.mp3"
+    },
+    {
+      "metin": "We have a dog.",
+      "dosya": "1eec62c040e65741816152a465d5a6507df412912109ecef6b82126384901ca0.mp3"
+    },
+    {
+      "metin": "You love your city.",
+      "dosya": "7da1c968a46d7497479970f986bf5a23f790b1ad9906b4439e52d82018ecf6f7.mp3"
+    },
+    {
+      "metin": "They drink coffee at work.",
+      "dosya": "6180f4d8d85bddea352426bf5044bc52ce55be8282648df64616681c23795ecd.mp3"
+    },
+    {
+      "metin": "I write emails every morning.",
+      "dosya": "6db57df347f33dc1123ed8fe14cd28a0c7701c5f71fa2909b72e5895528d73cd.mp3"
+    },
+    {
+      "metin": "I am in Ankara today.",
+      "dosya": "06a171296372df96d3840cd904db6fb196e1c2cb3ef4ceecc07bcd59a8cdb7db.mp3"
+    },
+    {
+      "metin": "We watch films at home.",
+      "dosya": "39efb08591151774e665716cbd89ce060aff5bc302eab430e84562b2ce8ea585.mp3"
+    },
+    {
+      "metin": "My friend is in Izmir today.",
+      "dosya": "982d4eb60b6e240d9a35df68c96ccf6662d5408a112ec16575a5db6d0cdef2fb.mp3"
+    },
+    {
+      "metin": "We read books at home every evening.",
+      "dosya": "e80edbf346f4e4e20a5dec552d34f427da539613e773094647c8a97fc0413136.mp3"
+    },
+    {
+      "metin": "They cook pasta every evening.",
+      "dosya": "84bb70ff74e26998a419c2a33d2c5cab6c5f2951387b248b2159c46c8e7b8ee9.mp3"
+    },
+    {
+      "metin": "I drink water",
+      "dosya": "da3d23c019e2971b0b32321d73b67d0360f9a6594987efd82d5fec6007022e99.mp3"
+    },
+    {
+      "metin": "We have a cat",
+      "dosya": "1d5a53bcf353ef12fd3006ebafadcb0e58a98faf868cf859cb3eea4c1f1eaf8f.mp3"
+    },
+    {
+      "metin": "They like my books",
+      "dosya": "f4deeb97ba21cdf448e439e180c279a76d5778c326cef934f4b01190a9613fb8.mp3"
+    },
+    {
+      "metin": "We have friends in Istanbul",
+      "dosya": "04023b8a0e1634d2c3febeb1fb7559aa9243ad217533d7a295fea990a02116e4.mp3"
+    },
+    {
+      "metin": "You make tea every morning",
+      "dosya": "f4b6e393c9edb07d9008d67ba2a149930fef09d85ee7fb7d7afc1d14e92c894a.mp3"
+    },
+    {
+      "metin": "They are at work today",
+      "dosya": "b106f4be742ed45fbbb60a6b603ffe8752a9cd3c8476f816f9a7885978169599.mp3"
+    },
+    {
+      "metin": "I speak Turkish.",
+      "dosya": "43e05f7a74c086d0072c3b8a07a9378e55b1e4cda9850d5108929783e1f79a47.mp3"
+    },
+    {
+      "metin": "We drink tea at home.",
+      "dosya": "72034177653fd079774062f2c9950ad6cc58c2cbdfc7678e1f464d1b35ab0e23.mp3"
+    },
+    {
+      "metin": "They play tennis every week.",
+      "dosya": "a36f1d0f2fcd261c9c19a5c092ee5d79e31d3f10c2484f2d2e637d0e9d4b3752.mp3"
+    },
+    {
+      "metin": "We are in Istanbul today.",
+      "dosya": "ea49f63d2a3b885baa63109a71c5a467db89e424c71382c560e6624557f278f8.mp3"
+    },
+    {
+      "metin": "This is my phone here in my hand.",
+      "dosya": "e7d621c7deb38c6f7ef88bc663e4bc9f2671ea779dcfbefe3982fe8b80fa590e.mp3"
+    },
+    {
+      "metin": "Those shoes over there are very nice.",
+      "dosya": "58b81bed07b57e3b0c6b60f55e597e846dce76754d6348c6776bb02387bb4702.mp3"
+    },
+    {
+      "metin": "These are my keys here on my desk.",
+      "dosya": "bec9a3fb51d43344d06bd3188b9e9a70fbd757d73b089169a7e80f4637b24d39.mp3"
+    },
+    {
+      "metin": "That house over there is very big.",
+      "dosya": "c414a736fb3845b2346acc8bd5b184172e3b1ba610ae0aca408cb7b3e58b57b6.mp3"
+    },
+    {
+      "metin": "These apples here are sweet and fresh.",
+      "dosya": "8071961acfc8fe8faae9c0f97a54958479b205a05d40493029e2c95443146cce.mp3"
+    },
+    {
+      "metin": "This book here is very old.",
+      "dosya": "b206c59030da7e9c0af33849412cc2851fa62d65601cc0c79ad622dbd9e4b99f.mp3"
+    },
+    {
+      "metin": "Is this your pen here on my desk?",
+      "dosya": "fae586b23c26499bf93c3abb52e5f341e9ad06a8b6dadc98fee156a0ac63af0d.mp3"
+    },
+    {
+      "metin": "Are those hats over there new?",
+      "dosya": "4143f5056ca7de973820a654c9134f97a0cf2d0503b9f7487ccd42ec01d391d6.mp3"
+    },
+    {
+      "metin": "— Is that your jacket over there? — No, it isn't.",
+      "dosya": "3773eedb868a4b8766c8635695da9d2a0386240ac1451a9711c700f7352737ec.mp3"
+    },
+    {
+      "metin": "— Are these your photos here? — Yes, they are.",
+      "dosya": "74c3b422a0c866b85643c1d36815a49193156dbc3f2737734ff44a0ce095992d.mp3"
+    },
+    {
+      "metin": "This shirt here in my hand is white.",
+      "dosya": "e0be3350c9556c979eb9e998a784bbbcbed45338ae9346cc2d9c09830ab20b9b.mp3"
+    },
+    {
+      "metin": "Those trees over there are very tall.",
+      "dosya": "94d6d37b03f46ee729d8ff1e992b520782664445bffaf8065f6ddbcf50a996a9.mp3"
+    },
+    {
+      "metin": "These are my new shoes here.",
+      "dosya": "652b431844e55923e581e4fed5c99317c013d8ca5d92320f2e167714592b5e80.mp3"
+    },
+    {
+      "metin": "That's her desk over there.",
+      "dosya": "8b90ee0b96862d021b2d4a37dfc59674ecc745b8b19116665f48a497527712f1.mp3"
+    },
+    {
+      "metin": "These cups here aren't clean.",
+      "dosya": "15d26c97c7c84b774bf7aaf47fde2a411aac8b6c89836e806bdd61b63483ba86.mp3"
+    },
+    {
+      "metin": "Is that your coat over there?",
+      "dosya": "350ef3a1577ecfebb8aadf687041d6cf303124d1f6f92e2987adb9096351af16.mp3"
+    },
+    {
+      "metin": "This is my new book.",
+      "dosya": "b5e99192dede8dc2c61f027508bc1b8a52886efa5440f34459ef05cedce9d8b4.mp3"
+    },
+    {
+      "metin": "That's my car.",
+      "dosya": "24e4dfca81ebacd41ec12b26097f93c9e4c60dc4b439ad15a56381ef165485f3.mp3"
+    },
+    {
+      "metin": "Are these your keys?",
+      "dosya": "3dad9ec733a84c4319c1e24dec7d3b56da541bf63a0c06523b436797ab28e74a.mp3"
+    },
+    {
+      "metin": "Those flowers aren't red.",
+      "dosya": "240b2d4b1f97e6b54fe2b515b1cf9e7eeb650661adf94b9e2a16443e75c529fe.mp3"
+    },
+    {
+      "metin": "I bought this black umbrella yesterday, so it is mine.",
+      "dosya": "dab2122da939b75cdf6cb6d014bac5f5a088302d59e392dca8bd19df9af42831.mp3"
+    },
+    {
+      "metin": "Selin forgot her green notebook at school. This notebook is hers.",
+      "dosya": "75e5691e08d3fab6246dc9af5f1095d59258403975ae68bf4be613656df40fb8.mp3"
+    },
+    {
+      "metin": "Your house is very big, but ours is small and quiet.",
+      "dosya": "057683dafcd69bf2f4166ca2b8c5901207db662c317bf812316d57c73a299d68.mp3"
+    },
+    {
+      "metin": "Excuse me, I found these glasses on the table. Are they yours?",
+      "dosya": "ddb8830f74c2e607ee5a290a95f08e5305ad9f71c77a1cbee0407ad80f87eff8.mp3"
+    },
+    {
+      "metin": "My cousins live on this street. That yellow house with the red door is theirs.",
+      "dosya": "bfb007f28787eb6dff79fbdf69e595b583e5af2db02950fbd9d663d5542a355e.mp3"
+    },
+    {
+      "metin": "Kerem wears a blue jacket every day. I think this blue jacket is his.",
+      "dosya": "79ae3b345adea7f2ea464d6a0e55a12b373da15f7075a9cc76e1a207860c7637.mp3"
+    },
+    {
+      "metin": "Do you know Deniz? She is a close friend of mine.",
+      "dosya": "421948cb02aee1c11b350c2e35bf30566afcc0fec69964a6856fa200c079a6ed.mp3"
+    },
+    {
+      "metin": "Can I borrow your phone for a minute? Mine has no battery.",
+      "dosya": "6bc0a9ac49cc91b0cc0144338e243da0f088a9bc40e7898e207e371958a916aa.mp3"
+    },
+    {
+      "metin": "A: Whose keys are these on the chair? B: They are ours.",
+      "dosya": "0f5ab87d8263d6b5c7888030200b8113d65beaa392b1cf2d3c9a7007311e8b92.mp3"
+    },
+    {
+      "metin": "Emre has a new car. His car is red, but mine is blue.",
+      "dosya": "4d720d0b3fb869b349a8981cf88f431efa27819b0f43f9b2b79cc1b14401eb08.mp3"
+    },
+    {
+      "metin": "This yellow cup is mine.",
+      "dosya": "e85f58fd9715e4308540384bf7fdeddbceeb084513cdbb5e522ca705bc3a7597.mp3"
+    },
+    {
+      "metin": "My bike is old, but yours is very fast.",
+      "dosya": "8317c8b209312677553da2f4d20fc36636b22e405c26736ead7e440d0ecb03de.mp3"
+    },
+    {
+      "metin": "Leyla bought a new dress yesterday. That green dress is hers.",
+      "dosya": "913ba1bc0b2fc4b95d301ec3b6c8c6b05f95937b58f27eef290bc951fe1bff50.mp3"
+    },
+    {
+      "metin": "We live in this small house. This house is ours.",
+      "dosya": "4d8ec98c43f4a6019b05f2901a6da417cd1daf32d3f6716135798d3b7edbe8b6.mp3"
+    },
+    {
+      "metin": "My sisters love music. Those guitars in the room are theirs.",
+      "dosya": "d4b9ad810339f5978a1b92cec175c3afaee230bef99054851cc001cdb14f857f.mp3"
+    },
+    {
+      "metin": "Emre saw an old friend of his on the bus yesterday.",
+      "dosya": "fe4c428f687ed03668469359f8c2ca4642fa95f10b499d7daa8047231249e1ed.mp3"
+    },
+    {
+      "metin": "This book is mine.",
+      "dosya": "e566eacf6d994e8c1744b3ae196b1cdaf7040f2c5e900a6e1e7057a2f5f666f1.mp3"
+    },
+    {
+      "metin": "Whose keys are these?",
+      "dosya": "fa6056ac6bca5ffa8bf9008f86e561e4cf9ef0153a6430c3fdc0697045438668.mp3"
+    },
+    {
+      "metin": "Is this pen yours.",
+      "dosya": "0e00142c1d42e7797e7e0d022f9d650641c3e9c463f002b6d50bb7a101236fd6.mp3"
+    },
+    {
+      "metin": "This car isn't ours.",
+      "dosya": "f05b550b44f842d18f75fdb11a3358ecc78b3afba519a7c8f459d3b18e10202d.mp3"
+    },
+    {
+      "metin": "A: Who goes to work by bus every day? B: Emre does.",
+      "dosya": "6e3cc13d3b31bcc7ad64be35cd4467f296f4a069ca3670e5acbfcd9f593438b0.mp3"
+    },
+    {
+      "metin": "A: Who met you at the airport last night? B: My uncle met me.",
+      "dosya": "021c699d09845f7e81745454380f1a938ba18759c8b3eb5af798d56716599cc0.mp3"
+    },
+    {
+      "metin": "I heard a loud noise in the garden. What happened?",
+      "dosya": "dc176a02b5f2dfb1e0ed243490ff39fd390750c20a7539970efeb15cb9401107.mp3"
+    },
+    {
+      "metin": "A: Who did you see at the cafe yesterday? B: I saw Zeynep.",
+      "dosya": "538a40aec423ee2b2b6e7a2b36751d4998151ff7c94d930db8e26652b474aa27.mp3"
+    },
+    {
+      "metin": "A: Who saw you at the train station yesterday? B: Mert saw me.",
+      "dosya": "645f3cf3a9f3e1dcb84510a565592b8dde74b9f3d7f4a2b1b391d728b8ec93f5.mp3"
+    },
+    {
+      "metin": "A: Which bus goes to the city centre? B: Bus 14 goes there.",
+      "dosya": "e0f3877cfcf5ba8822293d5a8d2be88c47128a8e0c1e03e6f4d431d1d18d24bd.mp3"
+    },
+    {
+      "metin": "A: How many people came to your dinner last Saturday? B: Ten friends came.",
+      "dosya": "931d227d396da4a9f98acc1c13472695782dfdd3f2fca48f232d0547aec201cc.mp3"
+    },
+    {
+      "metin": "A: How many people work in this restaurant? B: About twenty people work here.",
+      "dosya": "005c8e6a71b9ba788f8e50fa0b61d1f61491021fd259839e6261e624876c354f.mp3"
+    },
+    {
+      "metin": "A: Who does Selin visit every Sunday? B: Selin visits her grandmother.",
+      "dosya": "98721bd5e857af9735e40d9ce60104a5fe5cdea600e1c9a2def02087f501f5e9.mp3"
+    },
+    {
+      "metin": "A: What makes you happy every morning? B: A hot cup of tea.",
+      "dosya": "fbccabc07ea392d51bdf57ff41cb932a2b43cd85ad04a2d2ab07cb8045701203.mp3"
+    },
+    {
+      "metin": "Who made this cake yesterday?",
+      "dosya": "2fe0ffa1be13c54caf6e3d5a06097367b1266ad7ff6001e45f03814325c6a7a8.mp3"
+    },
+    {
+      "metin": "Who works in this small office?",
+      "dosya": "703458fae2445691f6ce57c68aa8038b9eabbfb1fd58754cfa00469a2772b13c.mp3"
+    },
+    {
+      "metin": "What happened at the match last night?",
+      "dosya": "52c55bad276d30335ea580eabf44750a1b6f9640380ad929e7bc91ef9b24b133.mp3"
+    },
+    {
+      "metin": "Which train goes to Ankara every morning?",
+      "dosya": "cfe5f8f615f4eabd43dd7469c4bbe4f7a6c91b3edfadc0a061bbf280be188ce1.mp3"
+    },
+    {
+      "metin": "Who did you call yesterday?",
+      "dosya": "ce34b1af9cf79563fe9f0b0b23c476a13816f9185c7a9154d30edda46fab7029.mp3"
+    },
+    {
+      "metin": "How many students study English in this school?",
+      "dosya": "c670f953ca13d7af0703ffa8071824c0ec2495080a01bd81f17a5fd1cab46cd3.mp3"
+    },
+    {
+      "metin": "Who called you yesterday?",
+      "dosya": "cf4ed3520692f06f43a0053ccadf2749883ba0d27cb5847583a593a4fed4a9a6.mp3"
+    },
+    {
+      "metin": "Who lives here?",
+      "dosya": "cc0798912f55bc5d86515dfef7592d4b2da0316154160d9556a50bdb899f2057.mp3"
+    },
+    {
+      "metin": "Who did you see yesterday?",
+      "dosya": "491a4ca862cb39a80a5f70b9ed5dbfdcf8f55254d27286b5eecb613227ba2629.mp3"
+    },
+    {
+      "metin": "Which bus goes to the centre?",
+      "dosya": "b4969b10c87c733516ea549a9ad65b0f414159618024e7c0fb4678ce570cf398.mp3"
+    },
+    {
+      "metin": "The film was very slow, so I was very bored.",
+      "dosya": "66b8b6c318cb3c693b010c8113d600c7194b123b2a2868513e9efbd14d81d6ec.mp3"
+    },
+    {
+      "metin": "Mr. Clark talks about the same old story every day. Everyone leaves the room because he is very boring.",
+      "dosya": "d9d6419444a81d38f690d22d042e06288a82e8d0a7169c8b1d4ec8822f57fa97.mp3"
+    },
+    {
+      "metin": "My brother reads many books about space. He is very interested in science.",
+      "dosya": "7583db2b291f1f7835a5645c3b80b798604f731f341f30378810f02adc910c1f.mp3"
+    },
+    {
+      "metin": "We worked for ten hours without a break. It was a very tiring day.",
+      "dosya": "89e2c491a5f6633054a5e0a7a3d52b1323d31de850bd3fe211b86fa52dbc4eb3.mp3"
+    },
+    {
+      "metin": "It was Ayşe's first trip to Italy, so she was very excited.",
+      "dosya": "a628827f60be169489d0014c5a2f6553029670feb020596a32615faef2834e5f.mp3"
+    },
+    {
+      "metin": "That dark street had no lights at night. The children ran home because the street was very frightening.",
+      "dosya": "b5263c379f2846d18ce6d10fa70f413c63e3584f94cf64c5232e757325c5fbf6.mp3"
+    },
+    {
+      "metin": "Kerem never cooks at home, so we were very surprised when he made dinner yesterday.",
+      "dosya": "743238db4aaabcd13b169dbe38a44645bcfd5290adaeafdb0d9881daff7d1971.mp3"
+    },
+    {
+      "metin": "I read the instructions three times, but I still do not understand the game. The rules are very confusing.",
+      "dosya": "0ade1137a510d5bae09a04bc8a1955598f5c392fe38cee5d93c4f98fde838a6b.mp3"
+    },
+    {
+      "metin": "My neighbour played loud music at 2 a.m., so I was very annoyed.",
+      "dosya": "c38ea0b3f4015a3b81446ef451182197552b078b67314fd92379310387e0a66e.mp3"
+    },
+    {
+      "metin": "After a busy week at work, a quiet walk by the sea is very relaxing.",
+      "dosya": "b7efaf517674b9cf762f3efdc50d0205169365f07dc93cc3d04fc46944c067eb.mp3"
+    },
+    {
+      "metin": "This museum has old coins and maps. It is a very interesting place.",
+      "dosya": "3a398f1abdd487d2311d14657776022cba7b9005e898cefccf6ccea203b3160a.mp3"
+    },
+    {
+      "metin": "I ran five kilometres this morning, so I am very tired now.",
+      "dosya": "b79cda11e363fef813925143be879937e8fa174cde5dffa5e56d3a6c0136d0f0.mp3"
+    },
+    {
+      "metin": "Both teams scored in the last minute. It was a very exciting match.",
+      "dosya": "62887e12decd945e615bb8450d491fd0262fe824d14d714f53e94e2d95d27be2.mp3"
+    },
+    {
+      "metin": "The street signs were in another language, so the tourists were confused.",
+      "dosya": "641c1ffe5aa392eb55f962a41f3e606ff5e11b6614b13c28d12b76748b00848c.mp3"
+    },
+    {
+      "metin": "My alarm clock rings every five minutes. That loud sound is very annoying.",
+      "dosya": "226e922364337346f9c4f21d0da614fada27fcde280a0e8afadbf2adf20c239d.mp3"
+    },
+    {
+      "metin": "The lights went out suddenly, and the little boy was very frightened.",
+      "dosya": "7e2557c55eb41308c1fa38379195db3aa01a642d88e960f3c99c3e08aaed3c39.mp3"
+    },
+    {
+      "metin": "I was very bored yesterday.",
+      "dosya": "1e4b1bf94c5bdd46ef8c67afa77c874d208db8da4627018b1889333e76fa0167.mp3"
+    },
+    {
+      "metin": "I am interested in history.",
+      "dosya": "b465fa1143425aabcb8e6fc3b930a6a8584e02275b3ec86fe3d706fdb9cb31d7.mp3"
+    },
+    {
+      "metin": "This story was very surprising.",
+      "dosya": "fbecf9a55e9fdc009c3c71e71cc42d7687c95850767ba959b80c722dd92d0f02.mp3"
+    },
+    {
+      "metin": "I feel very relaxed.",
+      "dosya": "fa62706d525ee67d5da8afd1635090b680b26a9effdfc9a7d2ecec40056799e1.mp3"
+    }
+  ]
+}
