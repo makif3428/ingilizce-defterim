@@ -81,8 +81,8 @@ export const SEVIYE_TESTI = [
   { id: 'p23', konu: 'relative', sev: 'B1', t: 'mc', s: 'The woman ___ lives next door is a doctor.', c: ['which', 'who', 'whose', 'where'], a: 1, ac: 'İnsan için "who".' },
   { id: 'p24', konu: 'present_perfect', sev: 'B1', t: 'mc', s: 'Have you ever ___ sushi?', c: ['eat', 'ate', 'eaten', 'eating'], a: 2, ac: 'Have + V3: eaten.' },
   // B2
-  { id: 'p25', konu: 'conditionals_ileri', sev: 'B2', t: 'mc', s: 'If you had told me, I ___ you.', c: ['would help', 'would have helped', 'will help', 'had helped'], a: 1, ac: '3. tip: If + had V3, would have V3.' },
-  { id: 'p26', konu: 'reported', sev: 'B2', t: 'mc', s: 'She said, "I am tired." → She said that she ___ tired.', c: ['is', 'was', 'has been', 'be'], a: 1, ac: 'Dolaylı anlatımda am → was.' },
+  { id: 'p25', konu: 'conditionals_ileri', sev: 'B2', t: 'mc', s: 'If you had told me, I ___ you.', c: ['would had helped', 'would have helped', 'will help', 'had helped'], a: 1, ac: '3. tip: If + had V3, would have V3.' },
+  { id: 'p26', konu: 'reported', sev: 'B2', t: 'mc', s: 'She said, "I am tired." → She said that she ___ tired.', c: ['am', 'was', 'has been', 'be'], a: 1, ac: 'Dolaylı anlatımda am → was.' },
   { id: 'p27', konu: 'modals_past', sev: 'B2', t: 'mc', s: 'The ground is wet. It ___ rained last night.', c: ['must have', 'should have', 'can\'t have', 'would have'], a: 0, ac: 'Kanıta dayalı güçlü geçmiş tahmini: must have V3.' },
   { id: 'p28', konu: 'used_to', sev: 'B2', t: 'mc', s: 'I ___ play football every day when I was a child.', c: ['use to', 'used to', 'was used to', 'am used to'], a: 1, ac: 'Eskiden yapılan, artık yapılmayan alışkanlık: used to + fiil.' },
   { id: 'p29', konu: 'linking', sev: 'B2', t: 'mc', s: '___ the rain, we went out.', c: ['Although', 'Despite', 'However', 'Even'], a: 1, ac: '"the rain" bir isim; isimden önce despite. Although tam cümle ister.' },
@@ -195,7 +195,7 @@ export const PRATIK = [
   // relative
   { id: 're1', konu: 'relative', t: 'mc', s: 'This is the house ___ I grew up.', c: ['which', 'who', 'where', 'whose'], a: 2, ac: 'Yer: where.' },
   { id: 're2', konu: 'relative', t: 'mc', s: 'That\'s the man ___ car was stolen.', c: ['who', 'whose', 'which', 'that'], a: 1, ac: 'Sahiplik: whose.' },
-  { id: 're3', konu: 'relative', t: 'mc', s: 'The book ___ you gave me is great.', c: ['who', 'where', 'which', 'whose'], a: 2, ac: 'Nesne: which (ya da that).' },
+  { id: 're3', konu: 'relative', t: 'mc', s: 'The book ___ you gave me is great.', c: ['who', 'where', 'which', 'whose'], a: 2, ac: 'Bir şey (book) için: which ya da that.' },
   { id: 're4', konu: 'relative', t: 'mc', s: 'My brother, ___ lives in Berlin, is visiting us.', c: ['that', 'who', 'which', 'whom he'], a: 1, ac: 'Virgüllü cümlede "that" kullanılmaz; insan: who.' },
   // conditionals ileri
   { id: 'ci1', konu: 'conditionals_ileri', t: 'mc', s: 'If we had left earlier, we ___ the train.', c: ['would catch', 'wouldn\'t miss', 'wouldn\'t have missed', 'didn\'t miss'], a: 2, ac: '3. tip: would have V3.' },
@@ -203,7 +203,7 @@ export const PRATIK = [
   { id: 'ci3', konu: 'conditionals_ileri', t: 'mc', s: 'If I hadn\'t eaten so much, I ___ sick now.', c: ['wouldn\'t feel', 'wouldn\'t have felt', 'won\'t feel', 'didn\'t feel'], a: 0, ac: 'Karışık tip: "now" → would + fiil.' },
   { id: 'ci4', konu: 'conditionals_ileri', t: 'mc', s: '___ I known, I would have helped. (resmî)', c: ['Had', 'If', 'Have', 'Should'], a: 0, ac: 'Had I known = If I had known (devrik).' },
   // reported
-  { id: 'rp1', konu: 'reported', t: 'mc', s: '"I will call you." → He said he ___ call me.', c: ['will', 'would', 'can', 'shall'], a: 1, ac: 'will → would.' },
+  { id: 'rp1', konu: 'reported', t: 'mc', s: '"I will call you." → He said he ___ call me.', c: ['would to', 'would', 'can', 'shall'], a: 1, ac: 'will → would.' },
   { id: 'rp2', konu: 'reported', t: 'mc', s: '"Where do you live?" → She asked me where ___.', c: ['do I live', 'I lived', 'did I live', 'lived I'], a: 1, ac: 'Soru düz sıraya döner, zaman geri kayar: I lived.' },
   { id: 'rp3', konu: 'reported', t: 'mc', s: 'He ___ me that he was busy.', c: ['said', 'told', 'spoke', 'talked'], a: 1, ac: 'Kişi varsa: told me.' },
   { id: 'rp4', konu: 'reported', t: 'mc', s: '"I saw the film." → She said she ___ the film.', c: ['had see', 'has seen', 'had seen', 'sees'], a: 2, ac: 'Past simple → past perfect: had seen.' },

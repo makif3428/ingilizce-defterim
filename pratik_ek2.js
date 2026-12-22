@@ -85,7 +85,7 @@ export const EK2 = [
 
   // ---------- B2 ----------
   // conditionals_ileri
-  M('k_ci1', 'conditionals_ileri', 'If I had known, I ___ you.', ['will help', 'would help', 'would have helped', 'had helped'], 2, '3. tip sonuç: would have V3.'),
+  M('k_ci1', 'conditionals_ileri', 'If I had known, I ___ you.', ['will help', 'would had helped', 'would have helped', 'had helped'], 2, '3. tip sonuç: would have V3.'),
   M('k_ci2', 'conditionals_ileri', 'If she ___ the bus, she wouldn\'t have been late.', ['didn\'t miss', 'hadn\'t missed', 'wouldn\'t miss', 'doesn\'t miss'], 1, 'If kısmında had V3.'),
   Y('y_ci3', 'conditionals_ileri', 'If the factory had switched to renewable energy earlier, production ___ (cost) far less today. (would)', ['would cost'], 'Geçmişteki bir koşulun bugünkü (today) sonucunu anlatan karışık if cümlesinde temel cümle \'would + fiil\' ile kurulur.'), // k_ci3 sorular.js'teki bir soruyla aynıydı, 2026-12-14 değiştirildi
   Y('y_ci4', 'conditionals_ileri', 'The bridge would have collapsed if the engineers ___ (not / reinforce) the pillars in time.', ['hadn\'t reinforced', 'had not reinforced'], 'Geçmişe dair 3. tip koşul cümlesinin \'if\' kısmında Past Perfect (hadn\'t reinforced) kullanılır.'), // k_ci4 sorular.js'teki bir soruyla aynıydı, 2026-12-14 değiştirildi

@@ -108,10 +108,10 @@ export const EK = [
   // relative (B1)
   M('re5', 'relative', 'The man ___ is talking to Ali is my teacher.', ['who', 'which', 'whose', 'where'], 0, 'İnsan: who.'),
   M('re6', 'relative', 'This is the restaurant ___ we had our first date.', ['where', 'which', 'who', 'whose'], 0, 'Yer: where.'),
-  M('re7', 'relative', 'I lost the watch ___ my father gave me.', ['that', 'who', 'where', 'whose'], 0, 'Nesne: that/which.'),
+  M('re7', 'relative', 'I lost the watch ___ my father gave me.', ['that', 'who', 'where', 'whose'], 0, 'Bir şey (watch) için: that ya da which.'),
   M('re8', 'relative', 'The girl ___ bag was stolen called the police.', ['who', 'whose', 'which', 'that'], 1, 'Sahiplik: whose bag.'),
   M('re9', 'relative', 'Do you know anyone ___ speaks Japanese?', ['who', 'which', 'where', 'whose'], 0, 'İnsan: who.'),
   M('re10', 'relative', D, ['The film who we watched was boring.', 'The film that we watched was boring.', 'The film where we watched was boring.', 'The film whose we watched was boring.'], 1, 'Nesne: that/which.'),
-  M('re11', 'relative', 'Ankara, ___ is the capital of Turkey, is in Central Anatolia.', ['which', 'that', 'where', 'who'], 0, 'Virgüllü cümlede nesne için which (that olmaz).'),
+  M('re11', 'relative', 'Ankara, ___ is the capital of Turkey, is in Central Anatolia.', ['which', 'that', 'where', 'who'], 0, 'Virgüllü cümlede bir şeyden (şehir, eşya) söz ederken which kullanılır (that olmaz).'),
   M('re12', 'relative', 'That\'s the shop ___ sells cheap phones.', ['which', 'where', 'who', 'whose'], 0, 'Dükkân bir şey satıyor (özne): which/that.'),
 ];
