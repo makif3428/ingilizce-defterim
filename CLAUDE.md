@@ -10,7 +10,7 @@ Repo: https://github.com/makif3428/ingilizce-defterim · Roadmap: GitHub Project
 - İçerik dosyaları (veri; mantık yok):
   - `sorular.js`: KONULAR (A1-C1 konu ve kural metinleri), SEVIYE_TESTI, PRATIK; `TUM_SORULAR` hepsini birleştirir (+ `pratik_ek.js` EK, `pratik_ek2.js` EK2, `pratik_ek3.js` EK3, `pratik_ek4.js` EK4, `ceviri.js` CEVIRI; `pratik_ek5.js` YAZMALI şıklı soruları yazmalıya çevirir, kimlik aynı kalır).
   - Soru biçimi: `t: 'mc'` (şıklı, `a` doğru şık sırası 0'dan) ya da `t: 'yaz'` (`a` kabul edilen cevaplar listesi); `ac` Türkçe kısa açıklama.
-  - `ceviri.js`: çeviri soruları + cevap karşılaştırması (`ceviriEsit()`, `yazNormal()`, `yakinCevap()`; app.js ve agac.js ortak kullanır).
+  - `ceviri.js`: çeviri soruları + cevap karşılaştırması (`ceviriEsit()`, `yazNormal()`, `yakinCevap()`, `cumleyeBenziyor()`; app.js ve agac.js ortak kullanır).
   - `sbs_sorular.js`: gramer/kelime/cümle kurma becerileri (`BECERILER`); `SBS_SORULAR` ham listeden üretilir (A1-C1, 260 soru; şıklı ve sıralama).
   - `okuma.js`: okuma metinleri (OKUMALAR). `desteler.js`: kelime desteleri (DESTELER). `mesleki.js`: mesleki alanlar, sorular ve desteler.
 - Görev kitabı (Görevler sekmesi, adres `#/konular`): `agac.js` (çizim + kendi test motoru) `kitapAc(kapsayici, kopru)` dışa verir; app.js `sayfaGorevKitabi()` onu dinamik içe alıp gölge kökte (shadow DOM) çizer, stiller `agac.css`'ten gelir ve siteye karışmaz. Site ile bağ `window.ingKopru` (cevap, gorevSonuc, gorevIlerleme, profilSeviye, meslekiAcik, git). `agac.html` aynı kitabı tek başına açar (yerel ilerleme). Veri: `agac-veri.js` (GOREVLER, BOLUMLER), `agac-sorular.js` (YENI_SORULAR), `agac-dersler.js`, `agac-detayli.js` (Detaylı ders, 98 ders), `agac-esleme.js` (eski soru → görev).

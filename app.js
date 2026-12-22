@@ -3,10 +3,10 @@
 const { createClient } = window.supabase;
 import { SUPABASE_URL, SUPABASE_KEY } from './config.js';
 import { simge, simgeli, simgeleriYerlestir } from './simge.js?v=1';
-import { kilitKur } from './kilit.js?v=1';
-import { KONULAR, SEVIYELER, TUM_SORULAR, SORU } from './sorular.js?v=18';
+import { kilitKur } from './kilit.js?v=2';
+import { KONULAR, SEVIYELER, TUM_SORULAR, SORU } from './sorular.js?v=19';
 import { SBS_SORULAR, BECERILER } from './sbs_sorular.js?v=6';
-import { ceviriNormal, ceviriEsit, yazNormal, yakinCevap, yazimHatasi, bilinenKur } from './ceviri.js?v=10';
+import { ceviriNormal, ceviriEsit, yazNormal, yakinCevap, yazimHatasi, bilinenKur, cumleyeBenziyor } from './ceviri.js?v=11';
 import { OKUMALAR, OKUMA } from './okuma.js?v=9';
 import { DESTELER, DESTE } from './desteler.js?v=6';
 import { MESLEKI_ALANLAR, MESLEKI_SORULAR, MESLEKI_DESTELER } from './mesleki.js?v=5';
@@ -882,6 +882,7 @@ function oturum({ baslik, sorular, kaynak, donus = { href: '#/', ad: t('Ana sayf
         if (q.a.some(x => ceviriEsit(x, girdi.value))) return sonuc(true, girdi.value);
         const yakin = yazimHatasi(girdi.value, q.a, ceviriNormal, true, bilinenKelimeler());
         if (yakin) return sonuc(true, girdi.value, t('Neredeyse tam! Küçük bir yazım farkı var. Doğru yazımı: {0}', [yakin]));
+        if (!cumleyeBenziyor(girdi.value, q.a)) return sonuc(false, girdi.value);
         geri.replaceChildren(h('div', { class: 'geri-bildirim', style: 'background:var(--uyari-acik)' },
           h('b', {}, t('Bu cevap listemde yok. Örnek doğru cevap:')),
           h('div', { class: 'ornek-cevap' }, q.a[0]),
@@ -1425,7 +1426,7 @@ async function sayfaGorevKitabi() {
   const kap = h('div', { class: 'kitap-gomulu' });
   ekrana(h('section', {}, kap));
   try {
-    const { kitapAc } = await import('./agac.js?v=29');
+    const { kitapAc } = await import('./agac.js?v=30');
     if (kap.isConnected) kitapAc(kap, window.ingKopru);
   } catch (e) {
     console.error(e);

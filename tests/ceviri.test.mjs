@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { yukle } from './yardimci.mjs';
 
-const { ceviriNormal, ceviriEsit, yazNormal, yakinCevap, yazimHatasi, bilinenKur } = await yukle('ceviri.js');
+const { ceviriNormal, ceviriEsit, yazNormal, yakinCevap, yazimHatasi, bilinenKur, cumleyeBenziyor, CEVIRI } = await yukle('ceviri.js');
 const { TUM_SORULAR, SORU } = await yukle('sorular.js');
 const { YENI_SORULAR } = await yukle('agac-sorular.js');
 const { DESTELER } = await yukle('desteler.js');
@@ -85,4 +85,35 @@ test('çeviri soruları: örnek cevabın kendisi her zaman kabul edilir', () => 
     if (!kabulMu(q, q.a[0])) kotu.push(q.id);
   }
   assert.deepEqual(kotu, []);
+});
+
+test('cümleye benzemeyen cevap sorulmadan yanlış sayılır', () => {
+  for (const c of ['a', 'xx', '', '   ', '...', '?! ,', 'asdf qwer zxcv', 'a a a a a a', 'I', 'The cat is black']) {
+    assert.ok(!cumleyeBenziyor(c, FEW.a), 'cümle sayıldı: "' + c + '"');
+    assert.ok(!cumleyeBenziyor(c, IF.a), 'cümle sayıldı: "' + c + '"');
+  }
+});
+
+test('makul başka çeviri ya da hatalı cümle için kişiye sorulur', () => {
+  assert.ok(cumleyeBenziyor('I have got some questions', FEW.a));
+  assert.ok(cumleyeBenziyor('Should it rain, we are going to stay indoors', IF.a));
+  assert.ok(cumleyeBenziyor('If it rain we stay home', IF.a));
+  assert.ok(cumleyeBenziyor('I hav a fw qestions', FEW.a), 'yazım hatalı cümle');
+});
+
+test('kısa cevaplı soru', () => {
+  const YAGMUR = SORU.cv7; // Yağmur yağıyor. (It is raining)
+  for (const c of ["It's raining", 'It rains', 'Rain is falling']) assert.ok(cumleyeBenziyor(c, YAGMUR.a), c);
+  for (const c of ['a', 'xx', 'raining', 'good morning']) assert.ok(!cumleyeBenziyor(c, YAGMUR.a), c);
+});
+
+test('her kabul cevabı, öbürleri listedeymiş gibi verilince cümle sayılır', () => {
+  const s = [];
+  for (const q of CEVIRI) {
+    q.a.forEach((c, i) => {
+      const obur = q.a.filter((_, j) => j !== i);
+      if (obur.length && !cumleyeBenziyor(c, obur)) s.push(`${q.id}: ${c}`);
+    });
+  }
+  assert.deepEqual(s, []);
 });

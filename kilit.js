@@ -3,7 +3,7 @@
 // 2) seviye: bir seviyenin %80'i bitince bir üst seviyeye geçilir, oradaki bütün konular açılır
 // Seviye sınavıyla gelen kişi kendi seviyesinden başlar; altındaki her şey açıktır. Eski sert ön koşullar durur.
 import { GOREVLER, kilitAcik } from './agac-veri.js?v=2';
-import { SEVIYELER } from './sorular.js?v=18';
+import { SEVIYELER } from './sorular.js?v=19';
 
 export const SEVIYE_ORANI = 0.8;
 const GOREV = Object.fromEntries(GOREVLER.map(g => [g.id, g]));
