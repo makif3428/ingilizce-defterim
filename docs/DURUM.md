@@ -4,11 +4,11 @@ Son güncelleme: 2026-12-22 (Akif'in Claude'u). Akif'in limiti bittiğinde işi 
 Kod bilgisi `CLAUDE.md`'de; burada ne yapıldı, nerede kalındı ve sırada ne var yazıyor.
 
 ## Nerede kaldık (2026-12-22 19:35)
-- **Canlıda:** `defter-v43`, `app.js?v=73`. Akşam çıkanlar: yerleştirme sınavında ek soru, sıfat-zarf görevi (PR 102), A1-A2 görev testlerine dinleme soruları (#64). Ondan önce: hakemden kalan içerik + yazma ve mülakat (PR 96), son 41 ses (PR 97), yeni tasarım + görev kilidi (PR 98), anlamsız çeviri cevabı (PR 99). Yarım kalan iş yok.
-- **Karpuz'a:** Kilit artık herkes için geçerli; dün açık görünen üst seviye görevler kilitli olabilir. Biten görevler ve ilerleme duruyor. Renkler Akif'in sonraki kararına kadar böyle kalacak.
+- **Canlıda:** `defter-v43`, `app.js?v=73`. Akşam çıkanlar: yerleştirme sınavında ek soru (PR 104), A1-A2 görev testlerine dinleme soruları (PR 103), sıfat-zarf görevi (PR 102). Ondan önce: hakemden kalan içerik + yazma ve mülakat (PR 96), son 41 ses (PR 97), yeni tasarım + görev kilidi (PR 98), anlamsız çeviri cevabı (PR 99). Yarım kalan iş yok.
+- **Karpuz'a:** A1-A2 testleri artık 13 soru, 3'ü dinleme; gerçek telefonda (özellikle iPhone) ses denenmedi, denersen yaz. Yerleştirme sınavı sınırda kalana ek soru soruyor, 40'ı geçmesi hata değil. Kilit artık herkes için geçerli; dün açık görünen üst seviye görevler kilitli olabilir. Biten görevler ve ilerleme duruyor. Renkler Akif'in sonraki kararına kadar böyle kalacak.
 - **Mikrofon:** Akif yaklaşık bir hafta önce telefonda denedi, çalışıyordu; yeni tasarımdan sonra yeniden denenmedi.
 - **Bilinen:** Beklenen cevapla neredeyse hiç ortak kelimesi olmayan doğru çeviri ("Don't worry" yerine "No problem") sorulmadan yanlış sayılır; çıkarsa kabul listesine eklenir. SBS sınavında alt menü hâlâ görünüyor.
-- **Açık işler:** #64 (dinleme soruları A1-A2'de canlıda; tutarsa B1 ve üstü), #81 (belgeler), #9, #10, #11.
+- **Açık işler:** #64 (dinleme soruları A1-A2'de canlıda; tutarsa B1 ve üstü), #15 (kalan maddeler; EGP'den farklı 22 görevin seviyesi Akif'in kararını bekliyor), #9 (eklenen kelimelere ses, planı hazır), #10 ve #11 (önce konuşulacak), #81 (yalnız depoda olmayan `ACIK-ISLER` dosyası kaldı).
 
 ## 2026-12-22: yerleştirme sınavında ek soru
 - **Sürümler:** `app.js?v=73`, `sbs-kural.js?v=1`, `sbs_sorular.js?v=7`, `agac.js?v=33`, `dil.js?v=8`, `sw.js` `defter-v43`. Migration yok.
