@@ -452,13 +452,13 @@ export function ydsKur(ctx) {
     const svg = el('svg', { viewBox: `0 0 ${W} ${Hh}`, class: 'yds-grafik', role: 'img', 'aria-label': t('Deneme puanları grafiği') });
     for (const v of [0, 25, 50, 75, 100]) {
       const y = ust + (Hh - ust - alt) * (1 - v / 100);
-      svg.append(el('line', { x1: sol, x2: W, y1: y, y2: y, stroke: '#e3dbd0', 'stroke-width': 1 }), el('text', { x: sol - 4, y: y + 3, 'text-anchor': 'end', 'font-size': 9, fill: '#6b7470' }, v));
+      svg.append(el('line', { x1: sol, x2: W, y1: y, y2: y, stroke: 'var(--cizgi)', 'stroke-width': 1 }), el('text', { x: sol - 4, y: y + 3, 'text-anchor': 'end', 'font-size': 9, fill: 'var(--ikinci)' }, v));
     }
     veri.forEach((k, i) => {
       const yuk = (Hh - ust - alt) * Math.min(100, k.puan) / 100, bw = Math.min(26, genis * 0.6), x = sol + genis * i + (genis - bw) / 2;
-      svg.append(el('rect', { x, y: Hh - alt - yuk, width: bw, height: Math.max(yuk, 1), rx: 3, fill: k.puan >= 50 ? '#2f5d50' : '#c98a1b' }),
-        el('text', { x: x + bw / 2, y: Hh - alt - yuk - 3, 'text-anchor': 'middle', 'font-size': 9, fill: '#1f2a27' }, Math.round(k.puan)),
-        el('text', { x: x + bw / 2, y: Hh - 6, 'text-anchor': 'middle', 'font-size': 8, fill: '#6b7470' }, new Date(k.zaman).toLocaleDateString(dilLocale(), { day: 'numeric', month: 'numeric' })));
+      svg.append(el('rect', { x, y: Hh - alt - yuk, width: bw, height: Math.max(yuk, 1), rx: 3, fill: k.puan >= 50 ? 'var(--ana)' : 'var(--h8)' }),
+        el('text', { x: x + bw / 2, y: Hh - alt - yuk - 3, 'text-anchor': 'middle', 'font-size': 9, fill: 'var(--yazi)' }, Math.round(k.puan)),
+        el('text', { x: x + bw / 2, y: Hh - 6, 'text-anchor': 'middle', 'font-size': 8, fill: 'var(--ikinci)' }, new Date(k.zaman).toLocaleDateString(dilLocale(), { day: 'numeric', month: 'numeric' })));
     });
     return svg;
   }
@@ -535,7 +535,7 @@ export function ydsKur(ctx) {
     if (!acik()) return null;
     const yarim = yarimDeneme();
     return h('a', { class: 'kart yds-baglanti', href: '#/yds', style: 'margin-bottom:14px' },
-      h('span', { class: 'rozet sari' }, 'YDS'), h('b', {}, yarim ? t('Yarım kalan denemene devam et') : t('YDS hazırlık')),
+      h('b', {}, yarim ? 'YDS · ' + t('Yarım kalan denemene devam et') : t('YDS hazırlık')),
       h('span', { class: 'soluk kucuk' }, t('Pratik, tek bölüm, deneme, kelimeler')));
   }
 

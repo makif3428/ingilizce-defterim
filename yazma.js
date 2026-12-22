@@ -48,7 +48,7 @@ export function yazmaKur(ctx) {
     const seviyeler = [benim, ...SEVIYELER.filter(s => s !== benim).sort((a, b) => Math.abs(sevSira(a) - sevSira(benim)) - Math.abs(sevSira(b) - sevSira(benim)) || sevSira(a) - sevSira(b))];
     ekrana(
       h('div', { class: 'yazma' },
-        h('h2', {}, t('Yazma ve mülakat')),
+        h('h1', {}, t('Yazma ve mülakat')),
         h('p', { class: 'soluk' }, t('Bir görev seç, kendi cümlelerinle yaz, sonra örnek cevaplarla karşılaştır.')),
         h('p', { class: 'soluk kucuk' }, t('Yazdıkların yalnız bu cihazda durur.')),
         seviyeler.map(sev => {
@@ -129,7 +129,7 @@ export function yazmaKur(ctx) {
       h('a', { href: '#/yazma', class: 'kucuk' }, t('← Yazma ve mülakat')),
       h('div', { class: 'kart' },
         h('span', { class: 'rozet' }, g.sev + ' · ' + turAdi(g.tur)),
-        h('h2', { class: 'yazma-baslik' }, g.baslik),
+        h('h1', { class: 'yazma-baslik' }, g.baslik),
         h('p', {}, g.aciklama),
         g.soru ? [h('p', { class: 'soru-metin', lang: 'en' }, g.soru), sesDugmesi(g.soru)] : null),
       h('details', { class: 'kart yazma-acilir' },

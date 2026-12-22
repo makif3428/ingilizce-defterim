@@ -1,0 +1,36 @@
+// Görev kilidi: iki kapı (Akif, 2026-12-22). agac.js ve app.js aynı işlevleri kullanır.
+// 1) konu: bulunduğun seviyede bir konuyu bitirince o konunun yalnız bir üst seviyesi açılır
+// 2) seviye: bir seviyenin %80'i bitince bir üst seviyeye geçilir, oradaki bütün konular açılır
+// Seviye sınavıyla gelen kişi kendi seviyesinden başlar; altındaki her şey açıktır. Eski sert ön koşullar durur.
+import { GOREVLER, kilitAcik } from './agac-veri.js?v=2';
+import { SEVIYELER } from './sorular.js?v=18';
+
+export const SEVIYE_ORANI = 0.8;
+const GOREV = Object.fromEntries(GOREVLER.map(g => [g.id, g]));
+const sira = s => SEVIYELER.indexOf(s);
+
+// tamamMi(id): görev bitti mi · profilSeviye(): kişinin seviyesi
+export function kilitKur({ tamamMi, profilSeviye }) {
+  const taban = () => Math.max(0, sira(profilSeviye()));
+  const hat = (b, sev) => GOREVLER.filter(g => g.b === b && g.sev === sev);
+  const sevSay = sev => {
+    const l = GOREVLER.filter(g => g.sev === sev);
+    return { biten: l.filter(g => tamamMi(g.id)).length, gerek: Math.ceil(l.length * SEVIYE_ORANI), toplam: l.length };
+  };
+  const sevAcik = sev => {
+    const i = sira(sev);
+    if (i <= taban()) return true;
+    const s = sevSay(SEVIYELER[i - 1]);
+    return s.biten >= s.gerek && sevAcik(SEVIYELER[i - 1]);
+  };
+  const simdiSev = () => SEVIYELER.filter(sevAcik).pop();
+  const hatBitti = (b, sev) => { const l = hat(b, sev); return l.length > 0 && l.every(g => tamamMi(g.id)); };
+  const erken = (b, sev) => { const c = simdiSev(); return sira(sev) === sira(c) + 1 && hatBitti(b, c); };
+  const hatAcik = (b, sev) => sevAcik(sev) || erken(b, sev);
+  const altta = id => sira(GOREV[id].sev) < taban();
+  const gecildi = id => tamamMi(id) || altta(id);
+  // Bitmemiş sert ön koşullar (yoksa boş)
+  const sebep = id => (altta(id) || kilitAcik(GOREV[id], gecildi) ? [] : GOREV[id].on.filter(([o, t]) => t === 's' && !gecildi(o)).map(([o]) => o));
+  const durum = id => (tamamMi(id) ? 'tamam' : hatAcik(GOREV[id].b, GOREV[id].sev) && !sebep(id).length ? 'acik' : 'kilitli');
+  return { hat, sevSay, sevAcik, simdiSev, hatBitti, erken, hatAcik, altta, gecildi, sebep, durum };
+}

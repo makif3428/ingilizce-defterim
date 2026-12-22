@@ -93,7 +93,7 @@ export function karsilamaKur({ h, S, toast, t }) {
       h('h2', {}, t('Hoş geldin {0} 👋', [S.profil.ad])),
       h('p', {}, t('Burası İngilizce defterin. Üç yeri bilmen yeter:')),
       h('ul', { style: 'padding-left:18px;margin:8px 0;line-height:1.5' },
-        satir('▶️', t('Bugünkü çalışmayı başlat:'), t('Her gün buradan başla; soru, kelime ve okuma sırayla gelir.')),
+        satir('▶️', t('Bugünün turu:'), t('Her gün buradan başla; soru, kelime ve okuma sırayla gelir.')),
         satir('📒', t('Kelime defteri:'), t('Aşağıdaki menüden; öğrendiğin kelimeleri biriktirir, tekrar zamanı gelince sorar.')),
         satir('🧭', t('Görevler:'), t('Konu konu ders ve test. Nereden başlayacağını bilmiyorsan baştan başla.'))));
 

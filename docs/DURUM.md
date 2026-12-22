@@ -3,6 +3,13 @@
 Son güncelleme: 2026-12-22 (Akif'in Claude'u). Akif'in limiti bittiğinde işi Karpuz devralsın diye yazıldı.
 Kod bilgisi `CLAUDE.md`'de; burada ne yapıldı, nerede kalındı ve sırada ne var yazıyor.
 
+## 2026-12-22: yeni tasarım ve görev kilidi
+- **Sürümler:** `app.js?v=69`, `style.css?v=26`, `agac.js?v=29`, `agac.css?v=15`, `yol.js?v=5`, `yds.js?v=5`, `yazma.js?v=2`, `karsilama.js?v=3`, `dil.js?v=6`, `kilit.js?v=1`, `simge.js?v=1`, `sw.js` `defter-v40`. Migration yok.
+- **Tasarım [Akif]:** "Hat haritası": Bugün sayfası günün turu, görevler seviye > konu hattı > durak, soru ekranı menüsüz ve altta sonuç çubuğu. Koyu görünüm var. Yol haritası İlerleme'nin içinde.
+- **Ders ve test:** Görev kutusunda Derse başla, Teste geç, Detaylı ders; üçü tam ekran açılır. Telefonun geri tuşu yalnız o ekranı kapatır.
+- **Görev kilidi [Akif]:** Bir konu bulunulan seviyede bitince o konunun bir üst seviyesi, seviyenin %80'i bitince üst seviyenin tamamı açılır. Kilitli görevde detaylı ders okunur. Günlük tur kendi seviyesinin üstünden sormaz.
+- **Sırada [Akif]:** Çeviride çok yakın cevap yanlış sayılacak ama turuncu "çok yakın" uyarısı çıkacak; cümleye benzemeyen cevapta "Benimki de doğruydu" sorulmayacak.
+
 ## 2026-12-22: hakemden kalan içerik, yazma ve mülakat (#4)
 - **Sürümler:** `app.js?v=68`, `style.css?v=25`, `agac.js?v=28`, `sorular.js?v=18`, `sbs_sorular.js?v=6`, `ceviri.js?v=10`, `desteler.js?v=6`, `agac-sorular.js?v=13`, `agac-dersler.js?v=6`, `agac-detayli.js?v=6`, `dil.js?v=5`, `yazma.js?v=1`, `sw.js` `defter-v39`. Migration yok.
 - **İçerik:** İki doğru şıklı sorular, "forget/left", dolaylı anlatım ve subjunctive notları düzeltildi; gösterilen yazım İngiliz, Amerikan yazımı da kabul edilir.
