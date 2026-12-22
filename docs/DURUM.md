@@ -5,10 +5,10 @@ Kod bilgisi `CLAUDE.md`'de; burada ne yapıldı, nerede kalındı ve sırada ne 
 
 ## Nerede kaldık (2026-12-22 17:40)
 - **Canlıda:** `defter-v40`, `app.js?v=70`. Bugün son oturumda çıkanlar: hakemden kalan içerik + yazma ve mülakat (PR 96), son 41 ses (PR 97), yeni tasarım + görev kilidi (PR 98), anlamsız çeviri cevabı (PR 99). Yarım kalan iş yok.
-- **Karpuz'a:** Kilit artık herkes için geçerli; dün açık görünen üst seviye görevler kilitli olabilir. Biten görevler ve ilerleme duruyor. Yeni renkler hakkında fikrin bekleniyor.
-- **Denenmedi:** Mikrofonla konuşma yeni tasarımda gerçek telefonda denenmedi.
+- **Karpuz'a:** Kilit artık herkes için geçerli; dün açık görünen üst seviye görevler kilitli olabilir. Biten görevler ve ilerleme duruyor. Renkler Akif'in sonraki kararına kadar böyle kalacak.
+- **Mikrofon:** Akif yaklaşık bir hafta önce telefonda denedi, çalışıyordu; yeni tasarımdan sonra yeniden denenmedi.
 - **Bilinen:** Beklenen cevapla neredeyse hiç ortak kelimesi olmayan doğru çeviri ("Don't worry" yerine "No problem") sorulmadan yanlış sayılır; çıkarsa kabul listesine eklenir. SBS sınavında alt menü hâlâ görünüyor.
-- **Açık işler:** #64 (görevlere dinleme soruları), #81 (belgeler), #9, #10, #11.
+- **Açık işler:** #64 (görev testlerine dinleme soruları; başlanmadı, ayrı Dinle bölümü canlıda), #81 (belgeler), #9, #10, #11.
 
 ## 2026-12-22: anlamsız çeviri cevabı sorulmuyor
 - **Sürümler:** `app.js?v=70`, `agac.js?v=30`, `ceviri.js?v=11`, `sorular.js?v=19`, `kilit.js?v=2`. `sw.js` aynı (`defter-v40`). Migration yok.
