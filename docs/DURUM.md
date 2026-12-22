@@ -3,13 +3,18 @@
 Son güncelleme: 2026-12-22 (Akif'in Claude'u). Akif'in limiti bittiğinde işi Karpuz devralsın diye yazıldı.
 Kod bilgisi `CLAUDE.md`'de; burada ne yapıldı, nerede kalındı ve sırada ne var yazıyor.
 
+## 2026-12-22: sesler (#63)
+- Sürüm değişmedi, migration yok; site sesleri doğrudan `ing-sesler` kovasından çalar.
+- Kokoro → Whisper → Gemini hattından 3104 ses yüklendi: yeni sorular, desteler, YDS kelimeleri ve yeni görevler.
+- **Kalan 187 kayıt** `docs/ses-bekleyen*.json`'da: Gemini yanlış buldu, yüklenmedi. Çoğu Türkçe isim (Ece, Ozan, Deniz) ya da başı kesilen tek kelime (attempt, accuse). Yeniden üretilmeleri için okunuşun düzeltilmesi gerekiyor.
+
 ## 2026-12-22: görev kitabı denetimi (#15)
 - **Sürümler:** `app.js?v=67`, `agac.js?v=27`, `agac-veri.js?v=2`, `agac-esleme.js?v=3`, `agac-sorular.js?v=12`, `agac-dersler.js?v=5`, `agac-detayli.js?v=5`, `sw.js` `defter-v38`. Migration yok.
 - **5 yeni görev [Akif]:** `kelime_sirasi`, `this_that` (A1), `iyelik_zamir`, `ozne_sorusu`, `ed_ing` (A2). Her birinde 20 soru, ders kartı ve detaylı ders var. Toplam 98 görev.
 - **Kilitler [Akif]:** `dolayli_soru` artık `soru_kelime`'ye bağlı; `question_tag`, `ps_olumsuz_soru` ve `non_defining` öneriye döndü. Kural tek yerde: `kilitAcik()` (`agac-veri.js`). Eskiden açık olan görev kapanmaz (`eskiOn`, `tests/gorev-kilit.test.mjs`).
 - **Seviye:** `phrasal_ayrilabilir` C1'den B1'e indi; bazı GSE değerleri düzeltildi.
 - **Dersler:** `gecmis_soru`, `past_perfect`, `should` kartları ve 5 `zamir` sorusu düzeltildi. Eşlenmemiş yaklaşık 150 eski soru ölçtüğü göreve bağlandı.
-- **Kalan:** EGP doğrulaması yapılmadı; sıfat-zarf (good/well, -ly) görevi yok. 105 yeni ses `docs/ses-bekleyen-gorev.json`'da bekliyor.
+- **Kalan:** EGP doğrulaması yapılmadı; sıfat-zarf (good/well, -ly) görevi yok. Yeni sesler yüklendi (aşağıdaki #63).
 
 ## 2026-12-22: boş 404 kaydı silmiyor
 - **Sürümler:** `app.js?v=66`, `sw.js` `defter-v37`. Migration yok.
@@ -21,7 +26,7 @@ Kod bilgisi `CLAUDE.md`'de; burada ne yapıldı, nerede kalındı ve sırada ne 
 - **#3 [Akif]:** 89 şıklı soru yazmalıya çevrildi (`pratik_ek5.js`, kimlikler aynı).
 - **#65 [Akif]:** 120 yeni soru (A1-B2'ye 30'ar; 75 yazmalı `pratik_ek4.js`, 45 çeviri `ceviri.js`). Ana banka 831 soru, şıklı oranı %58'den %39'a indi.
 - **#74:** Doğru şıkkın tek başına en uzun olması: okuma %42'den %33'e, mesleki %38'den %25'e, YDS %27'den %24'e. 106 mesleki soruya A2-C1 seviye verildi.
-- **Ses:** Yeni 120 cümle `docs/ses-bekleyen-sorular.json`'da bekliyor.
+- **Ses:** Yeni cümlelerin sesi yüklendi (#63).
 
 ## 2026-12-21: hız ve erişilebilirlik (#77, #78)
 - **Sürümler:** `app.js?v=64`, `style.css?v=24`, `agac.js?v=25`, `agac.css?v=14`, `yds.js?v=3`, `yol.js?v=4`, `kutu.js?v=1`, `sw.js` `defter-v35`. Migration yok.
