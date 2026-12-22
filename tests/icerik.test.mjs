@@ -5,6 +5,7 @@ import { yukle, sorunYoksa } from './yardimci.mjs';
 
 const { KONULAR, SEVIYELER, TUM_SORULAR, SORU } = await yukle('sorular.js');
 const { YENI_SORULAR } = await yukle('agac-sorular.js');
+const { DINLEME_SORULARI } = await yukle('agac-dinleme.js');
 const { GOREVLER, BOLUMLER } = await yukle('agac-veri.js');
 const { ESLEME } = await yukle('agac-esleme.js');
 const { DERSLER } = await yukle('agac-dersler.js');
@@ -24,6 +25,7 @@ const metin = x => typeof x === 'string' && x.trim() !== '';
 const DOSYALAR = [
   { ad: 'sorular.js (TUM_SORULAR)', liste: TUM_SORULAR, alan: 'konu', gecerli: new Set(Object.keys(KONULAR)) },
   { ad: 'agac-sorular.js', liste: YENI_SORULAR, alan: 'gorev', gecerli: gorevIdleri },
+  { ad: 'agac-dinleme.js', liste: DINLEME_SORULARI, alan: 'gorev', gecerli: gorevIdleri },
   { ad: 'mesleki.js', liste: MESLEKI_SORULAR, alan: 'konu', gecerli: new Set(Object.keys(MESLEKI_ALANLAR)) },
   { ad: 'yds_sorular.js', liste: YDS_SORULAR, alan: null, gecerli: null },
 ];
@@ -92,6 +94,28 @@ test('yazmalı ve çeviri soruları: kabul listesi dolu, boş eleman yok', () =>
     }
   }
   sorunYoksa(assert, s, 'Yazmalı soru hatası');
+});
+
+test('dinleme soruları: her A1 ve A2 görevinde 3 tane, sesli metin benzersiz', () => {
+  const s = [], sayi = {}, sesler = new Set();
+  const hedef = GOREVLER.filter(g => g.sev === 'A1' || g.sev === 'A2').map(g => g.id);
+  for (const q of DINLEME_SORULARI) {
+    sayi[q.gorev] = (sayi[q.gorev] || 0) + 1;
+    if (!hedef.includes(q.gorev)) s.push(`${q.id}: A1/A2 görevi değil (${q.gorev})`);
+    if (!metin(q.ses)) { s.push(`${q.id}: sesli metin boş`); continue; }
+    // Parantez ve Türkçe harf seslendirilmez; ses dosyasının adı bu metnin özetidir
+    if (!/^[A-Za-z0-9 ,.;'?!-]+$/.test(q.ses) || q.ses !== q.ses.trim().replace(/\s+/g, ' ')) s.push(`${q.id}: sesli metinde beklenmeyen karakter`);
+    const k = q.ses.toLowerCase();
+    if (sesler.has(k)) s.push(`${q.id}: aynı cümle iki kez`);
+    sesler.add(k);
+    if (q.t === 'yaz') {
+      if (q.a?.[0] !== q.ses) s.push(`${q.id}: kabul listesinin ilki sesli metin olmalı`);
+      if (/[0-9]/.test(q.ses)) s.push(`${q.id}: diktede rakam olmamalı`);
+    } else if (q.t !== 'mc') s.push(`${q.id}: tür mc ya da yaz olmalı`);
+    else if (q.c.length !== 3) s.push(`${q.id}: 3 şık beklenir`);
+  }
+  for (const g of hedef) if (sayi[g] !== 3) s.push(`${g}: ${sayi[g] || 0} dinleme sorusu (3 olmalı)`);
+  sorunYoksa(assert, s, 'Dinleme hatası');
 });
 
 test('YDS soruları: set ve parça tanımlı', () => {

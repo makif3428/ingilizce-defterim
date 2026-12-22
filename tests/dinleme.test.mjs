@@ -1,0 +1,83 @@
+// Görev testindeki dinleme soruları (#64): tur kurma, atlama, puan hesabı ve dikte karşılaştırması.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { yukle } from './yardimci.mjs';
+
+const { turKur, sonucEkle, soruAtla, testSonucu, enIyiSec, dikteSonucu } = await yukle('agac-test.js');
+const { DINLEME_SORULARI } = await yukle('agac-dinleme.js');
+
+const ayni = l => l.slice();
+const havuz = Array.from({ length: 20 }, (_, i) => ({ id: 'n' + i }));
+const dinleme = [1, 2, 3].map(i => ({ id: 'd' + i, ses: 'x' }));
+// Turu baştan sona oynatır: karar(soru) → true (doğru), false (yanlış) ya da 'atla'
+function oyna(ts, karar) {
+  const sorulan = [];
+  while (ts.i < ts.sira.length) {
+    const q = ts.sira[ts.i], k = karar(q);
+    sorulan.push(q.id);
+    if (k === 'atla') soruAtla(ts);
+    else { sonucEkle(ts, q, k); ts.i++; }
+  }
+  return sorulan;
+}
+
+test('tur: havuzdan 10 soru + 3 dinleme', () => {
+  const ts = turKur(havuz, dinleme, ayni);
+  assert.equal(ts.toplam, 13);
+  assert.equal(ts.sira.filter(q => q.ses).length, 3);
+  assert.equal(turKur(havuz, [], ayni).toplam, 10);
+});
+
+test('atlanan soru yanlış sayılmaz, toplamdan düşer, test yine biter', () => {
+  const ts = turKur(havuz, dinleme, ayni);
+  const sorulan = oyna(ts, q => (q.ses ? 'atla' : true));
+  assert.equal(sorulan.length, 13);
+  assert.equal(ts.toplam, 10);
+  assert.equal(ts.ilkDogru, 10);
+  assert.equal(ts.yanlislar.length, 0);
+  assert.deepEqual(testSonucu(ts), { gerek: 8, gecti: true });
+});
+
+test('dinleme cevabı normal soru gibi puana sayılır', () => {
+  const ts = turKur(havuz, dinleme, ayni);
+  oyna(ts, q => !q.ses); // 10 doğru, 3 yanlış
+  assert.equal(ts.ilkDogru, 10);
+  assert.equal(ts.yanlislar.length, 3);
+  assert.deepEqual(testSonucu(ts), { gerek: 11, gecti: false });
+});
+
+test('yanlış turunda atlamak toplamı ve puanı değiştirmez', () => {
+  const ts = turKur(havuz, dinleme, ayni);
+  oyna(ts, q => q.id !== 'd1');
+  Object.assign(ts, { tekrar: true, sira: ts.yanlislar.slice(), i: 0 });
+  oyna(ts, () => 'atla');
+  assert.equal(ts.toplam, 13);
+  assert.equal(ts.ilkDogru, 12);
+  assert.equal(testSonucu(ts).gecti, true);
+});
+
+test('bütün sorular atlanırsa görev geçilmiş olmaz', () => {
+  const ts = turKur([], dinleme, ayni);
+  oyna(ts, () => 'atla');
+  assert.equal(testSonucu(ts).gecti, false);
+});
+
+test('en iyi deneme oranla seçilir ("13/10" görünmez)', () => {
+  assert.deepEqual(enIyiSec(undefined, 9, 10), { enIyi: 9, enIyiToplam: 10 });
+  assert.deepEqual(enIyiSec({ enIyi: 9, toplam: 10 }, 11, 13), { enIyi: 9, enIyiToplam: 10 });
+  assert.deepEqual(enIyiSec({ enIyi: 9, enIyiToplam: 10 }, 13, 13), { enIyi: 13, enIyiToplam: 13 });
+});
+
+test('dikte: her kabul edilen yazılış doğru', () => {
+  for (const q of DINLEME_SORULARI.filter(q => q.t === 'yaz')) {
+    for (const k of q.a) assert.ok(dikteSonucu(q, k.toLowerCase().replace(/[.?!]/g, ''), new Set()).dogru, `${q.id}: ${k}`);
+  }
+});
+
+test('dikte: kısaltma ve küçük yazım hatası geçer, başka kelime geçmez', () => {
+  const q = { a: ['She is washing the dirty cups.'] };
+  assert.ok(dikteSonucu(q, "she's washing the dirty cups", new Set()).dogru);
+  assert.ok(dikteSonucu(q, 'she is washng the dirty cups', new Set()).dogru);
+  assert.ok(!dikteSonucu(q, 'she is washing the dirty cup', new Set(['cup'])).dogru);
+  assert.ok(!dikteSonucu(q, 'he is washing the dirty cups', new Set(['he'])).dogru);
+});
