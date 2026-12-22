@@ -2,17 +2,17 @@
 // telefonda saklıyor, böylece site internetsiz de açılıyor.
 const { createClient } = window.supabase;
 import { SUPABASE_URL, SUPABASE_KEY } from './config.js';
-import { KONULAR, SEVIYELER, TUM_SORULAR, SORU } from './sorular.js?v=16';
+import { KONULAR, SEVIYELER, TUM_SORULAR, SORU } from './sorular.js?v=17';
 import { SBS_SORULAR, BECERILER } from './sbs_sorular.js?v=5';
-import { ceviriNormal, ceviriEsit, yazNormal, yakinCevap, yazimHatasi, bilinenKur } from './ceviri.js?v=8';
-import { OKUMALAR, OKUMA } from './okuma.js?v=8';
+import { ceviriNormal, ceviriEsit, yazNormal, yakinCevap, yazimHatasi, bilinenKur } from './ceviri.js?v=9';
+import { OKUMALAR, OKUMA } from './okuma.js?v=9';
 import { DESTELER, DESTE } from './desteler.js?v=5';
-import { MESLEKI_ALANLAR, MESLEKI_SORULAR, MESLEKI_DESTELER } from './mesleki.js?v=4';
+import { MESLEKI_ALANLAR, MESLEKI_SORULAR, MESLEKI_DESTELER } from './mesleki.js?v=5';
 import { GOREVLER, BOLUMLER } from './agac-veri.js?v=1';
 import { t, yuzdeYaz, dilLocale, dilAyarla, dilKod, dilSecimi, dilSecimiYaz, dilBelirle } from './dil.js?v=4';
 import { yolKur } from './yol.js?v=4';
 import { ARALIK, OTURUM_BOYU, kutuHesapla, gunlukPay } from './kutu.js?v=1';
-import { ydsKur } from './yds.js?v=3';
+import { ydsKur } from './yds.js?v=4';
 import { sbsIstatistikKur } from './sbs-istatistik.js?v=1';
 import { karsilamaKur } from './karsilama.js?v=2';
 import { YENI_SORULAR } from './agac-sorular.js?v=11';
@@ -245,6 +245,11 @@ let yenidenAdim = 0;
 let bellekKuyruk = null;
 // PostgREST veritabanı hatalarında kod verir; kodsuz hata bağlantı sorunudur.
 const agHatasi = e => !!(e && !e.code);
+// Gövdesi JSON olmayan 4xx de kodsuzdur ama sunucu cevap vermiştir: kuyrukta bağlantı hatası sayılmaz (408 ve 429 dışında).
+function kodsuzRet(e, status) {
+  const s = Number(status ?? e?.status ?? e?.statusCode);
+  return agHatasi(e) && s >= 400 && s < 500 && s !== 408 && s !== 429;
+}
 function geciciSunucuHatasi(e, status) {
   if (!e || e.code === '42501') return false;
   const s = Number(status ?? e.status ?? e.statusCode);
@@ -391,14 +396,18 @@ function islemCalistir(i) {
 }
 
 // Sunucunun reddettiği kayıtlar silinmez, cihazda ayrı bir listede saklanır (en çok 200).
-function reddedileniSakla(islem, error) {
+// koru (kodsuz 4xx): ret geçici olabilir; kayıt 200 sınırından düşmez, cevap ve kelime her açılışta yeniden denenir.
+// Liste yazılamazsa false döner.
+function reddedileniSakla(islem, error, koru = false) {
   console.warn('Kuyruktaki kayıt sunucuda reddedildi, ayrı listeye alındı:', islem, error);
   try {
     const liste = JSON.parse(localStorage.getItem(REDDEDILEN_ANAHTAR) || '[]');
-    const kayitIslem = islem && typeof islem === 'object' ? { ...islem, kurtarildi: true } : islem;
-    liste.push({ islem: kayitIslem, hata: error?.message || String(error), zaman: new Date().toISOString(), kurtarildi: true });
-    localStorage.setItem(REDDEDILEN_ANAHTAR, JSON.stringify(liste.slice(-200)));
-  } catch { /* depolama dolu */ }
+    const kayitIslem = islem && typeof islem === 'object' ? { ...islem, kurtarildi: !koru } : islem;
+    liste.push({ islem: kayitIslem, hata: error?.message || String(error), zaman: new Date().toISOString(), kurtarildi: !koru, ...(koru && { koru }) });
+    let fazla = liste.filter(k => !k?.koru).length - 200;
+    localStorage.setItem(REDDEDILEN_ANAHTAR, JSON.stringify(liste.filter(k => k?.koru || fazla-- <= 0)));
+    return true;
+  } catch { return false; /* depolama dolu */ }
 }
 
 function kurtarilabilirMi(kayit) {
@@ -414,7 +423,8 @@ function islemIstemciImzasi(i) {
   if (i?.tip === 'kelime' && Array.isArray(i.satirlar)) return 'kelime:' + i.satirlar.map(s => s?.istemci_id || '').join(',');
   return null;
 }
-// Eski reddedilen listesindeki yalnız cevap ve kelime kayıtları (istemci_id ile iki kez yazılmaz) açılışta bir kez geri alınır.
+// Reddedilen listesindeki kurtarildi işareti olmayan cevap ve kelime kayıtları (istemci_id ile iki kez yazılmaz)
+// açılışta kuyruğa geri alınır: eski kayıtlar bir kez, kodsuz 4xx ile ayrılanlar her açılışta.
 function reddedilenleriKurtar() {
   // Ağ beklemez, kilitsiz çalışır (açılışı başka sekmenin gönderimi bekletmesin); iki sekme de çalıştırsa
   // aynı istemci_id kuyrukta bir kez durur ve sunucuya iki kez yazılmaz.
@@ -435,6 +445,7 @@ function reddedilenleriKurtar() {
   }
   if (!degisti) return;
   if (kurtarilan.length) kuyrugaEkle(kurtarilan);
+  if (bellekKuyruk) return; // kuyruk diske yazılamadı: kayıtlar listede de kalsın
   try {
     if (kalan.length) localStorage.setItem(REDDEDILEN_ANAHTAR, JSON.stringify(kalan));
     else localStorage.removeItem(REDDEDILEN_ANAHTAR);
@@ -487,8 +498,15 @@ function kuyruguGonder() {
           if (ardisikGecici >= 2) break;
           continue;
         }
-        if (agHatasi(error)) { cevrimdisiOl(true); yenidenDenePlanla(); return; }
-        if (error) reddedileniSakla(islem, error);
+        if (kodsuzRet(error, status)) {
+          cevrimdisi = false;
+          if (!reddedileniSakla(islem, error, true)) { // saklanamadıysa kuyrukta kalır
+            geciciBekliyor = true; geciciVar = true; atlanan.add(kimlik);
+            for (const h of kuyrukHedefleri(islem)) engelliHedef.add(h);
+            continue;
+          }
+        } else if (agHatasi(error)) { cevrimdisiOl(true); yenidenDenePlanla(); return; }
+        else if (error) reddedileniSakla(islem, error);
         else { ardisikGecici = 0; yenidenAdim = 0; }
         kuyruktanSil(kimlik); durumGuncelle();
       }
@@ -1378,7 +1396,7 @@ async function sayfaGorevKitabi() {
   window.addEventListener('resize', boyla);
   window.addEventListener('hashchange', () => window.removeEventListener('resize', boyla), { once: true });
   try {
-    const { kitapAc } = await import('./agac.js?v=25');
+    const { kitapAc } = await import('./agac.js?v=26');
     if (kap.isConnected) kitapAc(kap, window.ingKopru);
   } catch (e) {
     kap.replaceChildren(h('div', { class: 'kart' }, h('p', {}, t('Görev kitabı yüklenemedi. İnternete bağlanıp sayfayı yenile.'))));

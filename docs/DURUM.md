@@ -1,7 +1,15 @@
 # İngilizce Defterim: durum ve devir notu
 
-Son güncelleme: 2026-12-21 19:30 (Akif'in Claude'u). Akif'in limiti bittiğinde işi Karpuz devralsın diye yazıldı.
+Son güncelleme: 2026-12-22 (Akif'in Claude'u). Akif'in limiti bittiğinde işi Karpuz devralsın diye yazıldı.
 Kod bilgisi `CLAUDE.md`'de; burada ne yapıldı, nerede kalındı ve sırada ne var yazıyor.
+
+## 2026-12-22: kayıt kuyruğu, yazmalı ağırlık, 120 yeni soru
+- **Sürümler:** `app.js?v=65`, `agac.js?v=26`, `sorular.js?v=17`, `ceviri.js?v=9`, `okuma.js?v=9`, `mesleki.js?v=5`, `yds.js?v=4`, `yds_sorular.js?v=3`, `sw.js` `defter-v36`. Migration yok.
+- **#88:** Kodsuz 4xx (408 ve 429 dışında) artık "internet yok" sayılmaz; kayıt `ingDefter.reddedilen` listesine `koru` işaretiyle ayrılır, kuyruk sürer. `koru` kayıtları 200 sınırından düşmez; cevap ve kelime eklemeleri her açılışta yeniden denenir. Öteki kayıt türleri listede kalır, kendiliğinden gönderilmez.
+- **#3 [Akif]:** 89 şıklı soru yazmalıya çevrildi (`pratik_ek5.js`, kimlikler aynı).
+- **#65 [Akif]:** 120 yeni soru (A1-B2'ye 30'ar; 75 yazmalı `pratik_ek4.js`, 45 çeviri `ceviri.js`). Ana banka 831 soru, şıklı oranı %58'den %39'a indi.
+- **#74:** Doğru şıkkın tek başına en uzun olması: okuma %42'den %33'e, mesleki %38'den %25'e, YDS %27'den %24'e. 106 mesleki soruya A2-C1 seviye verildi.
+- **Ses:** Yeni 120 cümle `docs/ses-bekleyen-sorular.json`'da bekliyor.
 
 ## 2026-12-21: hız ve erişilebilirlik (#77, #78)
 - **Sürümler:** `app.js?v=64`, `style.css?v=24`, `agac.js?v=25`, `agac.css?v=14`, `yds.js?v=3`, `yol.js?v=4`, `kutu.js?v=1`, `sw.js` `defter-v35`. Migration yok.

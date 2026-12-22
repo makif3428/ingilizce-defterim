@@ -55,7 +55,7 @@ export function ydsKur(ctx) {
   const hazirla = () => (hazirSoz ||= yukle());
   async function yukle() {
     try {
-      const m = await import('./yds_sorular.js?v=2');
+      const m = await import('./yds_sorular.js?v=3');
       V.parcalar = m.YDS_PARCALAR || {};
       V.sorular = (m.YDS_SORULAR || []).filter(q => q && q.id && q.t === 'mc' && Array.isArray(q.c) && Number.isInteger(q.a) && BOLUMLER.some(b => b.id === q.bolum));
     } catch (e) { console.info('YDS soruları yüklenmedi:', e?.message || e); }
