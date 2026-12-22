@@ -84,7 +84,16 @@ function tumAnahtarlar() {
   return liste;
 }
 
-const sb = createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false }, db: { retry: false, timeout: 10000 }, global: { fetch: hizliFetch } });
+// Supabase kütüphanesi gövdesi boş ya da dizi olan 404'ü başarı sayar; yazılan kayıt o zaman kuyruktan silinirdi.
+// Yazma isteklerinde (GET/HEAD dışı) böyle bir 404, kodsuz hata olarak iletilir.
+async function sahteBasariAyikla(yanit, ayar) {
+  if (yanit.status !== 404 || /^(GET|HEAD)$/i.test(ayar?.method || 'GET')) return yanit;
+  const govde = (await yanit.clone().text()).trim();
+  if (govde && !govde.startsWith('[')) return yanit;
+  return new Response(JSON.stringify({ message: 'Sunucu 404 döndü' }), { status: 404, headers: { 'Content-Type': 'application/json' } });
+}
+const sbFetch = async (url, ayar) => sahteBasariAyikla(await hizliFetch(url, ayar), ayar);
+const sb = createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false }, db: { retry: false, timeout: 10000 }, global: { fetch: sbFetch } });
 const ana = document.getElementById('ana');
 const PROFIL_ANAHTAR = 'ingDefter.profil';
 

@@ -3,6 +3,10 @@
 Son güncelleme: 2026-12-22 (Akif'in Claude'u). Akif'in limiti bittiğinde işi Karpuz devralsın diye yazıldı.
 Kod bilgisi `CLAUDE.md`'de; burada ne yapıldı, nerede kalındı ve sırada ne var yazıyor.
 
+## 2026-12-22: boş 404 kaydı silmiyor
+- **Sürümler:** `app.js?v=66`, `sw.js` `defter-v37`. Migration yok.
+- Supabase kütüphanesi gövdesi boş ya da `[]` olan 404'ü başarı sayıyordu; kuyruktaki kayıt sunucuya ulaşmadan silinebilirdi. `sbFetch` yazma isteklerinde bunu hataya çevirir, kayıt #88'deki gibi ayrılır. Test: `tests/bos404.test.mjs` (gerçek kütüphane, sahte ağ).
+
 ## 2026-12-22: kayıt kuyruğu, yazmalı ağırlık, 120 yeni soru
 - **Sürümler:** `app.js?v=65`, `agac.js?v=26`, `sorular.js?v=17`, `ceviri.js?v=9`, `okuma.js?v=9`, `mesleki.js?v=5`, `yds.js?v=4`, `yds_sorular.js?v=3`, `sw.js` `defter-v36`. Migration yok.
 - **#88:** Kodsuz 4xx (408 ve 429 dışında) artık "internet yok" sayılmaz; kayıt `ingDefter.reddedilen` listesine `koru` işaretiyle ayrılır, kuyruk sürer. `koru` kayıtları 200 sınırından düşmez; cevap ve kelime eklemeleri her açılışta yeniden denenir. Öteki kayıt türleri listede kalır, kendiliğinden gönderilmez.
