@@ -3,6 +3,13 @@
 Son güncelleme: 2026-12-22 (Akif'in Claude'u). Akif'in limiti bittiğinde işi Karpuz devralsın diye yazıldı.
 Kod bilgisi `CLAUDE.md`'de; burada ne yapıldı, nerede kalındı ve sırada ne var yazıyor.
 
+## Nerede kaldık (2026-12-22 17:40)
+- **Canlıda:** `defter-v40`, `app.js?v=70`. Bugün son oturumda çıkanlar: hakemden kalan içerik + yazma ve mülakat (PR 96), son 41 ses (PR 97), yeni tasarım + görev kilidi (PR 98), anlamsız çeviri cevabı (PR 99). Yarım kalan iş yok.
+- **Karpuz'a:** Kilit artık herkes için geçerli; dün açık görünen üst seviye görevler kilitli olabilir. Biten görevler ve ilerleme duruyor. Yeni renkler hakkında fikrin bekleniyor.
+- **Denenmedi:** Mikrofonla konuşma yeni tasarımda gerçek telefonda denenmedi.
+- **Bilinen:** Beklenen cevapla neredeyse hiç ortak kelimesi olmayan doğru çeviri ("Don't worry" yerine "No problem") sorulmadan yanlış sayılır; çıkarsa kabul listesine eklenir. SBS sınavında alt menü hâlâ görünüyor.
+- **Açık işler:** #64 (görevlere dinleme soruları), #81 (belgeler), #9, #10, #11.
+
 ## 2026-12-22: anlamsız çeviri cevabı sorulmuyor
 - **Sürümler:** `app.js?v=70`, `agac.js?v=30`, `ceviri.js?v=11`, `sorular.js?v=19`, `kilit.js?v=2`. `sw.js` aynı (`defter-v40`). Migration yok.
 - **[Akif]:** Çeviride kabul listesinde olmayan cevap cümleye benzemiyorsa ("a", "xx", alakasız cümle) "Benimki de doğruydu" sorulmadan yanlış sayılır. Kural: `cumleyeBenziyor()` (`ceviri.js`), testi `tests/ceviri.test.mjs`.
@@ -12,7 +19,7 @@ Kod bilgisi `CLAUDE.md`'de; burada ne yapıldı, nerede kalındı ve sırada ne 
 - **Tasarım [Akif]:** "Hat haritası": Bugün sayfası günün turu, görevler seviye > konu hattı > durak, soru ekranı menüsüz ve altta sonuç çubuğu. Koyu görünüm var. Yol haritası İlerleme'nin içinde.
 - **Ders ve test:** Görev kutusunda Derse başla, Teste geç, Detaylı ders; üçü tam ekran açılır. Telefonun geri tuşu yalnız o ekranı kapatır.
 - **Görev kilidi [Akif]:** Bir konu bulunulan seviyede bitince o konunun bir üst seviyesi, seviyenin %80'i bitince üst seviyenin tamamı açılır. Kilitli görevde detaylı ders okunur. Günlük tur kendi seviyesinin üstünden sormaz.
-- **Sırada:** Turuncu "çok yakın" uyarısından Akif vazgeçti; küçük yazım farkında mevcut davranış (yeşil Doğru) kalıyor.
+- **Karar [Akif]:** Turuncu "çok yakın" uyarısından Akif vazgeçti; küçük yazım farkında mevcut davranış (yeşil Doğru) kalıyor.
 
 ## 2026-12-22: hakemden kalan içerik, yazma ve mülakat (#4)
 - **Sürümler:** `app.js?v=68`, `style.css?v=25`, `agac.js?v=28`, `sorular.js?v=18`, `sbs_sorular.js?v=6`, `ceviri.js?v=10`, `desteler.js?v=6`, `agac-sorular.js?v=13`, `agac-dersler.js?v=6`, `agac-detayli.js?v=6`, `dil.js?v=5`, `yazma.js?v=1`, `sw.js` `defter-v39`. Migration yok.
@@ -88,7 +95,7 @@ Kod bilgisi `CLAUDE.md`'de; burada ne yapıldı, nerede kalındı ve sırada ne 
 - **Temizlik:** sitedeki ölü Gemini kodu silindi (edge function duruyor, toplu ses oradan yükleniyor).
 - **Bekleyen sesler:** `docs/ses-bekleyen-deste.json` ve `docs/ses-bekleyen-yds.json` (sayı için listelere bak; iki listede ortak kayıtlar var). Eski 16 ses 2026-12-20'de yüklendi, `docs/ses-bekleyen.json` boş. YDS kelimeleri de seslendirilecek, zamanını Akif söyleyecek [Akif, 2026-12-20].
 
-## Nerede kaldık (2026-12-17 20:35)
+## Eski durum (2026-12-17 20:35)
 - **Canlıda:** `defter-v26`, `app.js?v=55`. #25 (PR #58), A1 hazırlığı (#57) ve sesler (#59, #60) birleşti.
 - **Devam düğmesi (canlıda, `app.js?v=55`, `defter-v26`):** Günlük akışta yarım kalıp sürdürülen gramer oturumunun sonunda artık "Devam: <sonraki adım>" düğmesi çıkıyor. Kayda `gunluk` işareti konuyor, kalan adımlar (`gunlukAdimlari` / `gunlukKos`) o anki duruma göre yeniden kuruluyor.
 - **16 ses** (önce bekleyenler): 2026-12-20'de yeniden üretilip kovaya yüklendi.
