@@ -1,7 +1,288 @@
 {
-  "aciklama": "Seslendirilmeyi bekleyen cümleler (#27). Her 'metin' Kokoro ile üretilir (ses af_heart, hız 0.95, CLAUDE.md 'Ses' bölümü) ve ing-sesler kovasına 'dosya' adıyla yüklenir. Yükleme bitince bu dosyadaki 'cumleler' listesi boşaltılır.",
+  "aciklama": "Seslendirilmeyi bekleyen cümleler (#27). Her 'metin' Kokoro ile üretilir (ses af_heart, hız 0.95, CLAUDE.md 'Ses' bölümü) ve ing-sesler kovasına 'dosya' adıyla yüklenir. Yükleme bitince bu dosyadaki 'cumleler' listesi boşaltılır. 611 yeni görev sorusunun (PR 87) seslendirilen metni: app.js tamCumle ile üretildi; yüklenenler çıkarıldı.",
   "ses": "af_heart",
   "hiz": 0.95,
   "kova": "ing-sesler",
-  "cumleler": []
+  "cumleler": [
+    {
+      "metin": "Today is Ozan's birthday, so Ece bought a blue jacket for him.",
+      "dosya": "26940a70ff44421bd8920f8014c9c6a2ed0901fef30364fbb66e657e132a55d2.mp3"
+    },
+    {
+      "metin": "Onur and I are new at this office. Everyone here is very friendly to us.",
+      "dosya": "ce5406cebc8d407f23f4c97e9d962e4802d0e2036759345447c77c2030f44def.mp3"
+    },
+    {
+      "metin": "I met Leyla at the cafe yesterday. Does she live near the park?",
+      "dosya": "561f8ea6de6a9a280dbc6a673b33e8dd57494e4d38a2bfe84c10ca07af6c0e49.mp3"
+    },
+    {
+      "metin": "Ali and Ece, the movie starts in five minutes. Please be ready!",
+      "dosya": "f536a344b0cee14ee92c3dbdc35d37e133d365af0cd8ad7f18a4b8931555bd5a.mp3"
+    },
+    {
+      "metin": "Don't be sad, Ayşe. We can try again.",
+      "dosya": "aec2932e1eddd731f57159e5caff31f4e2f043e986e32d06dec807af16c537df.mp3"
+    },
+    {
+      "metin": "Our music class doesn't start at 8:00; the school opens at 8:30.",
+      "dosya": "fde031552304b460cf20adebd6a70fd479698e9106307b00cfdf14fe93077ae4.mp3"
+    },
+    {
+      "metin": "Merve has a guitar, and Kerem has a piano. Do they play music together?",
+      "dosya": "99a15be41bd1fade2aa2419f3df857b29bdc7c0308b915fca81ed1b93fe9fb3e.mp3"
+    },
+    {
+      "metin": "Deniz and Can don't play tennis on Sundays.",
+      "dosya": "e2d70561c6d6919fbcd3d8a383db6597ef4833b0ab16127e0547dfdbaf1932ce.mp3"
+    },
+    {
+      "metin": "Does Ece swim on weekends?",
+      "dosya": "44374b662141eb5890a66acd90d5825808d657aca55c3d48ad011cb2277d101e.mp3"
+    },
+    {
+      "metin": "It rains a lot in Rize. The streets are often wet.",
+      "dosya": "ded4192402964964485526324e8c5360c9a3ecbfb38155b5fb59352dc46a359b.mp3"
+    },
+    {
+      "metin": "Ece lost her glasses yesterday, so she can't read the menu now. Please read it to her.",
+      "dosya": "7387be650d5fb39c834d667bf5a8847cdc51450b6c739c5ebd339353c3930cc1.mp3"
+    },
+    {
+      "metin": "Merve has a friend in Madrid, but she can't speak Spanish. She would like to learn it next year.",
+      "dosya": "bf6c70762ed0e510ff1c7859df77a83c0e9d48002dab7c8326236a9dbcb8cb5a.mp3"
+    },
+    {
+      "metin": "Okan saved money all year to buy a new bike, but in July he spent it all on a guitar.",
+      "dosya": "fa34358ad7c5d6cf3a2ec57fe8acf22a2cbe9eda756c3588578ac313eda1d470.mp3"
+    },
+    {
+      "metin": "November is the wettest month of the year in Rize; it rains almost every day.",
+      "dosya": "73f39b86b3d13a51c66aae4ed9a878706c3abffce6c49f1eab15d949cca810e5.mp3"
+    },
+    {
+      "metin": "— Why did your sister go to Eskişehir? — She went there to visit our aunt.",
+      "dosya": "0897c306d94363936a08f5a042f2dac259073aa296de6c73a7a19da912862f54.mp3"
+    },
+    {
+      "metin": "Why didn't you answer my phone call last night?",
+      "dosya": "8cd6f49b6b0581357e45973a44e7cd6b1806c9cf10ef8dcffaaed3cd11b0aaf8.mp3"
+    },
+    {
+      "metin": "Murat lives alone and wants a small flat, because he doesn't need many rooms.",
+      "dosya": "6221c1f5a1e1d9803276eccd534496dc0fae5f9cec483d82f0889b9861be8c90.mp3"
+    },
+    {
+      "metin": "— Did Elif get your message about the meeting? — Yes, she read it on the bus and wrote back five minutes later.",
+      "dosya": "22dd30029f5d56dc396c91f6dd9e3312b3e23fe7cca1eb3d2204dfde16627cdb.mp3"
+    },
+    {
+      "metin": "Our cousins took a big tent on their trip to Datça. They didn't stay at a hotel at all.",
+      "dosya": "af6e117886b1b777467a4e357ba67c07e64c7607eb13ee6aa3cf507427f0d42d.mp3"
+    },
+    {
+      "metin": "It was warm and sunny in Antalya, so Emre didn't wear his winter coat.",
+      "dosya": "e822f6e6fed98bf306dc457e743b3e31e1a070b115fd2e31ca4ab6c68d66cf1a.mp3"
+    },
+    {
+      "metin": "A: I bought train tickets to Eskisehir for tomorrow. B: Great! What time are you leaving the house?",
+      "dosya": "ca83bffba74f4327557c412d18d222a464f602522a140e93fa8e350a6c9db597.mp3"
+    },
+    {
+      "metin": "Hakan isn't working tomorrow.",
+      "dosya": "a32be2326f68be99ad22bc9ef4b0fa422079fc6addc3ff98baa7612cf96b6bd3.mp3"
+    },
+    {
+      "metin": "A: Would Sinan enjoy skiing? B: It's hard to say. He has never done it before.",
+      "dosya": "eefcbc507b075ef1ec40e9fd57926cd0c3a164af26345b2d7f5a9655879ad101.mp3"
+    },
+    {
+      "metin": "A: Has Melis ever visited Athens? B: No, she hasn't, so she is very excited about her first trip there next week.",
+      "dosya": "a6a1057808465f997520199ffa49af64d65b1eddf7c66eac7a39300d77b8dcf8.mp3"
+    },
+    {
+      "metin": "Hakan loves music. He has written three songs this month, and his band plays them at school.",
+      "dosya": "1bd4b05e4d5e47228323cb641dd35b1182a39c68ae7c72c9e57b586253293938.mp3"
+    },
+    {
+      "metin": "Ece visits her grandmother every Saturday.",
+      "dosya": "a9f04e6314e616fa26b34756e31ea23557e13433980f844429ab5479b8d08d5e.mp3"
+    },
+    {
+      "metin": "Ece was very tired after the basketball match, so she said goodbye to her friends and went home early.",
+      "dosya": "70f28cea0e780561978bba8436f21d02a0757a6a7e9e02b8e25e91e9708fdf48.mp3"
+    },
+    {
+      "metin": "Ece rented an old apartment near her university. The kitchen is very bright, so she loves cooking there.",
+      "dosya": "b658b32c7f4b8e54750be18583e6f0e101cec985e79cdef417bfa18ad2b46f4f.mp3"
+    },
+    {
+      "metin": "Eren hates crowded places and loud music, so he won't enjoy the big concert tomorrow night.",
+      "dosya": "16b9cd76b7d68314508093923764012591c71805de8519e6f7adaba02d785801.mp3"
+    },
+    {
+      "metin": "In April, the average temperature is 18°C in Mersin and 11°C in Erzurum. So Erzurum isn't as warm as Mersin in April.",
+      "dosya": "581ac950efa71ec6f1d6f109d9f0154bab8da06c5e15f3ed9515112618214d18.mp3"
+    },
+    {
+      "metin": "Burak left the office by car ten minutes ago, and his house is forty minutes away. He must be driving home right now.",
+      "dosya": "68a6bee7f43bc8fcc44bff3602cf6ba35e30e85e4e991675b95bd7496939308d.mp3"
+    },
+    {
+      "metin": "Ceren doesn't know a single person at this party, and she has been sitting quietly in the corner for an hour. She must be really bored.",
+      "dosya": "104ee517e95417e53d8a28bbbfa452bdbc6b25c27605751eb37bbf4a2b3e05d7.mp3"
+    },
+    {
+      "metin": "Emre got on a train to Eskişehir ten minutes ago. He can't be sitting at his desk in Istanbul right now.",
+      "dosya": "469fb659d9592daa7a4b9ca15e574266ab8feef8a410f3a9bb5da92bda298761.mp3"
+    },
+    {
+      "metin": "This photograph has the year 1998 written on the back, and Defne was born in 2003. The girl in the photo can't be Defne.",
+      "dosya": "56445849e17b6b46d3acab775b1db07a6fb614bfe4c24292292fa4319f4d026d.mp3"
+    },
+    {
+      "metin": "Defne is very busy with her project this week. I wonder if she can come to my birthday dinner on Friday.",
+      "dosya": "48fd9dc415ea0a5fb021428035b1c399b7e3a3277edc028b0d4424c0fcdf1698.mp3"
+    },
+    {
+      "metin": "Cem went to the bookshop this morning to buy a dictionary. Do you know if he chose the cheaper one?",
+      "dosya": "e85e3f17aea29067324e543c99562b48f4f303f08f980ef7ff1cd732b72940e3.mp3"
+    },
+    {
+      "metin": "We are organizing a surprise dinner for Ece tonight, so please remember not to tell her about our plans before 7 p.m.",
+      "dosya": "7d1b0c144079a006e658587809e99c04cc2294e8ae57ff37689af8b18ac0865a.mp3"
+    },
+    {
+      "metin": "My aunt lives in Bursa and knows all the good local cafés. Unfortunately, the café which she recommended was closed when we got there.",
+      "dosya": "6daa084204e726da078993223886ec3b0448595dea404205fbc80949be8eb6b2.mp3"
+    },
+    {
+      "metin": "We took the ferry to Bozcaada, which a colleague recommended to us last month.",
+      "dosya": "a839e6c02fdcd223d237f355b27e45f9566ebbea5c8bac980dc13e74208c94b6.mp3"
+    },
+    {
+      "metin": "Next week we are driving to Sinop, where my aunt and uncle have lived since they retired.",
+      "dosya": "a3f643e7a03d5f68bd2b1b182eb5db7a4acd4c0ec6fb172a0bde6d3b68c0b7e0.mp3"
+    },
+    {
+      "metin": "Last summer we went to Kaş, which everyone in our group really enjoyed.",
+      "dosya": "e0711adc55c0d3c9b5e8f77cd26eb4bcb194aa31d2653689d3fe7a5b2bebf227.mp3"
+    },
+    {
+      "metin": "When Emre saw his old classmate Burak at the library last week, he hadn't spoken to him for four years. They sat down together and talked for hours.",
+      "dosya": "d1a4b7d9490ae98b3838acee0af97ede2a71456d8a01a15ed0183aa1c139e13b.mp3"
+    },
+    {
+      "metin": "Can is working on a long report, and he is still at his desk. So far today, he has written six pages.",
+      "dosya": "6fea6125670e59960102b5568a9a3e20422eccc4c499768675012d2eb1e3a68d.mp3"
+    },
+    {
+      "metin": "Ozan is worried about next week's match because of his knee injury. He hasn't been training with the team since last Monday.",
+      "dosya": "4544c384ef386f47a6bc100047558e5977a85f86abcbf08b1bfbcac9580162c1.mp3"
+    },
+    {
+      "metin": "Your Italian sounds much better than it did last year, Cem! Have you been taking lessons recently?",
+      "dosya": "73b1ba8029d58a16a97ba724a04e5508eb112d4331cbce0b2dbe969d634424a1.mp3"
+    },
+    {
+      "metin": "Ece is preparing food for the school fair, and the oven is still on. So far, she has baked three cakes.",
+      "dosya": "47bffae4c47cad8387532586b795e26c865e73757593bbee81d1377581b3be91.mp3"
+    },
+    {
+      "metin": "Can moved to Berlin for a new job in September, and he hasn't visited his parents since then.",
+      "dosya": "2623e3d8c66ea4eca7103cb30fcec9e0bf8c778243f21540eccc592d56f0f224.mp3"
+    },
+    {
+      "metin": "Okan hasn't lost a single chess game since he joined the school club in October.",
+      "dosya": "6f937b673678605f3bbf0634a72c1a06f6c106894a4f257bbc3307ba9497b968.mp3"
+    },
+    {
+      "metin": "Selin's been to Cappadocia twice, hasn't she?",
+      "dosya": "5dda9178110940c555eb0dadf6f3edc59aa53f552e740c5f3207fde89d252157.mp3"
+    },
+    {
+      "metin": "The tent is huge, Can. Are you sure you and your sister can set it up by yourselves before it gets dark?",
+      "dosya": "9a6a8e556a0b189858dfb9842af825dbc537f49b88be4d855a9b6e52306babf9.mp3"
+    },
+    {
+      "metin": "Cem had a sore throat during his presentation, so he couldn't speak clearly enough for the people in the back row to understand every word.",
+      "dosya": "eb7d9b559632a276f8a0f07f663ef9bd89e9d1e04d08e2ef160309c300725d3e.mp3"
+    },
+    {
+      "metin": "Don't worry about the plants while we're in Antalya. They won't die as long as Selin waters them once a week.",
+      "dosya": "8a71a8e9532ac7788aa795cdaba9e8a2a00a8276b004a7ae6d5f20bd23663e7e.mp3"
+    },
+    {
+      "metin": "Cem moved to a new house far from his workshop two weeks ago, so these days he always leaves home at six to arrive on time.",
+      "dosya": "a4fc6db37f6d215a28ee6d769ea282427e94e14de9ce51268be864dd4b7fd114.mp3"
+    },
+    {
+      "metin": "During our one-day visit to Kaş last summer, we went diving in a quiet bay for the very first time.",
+      "dosya": "74d811e9886a3908723cb59509c2da7d7468811afa4f81d8047edf297d5a2ed8.mp3"
+    },
+    {
+      "metin": "You seem to know every family on this street. Did your parents use to own the small pharmacy on the corner before it closed?",
+      "dosya": "03b4b8d82a24a0967eae284d57afaa8aaab5128628895b9738243b526dd01681.mp3"
+    },
+    {
+      "metin": "Where did you use to go for your summer holidays when you lived in Samsun?",
+      "dosya": "bd1b787c0af9a9f5e26267211c7023192dd650a133cc0ad435f2404477cb43be.mp3"
+    },
+    {
+      "metin": "Please don't misspell my name; it's Gökçe, with a ç and an ö.",
+      "dosya": "7fa96606c1b4bb608657de89d8e46dae388894f01db89183d6ac9e2d0afc15d6.mp3"
+    },
+    {
+      "metin": "Murat practised every day for a month; however, he failed his driving test.",
+      "dosya": "15570758861ddf8ee53b818f518f59ad2a86d9c79316664cea3c024685bfedf6.mp3"
+    },
+    {
+      "metin": "If I had had breakfast, I wouldn't be hungry now.",
+      "dosya": "f91cb9935501b5f5f773c9e8f1f5a7df2e98ea129ed72320262fd2a782472ce4.mp3"
+    },
+    {
+      "metin": "There is said to be a very beautiful museum in this city.",
+      "dosya": "28fe7aa2ada8c6485fbe1d0fa44812c403d717454c2d2a7232b5e7f6d4893f30.mp3"
+    },
+    {
+      "metin": "My little brother has lost his favourite toy, and he's been looking for it all morning.",
+      "dosya": "5dded8b5a4ceb0257ff48d3f5db4631376a25256baa7b94bdfe61e216f24a0bd.mp3"
+    },
+    {
+      "metin": "The bank offered Elif two different loans, but she turned them down because the interest rates were too high.",
+      "dosya": "53a1ddecc20180cb484908e61a43eb346fe0cdf93a9ee4b8a697a961b4bfe0cf.mp3"
+    },
+    {
+      "metin": "The train from Eskişehir arrives at midnight.",
+      "dosya": "d42049da9bd9cb5b83b00090e008cd23df08392ad35a00c8d0b81210dc3e4adf.mp3"
+    },
+    {
+      "metin": "Merve usually drinks a cup of coffee in the afternoon.",
+      "dosya": "5751edb60dd873716580f69d4e56ce285dbaf559f34c8c5515d9e4ba20d162a7.mp3"
+    },
+    {
+      "metin": "If the bakery is still open at 8 p.m. tonight, Leyla will buy some fresh bread for tomorrow.",
+      "dosya": "02530ac62ba733409644080344008324004ff10c447d0b46f649c9ff35054a23.mp3"
+    },
+    {
+      "metin": "Can and Leyla are great teammates; they have been in the same basketball club for four years.",
+      "dosya": "5ab7bbac9be5340dbd71b79a0e467419e58efe9d7bd801531d0e85efe8dd7e41.mp3"
+    },
+    {
+      "metin": "We wouldn't have run out of fuel on the highway if Hakan had filled the tank before leaving.",
+      "dosya": "0c667bf997a89ec6d62e63db7926825df96334d05cdb65def273ff03c4bdfaa0.mp3"
+    },
+    {
+      "metin": "It's so noisy in this café. I wish we were somewhere quieter right now.",
+      "dosya": "617b727c40029985a78ca2478ecf2bf8f4c7f9ddf0e4e3a5be4895e4df285582.mp3"
+    },
+    {
+      "metin": "Melis said she could speak Spanish.",
+      "dosya": "775f8e60d90289ee77feed49cd047b52391c1002791bc1088ebefa82c93b386c.mp3"
+    },
+    {
+      "metin": "Having grown up in a large family, Hakan is used to sharing a small space with other people.",
+      "dosya": "21591f9e84ae876072e5e43534aaba0fb77d4e51feec407ef9b41746bad512a6.mp3"
+    }
+  ]
 }

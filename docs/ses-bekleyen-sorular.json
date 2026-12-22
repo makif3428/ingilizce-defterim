@@ -5,236 +5,24 @@
   "kova": "ing-sesler",
   "cumleler": [
     {
-      "metin": "The shops on this street aren't cheap.",
-      "dosya": "4b6c802f872799c90a100d5e7e89691a4df2401e535b1f86a6518a2f113ba81f.mp3"
-    },
-    {
-      "metin": "Am I in the right room?",
-      "dosya": "51c7409f94af5108ce1a7ae42a310028517df41414db4209bd2d20fb368bcd5e.mp3"
-    },
-    {
-      "metin": "Mr Demir teaches music at a small school.",
-      "dosya": "f206f4c869f3f49781e7b1a1162a16d75f2545e1031fbb3e4ea7ca3639b1382c.mp3"
-    },
-    {
-      "metin": "Our cat doesn't sleep outside at night.",
-      "dosya": "e9949ff8cf4c48049c99320244308ed474599af25a72071261cb820b4b8268b2.mp3"
-    },
-    {
       "metin": "Ece has an art lesson every Thursday.",
       "dosya": "1396fd6d503f9100cc13b257c98d4aec94b3b499f34e5f557f3d10c4ea4e4f5a.mp3"
-    },
-    {
-      "metin": "Can I have an orange, please?",
-      "dosya": "7bc22ea54fa7053a5094e0ebe6eddf1ad52234362882f3d664ff943eb5c1f7c1.mp3"
-    },
-    {
-      "metin": "Every student at this school wears a uniform.",
-      "dosya": "c2029eeb8ba1a66c7cfe54764ac8dbb1fd24cb55da1ef2aa3b036d29b976225e.mp3"
-    },
-    {
-      "metin": "Look at the sky; there are no clouds today.",
-      "dosya": "87ac374fabf82f31bc5096e0064e25c4dcfbd09288f4611126dfcc8a7321c324.mp3"
-    },
-    {
-      "metin": "Please put three tomatoes in the salad.",
-      "dosya": "73921a9e28af42b022ec5c25e47d4954d2c8588e8508d23b57fd3ae6c8f43fb4.mp3"
-    },
-    {
-      "metin": "There aren't any parks near my office.",
-      "dosya": "c97f5c7c553a843b61cddcf31ae9c5fc0509962d8a0fcc848212d148afb20dc8.mp3"
-    },
-    {
-      "metin": "There are two small mice under the bed.",
-      "dosya": "6dbebb27ca52853e3a25c121dad757102ee2d027cd17746a6fb93c1ceea75d5f.mp3"
-    },
-    {
-      "metin": "I keep my sunglasses in a small bag.",
-      "dosya": "e36eaf834c62cdb0f452bf9ce7d5b64eb6cb0bdb5f3c0fca6d06b1ca7be2c892.mp3"
     },
     {
       "metin": "I like Burak's new watch.",
       "dosya": "e322fb7a578e19ff78c1d02345e5012e0d41fc5642d0700f3f8ba21e8d9cf107.mp3"
     },
     {
-      "metin": "This restaurant is very popular, and its pizza is delicious.",
-      "dosya": "c3c2067a95534b14afa6b36a5794c68fdc087053203cda65760fbc88dc132dc0.mp3"
-    },
-    {
-      "metin": "I always do my homework in the afternoon.",
-      "dosya": "fee9f21202f7d756adf505c4d6fd67caa65af1172485e0fc7a522e39a21f58cc.mp3"
-    },
-    {
-      "metin": "Please put the clean plates on the shelf.",
-      "dosya": "122229249edad2c756bcdf5018f0bf7ae7c2cc713ddf8a8fdd22f93b78b69de0.mp3"
-    },
-    {
-      "metin": "\"How many languages does your teacher speak?\" \"Three: Turkish, English, and German.\"",
-      "dosya": "890c4bb151281e4ee5bf8701305b9f06d07acfc4a530497ec11c769e288e2953.mp3"
-    },
-    {
-      "metin": "\"Why is the window open?\" \"Because it is very warm in here.\"",
-      "dosya": "44d6de901925d871a86bcff427c7e9414e75cf05eeca2625e8a3388e774680a7.mp3"
-    },
-    {
-      "metin": "\"How much cheese do you want on your pasta?\" \"A little, please.\"",
-      "dosya": "0119514e16bf39ea3389ed518c5a8f41502a44c3b31de0169c8923b9fe6ad05a.mp3"
-    },
-    {
-      "metin": "Zeynep found a small cat near the park on Sunday.",
-      "dosya": "9e610654d7accb513fd0082d5f8c9d7a40df25d6e4d6c0a17482d238d21ec172.mp3"
-    },
-    {
       "metin": "Efe didn't sleep well last night because the street was very noisy.",
       "dosya": "7b7dbfd232be435b42cc28b3ab3bff8d8ecefbcf99cca78771009183b47f47b6.mp3"
-    },
-    {
-      "metin": "The museum wasn't open on Monday, so we walked by the river.",
-      "dosya": "f4227f73938edf803f12ed577186dd940ca96a7162ca34489091d4c185543b8e.mp3"
-    },
-    {
-      "metin": "Look out the window! Your little cousin is riding his new bike.",
-      "dosya": "5229cb8b01a14592d160303273921b172faaac8d6676050e81839e07f6b5f5b2.mp3"
-    },
-    {
-      "metin": "You can borrow my laptop. I am not using it right now.",
-      "dosya": "11fa0928490cb395d8b157cd8996114e355bc94f3166c43bc17f9bbb167d368a.mp3"
-    },
-    {
-      "metin": "Mert wants a cup of coffee now, not tea.",
-      "dosya": "4bedf6e8dcc1e515d7fc50350df237693e8a1f2f9064719fb1456629ae75f685.mp3"
-    },
-    {
-      "metin": "This puzzle is easier than the one in yesterday's newspaper.",
-      "dosya": "01d1062515e1d5408dcc147aad376505e1cd5ebdfb06ae6ab64459901848e441.mp3"
-    },
-    {
-      "metin": "Football is the most popular sport in our country.",
-      "dosya": "d3e572a2abb3c40d0889597b22cb16862fe67032a4d754bf55386da0985cad5a.mp3"
-    },
-    {
-      "metin": "Climbing a high mountain is more dangerous than swimming in a pool.",
-      "dosya": "132880abb5c06a558e740671842a087635dbe8db3706a1b7b383f84d1f1480c0.mp3"
-    },
-    {
-      "metin": "There isn't much sugar in this cake, so it isn't very sweet.",
-      "dosya": "1735e779b1f317256b62af89efe0814b6bf943f8c606d71aa53e14716e3f45e7.mp3"
-    },
-    {
-      "metin": "Could you add a little salt to the salad?",
-      "dosya": "498d9f7e942a9ee4d931c7e67b791bb2fb535c1cf02bf3c89f8222b4b0b5667a.mp3"
-    },
-    {
-      "metin": "Are there any clean glasses in the cupboard?",
-      "dosya": "8d280802191a03fbc2635f7bc6d55496c71ed078d9a351b8759e08f9e9e007ad.mp3"
-    },
-    {
-      "metin": "\"It's very cold in here.\" \"OK, I'll close the window.\"",
-      "dosya": "d4107651201738216bd7b6354dd789668498d2c6fede5469bbe31370df17cff4.mp3"
-    },
-    {
-      "metin": "We are too tired, so we aren't going to go out tonight.",
-      "dosya": "22527980bf6305362844ba83bd797cbc147f420f843881f0390daa378d521e46.mp3"
-    },
-    {
-      "metin": "Look at the cat near the plate! It is going to eat your fish!",
-      "dosya": "d36b2b0b50290826efe301ee2e690c1310607f2486456d783668f88b88fdd4a6.mp3"
-    },
-    {
-      "metin": "The music is too loud, so I can't hear what you are saying.",
-      "dosya": "befde11422ea00819f4951bd0059ae5d648b8a8a32494a6701d015ce401b1ea4.mp3"
-    },
-    {
-      "metin": "Should I bring some snacks to the picnic? What do you think?",
-      "dosya": "0d0dab88e1035f3cd3cd3d01121f95a595d3a16e5d828d6d6bf2060be20e358d.mp3"
-    },
-    {
-      "metin": "Does your brother have to wear a tie at his new job?",
-      "dosya": "8cae7d5b792afb3ec30ad018308e5a1a53d89de6fd88b63e058b11736251bb09.mp3"
-    },
-    {
-      "metin": "Emre has saved two hundred euros so far for his summer trip.",
-      "dosya": "535d84ae57a1e0e18f3e99e9098a9e973cf871bda95c8537ab58e2222b0dd3cd.mp3"
-    },
-    {
-      "metin": "My aunt left her job at the bank two years ago.",
-      "dosya": "8ffe1b3d3ce6be7185ad3de8e5bc8d1f4622ef0e790b5dff18b1382367594c39.mp3"
-    },
-    {
-      "metin": "Your grandparents seem so happy together. How long have they been married?",
-      "dosya": "39408359ca5e43ec82b58f74a4b338c7cb8c7d341cfe0d5c539ac2e49f6e2bc2.mp3"
     },
     {
       "metin": "The lights went out while Hakan was taking a shower.",
       "dosya": "32d3efcacc8c0b65e066e34e4c3373a5fd9b874f6c0ed44d2d1aed987d0a818e.mp3"
     },
     {
-      "metin": "We were chatting in the café when the waiter broke a plate.",
-      "dosya": "22e46f999cd27533b83e60284659c538e0533e733adac17078b1779c91d90b6b.mp3"
-    },
-    {
-      "metin": "At 7 am this morning, it wasn't snowing anymore.",
-      "dosya": "308af98ba3d7f81e9d8fcac58fa627bf256209966b9b14543d0721e5fe6531dd.mp3"
-    },
-    {
-      "metin": "You will catch a cold if you don't wear a warm coat.",
-      "dosya": "ce05de90523d9403c9743c274c6a6f4c8ae07e516c86148d009e2c4f5f45d2f9.mp3"
-    },
-    {
-      "metin": "If I knew her phone number, I would call her right now.",
-      "dosya": "c64e0026891dd702f412a4cb24bc5c4930a0759cc8ab425a81002cfe816ca8ab.mp3"
-    },
-    {
-      "metin": "If the apartment had a balcony, we wouldn't move out.",
-      "dosya": "5d6906c168022284400e5df901ef92296129bd811e776b991c73d50077627828.mp3"
-    },
-    {
-      "metin": "Glass bottles are recycled at this factory to make new jars.",
-      "dosya": "6138bf6b9499c9397b98744b75aa1340ee48a9e3ec8b93ed0dd299265e24eec6.mp3"
-    },
-    {
-      "metin": "The first prize was given to a young violinist from Bursa last night.",
-      "dosya": "72390c293830b2ff928b79660c2c4825ad4af00c823185d9412054c5a166d50b.mp3"
-    },
-    {
-      "metin": "The broken elevator hasn't been repaired yet, so we have to use the stairs.",
-      "dosya": "65113e6aaa1a3211f6e4d4bd3af2bae31fa5ef4bfb6dc27d4b4a0a3b1c50cc19.mp3"
-    },
-    {
-      "metin": "Your online order will be delivered to your address tomorrow afternoon.",
-      "dosya": "22daac4c5a9c110c40cf59b25680beabb8326dbe910cc3e57d2f9c5386f9c600.mp3"
-    },
-    {
-      "metin": "My cousin kindly offered to carry the heavy boxes upstairs.",
-      "dosya": "4ed2aebbd9b28dfc85996b0b26863f084e7419ba3d9e9f46cdc0813b61a7aa20.mp3"
-    },
-    {
       "metin": "Ece is afraid of flying, so she always travels by train.",
       "dosya": "0920fe1bccd005b7b5daaf5d06ffdf87b19835957adf4081a8563e60a38b9826.mp3"
-    },
-    {
-      "metin": "Drivers should avoid using their phones on the highway.",
-      "dosya": "ce1e7fae182505721c2204b6b04b684ce8cbbb26163b46ac5be78e5210314e3e.mp3"
-    },
-    {
-      "metin": "We have a neighbor whose dog barks every morning at six o'clock.",
-      "dosya": "d8ca832d03808af10d3bc330f2f6040a2eb9d1129feb189517e8cd338d718c60.mp3"
-    },
-    {
-      "metin": "That is the quiet village where my grandparents spent their summers.",
-      "dosya": "acd4603f97cf015965decbbeb248e12116ecb509bbdb07d8630ae94b2d14a6d7.mp3"
-    },
-    {
-      "metin": "The olive tree in our garden, which is over a hundred years old, still produces fruit.",
-      "dosya": "6a51ba4d54878d3f014425de64df9d7df9abad5d6fc851f27ecd010a2264a43a.mp3"
-    },
-    {
-      "metin": "If the goalkeeper had reacted a second faster, our team would have won the final.",
-      "dosya": "3e77c2bf1983018045c6ee8d7579ffddcf8f9a0e38d641a76f8f176df71f306f.mp3"
-    },
-    {
-      "metin": "If you had charged the tablet last night, the battery wouldn't be empty right now.",
-      "dosya": "0bace5ea4177fe20ac3a5b3d87c80e5b82e53eb10f5215c7e0dee9a614801c74.mp3"
     },
     {
       "metin": "\"I won't forget your birthday,\" Can promised. → Can promised that he wouldn't forget my birthday.",
@@ -245,232 +33,24 @@
       "dosya": "5d3f8feff49475c094320e48fd41533db9c0b983d76a4ac91b88ffe6dd2de3d2.mp3"
     },
     {
-      "metin": "Tuna can't have eaten the whole cake by himself; he hates chocolate.",
-      "dosya": "e09f83f973aa712692a08c7930b23e7ba27d7428f70f6032235ef32c9246956c.mp3"
-    },
-    {
       "metin": "I wonder why Onur isn't at the café yet. He might have missed the ferry.",
       "dosya": "34471e0407bed2b41f0b0936f83c1e2315139de86ca8bafcd0760b502225851b.mp3"
-    },
-    {
-      "metin": "Now everyone in the office knows my secret! You shouldn't have told Kaan.",
-      "dosya": "9039ba17531570eeca2c9580a6292c95315ecb86af1dae6a709d2b0266afd1ad.mp3"
-    },
-    {
-      "metin": "Because Sinan grew up in a quiet village, he isn't used to heavy traffic.",
-      "dosya": "70fdab3b3a244aabe870b49d76bea281ac49323d99240e645e03a263d28c2697.mp3"
-    },
-    {
-      "metin": "What kind of music did you use to listen to when you were a teenager?",
-      "dosya": "c3f284fcdb7f3888a91a9f2e72e0c3b45d85b526509bd31af7647b1e7a4f8b82.mp3"
     },
     {
       "metin": "After moving to Mexico for work, Ceyda slowly got used to eating spicy food.",
       "dosya": "20a56822406fda5fa88ff20a7372ff3e91271b2aad0226f233e952aa1a5b5d91.mp3"
     },
     {
-      "metin": "The outdoor market stayed crowded all afternoon although the wind was freezing.",
-      "dosya": "4ffa58d6b578432abb6890c56a3a9bcd45e7405018730d2e7d6b6fe4a185b077.mp3"
-    },
-    {
       "metin": "Despite having very little experience in cooking, Umut prepared a delicious dinner for everyone.",
       "dosya": "f76f4a8dd2d03a0cbc27aa781777483e3c8d15e80693692985988bc431137387.mp3"
-    },
-    {
-      "metin": "The new library has thousands of books. However, it does not have enough quiet desks for students.",
-      "dosya": "7fe0a23dd765ce21bff5a424957b49d57a6325aecd136d11858d846ab7bff307.mp3"
-    },
-    {
-      "metin": "We asked to rent a boat for the afternoon, but the captain had to turn down our request because of the storm.",
-      "dosya": "b1093aa0b7c7582aae08d2e7fe8a6e32946a4d0585507f2b7ad2146ef5d5c26c.mp3"
-    },
-    {
-      "metin": "During the long road trip, our car nearly ran out of petrol before we spotted a service station.",
-      "dosya": "a7e95e0f299f35926f1c638de03323cbe54199df7c2968e63b48acc1a2756b1f.mp3"
-    },
-    {
-      "metin": "Before he set off on the cycling trip yesterday, Murat had the brakes checked at a local shop.",
-      "dosya": "4dab35f27941dfb1103e76a8a9bf0eb8111022b86b3a2399de452ae1e19e365f.mp3"
-    },
-    {
-      "metin": "Instead of buying a standard desk, we are going to get a wooden one built for our home office.",
-      "dosya": "2a8d0869071e9bf4a9478e235ba0e32630de510d0d1cee3864bd3b9bd00cb20d.mp3"
-    },
-    {
-      "metin": "Now I can't return this jacket because I threw the receipt away. I wish I had kept it.",
-      "dosya": "ee30a3e26be6a6c7f4199c09a9cf8ce12c3507f4f748e6719a4e7c973d4cb074.mp3"
-    },
-    {
-      "metin": "I can't finish a single sentence! I wish you wouldn't interrupt me every time I speak.",
-      "dosya": "de8f3707930351b932a14cbf0dfd8f32d6522153fd323909d7a8a03422444024.mp3"
-    },
-    {
-      "metin": "These apples are fresh and cheap.",
-      "dosya": "c58fcda23f0cf088ed27a2f2c1c4d565275ea52d477c7053c4308f28b6ddafdf.mp3"
-    },
-    {
-      "metin": "Is Mert sick today?",
-      "dosya": "995ed84be07b859a06fdae89829aac2b1b1156cf7be1fbec0d6b5385343c7305.mp3"
-    },
-    {
-      "metin": "Defne plays the piano every evening.",
-      "dosya": "2d7151cb4cca243eb5217f3372b46ffd2aac1c547e74d4b3bf0ea9d253921403.mp3"
-    },
-    {
-      "metin": "I don't eat ice cream in winter.",
-      "dosya": "8782abe77444a7f4966c05245a301bacb69f6a2e47c37a7f3195ec1191423077.mp3"
-    },
-    {
-      "metin": "My aunt is an artist.",
-      "dosya": "f16ac9888d2780d8f6e95b98c84ba12ae96be50c2f95262930c28abb415c4d08.mp3"
-    },
-    {
-      "metin": "There is an old bridge in the village.",
-      "dosya": "d81f40c4bfa9b6744bf2af16a591d65bf802ebe40f3b5078a9e97667d06ed3c0.mp3"
-    },
-    {
-      "metin": "There are five bananas in the basket.",
-      "dosya": "ed4d2b916f6d1bd262e13b2bede5bfe7bc49d6f6a016cefe659efc015e84b00f.mp3"
     },
     {
       "metin": "Deniz's bird is blue.",
       "dosya": "0373e95fe7443223b7712edb8860b6ad421f6a3eb819b3aed3feb67446d6865e.mp3"
     },
     {
-      "metin": "The exam is on Wednesday.",
-      "dosya": "a2e95d178f2c7d06159e219011f0307fbc2c38046b7394225df420c0b37a33cc.mp3"
-    },
-    {
-      "metin": "My wallet is on the chair.",
-      "dosya": "7a8bfa69e1a7d825aa69a133ae81690cc56ea99eae269574e672edd69b777945.mp3"
-    },
-    {
-      "metin": "Who is your English teacher?",
-      "dosya": "bbdf1d537f31150299cfc35e132b7c210c992fc995407d1da8650c0249866231.mp3"
-    },
-    {
-      "metin": "We ate pizza last night.",
-      "dosya": "5556be2098a9913e4689fc2e3f47f0640eae70d6f14da32c12a047a2cdeb273b.mp3"
-    },
-    {
-      "metin": "Were you at school yesterday?",
-      "dosya": "258302ba133c44a672b2985048403439550585ab87c42d85eee7c4a800aa9089.mp3"
-    },
-    {
-      "metin": "Where are you going?",
-      "dosya": "d0976d4560cb0a4997c1277493b351f031786cd61896a5af43af4711397da0bf.mp3"
-    },
-    {
-      "metin": "We are waiting for the bus.",
-      "dosya": "35c6f1b2b66083435e96bce030690a54e93f6c589a9d8288bbd2ba56fff29a42.mp3"
-    },
-    {
-      "metin": "English is easier than maths.",
-      "dosya": "0df72b740ecbaa3d330cdc835b5ccf5af146962f01cf6544f217c843494c34b3.mp3"
-    },
-    {
-      "metin": "February is the shortest month of the year.",
-      "dosya": "770e20b3fa969ebd31169f9e1a9ae6b412ed7d90ebe644ccaf436464e507d4e7.mp3"
-    },
-    {
-      "metin": "How much water do you drink a day?",
-      "dosya": "2c54cd2f263dc90be7b78e3410e3c3c247284186028337af98571b8d272aadff.mp3"
-    },
-    {
-      "metin": "There is some bread on the table.",
-      "dosya": "b2c20441862a7d2c52587dd9737f1356bb8eef9131b91e82911abef64f02b12a.mp3"
-    },
-    {
-      "metin": "I'll open the door.",
-      "dosya": "3d2fac1b6de1a9e5e7015d152a9afca3efe60b0ad820e0fbadc4f434df628038.mp3"
-    },
-    {
-      "metin": "I'm going to paint my room this weekend.",
-      "dosya": "1f793b23c316491ceb4bf6b066c307af6917ab6244ef94457dc6dbd044429697.mp3"
-    },
-    {
-      "metin": "I can't drive.",
-      "dosya": "895f1e88df27074fcfde4825291dc8827335267a11a6dfa4d308a850abeb18ba.mp3"
-    },
-    {
-      "metin": "I have to study tonight.",
-      "dosya": "322dbccc8bdcfbd4fdc90b5fc1f02e75b44cd60820f4f48d68f057c269adfb01.mp3"
-    },
-    {
-      "metin": "Have you ever slept in a tent?",
-      "dosya": "38730fc1006ba572970b5b1c3b8d449ecc7cc85087ea7dadc224fb3dc6a3d265.mp3"
-    },
-    {
-      "metin": "I have been sick for two days.",
-      "dosya": "b9e37e58765e05f0bac390cec3e9944da6b3a5d5ad8dfc1205461047d0a03752.mp3"
-    },
-    {
-      "metin": "It was raining yesterday afternoon.",
-      "dosya": "9bad644d2244db6578db7faa5dc45937b80b3402db4fc591e359f67b1eb6c1c1.mp3"
-    },
-    {
-      "metin": "I was listening to music while I was waiting for the bus.",
-      "dosya": "8bb957166d8b8382fd2ad2e64466e6189a633d996c9b66073cc4e75f4fd02a2d.mp3"
-    },
-    {
-      "metin": "If you invite me, I will come to the party.",
-      "dosya": "8583b887e07151b5141dd089c2fefbedcdff9c3913d3c36ef2652844aa5386b0.mp3"
-    },
-    {
-      "metin": "If I were taller, I would play basketball.",
-      "dosya": "b51a39c8fd4fb03aaafe6f9e6c6ea2a4b6d9afa371c37e9c34e26f3a21912721.mp3"
-    },
-    {
-      "metin": "Our old house was sold last year.",
-      "dosya": "39f405c2235e5dbd8c59b549dfe67d908c64f97d4d4f264748e3cb993734b9ff.mp3"
-    },
-    {
-      "metin": "I am very good at singing.",
-      "dosya": "3b5fa0f18beb1c08d6f8f595b021271c44b2cea06e5c51a2206402e9ee8b6da8.mp3"
-    },
-    {
-      "metin": "We are planning to go to Spain next summer.",
-      "dosya": "b3593320cf3f4079f9ffcd61ea06a9bd0fa8ac5a94c879a89910926398ae688b.mp3"
-    },
-    {
-      "metin": "The phone that I bought yesterday was very expensive.",
-      "dosya": "04aa1ae9abd4485481e1e336623ead94022056e80d0a0c4dea73b5b6314f8bbd.mp3"
-    },
-    {
-      "metin": "This is the hospital where my mother works.",
-      "dosya": "a2198b08ffbbe7be3d33cceb1ec27d815bec63986fe50fc91b8282c1a11a45ee.mp3"
-    },
-    {
-      "metin": "If Seda had invited me yesterday, I would have gone to the concert.",
-      "dosya": "948841327b128e29784fc5b2f177e5a36ec9e440503759d6413bd80ec7ca521e.mp3"
-    },
-    {
-      "metin": "If I hadn't bought a new computer last summer, I would have more money now.",
-      "dosya": "6dbcda216fbcae2a863914e1c5ad967183cc4d7f53ad5c9750687016fb448fb7.mp3"
-    },
-    {
       "metin": "Ceren told me that she couldn't come to the picnic.",
       "dosya": "b0c5c34c1576e15d69e3f8a96f859e73394067248b3cd9446d746aab96334a40.mp3"
-    },
-    {
-      "metin": "Berna asked me if I liked my new job.",
-      "dosya": "a468ae7fc3a3034bc6dd5e1d7367edd19ef7f3781396e4daaad5fcfb36269c29.mp3"
-    },
-    {
-      "metin": "Mina must have slept very well last night.",
-      "dosya": "5129a9d8198e36b7a8f42c46339496c7540bcca688f13ab5876fff5f7c885520.mp3"
-    },
-    {
-      "metin": "Emre used to play the guitar every weekend.",
-      "dosya": "119bb0fd1819dbb14cce0daad92ea23ad25d1f7c7428fa3fe668f96df76d53fb.mp3"
-    },
-    {
-      "metin": "Although it was late, the museum was still open.",
-      "dosya": "4b868b206a6d067b6f70cb3a5b3562366f2c3edf0c19fc509f99bafdbf5f7ba6.mp3"
-    },
-    {
-      "metin": "Ebru gave up eating fast food last year.",
-      "dosya": "e4b87d54771aa519f925f636130707dbaaafc5869a500ee9a3a98d3b63b50e7d.mp3"
     },
     {
       "metin": "I want to find out who sent this package.",
@@ -479,10 +59,6 @@
     {
       "metin": "Derya had all the carpets washed last week.",
       "dosya": "d1ceee7b5bc7077fc8193f6542fb444227fdf830eabbf552e7b1096ab117eecb.mp3"
-    },
-    {
-      "metin": "I wish I had listened to your advice yesterday.",
-      "dosya": "7c842da78786ac7f66642a3622c33a056b344d730fc2fdd6c7fd6c9c9da07253.mp3"
     }
   ]
 }
