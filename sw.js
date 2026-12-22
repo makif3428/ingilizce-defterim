@@ -10,7 +10,7 @@
      app.js'teki kuyrukta bekler.
    Dosya listesi değişirse SURUM'ü artır; eski önbellek silinir. */
 
-const SURUM = 'defter-v35';
+const SURUM = 'defter-v36';
 // Hazır sesler (Supabase kovası, mp3): önce telefondaki kopya. Sürüm değişse de silinmez; dosya adı içeriğin özetidir.
 const SES_ONBELLEK = 'defter-sesler';
 const ZAMAN_ASIMI = 4000; // ms: ağ bu sürede yanıt vermezse telefondaki kopya verilir
