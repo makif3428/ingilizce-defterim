@@ -2,7 +2,7 @@
 // 1) konu: bulunduğun seviyede bir konuyu bitirince o konunun yalnız bir üst seviyesi açılır
 // 2) seviye: bir seviyenin %80'i bitince bir üst seviyeye geçilir, oradaki bütün konular açılır
 // Seviye sınavıyla gelen kişi kendi seviyesinden başlar; altındaki her şey açıktır. Eski sert ön koşullar durur.
-import { GOREVLER, kilitAcik } from './agac-veri.js?v=2';
+import { GOREVLER, kilitAcik } from './agac-veri.js?v=3';
 import { SEVIYELER } from './sorular.js?v=19';
 
 export const SEVIYE_ORANI = 0.8;
@@ -13,9 +13,11 @@ const sira = s => SEVIYELER.indexOf(s);
 export function kilitKur({ tamamMi, profilSeviye }) {
   const taban = () => Math.max(0, sira(profilSeviye()));
   const hat = (b, sev) => GOREVLER.filter(g => g.b === b && g.sev === sev);
+  // Sonradan eklenen görev (ek: true) kapıları zorlaştırmaz: %80 hedefine ve "konu bitti"ye girmez,
+  // bitirilirse sayıya eklenir. Böylece yeni görev açık olan hiçbir şeyi kilitlemez.
   const sevSay = sev => {
     const l = GOREVLER.filter(g => g.sev === sev);
-    return { biten: l.filter(g => tamamMi(g.id)).length, gerek: Math.ceil(l.length * SEVIYE_ORANI), toplam: l.length };
+    return { biten: l.filter(g => tamamMi(g.id)).length, gerek: Math.ceil(l.filter(g => !g.ek).length * SEVIYE_ORANI), toplam: l.length };
   };
   const sevAcik = sev => {
     const i = sira(sev);
@@ -24,7 +26,7 @@ export function kilitKur({ tamamMi, profilSeviye }) {
     return s.biten >= s.gerek && sevAcik(SEVIYELER[i - 1]);
   };
   const simdiSev = () => SEVIYELER.filter(sevAcik).pop();
-  const hatBitti = (b, sev) => { const l = hat(b, sev); return l.length > 0 && l.every(g => tamamMi(g.id)); };
+  const hatBitti = (b, sev) => { const l = hat(b, sev).filter(g => !g.ek); return l.length > 0 && l.every(g => tamamMi(g.id)); };
   const erken = (b, sev) => { const c = simdiSev(); return sira(sev) === sira(c) + 1 && hatBitti(b, c); };
   const hatAcik = (b, sev) => sevAcik(sev) || erken(b, sev);
   const altta = id => sira(GOREV[id].sev) < taban();

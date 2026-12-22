@@ -15,6 +15,7 @@
 //   on      : ön koşullar [görevId, 's' (sert kilit) | 'y' (yumuşak öneri)]
 //   eskiOn  : eski kilidin görevi; o geçilmişse de açık sayılır (kilit değişince açık görev kapanmasın)
 //   eski    : sorularının geldiği eski konu (sorular.js KONULAR); null = yeni, sorusu yok
+//   ek      : true = iki kapılı kilitten sonra eklendi; kapı hedeflerine sayılmaz (kilit.js)
 
 export const KAYNAKLAR = {
   EGP: { ad: 'English Grammar Profile (Cambridge)', url: 'https://englishprofile.org/?menu=egp-online', ne: 'Öğrencilerin bir yapıyı hangi seviyede kullanmaya başladığı (1222 madde).' },
@@ -114,6 +115,7 @@ export const GOREVLER = [
   { id: 'enustun', b: 'isim', ad: 'the biggest', ogretir: 'Üstünlük: the -est, the most; düzensizler (good → best).', ornek: 'It is the best film I have seen.', sev: 'A2', gse: 37, k: 'EGP A2 · BC A2 · GSE 36–38', on: [['karsilastirma', 'y']], eski: 'comparatives' },
   { id: 'as_as', b: 'isim', ad: 'as … as', ogretir: 'Eşitlik ve eşitsizlik: as … as, not as … as.', ornek: "He isn't as tall as his brother.", sev: 'B1', gse: 45, k: 'BC B1 (comparatives and superlatives)', on: [['karsilastirma', 'y']], eski: 'comparatives' },
   { id: 'ed_ing', b: 'isim', ad: 'bored / boring', ogretir: '-ed sıfatı hissedileni, -ing sıfatı o hissi veren şeyi anlatır.', ornek: "I'm bored. The film is boring.", sev: 'A2', gse: 38, k: 'BC (adjectives ending -ed and -ing) · GSE 38', on: [], eski: null },
+  { id: 'sifat_zarf', b: 'isim', ad: 'quick / quickly', ogretir: 'Sıfat ismi, zarf fiili anlatır: -ly ile zarf yapmak ve good → well.', ornek: 'He is a careful driver. He drives carefully.', sev: 'A2', gse: null, k: 'EGP A2 (manner adverbs) · GSE doğrulanamadı', on: [['ed_ing', 'y']], eski: null, ek: true },
   { id: 'too_enough', b: 'isim', ad: 'too / enough', ogretir: 'too + sıfat (fazla), sıfat + enough (yeterli).', ornek: "It's too hot. He isn't old enough.", sev: 'B1', gse: 46, k: 'EGP A2 · BC B1 (intensifiers: too, enough)', on: [['karsilastirma', 'y']], eski: null },
   { id: 'yer_edat', b: 'isim', ad: 'in / on / at (yer)', ogretir: 'Yer edatları: in (içinde), on (üstünde), at (noktada).', ornek: 'in the box, on the table, at the bus stop', sev: 'A1', gse: 26, k: 'EGP A1 · BC A1 · GSE 26', on: [], eski: 'prepositions' },
   { id: 'zaman_edat', b: 'isim', ad: 'in / on / at (zaman)', ogretir: 'Zaman edatları: at + saat, on + gün, in + ay/yıl/mevsim.', ornek: 'at 5, on Monday, in May', sev: 'A2', gse: 31, k: 'EGP A2 · BC A1–A2 · GSE 31', on: [['yer_edat', 'y']], eski: 'prepositions' },

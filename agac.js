@@ -1,13 +1,13 @@
 // Görevler: seviye > konu hattı > görev durağı (hat haritası). Ders, detaylı ders ve test tam ekran açılır.
 // Tek başına (agac.html) ya da sitenin Görevler sekmesinde (kitapAc, app.js) çalışır.
 import { t, dilKod } from './dil.js?v=6';
-import { KAYNAKLAR, BOLUMLER, GOREVLER } from './agac-veri.js?v=2';
-import { kilitKur } from './kilit.js?v=2';
+import { KAYNAKLAR, BOLUMLER, GOREVLER } from './agac-veri.js?v=3';
+import { kilitKur } from './kilit.js?v=3';
 import { simge, simgeli } from './simge.js?v=1';
 import { ESLEME } from './agac-esleme.js?v=3';
-import { YENI_SORULAR } from './agac-sorular.js?v=13';
-import { DERSLER } from './agac-dersler.js?v=6';
-import { DETAYLI_DERSLER } from './agac-detayli.js?v=6';
+import { YENI_SORULAR } from './agac-sorular.js?v=14';
+import { DERSLER } from './agac-dersler.js?v=7';
+import { DETAYLI_DERSLER } from './agac-detayli.js?v=7';
 import { SEVIYELER, TUM_SORULAR } from './sorular.js?v=19';
 import { ceviriNormal, ceviriEsit, yazNormal, yakinCevap, yazimHatasi, bilinenKur, cumleyeBenziyor } from './ceviri.js?v=11';
 import { DESTELER } from './desteler.js?v=6';
