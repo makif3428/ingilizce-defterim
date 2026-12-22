@@ -535,7 +535,7 @@ export function ydsKur(ctx) {
     if (!acik()) return null;
     const yarim = yarimDeneme();
     return h('a', { class: 'kart yds-baglanti', href: '#/yds', style: 'margin-bottom:14px' },
-      h('span', { class: 'rozet sari' }, 'YDS'), h('b', {}, yarim ? t('Yarım kalan denemene devam et') : t('YDS hazırlık')),
+      h('b', {}, yarim ? 'YDS · ' + t('Yarım kalan denemene devam et') : t('YDS hazırlık')),
       h('span', { class: 'soluk kucuk' }, t('Pratik, tek bölüm, deneme, kelimeler')));
   }
 
