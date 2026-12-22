@@ -2,7 +2,7 @@
 // Sol panel: seviyeler (A1–C1) ve altında konu aileleri, okuma ve kelime;
 // seviyeye girmeyenler (mesleki dil, seviye sınavı, kaynaklar) kendi listelerinde.
 import { t } from './dil.js?v=4';
-import { KAYNAKLAR, BOLUMLER, GOREVLER } from './agac-veri.js?v=1';
+import { KAYNAKLAR, BOLUMLER, GOREVLER, kilitAcik } from './agac-veri.js?v=1';
 import { ESLEME } from './agac-esleme.js?v=2';
 import { YENI_SORULAR } from './agac-sorular.js?v=11';
 import { DERSLER } from './agac-dersler.js?v=4';
@@ -76,10 +76,11 @@ const tamamMi = id => !!ilerleme[id]?.tamam;
 // (bitti sayılmaz; isteyen çözer). Örn. B1 profil A1-A2'yi kilitsiz görür, B1'e doğrudan girer.
 let profilSeviye = null;
 const altta = id => !!profilSeviye && SEVIYELER.indexOf(GOREV[id].sev) < SEVIYELER.indexOf(profilSeviye);
+const gecildi = id => tamamMi(id) || altta(id);
 function durum(id) {
   if (tamamMi(id)) return 'tamam';
   if (altta(id)) return 'acik';
-  return GOREV[id].on.every(([o, tur]) => tur !== 's' || tamamMi(o) || altta(o)) ? 'acik' : 'kilitli';
+  return kilitAcik(GOREV[id], gecildi) ? 'acik' : 'kilitli';
 }
 function ilerlemeKaydet() {
   if (kopru) return;
@@ -646,8 +647,8 @@ function pencereAc(id) {
   const g = GOREV[id];
   const d = durum(id);
   // durum() ile aynı kural: kişinin seviyesinin altındaki ön koşul geçilmiş sayılır
-  const eksik = g.on.filter(([o]) => !tamamMi(o) && !altta(o));
-  const sertEksik = eksik.filter(([, t]) => t === 's');
+  const eksik = g.on.filter(([o]) => !gecildi(o));
+  const sertEksik = d === 'kilitli' ? eksik.filter(([, t]) => t === 's') : [];
   const kural = g.eski ? KONULAR[g.eski]?.kural : null;
   const kayit = ilerleme[id];
   const sorular = gorevSorulari[id];

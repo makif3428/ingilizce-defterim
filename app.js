@@ -8,7 +8,7 @@ import { ceviriNormal, ceviriEsit, yazNormal, yakinCevap, yazimHatasi, bilinenKu
 import { OKUMALAR, OKUMA } from './okuma.js?v=9';
 import { DESTELER, DESTE } from './desteler.js?v=5';
 import { MESLEKI_ALANLAR, MESLEKI_SORULAR, MESLEKI_DESTELER } from './mesleki.js?v=5';
-import { GOREVLER, BOLUMLER } from './agac-veri.js?v=1';
+import { GOREVLER, BOLUMLER, kilitAcik } from './agac-veri.js?v=1';
 import { t, yuzdeYaz, dilLocale, dilAyarla, dilKod, dilSecimi, dilSecimiYaz, dilBelirle } from './dil.js?v=4';
 import { yolKur } from './yol.js?v=4';
 import { ARALIK, OTURUM_BOYU, kutuHesapla, gunlukPay } from './kutu.js?v=1';
@@ -1386,7 +1386,7 @@ function gorevDurumu() {
   const altta = id => sevSira(GOREV[id].sev) < sevSira(S.profil.seviye);
   const d = {};
   for (const g of GOREVLER) d[g.id] = il[g.id]?.tamam ? 'tamam'
-    : altta(g.id) || g.on.every(([o, tur]) => tur !== 's' || il[o]?.tamam || altta(o)) ? 'acik' : 'kilitli';
+    : altta(g.id) || kilitAcik(g, o => il[o]?.tamam || altta(o)) ? 'acik' : 'kilitli';
   return d;
 }
 
