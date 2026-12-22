@@ -3,6 +3,14 @@
 Son güncelleme: 2026-12-22 (Akif'in Claude'u). Akif'in limiti bittiğinde işi Karpuz devralsın diye yazıldı.
 Kod bilgisi `CLAUDE.md`'de; burada ne yapıldı, nerede kalındı ve sırada ne var yazıyor.
 
+## 2026-12-22: görev kitabı denetimi (#15)
+- **Sürümler:** `app.js?v=67`, `agac.js?v=27`, `agac-veri.js?v=2`, `agac-esleme.js?v=3`, `agac-sorular.js?v=12`, `agac-dersler.js?v=5`, `agac-detayli.js?v=5`, `sw.js` `defter-v38`. Migration yok.
+- **5 yeni görev [Akif]:** `kelime_sirasi`, `this_that` (A1), `iyelik_zamir`, `ozne_sorusu`, `ed_ing` (A2). Her birinde 20 soru, ders kartı ve detaylı ders var. Toplam 98 görev.
+- **Kilitler [Akif]:** `dolayli_soru` artık `soru_kelime`'ye bağlı; `question_tag`, `ps_olumsuz_soru` ve `non_defining` öneriye döndü. Kural tek yerde: `kilitAcik()` (`agac-veri.js`). Eskiden açık olan görev kapanmaz (`eskiOn`, `tests/gorev-kilit.test.mjs`).
+- **Seviye:** `phrasal_ayrilabilir` C1'den B1'e indi; bazı GSE değerleri düzeltildi.
+- **Dersler:** `gecmis_soru`, `past_perfect`, `should` kartları ve 5 `zamir` sorusu düzeltildi. Eşlenmemiş yaklaşık 150 eski soru ölçtüğü göreve bağlandı.
+- **Kalan:** EGP doğrulaması yapılmadı; sıfat-zarf (good/well, -ly) görevi yok. 105 yeni ses `docs/ses-bekleyen-gorev.json`'da bekliyor.
+
 ## 2026-12-22: boş 404 kaydı silmiyor
 - **Sürümler:** `app.js?v=66`, `sw.js` `defter-v37`. Migration yok.
 - Supabase kütüphanesi gövdesi boş ya da `[]` olan 404'ü başarı sayıyordu; kuyruktaki kayıt sunucuya ulaşmadan silinebilirdi. `sbFetch` yazma isteklerinde bunu hataya çevirir, kayıt #88'deki gibi ayrılır. Test: `tests/bos404.test.mjs` (gerçek kütüphane, sahte ağ).
