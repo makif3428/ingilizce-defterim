@@ -2,14 +2,14 @@
 // Tek başına (agac.html) ya da sitenin Görevler sekmesinde (kitapAc, app.js) çalışır.
 import { t, dilKod } from './dil.js?v=6';
 import { KAYNAKLAR, BOLUMLER, GOREVLER } from './agac-veri.js?v=2';
-import { kilitKur } from './kilit.js?v=1';
+import { kilitKur } from './kilit.js?v=2';
 import { simge, simgeli } from './simge.js?v=1';
 import { ESLEME } from './agac-esleme.js?v=3';
 import { YENI_SORULAR } from './agac-sorular.js?v=13';
 import { DERSLER } from './agac-dersler.js?v=6';
 import { DETAYLI_DERSLER } from './agac-detayli.js?v=6';
-import { SEVIYELER, TUM_SORULAR } from './sorular.js?v=18';
-import { ceviriNormal, ceviriEsit, yazNormal, yakinCevap, yazimHatasi, bilinenKur } from './ceviri.js?v=10';
+import { SEVIYELER, TUM_SORULAR } from './sorular.js?v=19';
+import { ceviriNormal, ceviriEsit, yazNormal, yakinCevap, yazimHatasi, bilinenKur, cumleyeBenziyor } from './ceviri.js?v=11';
 import { DESTELER } from './desteler.js?v=6';
 import { MESLEKI_DESTELER } from './mesleki.js?v=5';
 
@@ -380,6 +380,7 @@ function soruGoster(g, ts) {
       if (q.a.some(k => ceviriEsit(k, cevap))) return kaydetVeGoster(true, cevap, girdi);
       const yazim = ceviriYazim(q, cevap);
       if (yazim) return kaydetVeGoster(true, cevap, girdi, yazim);
+      if (!cumleyeBenziyor(cevap, q.a)) return kaydetVeGoster(false, cevap, girdi);
       kararBekliyor = true;
       if (girdi) girdi.disabled = true;
       if (kontrolBtn) kontrolBtn.hidden = true;

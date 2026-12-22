@@ -248,6 +248,26 @@ export function yakinCevap(verilen, kabuller, normalize, cumle) {
   return null;
 }
 
+// Kabul listesinde olmayan cevap cümleye benziyor mu? Benziyorsa kişiye "seninki de doğru mu?" diye sorulur,
+// benzemiyorsa ("a", "xx", alakasız cümle) sormadan yanlış sayılır. Eşik bilerek gevşek: en az bir kabul
+// cevabının yarısı kadar (en az 2) kelime yazılmış ve o cevabın kelimelerinin üçte biri cevapta geçiyor olmalı.
+export function cumleyeBenziyor(verilen, kabuller) {
+  const kelimeler = s => ceviriNormal(s).split(' ').filter(w => /[a-z]/.test(w));
+  const v = kelimeler(verilen);
+  return kabuller.some(k => {
+    const n = kelimeler(k);
+    if (v.length < Math.max(2, Math.ceil(n.length / 2))) return false;
+    const kalan = [...v]; // her yazılan kelime bir kez eşleşir
+    const ortak = n.filter(w => {
+      // 4+ harfli kelimede tek harflik yazım hatası da ortak sayılır
+      const i = kalan.findIndex(x => x === w || (w.length >= 4 && harfFarki(x, w) <= 1));
+      if (i >= 0) kalan.splice(i, 1);
+      return i >= 0;
+    }).length;
+    return ortak >= Math.ceil(n.length / 3);
+  });
+}
+
 const OLUMSUZ_EK = ['ir', 'un', 'in', 'im', 'il', 'dis', 'non', 'mis'];
 function olumsuzEkFarki(a, b) {
   if (a === b) return false;
