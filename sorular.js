@@ -1,8 +1,8 @@
-import { EK } from './pratik_ek.js?v=3';
-import { CEVIRI } from './ceviri.js?v=9';
-import { EK2 } from './pratik_ek2.js?v=3';
+import { EK } from './pratik_ek.js?v=4';
+import { CEVIRI } from './ceviri.js?v=10';
+import { EK2 } from './pratik_ek2.js?v=4';
 import { EK3 } from './pratik_ek3.js?v=5';
-import { EK4 } from './pratik_ek4.js?v=3';
+import { EK4 } from './pratik_ek4.js?v=4';
 import { YAZMALI } from './pratik_ek5.js?v=2';
 // Soru bankası.
 // t: 'mc' (şıklı) ya da 'yaz' (cevabı yaz). a: mc'de doğru şıkkın sırası (0'dan), yaz'da kabul edilen cevaplar.
@@ -94,7 +94,7 @@ export const SEVIYE_TESTI = [
   { id: 'p34', konu: 'inversion', sev: 'C1', t: 'mc', s: 'Hardly ___ arrived when it started to rain.', c: ['we had', 'had we', 'we have', 'did we'], a: 1, ac: 'Hardly had + özne + V3 … when …' },
   { id: 'p35', konu: 'collocations', sev: 'C1', t: 'mc', s: 'The new law has ___ a lot of criticism.', c: ['drawn', 'made', 'done', 'put'], a: 0, ac: 'Kalıp: draw criticism (eleştiri toplamak).' },
   { id: 'p36', konu: 'conditionals_ileri', sev: 'C1', t: 'mc', s: 'If I had studied medicine, I ___ a doctor now.', c: ['would be', 'would have been', 'will be', 'am'], a: 0, ac: 'Karışık tip: geçmiş koşul, şimdiki sonuç ("now"): would be.' },
-  { id: 'p37', konu: 'ileri_yapilar', sev: 'C1', t: 'mc', s: 'It is essential that every student ___ the form by Friday.', c: ['submit', 'submits', 'submitted', 'will submit'], a: 0, ac: 'essential/important that … yapısında fiil yalın kalır (subjunctive).' },
+  { id: 'p37', konu: 'ileri_yapilar', sev: 'C1', t: 'mc', s: 'It is essential that every student ___ the form by Friday.', c: ['submit', 'to submit', 'submitting', 'will submit'], a: 0, ac: 'essential/important that … yapısında fiil yalın kalır (subjunctive).' },
   { id: 'p38', konu: 'modals_past', sev: 'C1', t: 'mc', s: 'You ___ told me earlier! Now it\'s too late.', c: ['should have', 'must have', 'could', 'would'], a: 0, ac: 'Yapılması gerekip yapılmayan şey: should have V3.' },
   { id: 'p39', konu: 'collocations', sev: 'C1', t: 'mc', s: 'Her argument was so ___ that everyone was convinced.', c: ['compelling', 'compelled', 'complying', 'compiled'], a: 0, ac: 'a compelling argument = ikna edici argüman.' },
   { id: 'p40', konu: 'ileri_yapilar', sev: 'C1', t: 'mc', s: '___ the report, she sent it to her boss.', c: ['Having finished', 'Finished', 'Having finishing', 'To have finished'], a: 0, ac: 'Önce biten eylem: Having + V3.' },
