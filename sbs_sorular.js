@@ -233,7 +233,7 @@ const HAM = {
     ['g', 'ileri_yapilar', '___ by the noise, the baby started crying.', ['Waking', 'Woken', 'Having woken', 'To wake'], 1, 'Bebek uyandırıldı: edilgen, Woken.'],
     ['g', 'ileri_yapilar', 'I\'d rather you ___ smoke in here.', ['don\'t', 'didn\'t', 'won\'t', 'not'], 1, 'would rather + başkası + past.'],
     ['g', 'ileri_yapilar', 'It\'s about time the government ___ something about it.', ['does', 'did', 'will do', 'has done'], 1, 'It\'s (about) time + past.'],
-    ['g', 'ileri_yapilar', 'The committee insisted that the report ___ rewritten.', ['be', 'is', 'was', 'would'], 0, 'insist that + yalın (subjunctive).'],
+    ['g', 'ileri_yapilar', 'The committee insisted that the report ___ rewritten.', ['be', 'to be', 'being', 'would'], 0, 'insist that + yalın (subjunctive).'],
     ['g', 'ileri_yapilar', 'I\'d sooner you ___ tell anyone about this.', ['didn\'t', 'don\'t', 'won\'t', 'not'], 0, 'would sooner + başkası + past.'],
     ['g', 'conditionals_ileri', 'Were it not for your help, I ___ in trouble now.', ['would be', 'would have been', 'will be', 'am'], 0, 'Were it not for = If it weren\'t for; "now" → would be.'],
     ['g', 'conditionals_ileri', 'But for the traffic, we ___ on time yesterday.', ['would arrive', 'would have arrived', 'arrived', 'had arrived'], 1, 'But for = olmasaydı; geçmiş: would have arrived.'],

@@ -3,6 +3,12 @@
 Son güncelleme: 2026-12-22 (Akif'in Claude'u). Akif'in limiti bittiğinde işi Karpuz devralsın diye yazıldı.
 Kod bilgisi `CLAUDE.md`'de; burada ne yapıldı, nerede kalındı ve sırada ne var yazıyor.
 
+## 2026-12-22: hakemden kalan içerik, yazma ve mülakat (#4)
+- **Sürümler:** `app.js?v=68`, `style.css?v=25`, `agac.js?v=28`, `sorular.js?v=18`, `sbs_sorular.js?v=6`, `ceviri.js?v=10`, `desteler.js?v=6`, `agac-sorular.js?v=13`, `agac-dersler.js?v=6`, `agac-detayli.js?v=6`, `dil.js?v=5`, `yazma.js?v=1`, `sw.js` `defter-v39`. Migration yok.
+- **İçerik:** İki doğru şıklı sorular, "forget/left", dolaylı anlatım ve subjunctive notları düzeltildi; gösterilen yazım İngiliz, Amerikan yazımı da kabul edilir.
+- **Yazma ve mülakat (`#/yazma`):** 44 görev, örnek cevap ve kontrol listesi. Yapay zekâ yok; yazılanlar yalnız cihazda, günlük hedefe sayılmaz.
+- **Ses bekleyen 41 cümle:** `docs/ses-bekleyen.json` (20) ve `docs/ses-bekleyen-yazma.json` (21).
+
 ## 2026-12-22: sesler (#63)
 - Sürüm değişmedi, migration yok; site sesleri doğrudan `ing-sesler` kovasından çalar.
 - Kokoro → Whisper → Gemini hattından 3104 ses yüklendi: yeni sorular, desteler, YDS kelimeleri ve yeni görevler.

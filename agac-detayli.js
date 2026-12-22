@@ -294,7 +294,7 @@ export const DETAYLI_DERSLER = {
         ornekler: [
           { en: 'I love [[my]] new shoes.', tr: 'Yeni [[ayakkabılarımı]] çok seviyorum.' },
           { en: 'Please wash [[your]] hands.', tr: 'Lütfen [[ellerini]] yıka.' },
-          { en: 'He forgot [[his]] keys at home.', tr: '[[Anahtarlarını]] evde unuttu.' },
+          { en: 'He left [[his]] keys at home.', tr: '[[Anahtarlarını]] evde unuttu.' },
           { en: 'We visited [[our]] old teacher.', tr: 'Eski [[öğretmenimizi]] ziyaret ettik.' },
         ],
         not: 'İsim çoğul olsa bile iyelik sıfatı değişmez: [[my book]] → [[my books]], [[our car]] → [[our cars]].',
@@ -4043,7 +4043,7 @@ export const DETAYLI_DERSLER = {
         baslik: 'Sık yapılan hatalar ve kısa özet',
         metin: 'Bu konuda üç temel hatadan uzak durmalısın. Birincisi çift olumsuzluktur: "Unless you don\'t study" yanlıştır, doğrusu "Unless you study" olmalıdır. İkincisi, bu bağlaçlardan sonra gelecek zaman için "will" kullanmaktır: "in case it will rain" değil, "in case it rains" denir. Üçüncüsü ise acil bir önlemden değil de doğrudan koşuldan bahsederken [[in case]] ile [[if]] kelimelerini birbirinin yerine kullanmaktır.\n\nKısaca özetlersek: [[unless]] "-medikçe" (olumlu fiille), [[as long as]] "... sürece / yeter ki", [[in case]] ise "... diye / tedbir olarak" anlamını verir. Üçü de gelecek anlamlı cümlelerde arkasına [[geniş zaman]] alır.',
         ornekler: [
-          { en: '[[Unless]] he apologizes, she won\'t speak to him.', tr: 'Özür [[dilemedikçe]], onunla konuşmayacak.' },
+          { en: '[[Unless]] he apologises, she won\'t speak to him.', tr: 'Özür [[dilemedikçe]], onunla konuşmayacak.' },
           { en: 'I\'ll help you [[as long as]] you try your best.', tr: 'Elinden geleni yaptığın [[sürece]] sana yardım edeceğim.' },
           { en: 'Save your file often [[in case]] the computer crashes.', tr: 'Bilgisayar çöker [[diye]] dosyanı sık sık kaydet.' },
           { en: 'Call me [[if]] you need help; here is my number [[in case]] you lose it.', tr: 'Yardıma ihtiyacın [[olursa]] beni ara; kaybedersin [[diye]] numaram burada.' },
@@ -4908,7 +4908,7 @@ export const DETAYLI_DERSLER = {
       },
       {
         baslik: 'say ve tell yapılarının temel kuralı',
-        metin: '[[tell]] fiili neredeyse her zaman bir kişi nesnesi ister. Yani [[tell]] yazdıktan hemen sonra [[me]], [[him]], [[her]], [[us]], [[them]] gibi bir zamir ya da [[my mom]], [[Ali]], [[the students]] gibi bir kişi adı gelir. Kişiden sonra ise aktarılan bilgi yer alır. Araya [[to]] koymayız; doğrudan kişiyi yazarız.\n\n[[say]] fiilinde ise durum tam tersidir. Fiilden sonra hemen söylenen söz ya da [[that]] ile başlayan cümle gelir. Her iki fiilin de geçmiş zaman hali düzensizdir: [[say]] fiili [[said]], [[tell]] fiili ise [[told]] olur. İsteğe bağlı olarak cümleden önce [[that]] kelimesi eklenebilir ya da tamamen atılabilir; anlam değişmez.',
+        metin: '[[tell]] fiili neredeyse her zaman bir kişi nesnesi ister. Yani [[tell]] yazdıktan hemen sonra [[me]], [[him]], [[her]], [[us]], [[them]] gibi bir zamir ya da [[my mum]], [[Ali]], [[the students]] gibi bir kişi adı gelir. Kişiden sonra ise aktarılan bilgi yer alır. Araya [[to]] koymayız; doğrudan kişiyi yazarız.\n\n[[say]] fiilinde ise durum tam tersidir. Fiilden sonra hemen söylenen söz ya da [[that]] ile başlayan cümle gelir. Her iki fiilin de geçmiş zaman hali düzensizdir: [[say]] fiili [[said]], [[tell]] fiili ise [[told]] olur. İsteğe bağlı olarak cümleden önce [[that]] kelimesi eklenebilir ya da tamamen atılabilir; anlam değişmez.',
         ornekler: [
           { en: 'He [[told us]] that the train was late.', tr: '[[Bize]] trenin geç kaldığını [[söyledi]].' },
           { en: 'He [[said]] that the train was late.', tr: 'Trenin geç kaldığını [[söyledi]].' },
@@ -4965,7 +4965,7 @@ export const DETAYLI_DERSLER = {
           { en: '"We will help." → They said they [[would]] help.', tr: '"Yardım edeceğiz." → Yardım [[edeceklerini]] söylediler.' },
           { en: '"I can swim." → Deniz said he [[could]] swim.', tr: '"Yüzebiliyorum." → Deniz [[yüzebildiğini]] söyledi.' },
         ],
-        not: 'Zaman kaydırma, aktaran fiil geçmişteyse ([[said]], [[told]]) devreye girer.',
+        not: 'Zaman kaydırma, aktaran fiil geçmişteyse ([[said]], [[told]]) devreye girer. Bilgi hâlâ geçerliyse şart değildir: "Can said his office [[is]] near the station." de doğrudur; sınavda ve bu sitedeki sorularda kaydırılmış biçim beklenir.',
       },
       {
         baslik: 'Hangi zaman neye dönüşür?',
@@ -4991,7 +4991,7 @@ export const DETAYLI_DERSLER = {
       },
       {
         baslik: 'Sık yapılan hatalar',
-        metin: 'Öğrencilerin en sık yaptığı hata, ilk fiili geçmişte kullanıp yan cümledeki [[will]] veya [[can]] kipini değiştirmeyi unutmaktır. Örneğin "He said he will call" yerine [[would call]] yazmak gerekir. Benzer şekilde olumsuz cümlede [[don\'t]] kalıbını olduğu gibi bırakmak çok sık görülür; doğru biçimi [[didn\'t]] olmalıdır.\n\nBir diğer hata, zamiri değiştirmeden aktarmaktır. Ayşe "I am busy" dediğinde "Ayşe said I was busy" dersen kendi meşguliyetinden bahsetmiş olursun; doğru cümle "Ayşe said [[she]] was busy" şeklindedir. Son olarak, Past Perfect zaten en gerideki zamandır; [[had gone]] gibi bir yapıyı daha fazla değiştirmeye çalışmamalısın.',
+        metin: 'Öğrencilerin en sık yaptığı hata, ilk fiili geçmişte kullanıp yan cümledeki [[will]] veya [[can]] kipini değiştirmeyi unutmaktır. Örneğin sınavda "He said he will call" yerine [[would call]] beklenir. Benzer şekilde olumsuz cümlede [[don\'t]] kalıbını olduğu gibi bırakmak çok sık görülür; doğru biçimi [[didn\'t]] olmalıdır.\n\nBir diğer hata, zamiri değiştirmeden aktarmaktır. Ayşe "I am busy" dediğinde "Ayşe said I was busy" dersen kendi meşguliyetinden bahsetmiş olursun; doğru cümle "Ayşe said [[she]] was busy" şeklindedir. Son olarak, Past Perfect zaten en gerideki zamandır; [[had gone]] gibi bir yapıyı daha fazla değiştirmeye çalışmamalısın.',
         ornekler: [
           { en: 'He said he [[would]] help us.', tr: 'Bize yardım [[edeceğini]] söyledi.' },
           { en: 'She told me she [[didn\'t]] know.', tr: 'Bana [[bilmediğini]] söyledi.' },
@@ -5002,7 +5002,7 @@ export const DETAYLI_DERSLER = {
       },
       {
         baslik: 'Zamanın kaymadığı durumlar ve kısa özet',
-        metin: 'Her dolaylı anlatımda zaman kaymak zorunda değildir. İlk olarak, aktaran fiil şimdiki zamandaysa ([[says]], [[tells]]) zaman kesinlikle kaymaz: "He says he is tired." İkinci olarak, [[would]], [[could]], [[should]] ve [[might]] kipleri zaten geçmiş biçim gibi davrandığı için daha fazla değişmez.\n\nÜçüncü olarak, aktarılan bilgi genel bir doğruluksa ya da hala geçerliyse zamanı kaydırmamak da mümkündür; ancak sınavlarda aktaran fiil geçmişteyse kurala uyup bir adım geriye çekmek en güvenli yoldur. Özetle: [[said/told]] gördüğünde zamanı bir basamak geri al, zamirleri ve zaman zarflarını uyarla, [[that]] kelimesini ise ister kullan ister bırak.',
+        metin: 'Her dolaylı anlatımda zaman kaymak zorunda değildir. İlk olarak, aktaran fiil şimdiki zamandaysa ([[says]], [[tells]]) zaman kesinlikle kaymaz: "He says he is tired." İkinci olarak, [[would]], [[could]], [[should]] ve [[might]] kipleri zaten geçmiş biçim gibi davrandığı için daha fazla değişmez.\n\nÜçüncü olarak, aktarılan bilgi genel bir doğruluksa ya da hala geçerliyse zamanı kaydırmamak da mümkündür: kişi hâlâ yorgunsa "He said he is tired" yanlış değildir. Ancak sınavlarda ve bu sitedeki sorularda aktaran fiil geçmişteyse kaydırılmış biçim beklenir. Özetle: [[said/told]] gördüğünde zamanı bir basamak geri al, zamirleri ve zaman zarflarını uyarla, [[that]] kelimesini ise ister kullan ister bırak.',
         ornekler: [
           { en: 'She [[says]] she [[is]] happy with the plan.', tr: 'Plandan memnun [[olduğunu söylüyor]].' },
           { en: 'He said we [[should]] wait a bit longer.', tr: 'Biraz daha [[beklememiz gerektiğini]] söyledi.' },
@@ -5367,7 +5367,7 @@ export const DETAYLI_DERSLER = {
         metin: 'En yaygın hata, eylemin nasıl yapıldığını anlatırken zarf yerine sıfat kullanmaktır: "She speaks English fluent" yanlıştır, doğrusu [[fluently]] olur. İkinci yaygın hata, her köke rastgele son ek takıp İngilizcede olmayan kelimeler türetmektir; örneğin "decidement" değil [[decision]], "importancy" değil [[importance]] kullanılır. Üçüncü hata ise [[carefull]] veya [[usefull]] gibi çift l ile yazım hatalarıdır.\n\nÖzetle: önce cümlede boşluğun hangi kelime türünü istediğini bul. İsim için [[-tion, -ment, -ness, -ity, -ance/-ence]], sıfat için [[-able, -ive, -ful, -less, -ous]], fiil için [[-en, -ize, -ify]], zarf için [[-ly]] eklerini hatırla ve yazım değişimlerini kontrol et.',
         ornekler: [
           { en: 'He answered the questions [[calmly]].', tr: 'Soruları [[sakin bir şekilde]] yanıtladı.' },
-          { en: 'Everyone recognized the [[importance]] of the rule.', tr: 'Herkes kuralın [[önemini]] fark etti.' },
+          { en: 'Everyone recognised the [[importance]] of the rule.', tr: 'Herkes kuralın [[önemini]] fark etti.' },
           { en: 'This guide is very [[useful]].', tr: 'Bu rehber çok [[faydalı]].' },
           { en: 'She made a quick [[decision]].', tr: 'Hızlı bir [[karar]] verdi.' },
         ],
@@ -5393,7 +5393,7 @@ export const DETAYLI_DERSLER = {
         baslik: 'It is / It was ... that / who yapısının kuruluşu',
         metin: 'Kalıbın formülü oldukça düzenlidir: [[It + is/was + vurgulanan öğe + who/that + cümlenin geri kalanı]]. Olay geçmişte olduysa [[It was]], şimdiki zamanda veya genel bir durumsa [[It is]] kullanılır. Olumsuz vurgu yapmak istersen [[It isn\'t]] ya da [[It wasn\'t]] diyebilirsin ("Bunu yapan ben değildim").\n\nBağlaç seçiminde kural açıktır: vurgulanan öğe bir kişiyse [[who]] ya da [[that]] kullanabilirsin; [[who]] özellikle kişi özne konumundayken çok doğaldır. Vurgulanan öğe bir nesne, zaman ya da yer ifadesiyse [[that]] kullanılır. Çok önemli bir kural: vurgulanan kısım çoğul olsa bile cümle her zaman tekil [[It is / It was]] ile başlar.',
         ornekler: [
-          { en: '[[It was Deniz who]] organized the entire event.', tr: 'Tüm etkinliği düzenleyen [[Deniz\'di]].' },
+          { en: '[[It was Deniz who]] organised the entire event.', tr: 'Tüm etkinliği düzenleyen [[Deniz\'di]].' },
           { en: '[[It isn\'t the price that]] worries me, it\'s the quality.', tr: 'Beni endişelendiren [[fiyat değil]], kalite.' },
           { en: '[[It was my friends who]] helped me move house.', tr: 'Taşınmama yardım eden [[arkadaşlarımdı]].' },
           { en: '[[It is patience that]] you need right now.', tr: 'Şu an ihtiyacın olan şey [[sabır]].' },
@@ -5488,7 +5488,7 @@ export const DETAYLI_DERSLER = {
         ornekler: [
           { en: '[[What I need is]] a fresh start.', tr: '[[İhtiyacım olan şey]] yeni bir başlangıç.' },
           { en: '[[What she wants is]] more freedom.', tr: '[[İstediği şey]] daha fazla özgürlük.' },
-          { en: '[[What he did was]] apologize at once.', tr: '[[Yaptığı şey]] derhal özür dilemek oldu.' },
+          { en: '[[What he did was]] apologise at once.', tr: '[[Yaptığı şey]] derhal özür dilemek oldu.' },
           { en: '[[The person who helped us was]] Kerem.', tr: 'Bize yardım eden [[kişi]] Kerem\'di.' },
         ],
         not: '[[The thing what]] kullanma: ya sadece [[What]], ya da [[The thing that]] yaz.',
@@ -5522,7 +5522,7 @@ export const DETAYLI_DERSLER = {
       },
       {
         baslik: 'Sık kullanılan devrik kalıplar',
-        metin: 'Devrik yapıyı tetikleyen ifadeleri anlam gruplarına ayırarak öğrenmek kalıcı olur. Sıklık ve olumsuzluk bildiren [[Never]], [[Rarely]], [[Seldom]] ve genellikle [[know]], [[realize]], [[suspect]] gibi fiillerle kullanılan [[Little]] en yaygın başlangıçlardır. İki olumlu ya da çarpıcı bilgiyi pekiştirmek için kullanılan [[Not only ... but also]] kalıbında ise devrik yapı ilk cümlecikte yer alır.\n\nKesin yasaklama ve kısıtlama anlatan [[Under no circumstances]], [[On no account]], [[In no way]] ve [[At no time]] ifadeleri resmi metinlerde sık görülür. Bir olayın hemen ardından diğerinin gerçekleştiğini vurgulayan [[No sooner ... than]] ve [[Hardly / Scarcely ... when]] kalıpları da genellikle [[had + özne + V3]] ile devrilir; ikinci parçada ise Past Simple kullanılır.',
+        metin: 'Devrik yapıyı tetikleyen ifadeleri anlam gruplarına ayırarak öğrenmek kalıcı olur. Sıklık ve olumsuzluk bildiren [[Never]], [[Rarely]], [[Seldom]] ve genellikle [[know]], [[realise]], [[suspect]] gibi fiillerle kullanılan [[Little]] en yaygın başlangıçlardır. İki olumlu ya da çarpıcı bilgiyi pekiştirmek için kullanılan [[Not only ... but also]] kalıbında ise devrik yapı ilk cümlecikte yer alır.\n\nKesin yasaklama ve kısıtlama anlatan [[Under no circumstances]], [[On no account]], [[In no way]] ve [[At no time]] ifadeleri resmi metinlerde sık görülür. Bir olayın hemen ardından diğerinin gerçekleştiğini vurgulayan [[No sooner ... than]] ve [[Hardly / Scarcely ... when]] kalıpları da genellikle [[had + özne + V3]] ile devrilir; ikinci parçada ise Past Simple kullanılır.',
         ornekler: [
           { en: '[[Not only did she]] finish on time, [[but she also]] improved the design.', tr: '[[Sadece]] zamanında bitirmekle kalmadı, tasarımı da geliştirdi.' },
           { en: '[[Under no circumstances should you]] share your password with anyone.', tr: '[[Hiçbir koşulda]] şifreni kimseyle paylaşmamalısın.' },
@@ -5538,7 +5538,7 @@ export const DETAYLI_DERSLER = {
         ornekler: [
           { en: '[[Only after]] reading the contract twice [[did he notice]] the hidden fee.', tr: 'Gizli ücreti [[ancak]] sözleşmeyi iki kez okuduktan sonra [[fark etti]].' },
           { en: '[[Not until]] the storm passed [[were the roads]] reopened.', tr: 'Yollar [[ancak]] fırtına geçtikten sonra [[yeniden açıldı]].' },
-          { en: '[[Only when]] you lose your keys [[do you realize]] how valuable they are.', tr: 'Anahtarlarının ne kadar değerli olduğunu [[ancak]] onları kaybettiğinde [[anlarsın]].' },
+          { en: '[[Only when]] you lose your keys [[do you realise]] how valuable they are.', tr: 'Anahtarlarının ne kadar değerli olduğunu [[ancak]] onları kaybettiğinde [[anlarsın]].' },
           { en: '[[Only then did we]] understand the real reason for the delay.', tr: 'Gecikmenin gerçek nedenini [[ancak o zaman]] anladık.' },
         ],
         not: '[[Only when]] veya [[Not until]] sonrası gelen zaman ya da koşul parçası düz kalır; devrik sıralama mutlaka ana cümlede yapılır.',
@@ -5559,8 +5559,8 @@ export const DETAYLI_DERSLER = {
         metin: 'Devrik cümle kurarken kendine üç kısa soru sorman yeterlidir. Birincisi: Cümlenin en başında olumsuz ya da kısıtlayıcı bir zarf var mı ve bu ifade özneyi değil de tüm eylemi mi niteliyor? İkincisi: Bu ifade tek başına tamamlanmış mı, yoksa [[Not until]] ve [[Only when]] gibi yanına bir parça alarak ana cümleyi mi deviriyor?\n\nÜçüncüsü: Yardımcı fiili öznenin önüne doğru biçimde aldın mı, çift olumsuzluktan kaçındın mı ve [[No sooner ... than]] ile [[Hardly ... when]] eşleşmelerini korudun mu? Bu üç adımı alışkanlık haline getirdiğinde hem akademik yazılarda hem de ileri düzey sınavlarda vurguyu son derece doğal biçimde yönetebilirsin.',
         ornekler: [
           { en: '[[Seldom have we]] faced such a complex decision.', tr: 'Bu kadar karmaşık bir kararla [[nadiren]] karşılaştık.' },
-          { en: '[[Only by]] practicing daily [[can you]] master these structures.', tr: 'Bu yapılara [[ancak]] her gün pratik yaparak [[hakim olabilirsin]].' },
-          { en: '[[Little did they]] realize how much their work mattered.', tr: 'Çalışmalarının ne kadar önemli olduğunu [[hiç]] fark etmemişlerdi.' },
+          { en: '[[Only by]] practising daily [[can you]] master these structures.', tr: 'Bu yapılara [[ancak]] her gün pratik yaparak [[hakim olabilirsin]].' },
+          { en: '[[Little did they]] realise how much their work mattered.', tr: 'Çalışmalarının ne kadar önemli olduğunu [[hiç]] fark etmemişlerdi.' },
         ],
         not: 'Vurguyu abartmamak için bir metinde art arda çok fazla devrik cümle kurmak yerine en kritik noktayı seç.',
       },
@@ -5584,7 +5584,7 @@ export const DETAYLI_DERSLER = {
         baslik: 'Üç temel biçim: V-ing, V3 ve Having + V3',
         metin: 'Kısaltılmış parçanın başındaki fiil biçimi iki kritik bilgi verir: eylemi özne mi yapıyor (etken) yoksa özne eylemden mi etkileniyor (edilgen), ve bu olay ana cümleyle eş zamanlı mı yoksa ondan önce mi gerçekleşti? [[Present participle (V-ing)]] etken anlam taşır; eş zamanlı eylemleri, nedenleri ya da peş peşe hızla gelişen iki hareketi anlatmak için kullanılır.\n\n[[Past participle (V3)]] ise edilgen (pasif) anlam verir; örneğin [[Written in 1920]] ifadesi "1920\'de yazılmış olarak" anlamındadır ve aradaki [[being]] sözcüğü düşer. Bir eylemin ana cümleden belirgin biçimde daha önce tamamlandığını vurgulamak istediğinde [[Perfect participle]] devreye girer: etken için [[Having + V3]], edilgen için [[Having been + V3]] kullanılır. Böylece zaman sıralaması hiç şüphe bırakmaz.',
         ornekler: [
-          { en: '[[Realizing]] his mistake, he apologized immediately.', tr: 'Hatasını [[fark ederek]] hemen özür diledi.' },
+          { en: '[[Realising]] his mistake, he apologised immediately.', tr: 'Hatasını [[fark ederek]] hemen özür diledi.' },
           { en: '[[Surprised]] by the sudden offer, they asked for a day to decide.', tr: 'Ani teklife [[şaşırarak]] karar vermek için bir gün istediler.' },
           { en: '[[Having saved]] enough money, she opened her own studio.', tr: 'Yeterince para [[biriktirdikten sonra]] kendi stüdyosunu açtı.' },
           { en: '[[Having been trained]] as an architect, he notices every structural detail.', tr: 'Mimar olarak [[eğitildiği için]] her yapısal ayrıntıyı fark ediyor.' },
@@ -5596,7 +5596,7 @@ export const DETAYLI_DERSLER = {
         baslik: 'Hangi yan cümleleri kısaltır?',
         metin: 'Participle clause yalnızca zaman bildiren cümleleri değil, pek çok farklı yan cümle türünü kısaltabilir. [[When]], [[while]] ve [[after]] ile kurulan zaman cümleleri ile [[because]], [[since]] ve [[as]] ile kurulan neden cümleleri en sık kısaltılanlardır. Özellikle durum fiili içeren neden cümlelerinde [[Being + sıfat/isim]] yapısı son derece yaygındır.\n\nBunun yanında edilgen bir [[V3]] parçası cümle başında [[if]] (koşul) anlamı taşıyabilir: [[Stored properly]] "düzgün saklanırsa" demektir. Ana cümlenin sonuna virgülden sonra eklenen [[V-ing]] parçası ise çoğu zaman bir [[sonuç]] bildirir. Ayrıca bir isimden hemen sonra gelen [[V-ing]] veya [[V3]] yapıları, sıfat cümleciklerini (relative clauses) kısaltmak için de sıkça kullanılır.',
         ornekler: [
-          { en: '[[Being]] unfamiliar with the neighborhood, we relied on a map.', tr: 'Mahalleyi [[tanımadığımız için]] haritaya güvendik.' },
+          { en: '[[Being]] unfamiliar with the neighbourhood, we relied on a map.', tr: 'Mahalleyi [[tanımadığımız için]] haritaya güvendik.' },
           { en: '[[Stored]] in a cool place, these beans stay fresh for months.', tr: 'Serin bir yerde [[saklanırsa]] bu çekirdekler aylarca taze kalır.' },
           { en: 'The train was delayed, [[leaving]] dozens of passengers stranded.', tr: 'Tren gecikti ve onlarca yolcuyu [[mahsur bıraktı]].' },
           { en: 'Anyone [[wishing]] to apply must submit the form by Friday.', tr: 'Başvurmak [[isteyen]] herkes formu cumaya kadar teslim etmelidir.' },
@@ -5644,7 +5644,7 @@ export const DETAYLI_DERSLER = {
     bolumler: [
       {
         baslik: 'Subjunctive nedir ve neden kullanılır?',
-        metin: 'Türkçede bir gereklilik, talep ya da güçlü bir öneri bildirirken fiile özel ekler katarak "Zamanında gelmesi şart" veya "Raporu yeniden incelemesini önerdi" deriz. İngilizcede bu anlamı resmi, akademik, hukuki ve kurumsal metinlerde taşıyan özel yapıya [[subjunctive]] (istek ve gereklilik kipi) denir. Yapı ilk bakışta kulağa ya da göze alışılmadık gelebilir çünkü bildiğimiz özne-fiil uyumunu bozar.\n\nSubjunctive kullanıldığında [[that]] bağlacından sonra gelen fiil özne ne olursa olsun daima [[yalın halde (V1)]] kalır. Üçüncü tekil şahıslarda ([[he]], [[she]], [[it]]) fiile [[-s]] eklenmez; [[am]], [[is]] veya [[are]] yerine her zaman [[be]] kullanılır. Üstelik ana cümle geçmiş zamanda olsa bile [[that]] sonrası fiil geçmiş zamana çekilmez; hep yalın kalır.',
+        metin: 'Türkçede bir gereklilik, talep ya da güçlü bir öneri bildirirken fiile özel ekler katarak "Zamanında gelmesi şart" veya "Raporu yeniden incelemesini önerdi" deriz. İngilizcede bu anlamı resmi, akademik, hukuki ve kurumsal metinlerde taşıyan özel yapıya [[subjunctive]] (istek ve gereklilik kipi) denir. Yapı ilk bakışta kulağa ya da göze alışılmadık gelebilir çünkü bildiğimiz özne-fiil uyumunu bozar.\n\nSubjunctive kullanıldığında [[that]] bağlacından sonra gelen fiil, resmî kullanımda, özne ne olursa olsun [[yalın halde (V1)]] kalır. Üçüncü tekil şahıslarda ([[he]], [[she]], [[it]]) fiile [[-s]] eklenmez; [[am]], [[is]] veya [[are]] yerine her zaman [[be]] kullanılır. Üstelik ana cümle geçmiş zamanda olsa bile [[that]] sonrası fiil geçmiş zamana çekilmez; hep yalın kalır.',
         ornekler: [
           { en: 'It is essential [[that he be]] present at the hearing.', tr: 'Duruşmada hazır [[bulunması]] şarttır.' },
           { en: 'The committee recommended [[that she apply]] for the grant.', tr: 'Komite onun hibe için [[başvurmasını]] önerdi.' },
@@ -5667,7 +5667,7 @@ export const DETAYLI_DERSLER = {
       },
       {
         baslik: 'Subjunctive tetikleyen ifadeler',
-        metin: 'Subjunctive her [[that]] cümlesinde kullanılmaz; yalnızca zorunluluk, öneri, talep veya aciliyet bildiren belirli sözcüklerden sonra gelir. En yaygın fiiller [[suggest]], [[recommend]], [[insist]], [[demand]], [[require]], [[propose]], [[request]], [[advise]] ve [[urge]] fiilleridir. Sıfatlarda ise [[It is ... that]] kalıbı içinde [[essential]], [[vital]], [[crucial]], [[important]], [[necessary]], [[imperative]], [[urgent]] ve [[advisable]] öne çıkar.\n\nBu fiil ve sıfatlardan türeyen [[suggestion]], [[recommendation]], [[demand]], [[proposal]] ve [[requirement]] gibi isimlerden sonra da aynı kural işler. Ayrıca İngiliz İngilizcesinde ve biraz daha az resmi metinlerde yalın fiilin önüne [[should]] getirmek de yaygındır ([[that he should attend]]). İki biçim de doğrudur; yalın fiil daha özlü ve Amerikan İngilizcesinde daha baskındır. Resmi yazılarda [[that]] genellikle korunur.',
+        metin: 'Subjunctive her [[that]] cümlesinde kullanılmaz; yalnızca zorunluluk, öneri, talep veya aciliyet bildiren belirli sözcüklerden sonra gelir. En yaygın fiiller [[suggest]], [[recommend]], [[insist]], [[demand]], [[require]], [[propose]], [[request]], [[advise]] ve [[urge]] fiilleridir. Sıfatlarda ise [[It is ... that]] kalıbı içinde [[essential]], [[vital]], [[crucial]], [[important]], [[necessary]], [[imperative]], [[urgent]] ve [[advisable]] öne çıkar.\n\nBu fiil ve sıfatlardan türeyen [[suggestion]], [[recommendation]], [[demand]], [[proposal]] ve [[requirement]] gibi isimlerden sonra da aynı kural işler. Ayrıca İngiliz İngilizcesinde ve biraz daha az resmi metinlerde yalın fiilin önüne [[should]] getirmek de yaygındır ([[that he should attend]]). İki biçim de doğrudur; yalın fiil daha özlü ve Amerikan İngilizcesinde daha baskındır. İngiliz İngilizcesinde çekimli biçim ([[that he attends]]) de görülür; sınavda ve bu sitedeki sorularda yalın fiil (ya da [[should]] + yalın fiil) beklenir. Resmi yazılarda [[that]] genellikle korunur.',
         ornekler: [
           { en: 'The advisor urged [[that the team reconsider]] its timeline.', tr: 'Danışman, ekibin zaman çizelgesini yeniden [[değerlendirmesini]] şiddetle tavsiye etti.' },
           { en: 'It is advisable [[that applicants submit]] their files early.', tr: 'Başvuru sahiplerinin dosyalarını erken [[teslim etmesi]] tavsiye edilir.' },
