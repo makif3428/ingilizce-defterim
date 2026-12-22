@@ -2,7 +2,7 @@
 // 1) konu: bulunduğun seviyede bir konuyu bitirince o konunun yalnız bir üst seviyesi açılır
 // 2) seviye: bir seviyenin %80'i bitince bir üst seviyeye geçilir, oradaki bütün konular açılır
 // Seviye sınavıyla gelen kişi kendi seviyesinden başlar; altındaki her şey açıktır. Eski sert ön koşullar durur.
-import { GOREVLER, kilitAcik } from './agac-veri.js?v=2';
+import { GOREVLER, kilitAcik } from './agac-veri.js?v=3';
 import { SEVIYELER } from './sorular.js?v=19';
 
 export const SEVIYE_ORANI = 0.8;
