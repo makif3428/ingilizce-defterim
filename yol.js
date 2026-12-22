@@ -309,59 +309,25 @@ export function yolKur(ctx) {
   }
 
   // ---------- ekranlar ----------
-  function sayfaYol() {
+  // Yol haritası artık İlerleme sayfasının parçasıdır
+  function yolParcalari() {
     const b = beceriDurumu(), go = gorevOzeti(), sbs = sbsHazirlik(b, go);
     const zayifB = enZayifBeceri(b), zayifG = zayifGorevler();
-    ekrana(h('section', {},
-      h('h1', {}, t('Yol haritası')),
-      h('div', { class: 'kart' },
-        h('h3', { style: 'margin:0' }, baslikSatiri()),
-        ilerlemeCubugu(go.oran),
-        h('p', { class: 'soluk kucuk', style: 'margin:0' }, go.toplam ? t('{0} görevlerinin {1}/{2} tanesi bitti ({3})', [seviye(), go.tamam, go.toplam, yuzde(go.oran)]) : t('Bu seviyede görev yok.'))),
+    return [
       h('div', { class: 'kart' }, h('h3', {}, t('Becerilerin')),
         h('ul', { class: 'liste' }, Object.entries(b).map(([tur, x]) =>
           satirCubuk(t(BECERI_AD[tur]), x.oran, x.durum === 'az' ? t('az veri') : yuzde(x.oran), '#/tekrar'))),
-        h('p', { class: 'soluk kucuk' }, t('Son 30 cevabına göre. "Az veri" yazanlar için Tekrar bölümünden kısa bir test çöz.')),
         zayifB ? h('p', {}, t('En zayıf becerin: '), h('b', {}, t(BECERI_AD[zayifB])), ` (${yuzde(b[zayifB].oran)})`)
           : h('p', { class: 'soluk' }, t('En zayıf becerini bulmak için biraz daha soru çözmen gerek.'))),
       zayifG.length ? h('div', { class: 'kart zayif-kart' }, h('h3', {}, t('Zorlandığın görevler')),
         h('ul', { class: 'liste' }, zayifG.map(z => gorevSiratiZayif(z)))) : null,
       sbsKarti(sbs, true),
-      h('a', { class: 'btn tam', href: '#/tekrar' }, t('Kendini test et'))));
+      h('div', { class: 'kart' }, h('a', { class: 'btn ikincil', href: '#/tekrar' }, t('Kendini test et')))];
   }
 
   function gorevSiratiZayif(z) {
     return gorevSatiri(GOREV[z.id], t('{0}/{1} doğru', [z.dogru, z.n]),
       [h('button', { class: 'btn ikincil mini', type: 'button', onclick: () => goreveGit(z.id) }, t('Göreve git'))]);
-  }
-
-  function ozetKarti() {
-    try {
-      const b = beceriDurumu(), go = gorevOzeti(), sbs = sbsHazirlik(b, go), zayifB = enZayifBeceri(b);
-      return h('div', { class: 'kart' },
-        h('h3', {}, t('🧭 Yol haritası')),
-        h('b', {}, baslikSatiri()),
-        ilerlemeCubugu(go.oran),
-        h('p', { class: 'soluk kucuk', style: 'margin:0 0 8px' },
-          t('Görevler {0}', [yuzde(go.oran)]) + (sbs ? t(' · SBS hazırlığı {0}', [yuzde(sbs.hazirlik)]) : '') + (zayifB ? t(' · en zayıf: {0}', [t(BECERI_AD[zayifB])]) : '')),
-        h('a', { class: 'btn ikincil', href: '#/yol' }, t('Yol haritasını aç')));
-    } catch (e) { console.error(e); return null; }
-  }
-
-  function bugunKarti() {
-    try {
-      const hepsi = yoklamalar();
-      const sirali = hepsi.filter(y => y.vadeGeldi)
-        .sort((a, b) => a.vade - b.vade).slice(0, 3);
-      const baglar = h('div', { class: 'btnler' },
-        h('a', { class: 'btn hayalet', href: '#/yol' }, t('🧭 Yol haritası')),
-        h('a', { class: 'btn hayalet', href: '#/tekrar' }, t('📝 Kendini test et')));
-      if (!sirali.length) return h('div', { class: 'kart yol-mini' }, baglar);
-      return h('div', { class: 'kart' }, h('h3', {}, t('🔁 Hatırlıyor musun?')),
-        h('ul', { class: 'liste' }, sirali.map(y => gorevSatiri(y.g, y.durum === 'zayif' ? t('biraz unutulmuş') : t('yoklama zamanı'),
-          [h('button', { class: 'btn ikincil mini', type: 'button', onclick: () => yoklamaBaslat(y.g) }, t('Yokla'))]))),
-        baglar);
-    } catch (e) { console.error(e); return null; }
   }
 
   function sayfaTekrar() {
@@ -395,15 +361,13 @@ export function yolKur(ctx) {
     const bolumKarti = bolumler.length ? h('div', { class: 'kart' }, h('h3', {}, t('Konu testleri')),
       h('p', { class: 'soluk kucuk' }, t('{0} ve altındaki görevlerden 8 soru.', [seviye()])),
       h('ul', { class: 'liste' }, bolumler.map(({ bl, gorevler }) => h('li', {},
-        h('span', {}, `${bl.ikon} ${bl.ad}`, h('span', { class: 'soluk kucuk' }, t('  {0}/{1} görev bitti', [gorevler.filter(g => d[g.id] === 'tamam').length, gorevler.length]))),
+        h('span', {}, bl.ad, h('span', { class: 'soluk kucuk' }, t('  {0}/{1} görev bitti', [gorevler.filter(g => d[g.id] === 'tamam').length, gorevler.length]))),
         h('button', { class: 'btn ikincil mini', type: 'button', onclick: () => bolumTesti(bl) }, t('Başla')))))) : null;
 
     ekrana(h('section', {},
       h('h1', {}, t('Tekrar')),
-      h('p', { class: 'soluk' }, t('Öğrendiklerini yokla, kendini test et.')),
-      yoklamaKarti, zayifKarti, beceriKarti, bolumKarti,
-      h('a', { class: 'btn hayalet tam', href: '#/yol' }, t('🧭 Yol haritasına dön'))));
+      yoklamaKarti, zayifKarti, beceriKarti, bolumKarti));
   }
 
-  return { sayfaYol, sayfaTekrar, bugunKarti, ozetKarti, beceriDurumu };
+  return { yolParcalari, sayfaTekrar, goreveGit, beceriDurumu };
 }

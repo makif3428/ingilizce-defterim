@@ -4,8 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>İngilizce Defterim</title>
+  <script>try { document.documentElement.dataset.tema = localStorage.getItem('ingDefterTema') || 'acik'; } catch { }</script>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400..800&display=swap">
   <meta name="description" content="Her gün biraz İngilizce: konu pratiği, seviye belirleme sınavı, yanlışların tekrarı.">
-  <meta name="theme-color" content="#f6f1ea">
+  <meta name="theme-color" content="#f5f7fa">
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -13,42 +16,49 @@
   <meta name="apple-mobile-web-app-title" content="İngilizce Defterim">
   <meta name="application-name" content="İngilizce Defterim">
   <meta name="mobile-web-app-capable" content="yes">
-  <link rel="stylesheet" href="style.css?v=25">
+  <link rel="stylesheet" href="style.css?v=26">
 </head>
 <body>
-  <header class="ust" id="ust" hidden>
-    <a href="#/" class="logo"><span class="logo-isaret">Aa</span> İngilizce Defterim</a>
-    <span class="kim-alan"><span id="kim"></span></span>
-  </header>
   <div id="durum" class="durum" role="status" hidden></div>
   <main id="ana"></main>
   <nav class="alt" id="alt" aria-label="Ana menü" hidden>
-    <a href="#/" data-r="">Bugün</a>
-    <a href="#/konular" data-r="konular">Görevler</a>
-    <a href="#/kelimeler" data-r="kelimeler">Kelimeler</a>
-    <button type="button" id="menu-dugme" aria-expanded="false" aria-controls="menu-panel" aria-haspopup="dialog"><span aria-hidden="true">☰</span> <span class="menu-yazi">Menü</span></button>
+    <div class="marka">İngilizce<br>Defterim</div>
+    <a href="#/" data-r="" data-simge="bugun"><span>Bugün</span></a>
+    <a href="#/konular" data-r="konular" data-simge="gorevler"><span>Görevler</span></a>
+    <a href="#/kelimeler" data-r="kelimeler" data-simge="kelimeler"><span>Kelimeler</span></a>
+    <a href="#/ilerleme" data-r="ilerleme" data-simge="ilerleme" class="yalniz-genis"><span>İlerleme</span></a>
+    <div class="ara yalniz-genis"></div>
+    <a href="#/tekrar" data-r="tekrar" data-simge="tekrar" class="yalniz-genis"><span>Tekrar</span></a>
+    <a href="#/yazma" data-r="yazma" data-simge="yaz" class="yalniz-genis"><span>Yazma ve mülakat</span></a>
+    <a href="#/dinle" data-r="dinle" data-simge="dinle" class="yalniz-genis"><span>Dinle</span></a>
+    <a href="#/konus" data-r="konus" data-simge="konus" class="yalniz-genis"><span>Konuş</span></a>
+    <a href="#/yds" data-r="yds" data-simge="sinav" class="yalniz-genis" hidden><span>YDS</span></a>
+    <a href="#/sbs" data-r="sbs" data-simge="sinav" class="yalniz-genis"><span>SBS</span></a>
+    <div class="ara yalniz-genis"></div>
+    <button type="button" data-is="tema" data-simge="tema" class="yalniz-genis"><span data-yazi="Açık / koyu görünüm">Açık / koyu görünüm</span></button>
+    <button type="button" data-is="profil" data-simge="kisi" class="yalniz-genis"><span data-yazi="Profil değiştir">Profil değiştir</span></button>
+    <button type="button" id="menu-dugme" class="yalniz-dar" data-simge="menu" aria-expanded="false" aria-controls="menu-panel" aria-haspopup="dialog"><span class="menu-yazi">Menü</span></button>
   </nav>
   <div class="menu-perde" id="menu-perde" hidden>
     <div class="menu-panel" id="menu-panel" role="dialog" aria-modal="true" aria-labelledby="menu-baslik">
-      <div class="menu-bas">
-        <b class="menu-baslik" id="menu-baslik">Menü</b>
-        <button type="button" class="menu-kapat" id="menu-kapat" aria-label="Kapat">✕</button>
-      </div>
+      <div class="menu-bas"><b class="menu-baslik" id="menu-baslik">Menü</b><button type="button" class="menu-kapat" id="menu-kapat" aria-label="Kapat" data-simge="kapat"></button></div>
       <div class="menu-liste">
-        <a href="#/tekrar" data-r="tekrar">Tekrar</a>
-        <a href="#/yol" data-r="yol">Yol haritası</a>
-        <a href="#/yazma" data-r="yazma">Yazma ve mülakat</a>
-        <a href="#/yds" data-r="yds" id="menu-yds" hidden>YDS</a>
-        <a href="#/sbs" data-r="sbs">SBS</a>
-        <a href="#/ilerleme" data-r="ilerleme">İlerleme</a>
+    <a href="#/ilerleme" data-r="ilerleme" data-simge="ilerleme"><span>İlerleme</span></a>
+    <a href="#/tekrar" data-r="tekrar" data-simge="tekrar"><span>Tekrar</span></a>
+    <a href="#/yazma" data-r="yazma" data-simge="yaz"><span>Yazma ve mülakat</span></a>
+    <a href="#/dinle" data-r="dinle" data-simge="dinle"><span>Dinle</span></a>
+    <a href="#/konus" data-r="konus" data-simge="konus"><span>Konuş</span></a>
+    <a href="#/yds" data-r="yds" data-simge="sinav" hidden><span>YDS</span></a>
+    <a href="#/sbs" data-r="sbs" data-simge="sinav"><span>SBS</span></a>
       </div>
       <div class="menu-ayrac">
-        <button type="button" class="menu-degistir" id="degistir">Profil değiştir</button>
+        <button type="button" data-is="tema" data-simge="tema" class="menu-degistir"><span data-yazi="Açık / koyu görünüm">Açık / koyu görünüm</span></button>
+        <button type="button" class="menu-degistir" id="degistir" data-simge="kisi"><span data-yazi="Profil değiştir">Profil değiştir</span></button>
       </div>
     </div>
   </div>
   <noscript>Bu site için JavaScript gerekli.</noscript>
   <script src="kutuphane/supabase-2.120.0.js"></script>
-  <script type="module" src="app.js?v=68"></script>
+  <script type="module" src="app.js?v=69"></script>
 </body>
 </html>
