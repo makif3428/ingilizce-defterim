@@ -6,7 +6,8 @@ Kod bilgisi `CLAUDE.md`'de; burada ne yapıldı, nerede kalındı ve sırada ne 
 ## 2026-12-22: sesler (#63)
 - Sürüm değişmedi, migration yok; site sesleri doğrudan `ing-sesler` kovasından çalar.
 - Kokoro → Whisper → Gemini hattından 3104 ses yüklendi: yeni sorular, desteler, YDS kelimeleri ve yeni görevler.
-- **Kalan 187 kayıt** `docs/ses-bekleyen*.json`'da: Gemini yanlış buldu, yüklenmedi. Çoğu Türkçe isim (Ece, Ozan, Deniz) ya da başı kesilen tek kelime (attempt, accuse). Yeniden üretilmeleri için okunuşun düzeltilmesi gerekiyor.
+- **Kalan yok, #63 kapandı:** Bozuk çıkan 186 ses de düzeltilip yüklendi; listeler boş. Türkçe isimler artık fonemle, tek kelimeler taşıyıcı cümleyle üretiliyor.
+- **Colab denendi:** Aynı 150 ses laptopta 708 sn, Colab T4'te 91 sn sürdü. Not defteri ortak Drive'da: `Ingilizce-Ortak/Ses Dosyaları/ses-uretimi-v2.ipynb`.
 
 ## 2026-12-22: görev kitabı denetimi (#15)
 - **Sürümler:** `app.js?v=67`, `agac.js?v=27`, `agac-veri.js?v=2`, `agac-esleme.js?v=3`, `agac-sorular.js?v=12`, `agac-dersler.js?v=5`, `agac-detayli.js?v=5`, `sw.js` `defter-v38`. Migration yok.

@@ -3,18 +3,5 @@
   "ses": "af_heart",
   "hiz": 0.95,
   "kova": "ing-sesler",
-  "cumleler": [
-    {
-      "metin": "My cousins live on this street. That yellow house with the red door is theirs.",
-      "dosya": "bfb007f28787eb6dff79fbdf69e595b583e5af2db02950fbd9d663d5542a355e.mp3"
-    },
-    {
-      "metin": "It was Ayşe's first trip to Italy, so she was very excited.",
-      "dosya": "a628827f60be169489d0014c5a2f6553029670feb020596a32615faef2834e5f.mp3"
-    },
-    {
-      "metin": "This museum has old coins and maps. It is a very interesting place.",
-      "dosya": "3a398f1abdd487d2311d14657776022cba7b9005e898cefccf6ccea203b3160a.mp3"
-    }
-  ]
+  "cumleler": []
 }
