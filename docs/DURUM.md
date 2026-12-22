@@ -10,6 +10,13 @@ Kod bilgisi `CLAUDE.md`'de; burada ne yapıldı, nerede kalındı ve sırada ne 
 - **Bilinen:** Beklenen cevapla neredeyse hiç ortak kelimesi olmayan doğru çeviri ("Don't worry" yerine "No problem") sorulmadan yanlış sayılır; çıkarsa kabul listesine eklenir. SBS sınavında alt menü hâlâ görünüyor.
 - **Açık işler:** #64 (görev testlerine dinleme soruları; başlanmadı, ayrı Dinle bölümü canlıda), #81 (belgeler), #9, #10, #11.
 
+## 2026-12-22: sıfat-zarf görevi ve EGP kontrolü (#15)
+- **Sürümler:** `app.js?v=71`, `agac.js?v=31`, `agac-veri.js?v=3`, `kilit.js?v=3`, `agac-sorular.js?v=14`, `agac-dersler.js?v=7`, `agac-detayli.js?v=7`, `sw.js` `defter-v41`. Migration yok.
+- **Yeni görev:** `sifat_zarf` (A2, quick / quickly, good / well): 20 soru, ders kartı, detaylı ders. Toplam 99 görev.
+- **Kilit:** Sonradan eklenen görevler `ek: true` taşır; %80 hedefini yükseltmez, açık görevi kapatmaz (`tests/gorev-kilit.test.mjs`).
+- **EGP kontrolü:** `docs/icerik/egp-kontrol.md`; 52 uyumlu, 13 kısmen, 22 farklı, 12 doğrulanamadı. Hiçbir seviye değişmedi, karar Akif'in.
+- **Ses:** Yeni görevin 20 cümlesi `docs/ses-bekleyen-gorev.json`'da bekliyor.
+
 ## 2026-12-22: anlamsız çeviri cevabı sorulmuyor
 - **Sürümler:** `app.js?v=70`, `agac.js?v=30`, `ceviri.js?v=11`, `sorular.js?v=19`, `kilit.js?v=2`. `sw.js` aynı (`defter-v40`). Migration yok.
 - **[Akif]:** Çeviride kabul listesinde olmayan cevap cümleye benzemiyorsa ("a", "xx", alakasız cümle) "Benimki de doğruydu" sorulmadan yanlış sayılır. Kural: `cumleyeBenziyor()` (`ceviri.js`), testi `tests/ceviri.test.mjs`.

@@ -70,3 +70,40 @@ test('birden çok göreve bölünen eski konuların her sorusu bir göreve eşle
   for (const g of GOREVLER) if (g.eski) say[g.eski] = (say[g.eski] || 0) + 1;
   assert.deepEqual(TUM_SORULAR.filter(q => say[q.konu] > 1 && !ESLEME[q.id]).map(q => q.id), []);
 });
+
+test('sonradan eklenen (ek) görev iki kapılı kilitte hiçbir görevi kapatmıyor', async () => {
+  const { kilitKur, SEVIYE_ORANI } = await yukle('kilit.js');
+  // İki kapılı kilit geldiğinde var olan 98 görev; karşılaştırma kuralı yalnız bunlarla hesaplar.
+  // Sonradan eklenen her görev `ek: true` taşımalı, yoksa bu test kapanan görevleri listeler.
+  const PR93 = ['kelime_sirasi', 'this_that', 'iyelik_zamir', 'ozne_sorusu', 'ed_ing'];
+  const asil = GOREVLER.filter(g => ESKI_G[g.id] || PR93.includes(g.id));
+  assert.equal(asil.length, 98);
+  const eskiDurum = (bitti, profil) => {
+    const sira = s => SEVIYELER.indexOf(s), taban = Math.max(0, sira(profil));
+    const sevAcik = sev => {
+      if (sira(sev) <= taban) return true;
+      const alt = SEVIYELER[sira(sev) - 1], l = asil.filter(g => g.sev === alt);
+      return l.filter(g => bitti.has(g.id)).length >= Math.ceil(l.length * SEVIYE_ORANI) && sevAcik(alt);
+    };
+    const c = SEVIYELER.filter(sevAcik).pop();
+    const hatBitti = b => { const l = asil.filter(g => g.b === b && g.sev === c); return l.length > 0 && l.every(g => bitti.has(g.id)); };
+    const altta = id => sira(YENI[id].sev) < taban;
+    return g => bitti.has(g.id) || ((sevAcik(g.sev) || (sira(g.sev) === sira(c) + 1 && hatBitti(g.b))) &&
+      (altta(g.id) || kilitAcik(g, o => bitti.has(o) || altta(o))));
+  };
+  const s = new Set(), idler = asil.map(g => g.id);
+  const liste = ornekler();
+  // Her seviye ve konu için tam biten kümeler (kapı sınırları)
+  for (const sev of SEVIYELER) {
+    const alt = asil.filter(g => SEVIYELER.indexOf(g.sev) <= SEVIYELER.indexOf(sev)).map(g => g.id);
+    for (let n = 0; n <= alt.length; n++) liste.push(new Set(alt.slice(0, n)));
+    for (const g of asil.filter(x => x.sev === sev)) liste.push(new Set(asil.filter(x => x.b === g.b && x.sev === sev).map(x => x.id)));
+  }
+  for (const bitti of liste.map(x => new Set([...x].filter(id => idler.includes(id))))) {
+    for (const profil of SEVIYELER) {
+      const once = eskiDurum(bitti, profil), k = kilitKur({ tamamMi: id => bitti.has(id), profilSeviye: () => profil });
+      for (const g of asil) if (once(g) && k.durum(g.id) === 'kilitli') s.add(`${g.id} (profil ${profil})`);
+    }
+  }
+  sorunYoksa(assert, [...s], 'Kilitlenen görev');
+});
