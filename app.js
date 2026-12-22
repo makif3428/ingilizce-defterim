@@ -5,13 +5,14 @@ import { SUPABASE_URL, SUPABASE_KEY } from './config.js';
 import { simge, simgeli, simgeleriYerlestir } from './simge.js?v=1';
 import { kilitKur } from './kilit.js?v=3';
 import { KONULAR, SEVIYELER, TUM_SORULAR, SORU } from './sorular.js?v=19';
-import { SBS_SORULAR, BECERILER } from './sbs_sorular.js?v=6';
+import { SBS_SORULAR, BECERILER } from './sbs_sorular.js?v=7';
+import { SBS_YERLESTIRME, yerlestir } from './sbs-kural.js?v=1';
 import { ceviriNormal, ceviriEsit, yazNormal, yakinCevap, yazimHatasi, bilinenKur, cumleyeBenziyor } from './ceviri.js?v=11';
 import { OKUMALAR, OKUMA } from './okuma.js?v=9';
 import { DESTELER, DESTE } from './desteler.js?v=6';
 import { MESLEKI_ALANLAR, MESLEKI_SORULAR, MESLEKI_DESTELER } from './mesleki.js?v=5';
 import { GOREVLER, BOLUMLER } from './agac-veri.js?v=3';
-import { t, yuzdeYaz, dilLocale, dilAyarla, dilKod, dilSecimi, dilSecimiYaz, dilBelirle } from './dil.js?v=7';
+import { t, yuzdeYaz, dilLocale, dilAyarla, dilKod, dilSecimi, dilSecimiYaz, dilBelirle } from './dil.js?v=8';
 import { yolKur } from './yol.js?v=5';
 import { ARALIK, OTURUM_BOYU, kutuHesapla, gunlukPay } from './kutu.js?v=1';
 import { enIyiSec } from './agac-test.js?v=1';
@@ -1433,7 +1434,7 @@ async function sayfaGorevKitabi() {
   const kap = h('div', { class: 'kitap-gomulu' });
   ekrana(h('section', {}, kap));
   try {
-    const { kitapAc } = await import('./agac.js?v=32');
+    const { kitapAc } = await import('./agac.js?v=33');
     if (kap.isConnected) kitapAc(kap, window.ingKopru);
   } catch (e) {
     console.error(e);
@@ -2271,7 +2272,6 @@ function sayfaIlerleme() {
 
 
 // ---------- Seviye Belirleme Sınavı (SBS) ----------
-const SBS_YERLESTIRME = { g: 3, k: 3, c: 2 };      // seviye başına (5 seviye × 8 = 40 soru)
 const SBS_ILERLEME = { g: 8, k: 6, c: 6 };         // bir üst seviyeden 20 soru
 const SBS_GECME = { genel: 0.70, beceri: 0.60 };   // genel en az %70 ve her beceri en az %60
 const konuAdi = k => KONULAR[k]?.ad || { kelime: t('Kelime bilgisi'), cumle: t('Cümle kurma') }[k] || k;
@@ -2291,16 +2291,17 @@ async function sbsDurumu(profil) {
   return { gecmis, cevaplar, tur, hedef, kilitli };
 }
 
-function sbsSorulariSec(tur, hedef, onceki) {
+// ekSev: yerleştirmede sınırda kalınan seviye; o seviyeden, bu sınavda sorulmamış (haric) ek sorular
+function sbsSorulariSec(tur, hedef, onceki, ekSev = null, haric = []) {
   const gorulen = new Set(onceki.map(c => c.soru_id));
   const zayifKonu = new Set(onceki.filter(c => !c.dogru).map(c => c.konu));
   const sec = (sev, kat, adet) => {
-    const aday = SBS_SORULAR.filter(q => q.sev === sev && q.kat === kat);
+    const aday = SBS_SORULAR.filter(q => q.sev === sev && q.kat === kat && !haric.includes(q));
     // Önce: görülmemiş + daha önce yanlış yapılan konudan; sonra görülmemiş; en son görülmüşler
     const puan = q => (gorulen.has(q.id) ? 0 : 10) + (zayifKonu.has(q.konu) && q.konu !== 'kelime' && q.konu !== 'cumle' ? 5 : 0) + Math.random();
     return aday.map(q => [puan(q), q]).sort((x, y) => y[0] - x[0]).slice(0, adet).map(x => x[1]);
   };
-  if (tur === 'yerlestirme') return SEVIYELER.flatMap(sev => karistir(Object.entries(SBS_YERLESTIRME).flatMap(([k, n]) => sec(sev, k, n))));
+  if (tur === 'yerlestirme') return (ekSev ? [ekSev] : SEVIYELER).flatMap(sev => karistir(Object.entries(SBS_YERLESTIRME).flatMap(([k, n]) => sec(sev, k, n))));
   return karistir(Object.entries(SBS_ILERLEME).flatMap(([k, n]) => sec(hedef, k, n)));
 }
 
@@ -2333,9 +2334,10 @@ async function sbsGonder(profilId) {
       }
     }
     localStorage.setItem(sbsBekleyenAnahtar(profilId), JSON.stringify({ ...b, denendi: true }));
-    const { data, error } = await sb.rpc('ing_sbs_kaydet', b.paket);
+    const { data, error, status } = await sb.rpc('ing_sbs_kaydet', b.paket);
     if (!error) { sil(); return { yeni: data.yeni }; }
-    if (agHatasi(error) || error.code === '42501') return { hata: error, bekliyor: true };
+    // Geçici sunucu hatasında da sonuç silinmez; yalnız sunucunun kesin reddettiği sınav bırakılır
+    if (agHatasi(error) || error.code === '42501' || geciciSunucuHatasi(error, status)) return { hata: error, bekliyor: true };
     sil();
     return { hata: error };
   } catch (e) { return { hata: e, bekliyor: true }; }
@@ -2387,7 +2389,7 @@ async function sayfaSbs() {
     ust = h('div', { class: 'kart' }, h('h3', {}, t('En üst seviyedesin (C1)')), h('p', { class: 'soluk' }, t('Bir üst seviye sınavı yok. İstersen yönetici 40 soruluk tam sınavı yeniden açabilir.')));
   } else {
     const aciklama = D.tur === 'yerlestirme'
-      ? t('40 soru: A1\'den C1\'e her seviyeden 8 tane (gramer, kelime, cümle kurma). Sonuca göre seviyen belirlenir.')
+      ? t('40 soru: A1\'den C1\'e her seviyeden 8 tane (gramer, kelime, cümle kurma). Sınırda kaldığın seviyeden birkaç soru daha gelir. Sonuca göre seviyen belirlenir.')
       : t('{0} seviyesinden 20 soru: 8 gramer, 6 kelime, 6 cümle kurma. {1}\'e geçmek için genel doğru oranın en az %{2}, her becerinin oranı en az %{3} olmalı. Geçemezsen seviyen düşmez.', [D.hedef, D.hedef, SBS_GECME.genel * 100, SBS_GECME.beceri * 100]);
     const yarim = sbsYarim(S.profil.id, D);
     if (yarim) yarimKart = h('div', { class: 'kart' }, h('h3', {}, t('Yarım kalan sınavın var')),
@@ -2426,7 +2428,7 @@ function siraSorusu(q, bitti) {
 }
 
 function sbsSinav(D, devam = null) {
-  const sorular = devam ? devam.sorular : sbsSorulariSec(D.tur, D.hedef, D.cevaplar);
+  const sorular = devam ? devam.sorular.slice() : sbsSorulariSec(D.tur, D.hedef, D.cevaplar);
   const cevaplar = devam ? devam.cevaplar.map((c, j) => ({ q: sorular[j], dogru: c.dogru, verilen: c.verilen })) : [];
   let i = devam ? devam.i : 0;
   const profilId0 = S.profil.id;
@@ -2435,10 +2437,20 @@ function sbsSinav(D, devam = null) {
       cevaplar: cevaplar.map(c => ({ dogru: c.dogru, verilen: c.verilen })), zaman: Date.now() }));
   } catch { /* yer yoksa devam kaydı tutulmaz */ } };
   if (!devam) yarimKaydet();
+  const durumHesapla = () => yerlestir(cevaplar.map(c => ({ sev: c.q.sev, dogru: c.dogru })), SEVIYELER);
+  // Yerleştirmede sorular bitince: sınırda kalınan seviye varsa oradan ek sorular listenin sonuna eklenir
+  function ekSoruEkle() {
+    if (D.tur !== 'yerlestirme' || i < sorular.length) return;
+    const { ek } = durumHesapla();
+    if (!ek) return;
+    const yeni = sbsSorulariSec(D.tur, null, D.cevaplar, ek, sorular);
+    sorular.push(...yeni);
+    toast(t('Seviyeni netleştirmek için {0} soru daha var.', [yeni.length]), 3000);
+  }
   function goster() {
     if (i >= sorular.length) return bitir();
     const q = sorular[i];
-    const kaydet = (dogru, verilen) => { cevaplar.push({ q, dogru, verilen }); i++; yarimKaydet(); goster(); };
+    const kaydet = (dogru, verilen) => { cevaplar.push({ q, dogru, verilen }); i++; ekSoruEkle(); yarimKaydet(); goster(); };
     const govde = q.t === 'sira'
       ? siraSorusu(q, metin => kaydet(q.dogrular.includes(normal(metin)), metin))
       : [soruMetni(q.s), h('div', { class: 'siklar' }, karistir(q.c.map((_, j) => j)).map(j => h('button', { class: 'sik', type: 'button', onclick: () => kaydet(j === q.a, q.c[j]) }, q.c[j])))];
@@ -2455,11 +2467,12 @@ function sbsSinav(D, devam = null) {
     const oran = (liste) => liste.length ? liste.filter(c => c.dogru).length / liste.length : 0;
     const beceri = Object.fromEntries(Object.keys(BECERILER).map(k => [k, oran(cevaplar.filter(c => c.q.kat === k))]));
     const dogru = cevaplar.filter(c => c.dogru).length;
-    let seviye, gecti = null, seviyeDogru = null;
+    let seviye, gecti = null, seviyeDogru = null, seviyeToplam = null;
     if (D.tur === 'yerlestirme') {
-      seviyeDogru = Object.fromEntries(SEVIYELER.map(sv => [sv, cevaplar.filter(c => c.q.sev === sv && c.dogru).length]));
-      seviye = 'A1';
-      for (const sv of SEVIYELER) { if (seviyeDogru[sv] >= 5) seviye = sv; else break; }
+      const r = durumHesapla();
+      seviye = r.seviye;
+      seviyeDogru = Object.fromEntries(SEVIYELER.map(sv => [sv, r.sayim[sv].dogru]));
+      seviyeToplam = Object.fromEntries(SEVIYELER.map(sv => [sv, r.sayim[sv].toplam]));
     } else {
       gecti = oran(cevaplar) >= SBS_GECME.genel && Object.values(beceri).every(o => o >= SBS_GECME.beceri);
       seviye = D.hedef;
@@ -2473,20 +2486,24 @@ function sbsSinav(D, devam = null) {
     sbsYarimSil(profilId);
     const paket = {
       p_profil: S.profil.id, p_tur: D.tur, p_seviye: seviye, p_hedef: D.hedef, p_gecti: gecti,
-      p_dogru: dogru, p_toplam: cevaplar.length, p_detay: { beceri, seviyeDogru },
+      p_dogru: dogru, p_toplam: cevaplar.length, p_detay: { beceri, seviyeDogru, seviyeToplam },
       p_cevaplar: cevaplar.map(c => ({ soru_id: c.q.id, seviye: c.q.sev, kat: c.q.kat, konu: c.q.konu, dogru: c.dogru })),
     };
     localStorage.setItem(sbsBekleyenAnahtar(profilId), JSON.stringify({ paket, sonSinav: D.gecmis[0]?.zaman || null }));
     const sonuc = await sbsGonder(profilId);
-    if (sonuc?.hata && !sonuc.bekliyor) toast(t('Sonuç kaydedilemedi: ') + sonuc.hata.message);
+    const reddedildi = !!sonuc?.hata && !sonuc.bekliyor;
     if (sonuc?.yeni) { S.profil.seviye = sonuc.yeni; dilUygula(); } // B1'e geçildiyse arayüz hemen İngilizce olur
-    // Kayıt beklerken de hesaplanan seviye gösterilir, eski seviye değil
-    const yeniSeviye = sonuc?.yeni || (D.tur === 'yerlestirme' || gecti ? seviye : S.profil.seviye);
+    // Kayıt beklerken de hesaplanan seviye gösterilir, eski seviye değil. Sunucu reddettiyse seviye değişmemiştir.
+    const yeniSeviye = reddedildi ? S.profil.seviye : sonuc?.yeni || (D.tur === 'yerlestirme' || gecti ? seviye : S.profil.seviye);
 
     const yanlislar = cevaplar.filter(c => !c.dogru);
     const konular = [...new Set(yanlislar.map(c => c.q.konu))];
-    const baslik = D.tur === 'yerlestirme'
-      ? h('div', { class: 'kart ortala' }, h('p', { class: 'soluk' }, t('Seviyen')), h('div', { class: 'seviye-buyuk' }, yeniSeviye), h('p', {}, t('{0} sorudan {1} doğru.', [cevaplar.length, dogru])))
+    const baslik = reddedildi
+      ? h('div', { class: 'kart' }, h('h3', {}, t('Sonucun kaydedilemedi')),
+          h('p', {}, t('{0} sorudan {1} doğru.', [cevaplar.length, dogru])),
+          h('p', {}, t('Sunucu bu sınavı kabul etmedi, seviyen değişmedi.')),
+          h('p', { class: 'soluk kucuk' }, sonuc.hata.message))
+      : D.tur === 'yerlestirme' ? h('div', { class: 'kart ortala' }, h('p', { class: 'soluk' }, t('Seviyen')), h('div', { class: 'seviye-buyuk' }, yeniSeviye), h('p', {}, t('{0} sorudan {1} doğru.', [cevaplar.length, dogru])))
       : h('div', { class: 'kart ortala' },
           h('p', { class: 'soluk' }, t('{0} sınavı', [D.hedef])),
           h('div', { class: 'seviye-buyuk' }, gecti ? `${yeniSeviye}!` : yuzdeYaz(Math.round(oran(cevaplar) * 100))),
@@ -2499,7 +2516,7 @@ function sbsSinav(D, devam = null) {
         h('ul', { class: 'liste' }, Object.entries(BECERILER).map(([k, ad]) => satirCubuk(t(ad), beceri[k], yuzdeYaz(Math.round(beceri[k] * 100))))),
         D.tur === 'ilerleme' ? h('p', { class: 'soluk kucuk', style: 'margin:8px 0 0' }, t('Geçmek için: genel en az %{0}, her beceri en az %{1}.', [SBS_GECME.genel * 100, SBS_GECME.beceri * 100])) : null),
       seviyeDogru ? h('div', { class: 'kart' }, h('h3', {}, t('Seviyelere göre')),
-        h('ul', { class: 'liste' }, SEVIYELER.map(sv => satirCubuk(sv, seviyeDogru[sv] / 8, `${seviyeDogru[sv]}/8`)))) : null,
+        h('ul', { class: 'liste' }, SEVIYELER.map(sv => satirCubuk(sv, seviyeDogru[sv] / seviyeToplam[sv], `${seviyeDogru[sv]}/${seviyeToplam[sv]}`)))) : null,
       zayifTekrar.length ? h('div', { class: 'kart' }, h('h3', {}, t('Daha önce zorlandığın konular')),
         h('p', { class: 'soluk kucuk' }, t('Önceki sınavlarda yanlış yaptığın konulardan bu sefer yeni sorular geldi.')),
         h('ul', { class: 'liste' }, [...new Set(zayifTekrar.map(c => c.q.konu))].map(k => {
