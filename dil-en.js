@@ -700,4 +700,10 @@ export const EN = {
   "{0}, {1} görevden {2} tanesi bitti": "{0}, {2} of {1} tasks done",
   "Sıradaki görev": "Next task",
   "{0} seviyesi açıldı": "{0} is now open",
+  "Cümle: ": "Sentence: ",
+  "Dinle, doğru şıkkı seç": "Listen and choose the right answer",
+  "Dinle, duyduğunu yaz": "Listen and write what you hear",
+  "Ses yüklenemedi. İnterneti kontrol et ya da bu soruyu atla.": "The audio could not be loaded. Check your connection or skip this question.",
+  "Ses yükleniyor…": "Loading audio…",
+  "Şu an dinleyemiyorum": "I can't listen right now",
 };

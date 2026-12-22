@@ -1,6 +1,6 @@
 // Görevler: seviye > konu hattı > görev durağı (hat haritası). Ders, detaylı ders ve test tam ekran açılır.
 // Tek başına (agac.html) ya da sitenin Görevler sekmesinde (kitapAc, app.js) çalışır.
-import { t, dilKod } from './dil.js?v=6';
+import { t, dilKod } from './dil.js?v=7';
 import { KAYNAKLAR, BOLUMLER, GOREVLER } from './agac-veri.js?v=3';
 import { kilitKur } from './kilit.js?v=3';
 import { simge, simgeli } from './simge.js?v=1';
@@ -8,6 +8,8 @@ import { ESLEME } from './agac-esleme.js?v=3';
 import { YENI_SORULAR } from './agac-sorular.js?v=14';
 import { DERSLER } from './agac-dersler.js?v=7';
 import { DETAYLI_DERSLER } from './agac-detayli.js?v=7';
+import { DINLEME_SORULARI } from './agac-dinleme.js?v=1';
+import { turKur, sonucEkle, soruAtla, testSonucu, enIyiSec, dikteSonucu } from './agac-test.js?v=1';
 import { SEVIYELER, TUM_SORULAR } from './sorular.js?v=19';
 import { ceviriNormal, ceviriEsit, yazNormal, yakinCevap, yazimHatasi, bilinenKur, cumleyeBenziyor } from './ceviri.js?v=11';
 import { DESTELER } from './desteler.js?v=6';
@@ -48,12 +50,15 @@ for (const q of YENI_SORULAR) {
   if (gorevSorulari[q.gorev]) gorevSorulari[q.gorev].push({ ...q, kay: 'yeni' });
 }
 
+// Sesli dinleme soruları (#64): yalnız ses köprüsü varken (sitede) teste girer
+const dinlemeSorulari = Object.fromEntries(GOREVLER.map(g => [g.id, []]));
+for (const q of DINLEME_SORULARI) dinlemeSorulari[q.gorev]?.push({ ...q, kay: 'dinleme' });
+
 // ---------- ilerleme ----------
 // ilerleme[gorevId] = { tamam, enIyi, son, toplam, tarih }
 // Sitede: cevaplar ve görev sonuçları window.ingKopru üzerinden sitenin kendi kaydına gider. Tek başına: bu tarayıcıda.
 let kopru = null;
 const ILERLEME_ANAHTAR = 'agacTaslak.ilerleme';
-const GECME_ORANI = 0.8;
 let ilerleme = {}, izler = {};
 let yeniBiten = null; // testi az önce geçilen görev: durağı bir kez canlanır
 let profilSeviye = null;
@@ -104,7 +109,7 @@ function gorevKutusu(g, kapali) {
   const onu = onKosul.length ? ilkAcik(onKosul[0]) : null;
   return h('div', { class: 'ayrinti' },
     h('p', {}, g.ogretir), h('p', { class: 'ornek', lang: 'en' }, g.ornek),
-    kayit ? h('p', { class: 'ikinci sayi' }, d === 'tamam' ? t('En iyi {0}/{1}', [kayit.enIyi, kayit.toplam]) : t('Son deneme {0}/{1}', [kayit.son, kayit.toplam])) : null,
+    kayit ? h('p', { class: 'ikinci sayi' }, d === 'tamam' ? t('En iyi {0}/{1}', [kayit.enIyi, kayit.enIyiToplam || kayit.toplam]) : t('Son deneme {0}/{1}', [kayit.son, kayit.toplam])) : null,
     onu ? h('div', { class: 'aktarma' }, h('span', {}, t('Önce:')), rozet(GOREV[onu].b), h('span', {}, GOREV[onu].ad), dugme(t('Ona git'), () => goreveGit(onu), 'ikincil')) : null,
     oneri.length ? h('p', { class: 'ikinci' }, t('Şunu önce çözersen kolaylaşır: ') + oneri.map(o => GOREV[o].ad).join(', ')) : null,
     d === 'kilitli' ? null : h('div', { class: 'dugmeler' }, d === 'tamam'
@@ -174,7 +179,6 @@ function ciz() {
 }
 
 // ---------- tam ekran: ders, detaylı ders, test, sonuç ----------
-const TUR_BOYU = 10;
 let testSuruyor = false, acanGorev = null;
 const ekranAcik = () => !!ekranKap?.isConnected && !ekranKap.hidden;
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && ekranAcik()) ekranKapat(); });
@@ -185,6 +189,7 @@ GENIS.addEventListener('change', () => { if (liste?.isConnected) ciz(); });
 function ekranKapat(geriTusu = false) {
   if (testSuruyor && !confirm(t('Testten çıkmak istediğine emin misin? Bu deneme kaydedilmez.'))) return false;
   testSuruyor = false;
+  kopru?.ses?.sus();
   ekranKap.hidden = true;
   ekranKap.replaceChildren();
   liste.inert = false;
@@ -199,6 +204,7 @@ function ekranKapat(geriTusu = false) {
   return true;
 }
 function tamEkran(g, { orta = null, sag = null, govde, alt = null, altKap = null, sinif = '' }) {
+  kopru?.ses?.sus();
   if (ekranKap.hidden) { ekranKap.hidden = false; history.pushState({ kitap: true }, ''); }
   acanGorev = g.id;
   liste.inert = true;
@@ -331,9 +337,7 @@ function dersGoster(g, i) {
 function testBaslat(id) {
   testSuruyor = true;
   const g = GOREV[id];
-  const tur = karistir(gorevSorulari[id]).slice(0, TUR_BOYU);
-  const durumT = { sira: tur.slice(), i: 0, ilkDogru: 0, toplam: tur.length, yanlislar: [], tekrar: false };
-  soruGoster(g, durumT);
+  soruGoster(g, turKur(gorevSorulari[id], kopru?.ses ? dinlemeSorulari[id] : [], karistir));
 }
 
 function soruGoster(g, ts) {
@@ -348,12 +352,10 @@ function soruGoster(g, ts) {
     if (cevaplandi) return;
     cevaplandi = true;
     kararBekliyor = false;
-    const azKaldi = !dogru && q.t === 'yaz' && yakinCevap(cevap, q.a, yazNormal, false);
+    const azKaldi = !dogru && q.t === 'yaz' && !q.ses && yakinCevap(cevap, q.a, yazNormal, false);
     if (kopru) kopru.cevap(q, dogru, q.t === 'mc' ? q.c[cevap] : cevap, { tekrar: ts.tekrar, gorev: g.id });
-    if (!ts.tekrar) {
-      if (dogru) ts.ilkDogru++;
-      else ts.yanlislar.push(q);
-    }
+    sonucEkle(ts, q, dogru);
+    if (atlaDugmesi) atlaDugmesi.hidden = true;
     if (girdi) girdi.disabled = true;
     if (kontrolBtn) kontrolBtn.hidden = true;
     govde.querySelectorAll('.sik').forEach((b, yer) => {
@@ -366,7 +368,8 @@ function soruGoster(g, ts) {
     geri.className = `geri-bildirim ${dogru ? 'dogru' : 'yanlis'}`;
     geri.replaceChildren(...[
       h('b', { class: 'sonuc-bas' }, simge(dogru ? 'tik' : 'kapat'), dogru ? t('Doğru') : t('Yanlış')),
-      !dogru ? h('div', {}, t('Doğrusu: '), h('b', {}, dogruMetin(q))) : null,
+      !dogru && !(q.ses && q.t === 'yaz') ? h('div', {}, t('Doğrusu: '), h('b', {}, dogruMetin(q))) : null,
+      q.ses ? h('div', {}, t('Cümle: '), h('b', { lang: 'en' }, q.ses)) : null,
       yazim ? h('div', { class: 'kucuk' }, t('Küçük bir yazım farkı var. Doğru yazımı: '), h('b', {}, yazim)) : null,
       azKaldi ? h('div', { class: 'kucuk' }, t('Çok yaklaştın! Ama burada tek harf bile kuralın kendisi olabiliyor (began / begun gibi), o yüzden yanlış sayıldı.')) : null,
       q.ac ? h('div', { class: 'kucuk' }, q.ac) : null].filter(Boolean));
@@ -376,6 +379,10 @@ function soruGoster(g, ts) {
 
   function bitir(cevap, girdi) {
     if (cevaplandi || kararBekliyor) return;
+    if (q.ses && q.t === 'yaz') {
+      const s = dikteSonucu(q, cevap, bilinenKelimeler());
+      return kaydetVeGoster(s.dogru, cevap, girdi, s.yazim);
+    }
     if (q.t === 'cevir') {
       if (q.a.some(k => ceviriEsit(k, cevap))) return kaydetVeGoster(true, cevap, girdi);
       const yazim = ceviriYazim(q, cevap);
@@ -402,6 +409,11 @@ function soruGoster(g, ts) {
 
   function sonraki() {
     ts.i++;
+    devamEt();
+  }
+
+  // Sıradaki soru; tur bittiyse yanlış turu ya da sonuç
+  function devamEt() {
     if (ts.i >= ts.sira.length) {
       // İlk tur bitti: yanlışlar bir kez daha (puanı değiştirmez)
       if (!ts.tekrar && ts.yanlislar.length) {
@@ -423,7 +435,7 @@ function soruGoster(g, ts) {
   if (q.t === 'mc') {
     cevapAlani = h('div', { class: 'siklar-btn' }, sira.map(i => h('button', { type: 'button', class: 'sik', onclick: () => bitir(i) }, q.c[i])));
   } else {
-    const girdi = h('input', { type: 'text', class: 'girdi', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', placeholder: q.t === 'cevir' ? t('İngilizcesini yaz') : t('Boşluğa geleni yaz') });
+    const girdi = h('input', { type: 'text', class: 'girdi', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', placeholder: q.ses ? t('Duyduğunu yaz') : q.t === 'cevir' ? t('İngilizcesini yaz') : t('Boşluğa geleni yaz') });
     const gonder = () => {
       if (cevaplandi || kararBekliyor || !girdi.value.trim()) return;
       bitir(girdi.value, girdi);
@@ -437,13 +449,51 @@ function soruGoster(g, ts) {
     });
     kontrolBtn = h('button', { type: 'button', class: 'btn', onclick: gonder }, t('Kontrol et'));
     cevapAlani = h('div', { class: 'yaz-alani' }, girdi, kontrolBtn);
-    setTimeout(() => girdi.focus(), 0);
+    // Dinlemede klavye kendiliğinden açılıp Dinle düğmesini örtmesin
+    if (!q.ses) setTimeout(() => girdi.focus(), 0);
   }
-  const tipAd = { mc: t('Doğru şıkkı seç'), yaz: t('Boşluğu doldur'), cevir: t('İngilizceye çevir') }[q.t] || '';
+
+  // Sesli soru (#64): ses inene kadar ya da inemezse cevap alanı kapalı; soru her an atlanabilir
+  let sesKutusu = null, atlaDugmesi = null;
+  if (q.ses) {
+    const durumYazisi = h('p', { class: 'ikinci ses-durum', 'aria-live': 'polite' });
+    const cevapKilidi = kapali => {
+      if (cevaplandi) return;
+      cevapAlani.querySelectorAll('button, input').forEach(el => { el.disabled = kapali; });
+      cevapAlani.classList.toggle('bekliyor', kapali);
+    };
+    const sesYok = () => {
+      cevapKilidi(true);
+      durumYazisi.replaceChildren(h('span', {}, t('Ses yüklenemedi. İnterneti kontrol et ya da bu soruyu atla.')),
+        h('button', { type: 'button', class: 'bag', onclick: () => yukle() }, t('Tekrar dene')));
+    };
+    const sesVar = () => { cevapKilidi(false); durumYazisi.replaceChildren(); };
+    const yukle = () => {
+      cevapKilidi(true);
+      durumYazisi.textContent = t('Ses yükleniyor…');
+      kopru.ses.hazirla(q.ses).then(tamam => (tamam ? sesVar() : sesYok()), sesYok);
+    };
+    const cal = hiz => kopru.ses.cal(q.ses, hiz).then(tamam => (tamam ? sesVar() : sesYok()), sesYok);
+    sesKutusu = h('div', { class: 'dinleme' },
+      h('div', { class: 'dinle-dugmeler' },
+        h('button', { type: 'button', class: 'btn', onclick: () => cal(0.95) }, t('🔊 Dinle')),
+        h('button', { type: 'button', class: 'btn ikincil', onclick: () => cal(0.6) }, t('🐢 Yavaş dinle'))),
+      durumYazisi);
+    atlaDugmesi = h('button', { type: 'button', class: 'bag atla', onclick: () => {
+      if (cevaplandi) return;
+      cevaplandi = true;
+      soruAtla(ts);
+      devamEt();
+    } }, t('Şu an dinleyemiyorum'));
+    yukle();
+  }
+  const tipAd = (q.ses ? { mc: t('Dinle, doğru şıkkı seç'), yaz: t('Dinle, duyduğunu yaz') } : { mc: t('Doğru şıkkı seç'), yaz: t('Boşluğu doldur'), cevir: t('İngilizceye çevir') })[q.t] || '';
   const govde = h('div', { class: 'test' },
     h('p', { class: 'yonerge' }, ts.tekrar ? t('🔁 Bu soruyu az önce yanlış yaptın, bir daha dene.') : tipAd),
-    soruCumlesi(q.s),
-    cevapAlani);
+    sesKutusu,
+    q.ses && q.t === 'yaz' ? null : soruCumlesi(q.s),
+    cevapAlani,
+    atlaDugmesi);
   const cubuk = h('div', { class: 'tam-alt' }, h('div', {}, geri, ileri));
   tamEkran(g, {
     orta: h('div', { class: 'cubuk' }, h('i', { style: `width:${ts.tekrar ? 100 : (ts.i / ts.toplam) * 100}%` })),
@@ -456,10 +506,10 @@ function soruGoster(g, ts) {
 function sonucGoster(g, ts) {
   testSuruyor = false;
   const onceAcik = new Set(GOREVLER.filter(x => durum(x.id) !== 'kilitli').map(x => x.id)), onceSev = kilit.simdiSev();
-  const gerek = Math.ceil(ts.toplam * GECME_ORANI), gecti = ts.ilkDogru >= gerek;
+  const { gerek, gecti } = testSonucu(ts);
   const eski = ilerleme[g.id] || {};
   if (kopru) kopru.gorevSonuc(g.id, gecti, ts.ilkDogru, ts.toplam);
-  ilerleme[g.id] = { tamam: !!(eski.tamam || gecti), enIyi: Math.max(eski.enIyi || 0, ts.ilkDogru), son: ts.ilkDogru, toplam: ts.toplam, tarih: new Date().toISOString() };
+  ilerleme[g.id] = { tamam: !!(eski.tamam || gecti), ...enIyiSec(eski, ts.ilkDogru, ts.toplam), son: ts.ilkDogru, toplam: ts.toplam, tarih: new Date().toISOString() };
   ilerlemeKaydet();
   if (gecti && !eski.tamam) yeniBiten = g.id;
   const yeniSev = kilit.simdiSev() !== onceSev ? kilit.simdiSev() : null;
@@ -497,7 +547,7 @@ export function kitapAc(kapsayici, kopruNesnesi = null) {
   liste = h('div', { class: 'gorevler ciziliyor' });
   ekranKap = h('div', { class: 'ekran', hidden: '' });
   ekranKap.addEventListener('keydown', odakTuzagi);
-  const stil = h('link', { rel: 'stylesheet', href: 'agac.css?v=15' });
+  const stil = h('link', { rel: 'stylesheet', href: 'agac.css?v=16' });
   kok.replaceChildren(stil, liste, ekranKap);
   // Stil gelmeden konum hesaplanmaz
   if (hedef) { goreveGit(hedef, false); stil.addEventListener('load', () => kok.querySelector(`[data-gorev-id="${hedef}"]`)?.scrollIntoView({ block: 'center' }), { once: true }); } else ciz();

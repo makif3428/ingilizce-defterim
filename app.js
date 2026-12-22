@@ -11,9 +11,10 @@ import { OKUMALAR, OKUMA } from './okuma.js?v=9';
 import { DESTELER, DESTE } from './desteler.js?v=6';
 import { MESLEKI_ALANLAR, MESLEKI_SORULAR, MESLEKI_DESTELER } from './mesleki.js?v=5';
 import { GOREVLER, BOLUMLER } from './agac-veri.js?v=3';
-import { t, yuzdeYaz, dilLocale, dilAyarla, dilKod, dilSecimi, dilSecimiYaz, dilBelirle } from './dil.js?v=6';
+import { t, yuzdeYaz, dilLocale, dilAyarla, dilKod, dilSecimi, dilSecimiYaz, dilBelirle } from './dil.js?v=7';
 import { yolKur } from './yol.js?v=5';
 import { ARALIK, OTURUM_BOYU, kutuHesapla, gunlukPay } from './kutu.js?v=1';
+import { enIyiSec } from './agac-test.js?v=1';
 import { ydsKur } from './yds.js?v=5';
 import { yazmaKur } from './yazma.js?v=2';
 import { sbsIstatistikKur } from './sbs-istatistik.js?v=1';
@@ -200,7 +201,7 @@ async function seslendir(metin, hiz = 0.92, sessiz = false) {
   oynatici.pause();
   const url = await hazirSes(metin);
   if (bu !== sesSirasi) return;
-  if (!url) return sessiz ? undefined : toast(navigator.onLine === false ? t('Bu sesi çalmak için internet gerekiyor (bir kez dinlenince internetsiz de çalar).') : t('Bunun sesi henüz hazır değil.'), 2600);
+  if (!url) return sessiz ? false : toast(navigator.onLine === false ? t('Bu sesi çalmak için internet gerekiyor (bir kez dinlenince internetsiz de çalar).') : t('Bunun sesi henüz hazır değil.'), 2600);
   oynatici.src = url; oynatici.playbackRate = hiz < 0.8 ? 0.75 : 1; oynatici.play().catch(() => {});
 }
 const sesDugmesi = (metin, etiket = t('🔊 Dinle'), hiz) => sesVar && metin
@@ -1386,6 +1387,12 @@ window.ingKopru = {
     if (!S.profil) return;
     cevapKaydet({ id: 'gorev:' + id, konu: 'gorev' }, gecti, `${dogruSayisi}/${toplam}`, GOREV_SONUC, { kutusuz: true });
   },
+  // Görev testindeki dinleme soruları (#64): sitenin tek oynatıcısı ve ses önbelleği
+  ses: {
+    hazirla: async metin => !!(await hazirSes(metin)),
+    cal: async (metin, hiz) => (await seslendir(metin, hiz, true)) !== false,
+    sus() { sesSirasi++; oynatici.pause(); },
+  },
   profilId: () => S.profil?.id || null,
   profilSeviye: () => S.profil?.seviye || null,
   meslekiAcik: () => S.profil?.mesleki !== false,
@@ -1402,7 +1409,7 @@ window.ingKopru = {
       const id = c.soru_id.slice(6);
       const [d, t] = String(c.verilen || '0/0').split('/').map(Number);
       const e = m[id] || {};
-      m[id] = { tamam: !!(e.tamam || c.dogru), enIyi: Math.max(e.enIyi || 0, d || 0), son: d || 0, toplam: t || 0, tarih: c.zaman };
+      m[id] = { tamam: !!(e.tamam || c.dogru), ...enIyiSec(e, d || 0, t || 0), son: d || 0, toplam: t || 0, tarih: c.zaman };
     }
     return m;
   },
@@ -1426,7 +1433,7 @@ async function sayfaGorevKitabi() {
   const kap = h('div', { class: 'kitap-gomulu' });
   ekrana(h('section', {}, kap));
   try {
-    const { kitapAc } = await import('./agac.js?v=31');
+    const { kitapAc } = await import('./agac.js?v=32');
     if (kap.isConnected) kitapAc(kap, window.ingKopru);
   } catch (e) {
     console.error(e);

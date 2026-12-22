@@ -3,19 +3,25 @@
 Son güncelleme: 2026-12-22 (Akif'in Claude'u). Akif'in limiti bittiğinde işi Karpuz devralsın diye yazıldı.
 Kod bilgisi `CLAUDE.md`'de; burada ne yapıldı, nerede kalındı ve sırada ne var yazıyor.
 
-## Nerede kaldık (2026-12-22 17:40)
-- **Canlıda:** `defter-v40`, `app.js?v=70`. Bugün son oturumda çıkanlar: hakemden kalan içerik + yazma ve mülakat (PR 96), son 41 ses (PR 97), yeni tasarım + görev kilidi (PR 98), anlamsız çeviri cevabı (PR 99). Yarım kalan iş yok.
+## Nerede kaldık (2026-12-22 19:20)
+- **Canlıda:** `defter-v42`, `app.js?v=72`. Akşam çıkanlar: sıfat-zarf görevi (PR 102), A1-A2 görev testlerine dinleme soruları (#64). Ondan önce: hakemden kalan içerik + yazma ve mülakat (PR 96), son 41 ses (PR 97), yeni tasarım + görev kilidi (PR 98), anlamsız çeviri cevabı (PR 99). Yarım kalan iş yok.
 - **Karpuz'a:** Kilit artık herkes için geçerli; dün açık görünen üst seviye görevler kilitli olabilir. Biten görevler ve ilerleme duruyor. Renkler Akif'in sonraki kararına kadar böyle kalacak.
 - **Mikrofon:** Akif yaklaşık bir hafta önce telefonda denedi, çalışıyordu; yeni tasarımdan sonra yeniden denenmedi.
 - **Bilinen:** Beklenen cevapla neredeyse hiç ortak kelimesi olmayan doğru çeviri ("Don't worry" yerine "No problem") sorulmadan yanlış sayılır; çıkarsa kabul listesine eklenir. SBS sınavında alt menü hâlâ görünüyor.
-- **Açık işler:** #64 (görev testlerine dinleme soruları; başlanmadı, ayrı Dinle bölümü canlıda), #81 (belgeler), #9, #10, #11.
+- **Açık işler:** #64 (dinleme soruları A1-A2'de canlıda; tutarsa B1 ve üstü), #81 (belgeler), #9, #10, #11.
+
+## 2026-12-22: görev testlerine dinleme soruları (#64)
+- **Sürümler:** `app.js?v=72`, `agac.js?v=32`, `agac.css?v=16`, `dil.js?v=7`, `agac-dinleme.js?v=1`, `agac-test.js?v=1`, `sw.js` `defter-v42`. Migration yok.
+- **[Akif]:** A1 ve A2'nin 48 görevine 3'er soru (144). Cümle yalnız sesli çalınır, yazısı cevaptan sonra görünür; şık seçilir ya da duyulan yazılır. Puana sayılır.
+- **Atlama:** "Şu an dinleyemiyorum" soruyu toplamdan düşer, yanlış yazmaz; ses inmezse de atlanabilir. Atlanmazsa test 13 soru, geçmek için 11 doğru.
+- **Ses:** 144 sorunun sesi kovada. Gerçek telefonda (özellikle iPhone) denenmedi.
 
 ## 2026-12-22: sıfat-zarf görevi ve EGP kontrolü (#15)
 - **Sürümler:** `app.js?v=71`, `agac.js?v=31`, `agac-veri.js?v=3`, `kilit.js?v=3`, `agac-sorular.js?v=14`, `agac-dersler.js?v=7`, `agac-detayli.js?v=7`, `sw.js` `defter-v41`. Migration yok.
 - **Yeni görev:** `sifat_zarf` (A2, quick / quickly, good / well): 20 soru, ders kartı, detaylı ders. Toplam 99 görev.
 - **Kilit:** Sonradan eklenen görevler `ek: true` taşır; %80 hedefini yükseltmez, açık görevi kapatmaz (`tests/gorev-kilit.test.mjs`).
 - **EGP kontrolü:** `docs/icerik/egp-kontrol.md`; 52 uyumlu, 13 kısmen, 22 farklı, 12 doğrulanamadı. Hiçbir seviye değişmedi, karar Akif'in.
-- **Ses:** Yeni görevin 20 cümlesi `docs/ses-bekleyen-gorev.json`'da bekliyor.
+- **Ses:** Yeni görevin 20 cümlesi yüklendi, liste boş.
 
 ## 2026-12-22: anlamsız çeviri cevabı sorulmuyor
 - **Sürümler:** `app.js?v=70`, `agac.js?v=30`, `ceviri.js?v=11`, `sorular.js?v=19`, `kilit.js?v=2`. `sw.js` aynı (`defter-v40`). Migration yok.
