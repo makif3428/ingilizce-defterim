@@ -47,7 +47,7 @@ export const MESLEKI_SORULAR = [
   M('mg20', 'mes_genel', 'I would like to ___ for the position of electrical engineer.', ['apply', 'apply to', 'application', 'applying'], 0, 'Bir pozisyona başvurmak: apply for a position.', 'B1'),
   M('mg21', 'mes_genel', '"Could you clarify what you mean?" ne ister?', ['Ne demek istediğini açıklar mısın?', 'Sessizce tekrar eder misin?', 'Masadaki dağınıklığı temizler misin?', 'Bunu onaylar mısın?'], 0, 'clarify = açıklığa kavuşturmak.', 'B2'),
   M('mg22', 'mes_genel', 'Ekteki dosyayı açamadın: "I\'m afraid I couldn\'t open the ___."', ['attachment', 'attachement', 'attach', 'attaching'], 0, 'E-posta eki: attachment.', 'B1'),
-  M('mg23', 'mes_genel', 'Toplantıyı bitirirken: "OK, let\'s ___ up."', ['wrap', 'close', 'end', 'finish'], 0, 'wrap up = toparlamak, bitirmek.', 'C1'),
+  M('mg23', 'mes_genel', 'Toplantıyı bitirirken: "OK, let\'s ___ up."', ['wrap', 'close', 'end', 'complete'], 0, 'wrap up = toparlamak, bitirmek.', 'C1'),
   Y('mg24', 'mes_genel', 'Thank you ___ your time. (için)', ['for'], 'thank you for …', 'A2'),
   // ek: sunum, toplantı, rapor, pazarlık
   M('mg25', 'mes_genel', 'Sunuma başlarken: "Today I\'d like to ___ our new project to you."', ['present', 'say', 'speak', 'tell about'], 0, 'present sth to sb = birine bir şey sunmak.', 'B1'),
@@ -257,7 +257,7 @@ export const MESLEKI_DESTELER = [
     ['generator', 'jeneratör', 'The generator starts during a power cut.'],
     ['resistor', 'direnç (eleman)', 'Add a resistor to limit the current.'],
     ['capacitor', 'kondansatör', 'The capacitor stores energy.'],
-    ['inductor', 'bobin, endüktans', 'An inductor resists changes in current.'],
+    ['inductor', 'bobin, indüktör', 'An inductor resists changes in current.'],
     ['diode', 'diyot', 'A diode lets current flow in one direction.'],
     ['battery', 'pil, akü', 'The UPS battery needs replacing.'],
     ['load', 'yük', 'The load is balanced across three phases.'],
