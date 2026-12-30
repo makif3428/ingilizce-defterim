@@ -145,3 +145,19 @@ test('günlük pay: her durumda tur en çok 15 soru', () => {
     assert.equal(yeni === 0, n > BIRIKME_ESIK, `n=${n}`);
   }
 });
+
+test('görev testi: yalnız yanlışlar kutuya girer, kutudaki soru eski kuralla ilerler', () => {
+  const gorev = (eski, dogru) => hesapla(eski, dogru, { yalnizYanlis: true });
+  assert.equal(gorev(undefined, true), null);
+  assert.equal(gorev(undefined, false).kutu, 1);
+  assert.equal(gorev(kutuda(2, BUGUN), true).kutu, 3);
+  assert.equal(gorev(kutuda(4, BUGUN), false).kutu, 1);
+  const app = readFileSync(new URL('../app.js', import.meta.url), 'utf8');
+  assert.match(app, /tekrar \? 'tekrar' : 'gorev', \{ kutusuz: tekrar \|\| !kayitli, yalnizYanlis: true \}/);
+});
+
+test('doğru bilinen soru kutuda olmasa da günlük turda yeni soru diye gelmez', () => {
+  const app = readFileSync(new URL('../app.js', import.meta.url), 'utf8');
+  const govde = app.slice(app.indexOf('function yeniSorular'), app.indexOf('const zayif', app.indexOf('function yeniSorular')));
+  assert.match(govde, /sonDogru\.get\(q\.id\) !== true/);
+});
