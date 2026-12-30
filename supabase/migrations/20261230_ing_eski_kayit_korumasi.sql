@@ -7,6 +7,8 @@
 -- ing_kelimeler (kelime tekrarı): eski sürüm zaman göndermez. Tekrarın günü `sonraki - ARALIK[kutu]`
 --   olarak geri hesaplanır (kutu.js: {1:1,2:3,3:7,4:14,5:30,6:60}; yanlışta kutu 1 ve yarın).
 --   Daha eski güne ait güncelleme atlanır. Aynı gün içindeki iki kayıttan sonra gelen kazanır.
+--   Mezun kelime (kutu.js MEZUN_TARIHI, '9999-12-31') bir daha sorulmaz: sonradan gelen kayıt eskidir, atlanır.
+--   Mezuniyet yalnız 6. kutudan olur; sunucudaki satır daha alt kutudaysa gelen mezuniyet eskidir, atlanır.
 --
 -- Cihaz saati:
 --   * İleri saat: kayıt sunucu saatine indirilir (kutu: en çok now(); kelime: en çok "dünyadaki en ileri bugün").
@@ -79,7 +81,13 @@ as $function$
 declare
   en_ileri date := (now() at time zone 'Pacific/Kiritimati')::date; -- dünyada şu an olabilecek en ileri "bugün"
   yeni_gun date; eski_gun date; kayma int;
+  mezun constant date := date '9999-12-31'; -- kutu.js MEZUN_TARIHI
 begin
+  if new.sonraki = mezun then
+    if old.kutu < 6 then return null; end if;
+    return new;
+  end if;
+  if old.sonraki = mezun then return null; end if;
   kayma := round(extract(epoch from public.ing_saat_farki()) / 86400.0)::int;
   new.sonraki := new.sonraki + kayma;
   yeni_gun := new.sonraki - public.ing_aralik(new.kutu);

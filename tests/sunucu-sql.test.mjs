@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { oku, yukle } from './yardimci.mjs';
 
-const { ARALIK } = await yukle('kutu.js');
+const { ARALIK, MEZUN_TARIHI } = await yukle('kutu.js');
 const { METIN_SINIRI } = await yukle('yazma.js');
 
 test('ing_aralik kutu.js ARALIK ile aynı', () => {
@@ -17,4 +17,16 @@ test('ing_aralik kutu.js ARALIK ile aynı', () => {
 test('yazma metni sınırı tabloyla aynı', () => {
   const sql = oku('supabase/migrations/20261230_ing_yazmalar.sql');
   assert.ok(sql.includes(`check (length(metin) <= ${METIN_SINIRI})`));
+});
+
+test('mezun tarihi kutu.js ile aynı', () => {
+  assert.ok(oku('supabase/migrations/20261230_ing_eski_kayit_korumasi.sql').includes(`date '${MEZUN_TARIHI}'`));
+});
+
+test('yazı yedeği yalnız PIN\'li profile açık: her politika ve fonksiyon pinli bakar', () => {
+  const sql = oku('supabase/migrations/20261230_ing_yazmalar.sql');
+  const politikalar = sql.match(/create policy [\s\S]*?;/g);
+  assert.equal(politikalar.length, 3);
+  for (const p of politikalar) assert.equal(p.split('p.pinli').length - 1, p.split('ing_izinli_profiller').length - 1, p);
+  assert.match(sql, /where id = p_profil and pinli\)/);
 });

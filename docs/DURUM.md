@@ -3,6 +3,11 @@
 Son güncelleme: 2026-12-22 (Akif'in Claude'u). Akif'in limiti bittiğinde işi Karpuz devralsın diye yazıldı.
 Kod bilgisi `CLAUDE.md`'de; burada ne yapıldı, nerede kalındı ve sırada ne var yazıyor.
 
+## Sunucu işleri (2026-12-30, veritabanına henüz uygulanmadı)
+- Migration sırası: `20261230_ing_eski_kayit_korumasi`, `20261230_ing_pinsiz_koruma`, `20261230_ing_yazmalar` (sonuncusu PIN'siz korumadan sonra). Uygulamadan önce Akif'e sorulur.
+- Yazma/mülakat metinleri yalnız PIN'li profilde `ing_yazmalar`'a yedeklenir; PIN'siz profilinkiler cihazdan çıkmaz (Akif kararı). Cevap sayılmaz.
+- PIN'siz profile PIN koymak ve onu kaldırmak yalnız yöneticiden.
+
 ## Nerede kaldık (2026-12-22 19:35)
 - **Canlıda:** `defter-v43`, `app.js?v=73`. Akşam çıkanlar: yerleştirme sınavında ek soru (PR 104), A1-A2 görev testlerine dinleme soruları (PR 103), sıfat-zarf görevi (PR 102). Ondan önce: hakemden kalan içerik + yazma ve mülakat (PR 96), son 41 ses (PR 97), yeni tasarım + görev kilidi (PR 98), anlamsız çeviri cevabı (PR 99). Yarım kalan iş yok.
 - **Karpuz'a:** A1-A2 testleri artık 13 soru, 3'ü dinleme; gerçek telefonda (özellikle iPhone) ses denenmedi, denersen yaz. Yerleştirme sınavı sınırda kalana ek soru soruyor, 40'ı geçmesi hata değil. Kilit artık herkes için geçerli; dün açık görünen üst seviye görevler kilitli olabilir. Biten görevler ve ilerleme duruyor. Renkler Akif'in sonraki kararına kadar böyle kalacak.

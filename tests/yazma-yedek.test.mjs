@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { yukle } from './yardimci.mjs';
 
-const { yazmaEsitle, kayitlariOku, kayitYaz, bekliyor, kopyaListesi } = await yukle('yazma.js');
+const { yazmaKur, yazmaEsitle, kayitlariOku, kayitYaz, bekliyor, kopyaListesi } = await yukle('yazma.js');
 
 const depoKur = () => { const m = new Map(); return { getItem: k => m.get(k) ?? null, setItem: (k, v) => m.set(k, String(v)) }; };
 
@@ -137,4 +137,21 @@ test('internet, PIN ya da tablo yoksa metin cihazda bekler', async () => {
 
 test('bir metnin başı olan kopya tutulmaz', () => {
   assert.deepEqual(kopyaListesi('I like green tea', ['I like', 'I like green tea', 'We', 'We are here', '']), ['We are here']);
+});
+
+test('PIN\'siz profilin yazıları sunucuya gitmez (yönetici açıkken de); PIN konunca yedekleme başlar', async () => {
+  const s = sunucuKur(), depo = depoKur();
+  let istek = 0;
+  const sb = { from: (...a) => { istek++; return s.sb.from(...a); }, rpc: (...a) => { istek++; return s.sb.rpc(...a); } };
+  globalThis.localStorage = depo;
+  kayitYaz(depo, 'p', 'g1', { metin: 'private words', bitti: false, isaret: [] });
+  const S = { profil: { id: 'p', pinli: false }, yoneticiAnahtar: 'x' };
+  const yazma = yazmaKur({ S, sb });
+  assert.equal(await yazma.esitle(), false);
+  assert.deepEqual((await yazma.disaAktar()).map(x => x.metin), ['private words']);
+  assert.equal(istek, 0);
+  S.profil.pinli = true;
+  assert.equal(await yazma.esitle(), true);
+  assert.equal(s.satirlar.get('p/g1').metin, 'private words');
+  delete globalThis.localStorage;
 });

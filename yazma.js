@@ -1,6 +1,7 @@
 // Yazma ve mülakat bölümü (#4, `#/yazma`): kişi yazar, sonra örnek cevapları ve kontrol listesini görüp
 // kendini değerlendirir. Yapay zekâ ve otomatik doğru/yanlış yok. Yazılanlar bu cihazda (localStorage,
-// profil başına) durur; ctx.sb verilirse sunucuya da yedeklenir (ing_yazmalar) ve başka cihaza gelir.
+// profil başına) durur. Yalnız PIN'li profilin yazıları sunucuya da yedeklenir (ing_yazmalar) ve başka
+// cihaza gelir; PIN'siz profilinkiler cihazdan çıkmaz.
 // Cevap tablosuna yazılmaz: günlük hedefe ve seriye sayılmaz. app.js'ten `yazmaKur(ctx)` ile bağımlılık alır.
 import { YAZMA_GOREVLERI } from './yazma_gorevleri.js?v=1';
 
@@ -66,7 +67,7 @@ export function birlestir(yerel, satir) {
 
 // Sunucudakini alır, birleştirir, bekleyenleri gönderir. `degisince(id)` cihazdaki kayıt değiştiği anda çağrılır.
 // Tablo henüz yoksa, internet ya da PIN yoksa sessizce false döner; metinler cihazda bekler.
-export async function yazmaEsitle({ sb, depo, profil, degisince = () => {} }) {
+export async function yazmaEsitle({ sb, depo, profil, degisince = () => {}, hazir = () => {} }) {
   const yerel = id => kayitlariOku(depo, profil)[id];
   const sakla = (id, k) => {
     const eski = yerel(id);
@@ -78,6 +79,7 @@ export async function yazmaEsitle({ sb, depo, profil, degisince = () => {} }) {
     const { data, error } = await sb.from('ing_yazmalar')
       .select('gorev_id,metin,bitti,isaret,bitti_metin,kopyalar,surum').eq('profil', profil);
     if (error) return false;
+    hazir(); // tablo var: sayfadaki not artık "yedekleniyor" diyebilir
     for (const satir of data) sakla(satir.gorev_id, birlestir(yerel(satir.gorev_id), satir));
 
     let tamam = true;
@@ -98,16 +100,8 @@ export async function yazmaEsitle({ sb, depo, profil, degisince = () => {} }) {
   } catch { return false; }
 }
 
-// dil-en.js karşılıkları henüz eklenmedi; o zamana kadar Türkçe görünür.
-const METIN = {
-  yedekli: 'Yazdıkların bu cihazda durur, internet varken profiline de yedeklenir.',
-  pinsiz: 'Profilinde PIN olmadığı için bu profili açan herkes görebilir.',
-  digerBaslik: 'Bu görev için başka bir metnin daha var',
-  digerAciklama: 'Başka bir cihazda ya da sekmede farklı yazılmış. Silmeden ikisi de saklanır.',
-  kullan: 'Bunu kullan',
-  sil: 'Bu metni sil',
-  silOnay: 'Bu metin kalıcı olarak silinsin mi?',
-};
+// Sunucuda yedek tablosu görüldü mü (migration uygulanmadan sayfa yedek var demesin)
+const YEDEK_VAR = 'ingDefter.yazmaYedek';
 
 export function yazmaKur(ctx) {
   const { S, h, ekrana, toast, sevSira, SEVIYELER, sesDugmesi, t, sb } = ctx;
@@ -116,28 +110,46 @@ export function yazmaKur(ctx) {
   const kayit = id => kayitlar()[id] || bosKayit();
   const kaydet = (id, degisen) => kayitYaz(localStorage, S.profil.id, id, { ...kayit(id), ...degisen });
 
-  // ---------- sunucu yedeği ----------
+  // ---------- sunucu yedeği (yalnız PIN'li profil) ----------
   let acik = null;       // ekrandaki görev ya da liste: { id, tazele }
-  let suren = null, yeniden = false, zaman = null;
+  let zaman = null;
+  const suren = new Map(), yeniden = new Set(); // profil başına: profil değişirken öncekinin gönderimi karışmasın
+  const yedeklenir = () => !!(sb && S.profil?.pinli);
   function esitle() {
     clearTimeout(zaman);
-    if (!sb || !S.profil) return Promise.resolve(false);
-    if (suren) { yeniden = true; return suren; }
+    if (!yedeklenir()) return Promise.resolve(false);
     const profil = S.profil.id;
-    suren = yazmaEsitle({ sb, depo: localStorage, profil, degisince: id => {
+    if (suren.has(profil)) { yeniden.add(profil); return suren.get(profil); }
+    const is = yazmaEsitle({ sb, depo: localStorage, profil, hazir: () => {
+      try { localStorage.setItem(YEDEK_VAR, '1'); } catch { /* özel mod */ }
+      if (S.profil?.id === profil) notlariTazele();
+    }, degisince: id => {
       if (S.profil?.id === profil && acik && (acik.id === null || acik.id === id)) acik.tazele();
     } }).finally(() => {
-      suren = null;
-      if (yeniden) { yeniden = false; esitle(); }
+      suren.delete(profil);
+      if (yeniden.delete(profil) && S.profil?.id === profil) esitle();
     });
-    return suren;
+    suren.set(profil, is);
+    return is;
   }
   const esitlePlanla = () => { if (sb) { clearTimeout(zaman); zaman = setTimeout(esitle, 4000); } };
   if (sb && typeof window !== 'undefined') {
     window.addEventListener('online', esitle);
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') esitle(); });
   }
-  const yerNotu = () => (sb ? t(METIN.yedekli) + (S.profil.pinli ? '' : ' ' + t(METIN.pinsiz)) : t('Yazdıkların yalnız bu cihazda durur.'));
+  function yerNotu() {
+    let yedekVar = false;
+    try { yedekVar = !!localStorage.getItem(YEDEK_VAR); } catch { /* özel mod */ }
+    if (!S.profil.pinli) return t('Yazdıkların yalnız bu cihazda durur. Yedeklenmesi için yöneticiden PIN iste.');
+    return yedekVar && sb ? t('Yazdıkların bu cihazda durur, internet varken profiline de yedeklenir.') : t('Yazdıkların yalnız bu cihazda durur.');
+  }
+  let notlar = []; // ekrandaki not satırları: { el, ek }
+  const notEl = (ek = '') => {
+    const el = h('p', { class: 'soluk kucuk' }, yerNotu() + ek);
+    notlar.push({ el, ek });
+    return el;
+  };
+  const notlariTazele = () => { for (const n of notlar) n.el.textContent = yerNotu() + n.ek; };
 
   // "Tüm verimi indir" için
   async function disaAktar() {
@@ -174,7 +186,7 @@ export function yazmaKur(ctx) {
       h('div', { class: 'yazma' },
         h('h1', {}, t('Yazma ve mülakat')),
         h('p', { class: 'soluk' }, t('Bir görev seç, kendi cümlelerinle yaz, sonra örnek cevaplarla karşılaştır.')),
-        h('p', { class: 'soluk kucuk' }, yerNotu()),
+        notEl(),
         seviyeler.map(sev => {
           const liste = YAZMA_GOREVLERI.filter(g => g.sev === sev);
           if (!liste.length) return null;
@@ -247,17 +259,17 @@ export function yazmaKur(ctx) {
         sayacYaz(); ciz(); esitle();
       };
       digerAlani.replaceChildren(...(k.kopyalar || []).map(kopya => h('div', { class: 'kart' },
-        h('h3', {}, t(METIN.digerBaslik)),
-        h('p', { class: 'soluk kucuk' }, t(METIN.digerAciklama)),
+        h('h3', {}, t('Bu görev için başka bir metnin daha var')),
+        h('p', { class: 'soluk kucuk' }, t('Başka bir cihazda ya da sekmede farklı yazılmış. Silmeden ikisi de saklanır.')),
         h('p', { class: 'yazma-metin', lang: 'en' }, kopya),
         h('div', { class: 'btnler' },
           h('button', { class: 'btn ikincil', type: 'button', onclick: () => {
             const simdi = kayit(g.id);
             degistirVeCiz({ metin: kopya, kopyalar: [...(simdi.kopyalar || []).filter(x => x !== kopya), simdi.metin].filter(x => x.trim()) });
-          } }, t(METIN.kullan)),
+          } }, t('Bunu kullan')),
           h('button', { class: 'btn hayalet', type: 'button', onclick: () => {
-            if (confirm(t(METIN.silOnay))) degistirVeCiz({ kopyalar: (kayit(g.id).kopyalar || []).filter(x => x !== kopya) });
-          } }, t(METIN.sil))))));
+            if (confirm(t('Bu metin kalıcı olarak silinsin mi?'))) degistirVeCiz({ kopyalar: (kayit(g.id).kopyalar || []).filter(x => x !== kopya) });
+          } }, t('Bu metni sil'))))));
     }
 
     // Yedekten yeni bir hâl geldi. Yazarken alan yeniden kurulmaz (odak kaybolmasın).
@@ -277,7 +289,7 @@ export function yazmaKur(ctx) {
         ? h('div', { class: 'kart' },
           h('label', { for: 'yazma-metin' }, t('Senin metnin')),
           alan, sayac, uyari,
-          h('p', { class: 'soluk kucuk' }, yerNotu() + ' ' + (bitti ? '' : t('Site metnini düzeltmez; bitirince örneklerle karşılaştırıp kendin kontrol edeceksin.'))),
+          notEl(bitti ? '' : ' ' + t('Site metnini düzeltmez; bitirince örneklerle karşılaştırıp kendin kontrol edeceksin.')),
           h('button', { class: 'btn tam', type: 'button', onclick: bitir }, bitti ? t('Yeniden kaydet') : t('Bitirdim')))
         : h('div', { class: 'kart' },
           h('h3', { tabindex: '-1', id: 'yazma-senin' }, t('Senin metnin')),
@@ -317,6 +329,7 @@ export function yazmaKur(ctx) {
   function sayfa(id) {
     const g = YAZMA_GOREVLERI.find(x => x.id === id);
     acik = null;
+    notlar = [];
     if (g) sayfaGorev(g); else sayfaListe();
     esitle();
   }

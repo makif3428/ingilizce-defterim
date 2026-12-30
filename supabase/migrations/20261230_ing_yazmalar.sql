@@ -1,6 +1,9 @@
 -- Yazma ve mülakat metinlerinin yedeği (#4, hakem raporu 2026-12-30).
--- Profil ve görev başına bir satır. Erişim öteki ing_ tablolarıyla aynı: `ing_izinli_profiller()`
--- (PIN'siz profil herkese açık, PIN'li profil yalnız anahtarla, yönetici hepsini görür).
+-- Profil ve görev başına bir satır. YALNIZ PIN'Lİ profil yedeklenir (Akif, 2026-12-30): erişim
+-- `ing_izinli_profiller()` VE `ing_profiller.pinli`. PIN'siz profil için okuma ve yazma kapalıdır (yönetici
+-- anahtarıyla da). PIN sonradan kaldırılırsa satırlar durur ama kimse okuyamaz; PIN yeniden konunca açılır.
+-- ÖNCE 20261230_ing_pinsiz_koruma uygulanmalı: yoksa PIN'siz profile herkes PIN koyup yazıları okuyabilir
+-- (aşağıdaki denetim bunu engeller).
 -- Silme yetkisi yok; satırlar yalnız profil tamamen silinince (cascade) gider.
 -- Cevap tablosuna yazılmaz: günlük hedefe, seriye ve yarışa sayılmaz.
 --
@@ -16,6 +19,13 @@
 --   drop table if exists public.ing_yazmalar;
 
 set local lock_timeout = '5s';
+
+do $$
+begin
+  if position('ing_yonetici_mi' in pg_get_functiondef('public.ing_pin_degistir(text,text,text)'::regprocedure)) = 0 then
+    raise exception 'Önce 20261230_ing_pinsiz_koruma uygulanmalı';
+  end if;
+end $$;
 
 create table if not exists public.ing_yazmalar (
   profil text not null references public.ing_profiller(id) on delete cascade,
@@ -36,14 +46,18 @@ grant select, insert, update on public.ing_yazmalar to anon, authenticated;
 
 drop policy if exists "yazma okunur" on public.ing_yazmalar;
 create policy "yazma okunur" on public.ing_yazmalar for select to anon, authenticated
-  using (profil = any ((select public.ing_izinli_profiller())::text[]));
+  using (profil = any ((select public.ing_izinli_profiller())::text[])
+    and exists (select 1 from public.ing_profiller p where p.id = ing_yazmalar.profil and p.pinli));
 drop policy if exists "yazma eklenir" on public.ing_yazmalar;
 create policy "yazma eklenir" on public.ing_yazmalar for insert to anon, authenticated
-  with check (profil = any ((select public.ing_izinli_profiller())::text[]));
+  with check (profil = any ((select public.ing_izinli_profiller())::text[])
+    and exists (select 1 from public.ing_profiller p where p.id = ing_yazmalar.profil and p.pinli));
 drop policy if exists "yazma guncellenir" on public.ing_yazmalar;
 create policy "yazma guncellenir" on public.ing_yazmalar for update to anon, authenticated
-  using (profil = any ((select public.ing_izinli_profiller())::text[]))
-  with check (profil = any ((select public.ing_izinli_profiller())::text[]));
+  using (profil = any ((select public.ing_izinli_profiller())::text[])
+    and exists (select 1 from public.ing_profiller p where p.id = ing_yazmalar.profil and p.pinli))
+  with check (profil = any ((select public.ing_izinli_profiller())::text[])
+    and exists (select 1 from public.ing_profiller p where p.id = ing_yazmalar.profil and p.pinli));
 
 -- p_taban: istemcinin en son gördüğü sürüm (hiç görmediyse 0).
 -- Döner: {tamam:true, surum} | {tamam:false, satir:{metin,bitti,isaret,bitti_metin,kopyalar,surum}}
@@ -55,6 +69,9 @@ declare v_surum int;
 begin
   if not coalesce(p_profil = any (public.ing_izinli_profiller()), false) then
     raise exception 'PIN gerekli' using errcode = '42501';
+  end if;
+  if not exists (select 1 from public.ing_profiller where id = p_profil and pinli) then
+    raise exception 'Yazılar yalnız PIN''li profilde yedeklenir' using errcode = '42501';
   end if;
 
   update public.ing_yazmalar y set
