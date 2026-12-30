@@ -1,17 +1,17 @@
 // Görevler: seviye > konu hattı > görev durağı (hat haritası). Ders, detaylı ders ve test tam ekran açılır.
 // Tek başına (agac.html) ya da sitenin Görevler sekmesinde (kitapAc, app.js) çalışır.
-import { t, dilKod } from './dil.js?v=8';
+import { t, dilKod } from './dil.js?v=9';
 import { KAYNAKLAR, BOLUMLER, GOREVLER } from './agac-veri.js?v=3';
-import { kilitKur } from './kilit.js?v=3';
+import { kilitKur } from './kilit.js?v=4';
 import { simge, simgeli } from './simge.js?v=1';
 import { ESLEME } from './agac-esleme.js?v=3';
 import { YENI_SORULAR } from './agac-sorular.js?v=14';
 import { DERSLER } from './agac-dersler.js?v=7';
 import { DETAYLI_DERSLER } from './agac-detayli.js?v=7';
 import { DINLEME_SORULARI } from './agac-dinleme.js?v=1';
-import { turKur, sonucEkle, soruAtla, testSonucu, enIyiSec, dikteSonucu } from './agac-test.js?v=1';
-import { SEVIYELER, TUM_SORULAR } from './sorular.js?v=19';
-import { ceviriNormal, ceviriEsit, yazNormal, yakinCevap, yazimHatasi, bilinenKur, cumleyeBenziyor } from './ceviri.js?v=11';
+import { turKur, sonucEkle, soruAtla, testSonucu, enIyiSec, dikteSonucu } from './agac-test.js?v=2';
+import { SEVIYELER, TUM_SORULAR } from './sorular.js?v=20';
+import { ceviriNormal, ceviriEsit, yazNormal, yakinCevap, yazimHatasi, bilinenKur, cumleyeBenziyor } from './ceviri.js?v=12';
 import { DESTELER } from './desteler.js?v=6';
 import { MESLEKI_DESTELER } from './mesleki.js?v=5';
 

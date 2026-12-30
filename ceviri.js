@@ -30,12 +30,12 @@ export const CEVIRI = [
   C('cv19', 'future', 'Bu akşam ne yapacaksın?', ['What are you going to do tonight', 'What are you doing tonight', 'What are you going to do this evening', 'What are you doing this evening', 'What will you do tonight', 'What will you do this evening'], 'Plan sorusu: What are you going to do…'),
   C('cv20', 'future', 'Merak etme, kimseye söylemeyeceğim.', ['Do not worry I will not tell anyone', 'Do not worry I will not tell anybody'], 'Söz: won\'t + yalın fiil.'),
   // modals
-  C('cv21', 'modals', 'İngilizce konuşabiliyor musun?', ['Can you speak English'], 'Yetenek: Can you + yalın fiil.'),
-  C('cv22', 'modals', 'Burada sigara içmemelisin. (yasak)', ['You must not smoke here', 'You cannot smoke here', 'You mustn\'t smoke here', 'You can\'t smoke here'], 'Yasak: mustn\'t / can\'t.'),
+  C('cv21', 'modals', 'İngilizce konuşabiliyor musun?', ['Can you speak English', 'Do you speak English'], 'Yetenek: Can you + yalın fiil.'),
+  C('cv22', 'modals', 'Burada sigara içemezsin. (yasak)', ['You must not smoke here', 'You cannot smoke here', 'You mustn\'t smoke here', 'You can\'t smoke here'], 'Yasak: mustn\'t / can\'t.'),
   C('cv23', 'modals', 'Yarın erken kalkmak zorunda değilim.', ['I do not have to get up early tomorrow', 'I do not have to wake up early tomorrow', 'Tomorrow I do not have to get up early', 'Tomorrow I do not have to wake up early', 'I do not need to get up early tomorrow', 'I do not need to wake up early tomorrow', 'Tomorrow I do not need to get up early', 'Tomorrow I do not need to wake up early', 'I need not get up early tomorrow'], 'Gerek yok: don\'t have to.'),
   C('cv24', 'modals', 'Doktora gitmelisin.', ['You should go to the doctor', 'You should see a doctor', 'You should go to a doctor', 'You should go to the doctor\'s'], 'Tavsiye: should.'),
   // present_perfect
-  C('cv25', 'present_perfect', 'Hiç Paris\'e gittin mi?', ['Have you ever been to Paris', 'Have you ever been to Paris before', 'Have you been to Paris before', 'Have you ever visited Paris', 'Have you visited Paris before', 'Have you ever gone to Paris'], 'Deneyim: Have you ever been to…'),
+  C('cv25', 'present_perfect', 'Hiç Paris\'e gittin mi?', ['Have you ever been to Paris', 'Have you ever been to Paris before', 'Have you been to Paris before', 'Have you ever visited Paris', 'Have you visited Paris before'], 'Deneyim: Have you ever been to…'),
   C('cv26', 'present_perfect', 'Anahtarlarımı kaybettim. (hâlâ bulamadım)', ['I have lost my keys'], 'Sonucu şimdi önemli: have lost.'),
   C('cv27', 'present_perfect', '2020\'den beri burada yaşıyorum.', ['I have lived here since 2020', 'I have been living here since 2020'], 'since + başlangıç, present perfect.'),
   C('cv28', 'present_perfect', 'Henüz ödevimi bitirmedim.', ['I have not finished my homework yet', 'I have not done my homework yet', 'I have not finished my homework'], 'Olumsuz + yet (sonda).'),
@@ -147,7 +147,7 @@ export const CEVIRI = [
   C('cv116', 'future', 'Kapıyı ben açacağım.', ['I\'ll open the door', 'I will open the door', 'I\'ll answer the door', 'I will answer the door', 'I\'ll get the door', 'I will get the door'], 'O an verilen karar ve gönüllü olma durumlarında \'will\' (\'ll) + yalın fiil kullanılır. Konuşmada genellikle kısaltmalı \'I\'ll\' tercih edilir.'),
   C('cv117', 'future', 'Bu hafta sonu odamı boyayacağım. (planlandı)', ['I\'m going to paint my room this weekend', 'I am going to paint my room this weekend', 'This weekend I\'m going to paint my room', 'This weekend I am going to paint my room'], 'Önceden planlanmış işler için \'be going to + yalın fiil\' kullanılır. \'I\' öznesiyle \'I\'m going to\' (I am going to) olur.'),
   C('cv118', 'modals', 'Araba kullanamıyorum.', ['I can\'t drive', 'I cannot drive', 'I can\'t drive a car', 'I cannot drive a car', 'I am not able to drive', 'I don\'t know how to drive', 'I am not able to drive a car', 'I don\'t know how to drive a car', 'I am unable to drive'], 'Yetenek veya yapamama durumlarında \'can\'t\' (cannot) + yalın fiil kullanılır. İngilizcede \'drive\' tek başına araba kullanmak anlamına gelir.'),
-  C('cv119', 'modals', 'Bu akşam ders çalışmak zorundayım.', ['I have to study tonight', 'I have to study this evening', 'I must study tonight', 'I must study this evening', 'I\'ve got to study tonight', 'I\'ve got to study this evening', 'I need to study tonight', 'I need to study this evening', 'I have to study this night'], 'Zorunluluk anlatırken \'have to\' + yalın fiil kullanılır (\'must\' da doğrudur). \'bu akşam\' için \'tonight\' veya \'this evening\' denir.'),
+  C('cv119', 'modals', 'Bu akşam ders çalışmak zorundayım.', ['I have to study tonight', 'I have to study this evening', 'I must study tonight', 'I must study this evening', 'I\'ve got to study tonight', 'I\'ve got to study this evening', 'I need to study tonight', 'I need to study this evening'], 'Zorunluluk anlatırken \'have to\' + yalın fiil kullanılır (\'must\' da doğrudur). \'bu akşam\' için \'tonight\' veya \'this evening\' denir.'),
   C('cv120', 'present_perfect', 'Hiç çadırda uyudun mu?', ['Have you ever slept in a tent', 'Have you ever slept inside a tent'], 'Hayat deneyimi sorarken Present Perfect ve \'ever\' (hiç) kullanılır. \'Sleep\' fiilinin üçüncü hâli \'slept\' olur.'),
   C('cv121', 'present_perfect', 'İki gündür hastayım.', ['I have been sick for two days', 'I\'ve been sick for two days', 'I have been ill for two days', 'I\'ve been ill for two days', 'I have been sick for 2 days', 'I\'ve been sick for 2 days', 'I have been ill for 2 days', 'I\'ve been ill for 2 days'], 'Geçmişte başlayıp şimdi de süren durumlar için Present Perfect (have/has been) kullanılır. Süre belirtirken \'for\' (for two days) eklenir.'),
   C('cv122', 'past_continuous', 'Dün öğleden sonra yağmur yağıyordu.', ['It was raining yesterday afternoon', 'Yesterday afternoon, it was raining', 'Yesterday afternoon it was raining'], 'Geçmişte belli bir zaman diliminde süren hava olaylarını anlatmak için Past Continuous (was + -ing) kullanılır.'),
@@ -175,11 +175,17 @@ export const CEVIRI = [
 // İngiliz ve Amerikan yazımı aynı kelimedir: ikisi de kabul edilir (realise = realize, colour = color).
 // Yalnız listedeki kelimeler eşlenir; "advise", "exercise" gibi tek yazımı olanlara dokunulmaz.
 const YAZIM = [
-  [/\b(real|organ|recogn|apolog|memor|special|critic|summar|emphas|priorit|modern|final|minim|maxim|util|general)is(e|es|ed|er|ers|ing|ation|ations)\b/g, '$1iz$2'],
-  [/\banalys(e|es|ed|ing)\b/g, 'analyz$1'],
-  [/\b(col|fav|flav|neighb|harb|behavi|hon|lab|hum|rum)our/g, '$1or'],
-  [/\b(cent|theat|lit|kilomet|centimet|met)re(s?)\b/g, '$1er$2'],
-  [/\b(travel|cancel|model|label)l(ed|ing|er|ers)\b/g, '$1$2'],
+  [/\b(real|organ|recogn|apolog|memor|special|critic|summar|emphas|priorit|modern|final|minim|maxim|util|general|civil|revital|conceptual|scrutin|jeopard|energ|fossil|author|visual|harmon|stabil|standard|optim|categor|character|symbol|sympath|mobil|local|social|normal|popular|central|neutral|industrial|commercial|legal|global)is(e|es|ed|er|ers|ing|ation|ations)\b/g, '$1iz$2'],
+  [/\b(anal|paral)ys(e|es|ed|ing)\b/g, '$1yz$2'],
+  [/\b(col|fav|flav|neighb|harb|behavi|hon|lab|hum|rum|tum|vap|od|arm|endeav|rig|vig|sav|splend)our/g, '$1or'],
+  [/\b(cent|theat|lit|kilomet|centimet|millimet|met|fib|calib)re(s?)\b/g, '$1er$2'],
+  [/\b(travel|cancel|model|label|fuel|signal|counsel|marvel)l(ed|ing|er|ers)\b/g, '$1$2'],
+  [/\b(defen|offen|preten|licen)ce(s?)\b/g, '$1se$2'],
+  [/\bpractis(e|es|ed|ing)\b/g, 'practic$1'],
+  [/\b(catalog|dialog|analog)ue(s?)\b/g, '$1$2'],
+  [/\b(fulfil|enrol|instil|distil)l(s|ment|ments)?\b/g, '$1$2'],
+  [/\b(instal|skil)l(ment|ments|ful|fully)\b/g, '$1$2'],
+  [/\bsceptic/g, 'skeptic'], [/\btyre(s?)\b/g, 'tire$1'], [/\baluminium\b/g, 'aluminum'], [/\bcheque(s?)\b/g, 'check$1'],
   [/\bgrey/g, 'gray'], [/\bjewellery\b/g, 'jewelry'], [/\bprogramme(s?)\b/g, 'program$1'],
   [/\b(learn|dream|burn)t\b/g, '$1ed'],
 ];
@@ -246,6 +252,14 @@ export function yakinCevap(verilen, kabuller, normalize, cumle) {
     if (tol && harfFarki(v, n) <= tol) return k;
   }
   return null;
+}
+
+// Kelime tekrarı: İngiliz/Amerikan yazımı aynı sayılır, küçük yazım hatası geçer ama başka bir kelime geçmez
+export function kelimeSonucu(verilen, kabuller, bilinen) {
+  const v = yazNormal(verilen);
+  if (kabuller.some(k => yazNormal(k) === v)) return { dogru: true, yakin: false };
+  const yakin = !!yazimHatasi(verilen, kabuller, yazNormal, false, bilinen);
+  return { dogru: yakin, yakin };
 }
 
 // Kabul listesinde olmayan cevap cümleye benziyor mu? Benziyorsa kişiye "seninki de doğru mu?" diye sorulur,

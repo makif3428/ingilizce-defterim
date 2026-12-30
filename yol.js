@@ -47,6 +47,8 @@ export function yolKur(ctx) {
     if (!q || MESLEKI_ALANLAR[c.konu]) return null;
     return KONULAR[c.konu] || String(c.konu).startsWith('gorev_') ? q : null;
   }
+  // gunluk.js'teki dinlemeGorevi ile aynı biçim (bu modül hiçbir şey içe almaz)
+  const dinlemeGorevi = id => /^din_(.+)_\d+$/.exec(id)?.[1];
   const okumaSev = c => OKUMA[String(c.soru_id).slice(3).replace(/_\d+$/, '')]?.sev;
   const dinlemeSev = c => { const q = SORU[String(c.soru_id).slice(3)]; return q ? konuSev(q) : null; };
 
@@ -58,6 +60,8 @@ export function yolKur(ctx) {
       if (c.konu === 'kelime') tur = 'kelime';
       else if (c.konu === 'okuma') { tur = 'okuma'; sev = okumaSev(c); }
       else if (c.konu === 'dinleme') { tur = 'dinleme'; sev = dinlemeSev(c); }
+      // Görev testindeki dinleme soruları (din_<görev>_<n>) Dinleme becerisine sayılır (arama tablosunda yoktur)
+      else if (String(c.soru_id).startsWith('din_')) { tur = 'dinleme'; sev = GOREV?.[dinlemeGorevi(c.soru_id)]?.sev; }
       else { const q = gramerSorusu(c); if (q) { tur = 'gramer'; sev = konuSev(q); } }
       if (tur) liste[tur].push({ dogru: !!c.dogru, s: sev ? sevSira(sev) : -1 });
     }

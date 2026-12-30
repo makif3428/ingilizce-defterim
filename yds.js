@@ -336,7 +336,7 @@ export function ydsKur(ctx) {
         if (d.cevap[q.id] === idx) delete d.cevap[q.id]; else d.cevap[q.id] = idx; // aynı şıkka tekrar basınca boşa döner
         kaydet(); goster();
       } }, sikIcerik(idx, c)));
-      ekrana(h('section', { class: 'yds-sayfa' }, ust('soru'),
+      ekrana(h('section', { class: 'yds-sayfa', 'data-odak': true }, ust('soru'),
         h('div', { class: 'ilerleme-cubuk' }, h('i', { style: `width:${(cevaplanan() / DENEME_SORU) * 100}%` })),
         parcaDugumu(q), soruMetniDugumu(q), h('div', { class: 'siklar' }, dugmeler),
         h('div', { class: 'btnler yds-gezin' },
@@ -355,7 +355,7 @@ export function ydsKur(ctx) {
         'aria-label': t('{0}. soru', [k + 1]), onclick: () => { d.i = k; kaydet(); goster(); } }, k + 1);
       // bölüm bölüm gruplar
       const gruplar = BOLUMLER.map(b => ({ b, k: Q.map((q, k) => [q, k]).filter(([q]) => q.bolum === b.id) })).filter(g => g.k.length);
-      ekrana(h('section', { class: 'yds-sayfa' }, ust('liste'),
+      ekrana(h('section', { class: 'yds-sayfa', 'data-odak': true }, ust('liste'),
         h('p', { class: 'soluk kucuk' }, t('{0} cevaplı · {1} boş · {2} işaretli', [cevaplanan(), bos, d.isaret.length])),
         ...gruplar.map(g => h('div', { class: 'yds-grup' }, h('div', { class: 'kucuk soluk' }, bolumAd(g.b.id)), h('div', { class: 'yds-izgara' }, g.k.map(([q, k]) => dugme(q, k))))),
         h('div', { class: 'yds-aciklama kucuk soluk' }, h('span', { class: 'yds-hucre dolu' }, ''), ' ' + t('cevaplı'), ' ', h('span', { class: 'yds-hucre isaretli' }, ''), ' ' + t('işaretli'), ' ', h('span', { class: 'yds-hucre' }, ''), ' ' + t('boş')),
