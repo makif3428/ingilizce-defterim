@@ -1,5 +1,5 @@
 // Görev testinin hesabı (ekrana dokunmaz, testli): tur kurma, atlama, puan. agac.js ve app.js kullanır.
-import { ceviriNormal, ceviriEsit, yazimHatasi } from './ceviri.js?v=11';
+import { ceviriNormal, ceviriEsit, yazimHatasi } from './ceviri.js?v=13';
 
 export const TUR_BOYU = 10;
 export const GECME_ORANI = 0.8;
