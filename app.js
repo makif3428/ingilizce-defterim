@@ -1407,7 +1407,9 @@ window.ingKopru = {
     const kayitli = SORU[q.id];
     // SBS gibi arama tablosunda olmayan sorular kaydedilir ama tekrar kutusuna girmez
     const soru = kayitli || { ...q, konu: q.konu || GOREV_KONU[gorev] };
-    cevapKaydet(soru, dogru, verilen, tekrar ? 'tekrar' : 'gorev', { kutusuz: tekrar || !kayitli });
+    // Görev testinde yalnız yanlışlar tekrar kutusuna girer (Akif, 2026-12-30); kutudaki soru eski kuralla ilerler.
+    // Doğru bilinen soru günlük turda yeni diye gelmez: yeniSorular() cevap geçmişine bakar.
+    cevapKaydet(soru, dogru, verilen, tekrar ? 'tekrar' : 'gorev', { kutusuz: tekrar || !kayitli, yalnizYanlis: true });
   },
   gorevSonuc(id, gecti, dogruSayisi, toplam) {
     if (!S.profil) return;

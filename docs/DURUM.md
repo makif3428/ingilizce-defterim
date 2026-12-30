@@ -15,6 +15,15 @@ Kod bilgisi `CLAUDE.md`'de; burada ne yapıldı, nerede kalındı ve sırada ne 
 - **Bilinen:** Beklenen cevapla neredeyse hiç ortak kelimesi olmayan doğru çeviri ("Don't worry" yerine "No problem") sorulmadan yanlış sayılır; çıkarsa kabul listesine eklenir. SBS sınavında alt menü hâlâ görünüyor.
 - **Açık işler:** #64 (dinleme soruları A1-A2'de canlıda; tutarsa B1 ve üstü), #15 (kalan maddeler; EGP'den farklı 22 görevin seviyesi Akif'in kararını bekliyor), #9 (eklenen kelimelere ses, planı hazır), #10 ve #11 (önce konuşulacak), #81 (yalnız depoda olmayan `ACIK-ISLER` dosyası kaldı).
 
+## 2026-12-30: hakem raporu, tekrar yükü ve gramer hatası (yerelde, canlıda değil)
+- **Durum:** `claude/hakem-kod-b98bff` dalında commit'li; push ve PR yok, Akif yerelde deneyecek. Migration yok.
+- **Tekrar [Akif]:** Bekleyen tekrar 30'u aşınca günlük turda yeni soru gelmez, 15 sorunun hepsi tekrar olur (`BIRIKME_ESIK`, `kutu.js`).
+- **Mezuniyet [Akif]:** 6. kutuda vadesi gelip ipucusuz bilinen gramer sorusu ve kelime bir daha sorulmaz (`sonraki` = 9999-12-31, şema aynı). Soru başka yerde yanlış yapılırsa 1. kutuya döner.
+- **Görev testi [Akif]:** Tekrar kutusuna yalnız yanlışlar girer. Doğru bilinen soru günlük turda yeni diye gelmez (cevap geçmişinden). Kutudaki kartlar silinmedi.
+- **Yeni kelime [Akif]:** Günde 5 (önce 10); eklenmiş kelimelerin tarihleri değişmedi.
+- **Gramer hatası [Akif]:** Çeviride özne-fiil uyumu ve a/an hatası "Benimki de doğruydu" sorulmadan yanlış sayılır (`kesinGramerHatasi`, `ceviri.js`); emin olunamayan cümlede yine sorulur.
+- **Açık:** Her gün 5 kelime eklenirse kelime yığını yine büyür (günlük turda 8 kelime sorulur).
+
 ## 2026-12-22: yerleştirme sınavında ek soru
 - **Sürümler:** `app.js?v=73`, `sbs-kural.js?v=1`, `sbs_sorular.js?v=7`, `agac.js?v=33`, `dil.js?v=8`, `sw.js` `defter-v43`. Migration yok.
 - **Kural [Akif]:** Bir seviyede 8'de 4 ya da 5 doğru sınırdır; o seviyeden 8 soru daha gelir (A1'de havuz küçük, 4), 16'da 10 ile geçilir. Kural `sbs-kural.js`'te, testli.

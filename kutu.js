@@ -31,7 +31,7 @@ export function kutuHesapla(eski, dogru, { profil, soru_id, konu, ipucu = 0, yal
     return { profil, soru_id, konu, kutu: 1, sonraki: gunEkleFn(1), yanlis_sayisi: 0, dogru_sayisi: 1, guncelleme: zaman };
   }
   if (dogru && yalnizYanlis) {
-    // YDS: ilk seferde doğru bilinen soru kutuya girmez, yalnız yanlışlar tekrar edilir
+    // YDS ve görev testi: ilk seferde doğru bilinen soru kutuya girmez, yalnız yanlışlar tekrar edilir
     return null;
   }
   if (!dogru) {
