@@ -12,6 +12,8 @@
 -- kendi_acti, yds; ing_pinler.kademe, son_hata), ing_yonetici_kilit tablosu ve migration'ların tanımladığı
 -- fonksiyonlar (ing_giris, ing_pin_kontrol, ing_yonetici_giris, ing_yonetici_dogrula, ing_yonetici_mi,
 -- ing_profil_olustur, ing_pin_ayarla vb.) burada YOKTUR; kaynak kısıtının güncel hâli de migration'dadır.
+-- 2026-12-30 migration'larının ekledikleri de burada yoktur: ing_yazmalar tablosu ve ing_yazma_kaydet,
+-- ing_kutular / ing_kelimeler üzerindeki eski kayıt tetikleyicileri, PIN'siz profil koruması.
 --
 -- Kapsam: yalnız `ing_` nesneleri (+ `ing-sesler` ses kovası). Aynı projedeki `odalar`, `oyun_fikirleri`
 -- başka bir uygulamanındır, burada yoktur. Veri (satır) yok: profil, PIN, şifre özeti, anahtar içermez.
