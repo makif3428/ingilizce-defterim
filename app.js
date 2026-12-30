@@ -8,17 +8,18 @@ import { KONULAR, SEVIYELER, TUM_SORULAR, SORU } from './sorular.js?v=21';
 import { SBS_SORULAR, BECERILER } from './sbs_sorular.js?v=8';
 import { SBS_YERLESTIRME, yerlestir } from './sbs-kural.js?v=1';
 import { ceviriNormal, ceviriEsit, yazNormal, kelimeSonucu, yakinCevap, yazimHatasi, bilinenKur, cumleyeBenziyor, kesinGramerHatasi } from './ceviri.js?v=13';
-import { OKUMALAR, OKUMA } from './okuma.js?v=9';
-import { DESTELER, DESTE } from './desteler.js?v=6';
-import { MESLEKI_ALANLAR, MESLEKI_SORULAR, MESLEKI_DESTELER } from './mesleki.js?v=5';
+import { OKUMALAR, OKUMA } from './okuma.js?v=10';
+import { DESTELER, DESTE } from './desteler.js?v=7';
+import { MESLEKI_ALANLAR, MESLEKI_SORULAR, MESLEKI_DESTELER } from './mesleki.js?v=6';
 import { GOREVLER, BOLUMLER } from './agac-veri.js?v=3';
 import { t, yuzdeYaz, dilLocale, dilAyarla, dilKod, dilSecimi, dilSecimiYaz, dilBelirle } from './dil.js?v=10';
 import { yolKur } from './yol.js?v=6';
 import { OTURUM_BOYU, kutuHesapla, kelimeKutusu, gunlukPay } from './kutu.js?v=2';
 import { enIyiSec, dikteSonucu } from './agac-test.js?v=3';
 import { KELIME_TURU, kelimeTuruBitti, gramerTuruBitti, yarimYaz, yarimOku, yarimKaldir, soruSeviyesi, okumaSirala, zayifGorev, dinlemeGorevi } from './gunluk.js?v=2';
-import { ydsKur } from './yds.js?v=6';
-import { yazmaKur } from './yazma.js?v=2';
+import { ydsKur } from './yds.js?v=7';
+import { ekranGecisi, tepki, say, konfeti } from './hareket.js?v=1';
+import { yazmaKur } from './yazma.js?v=3';
 import { sbsIstatistikKur } from './sbs-istatistik.js?v=1';
 import { karsilamaKur } from './karsilama.js?v=3';
 import { YENI_SORULAR } from './agac-sorular.js?v=15';
@@ -126,9 +127,12 @@ function h(etiket, ozellik = {}, ...cocuklar) {
   return el;
 }
 const ekrana = (...dugumler) => {
-  ana.replaceChildren(...dugumler);
+  ekranGecisi(ana, () => {
+    ana.replaceChildren(...dugumler);
+    document.body.classList.toggle('odak', !!ana.querySelector('.oturum-kapat, [data-odak]'));
+  });
+  ana.querySelectorAll('.seviye-buyuk').forEach(say);
   // Soru ekranında menü çekilir: çıkış, ekranın kendi kapatma düğmesidir
-  document.body.classList.toggle('odak', !!ana.querySelector('.oturum-kapat, [data-odak]'));
   window.scrollTo(0, 0);
 };
 function toast(metin, sure = 2600) {
@@ -873,13 +877,15 @@ function oturum({ baslik, sorular, kaynak, donus = { href: '#/', ad: t('Ana sayf
         kutu.append(h('div', { class: 'kural-kutu' }, h('b', {}, t('Kural: {0}', [konu.ad])), konu.kural));
       }
       geri.replaceChildren(kutu);
+      tepki(cevapAlani.querySelector('input, textarea'), dogru);
       devam.hidden = false; devam.focus();
     }
 
     let cevapAlani;
     if (q.t === 'mc') {
       const sira = q.yds ? q.c.map((_, idx) => idx) : karistir(q.c.map((_, idx) => idx));
-      const dugmeler = sira.map(idx => h('button', { class: 'sik', type: 'button', onclick: () => {
+      const dugmeler = sira.map(idx => h('button', { class: 'sik', type: 'button', onclick: e => {
+        e.currentTarget.classList.add('secilen');
         dugmeler.forEach((d, k) => { d.disabled = true; if (sira[k] === q.a) d.classList.add('dogru'); });
         if (idx !== q.a) dugmeler[sira.indexOf(idx)].classList.add('yanlis');
         sonuc(idx === q.a, q.c[idx]);
@@ -1450,7 +1456,7 @@ async function sayfaGorevKitabi() {
   const kap = h('div', { class: 'kitap-gomulu' });
   ekrana(h('section', {}, kap));
   try {
-    const { kitapAc } = await import('./agac.js?v=35');
+    const { kitapAc } = await import('./agac.js?v=36');
     if (kap.isConnected) kitapAc(kap, window.ingKopru);
   } catch (e) {
     console.error(e);
@@ -1853,6 +1859,7 @@ function kelimeTekrar({ enCok = 20, sonra = null, ust = '' } = {}) {
         h('p', { class: 'ornek-cevap' }, k.en, ' ', h('span', { class: 'soluk kucuk' }, '— ' + k.tr)),
         k.ornek ? h('p', { class: 'soluk', style: 'margin:0' }, k.ornek) : null,
         sesVar ? h('div', { class: 'btnler', style: 'margin-top:8px' }, sesDugmesi(k.en), k.ornek ? sesDugmesi(k.ornek, t('🔊 Örnek cümle')) : null) : null));
+      tepki(girdi, dogru);
       devam.hidden = false; devam.focus();
       seslendir(k.en, 0.92, true); // kendiliğinden çalan sesin yokluğu uyarı çıkarmaz; düğmeye basılırsa çıkar
     }
@@ -1944,6 +1951,7 @@ function sayfaDinle() {
         h('b', {}, tam ? (ipucu ? t('İpucuyla doğru!') : t('Doğru!')) : yakin ? t('Neredeyse tam! Küçük bir yazım farkı var.') : t('Cümle şuydu:')),
         h('p', { class: 'dikte' }, isaretli),
         !tam ? h('p', { class: 'kucuk soluk', style: 'margin:0' }, t('Kırmızı kelimeler senin yazdığında yok ya da farklı.')) : null));
+      tepki(girdi, dogru);
       devam.hidden = false; devam.focus();
     } }, girdi, ip.yazi, sesNotu, h('div', { class: 'btnler' }, kontrol, ip.dugme, atla));
     ekrana(h('section', {},
@@ -2115,9 +2123,10 @@ function sayfaOkuma(id) {
   const sorular = o.sorular.map((s, n) => {
     const sira = karistir(s.c.map((_, k) => k));
     const aciklama = h('div', { 'aria-live': 'polite' });
-    const dugmeler = sira.map(k => h('button', { class: 'sik', type: 'button', onclick: () => {
+    const dugmeler = sira.map(k => h('button', { class: 'sik', type: 'button', onclick: e => {
       if (cevaplar[n] !== null) return;
       cevaplar[n] = k;
+      e.currentTarget.classList.add('secilen');
       dugmeler.forEach((d, j) => { d.disabled = true; if (sira[j] === s.a) d.classList.add('dogru'); });
       if (k !== s.a) dugmeler[sira.indexOf(k)].classList.add('yanlis');
       cevapKaydet({ id: `ok_${o.id}_${n + 1}`, konu: 'okuma' }, k === s.a, s.c[k], 'okuma', { kutusuz: true });
@@ -2558,6 +2567,7 @@ function sbsSinav(D, devam = null) {
       S.profil.sbs_bekleme_gun ? h('p', { class: 'soluk kucuk ortala' }, t('Bir sonraki SBS {0} gün sonra açılacak.', [S.profil.sbs_bekleme_gun])) : null,
       h('div', { class: 'btnler' }, h('a', { class: 'btn tam', href: '#/' }, t('Ana sayfaya dön'))),
     ));
+    if (gecti && !reddedildi) konfeti(); // seviye atlandı
   }
   goster();
 }
