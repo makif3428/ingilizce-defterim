@@ -52,12 +52,11 @@ const bilinenKelimeler = () => (bilinenKume ||= bilinenKur(Object.values(SORU), 
 const hizliFetch = (url, ayar = {}) => {
   if (navigator.onLine === false) return Promise.reject(new TypeError('Failed to fetch'));
   const anahtarlar = tumAnahtarlar();
-  if (anahtarlar.length) {
-    const basliklar = new Headers(ayar.headers || {});
-    basliklar.set('x-ing-anahtar', anahtarlar.join(','));
-    ayar = { ...ayar, headers: basliklar };
-  }
-  return fetch(url, ayar);
+  const basliklar = new Headers(ayar.headers || {});
+  if (anahtarlar.length) basliklar.set('x-ing-anahtar', anahtarlar.join(','));
+  // Gönderim anındaki cihaz saati: sunucu, yanlış saatle damgalanmış kayıtları bununla düzeltir
+  if (String(url).includes('/rest/v1/')) basliklar.set('x-ing-saat', new Date().toISOString());
+  return fetch(url, { ...ayar, headers: basliklar });
 };
 const ANAHTAR_ON = 'ingDefter.anahtar.';
 function anahtarAl(id) {
@@ -68,6 +67,7 @@ function anahtarAl(id) {
 }
 const anahtarSil = id => localStorage.removeItem(ANAHTAR_ON + id);
 // Çıkış yapılan PIN'li profilin anahtarı, gönderilmemiş kayıtları gidince silinir (internetsiz çıkışta da).
+const yaziGonderilen = new Set(); // yazı yedeği sürerken anahtarı silinmeyecek profiller
 const CIKIS_LISTESI = 'ingDefter.cikisBekleyen';
 const cikisBekleyen = () => { try { return JSON.parse(localStorage.getItem(CIKIS_LISTESI) || '[]'); } catch { return []; } };
 const cikisListesiYaz = l => (l.length ? localStorage.setItem(CIKIS_LISTESI, JSON.stringify(l)) : localStorage.removeItem(CIKIS_LISTESI));
@@ -78,7 +78,7 @@ function anahtarYaz(id, data) {
 function cikisAnahtarlariniTemizle() {
   const guncel = kuyrukOku();
   const kalan = cikisBekleyen().filter(id => {
-    if (id === S.profil?.id || guncel.some(i => kuyrukProfili(i) === id)) return true;
+    if (id === S.profil?.id || yaziGonderilen.has(id) || guncel.some(i => kuyrukProfili(i) === id)) return true;
     anahtarSil(id); return false;
   });
   cikisListesiYaz(kalan);
@@ -1031,6 +1031,7 @@ async function profilSec(id) {
     return ekrana(h('div', { class: 'kart' }, h('h2', {}, 'Bir sorun oldu'), h('p', {}, String(err.message || err)),
       h('button', { class: 'btn', onclick: () => location.reload() }, t('Tekrar dene'))));
   }
+  YAZMA.esitle(); // cihazda birikmiş yazılar gitsin, öteki cihazdakiler gelsin (yalnız PIN'li profil)
   if (!S.profil.seviye) return seviyeSecEkrani();
   if (location.hash.startsWith('#/secim')) location.hash = '#/'; else yonlendir();
 }
@@ -1062,7 +1063,7 @@ function profilOlusturEkrani() {
   } },
     h('label', {}, 'Adın'), ad,
     h('label', {}, 'PIN (isteğe bağlı)'), pin, h('label', {}, 'PIN tekrar'), pin2,
-    h('p', { class: 'soluk kucuk' }, 'PIN koyarsan profiline yalnız bu PIN ile girilir; unutursan yöneticiye sor. Boş bırakırsan profil PIN\'siz açılır.'),
+    h('p', { class: 'soluk kucuk' }, 'PIN koyarsan profiline yalnız bu PIN ile girilir; unutursan yöneticiye sor. Boş bırakırsan profil PIN\'siz açılır: PIN\'i sonradan yalnız yönetici koyabilir, yazı yedeği de olmaz.'),
     mesaj, h('div', { class: 'btnler' }, btn));
   ekrana(h('section', { style: 'padding-top:6vh' },
     h('a', { href: '#/secim', class: 'kucuk', onclick: e => { e.preventDefault(); sayfaSecim(); } }, '← Profiller'),
@@ -2194,6 +2195,11 @@ function ilerlemeGorunumu(V) {
 // Profil sahibi kendi PIN'ini koyar ya da değiştirir (yönetici panelden yine görür)
 function pinKarti() {
   const p = S.profil;
+  // PIN'siz profile PIN'i yalnız yönetici koyar (sunucu da böyle denetler)
+  if (!p.pinli && !yoneticiAcik()) {
+    return h('div', { class: 'kart' }, h('h2', {}, '🔒 PIN'),
+      h('p', { class: 'soluk kucuk' }, t('Profilinde PIN yok. Başkası girmesin ve yazıların yedeklensin istersen yöneticiden PIN iste.')));
+  }
   const pinAlani = ad => h('input', { type: 'password', inputmode: 'numeric', pattern: '[0-9]*', maxlength: '4', autocomplete: 'off', 'aria-label': ad, placeholder: ad });
   const eski = p.pinli ? pinAlani(t('Şu anki PIN')) : null;
   const yeni = pinAlani(t('Yeni PIN')); const tekrar = pinAlani(t('Yeni PIN (tekrar)'));
@@ -2220,6 +2226,7 @@ function pinKarti() {
     p.pinli = true;
     const yerel = S.profiller?.find(x => x.id === p.id); if (yerel) yerel.pinli = true;
     try { localStorage.setItem(PROFILLER_ANAHTAR, JSON.stringify(S.profiller)); } catch { /* yok say */ }
+    YAZMA.esitle(); // PIN konunca yazı yedeği başlar
     const yeniKart = pinKarti(); kart.replaceWith(yeniKart);
     const m = yeniKart.querySelector('[role=status]'); m.className = 'kucuk basari';
     m.textContent = ilk ? t('PIN kondu. Bundan sonra bu profile girerken PIN sorulacak.') : t('PIN değişti. Diğer cihazlarda yeni PIN\'i girmen gerekecek.');
@@ -2233,6 +2240,10 @@ function pinKarti() {
 // Profil sahibi kendi profilini kaldırır. Veri silinmez; yönetici geri getirebilir ya da tamamen silebilir.
 function kaldirKarti() {
   const p = S.profil;
+  if (!p.pinli && !yoneticiAcik()) {
+    return h('div', { class: 'kart' }, h('h2', {}, t('Profili kaldır')),
+      h('p', { class: 'soluk kucuk' }, t('PIN\'siz profili yalnız yönetici kaldırabilir.')));
+  }
   const mesaj = h('p', { class: 'kucuk hata', role: 'status' });
   const pin = p.pinli ? h('input', { type: 'password', inputmode: 'numeric', pattern: '[0-9]*', maxlength: '4', autocomplete: 'off', placeholder: 'PIN', 'aria-label': 'PIN' }) : null;
   const onayAlani = h('div', { class: 'pin-form', hidden: true },
@@ -2278,17 +2289,18 @@ function verimKarti() {
     const { data, error } = await hepsiniCek(() => sb.from('ing_cevaplar').select('soru_id,konu,dogru,verilen,kaynak,zaman')
       .eq('profil', S.profil.id).order('zaman', { ascending: false }).order('id', { ascending: false }));
     if (error) return toast(agHatasi(error) ? t('Tüm cevapları indirmek için internet gerekli') : t('Cevaplar alınamadı'));
+    const yazilar = await YAZMA.disaAktar();
     indir(`ingilizce-defterim-${ad()}.json`, JSON.stringify({
       uygulama: t('İngilizce Defterim'), surum: 1, indirme: new Date().toISOString(),
       profil: { ad: S.profil.ad, seviye: S.profil.seviye, gunluk_hedef: S.profil.gunluk_hedef },
-      kelimeler: S.kelimeler.map(temizle), cevaplar: data, kutular: [...S.kutular.values()].map(temizle),
+      kelimeler: S.kelimeler.map(temizle), cevaplar: data, kutular: [...S.kutular.values()].map(temizle), yazilar,
     }, null, 2), 'application/json');
   };
   const hucre = x => '"' + String(x ?? '').replace(/"/g, '""') + '"';
   const csv = () => indir(`kelimelerim-${ad()}.csv`, '\ufeff' + [[t('English'), t('Türkçe'), t('Örnek cümle')], ...S.kelimeler.map(k => [k.en, k.tr, k.ornek])]
     .map(r => r.map(hucre).join(',')).join('\r\n'), 'text/csv;charset=utf-8');
   return h('div', { class: 'kart' }, h('h3', {}, t('Verilerim')),
-    h('p', { class: 'soluk kucuk' }, t('Kendi verini cihazına indir. JSON tüm kayıtlarını (kelimeler, cevaplar, tekrar kutuları) içerir; CSV kelimelerini Excel ya da Anki ile açmanı sağlar.')),
+    h('p', { class: 'soluk kucuk' }, t('Kendi verini cihazına indir. JSON tüm kayıtlarını (kelimeler, cevaplar, tekrar kutuları, yazılar) içerir; CSV kelimelerini Excel ya da Anki ile açmanı sağlar.')),
     h('div', { class: 'btnler' },
       h('button', { class: 'btn ikincil', type: 'button', onclick: json }, t('Tüm verimi indir (JSON)')),
       h('button', { class: 'btn ikincil', type: 'button', onclick: csv, disabled: !S.kelimeler.length }, t('Kelimelerimi indir (CSV)'))));
@@ -2802,7 +2814,7 @@ const YDS = ydsKur({ yuklendi: () => { bilinenKume = null; }, S, h, ekrana, toas
   ekliSayi: d => { const ekli = ekliCiftler(); return d.kelimeler.filter(k => ekli.has(ciftAnahtar(k[0], k[1]))).length; } });
 
 // ---------- yazma ve mülakat (yazma.js) ----------
-const YAZMA = yazmaKur({ S, h, ekrana, toast, sevSira, SEVIYELER, sesDugmesi, t });
+const YAZMA = yazmaKur({ S, h, ekrana, toast, sevSira, SEVIYELER, sesDugmesi, t, sb });
 
 // ---------- yönetici: SBS istatistikleri (sbs-istatistik.js) ----------
 const SBS_ISTAT = sbsIstatistikKur({ h, sb, hepsiniCek, satirCubuk, konuAdi, SBS_SORULAR, BECERILER, SEVIYELER, SBS_GECME });
@@ -2901,6 +2913,7 @@ document.getElementById('degistir').addEventListener('click', async () => {
   menuKapat({ gecmis: false, odak: false });
   const id = S.profil?.id;
   localStorage.removeItem(PROFIL_ANAHTAR);
+  const yazi = YAZMA.esitle(); // S.profil boşalmadan başlar
   S.profil = null; dilUygula();
   if (gecmiste) location.replace('#/secim'); else location.hash = '#/secim';
   // Aynı cihazı kullanan biri başka profile PIN'siz geçemesin: anahtar unutulur.
@@ -2908,6 +2921,9 @@ document.getElementById('degistir').addEventListener('click', async () => {
   // Profil listesi internetsiz yüklenemediyse anahtarın varlığı PIN'li olduğunu gösterir.
   if (id && (S.profiller.find(p => p.id === id)?.pinli || localStorage.getItem(ANAHTAR_ON + id))) {
     cikisListesiYaz([...new Set([...cikisBekleyen(), id])]);
+    yaziGonderilen.add(id);
+    await yazi;
+    yaziGonderilen.delete(id);
     if (kuyrukOku().length) await kuyruguGonder();
     cikisAnahtarlariniTemizle();
   }
