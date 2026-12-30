@@ -1,7 +1,8 @@
 // Görev testindeki dinleme soruları (#64): tur kurma, atlama, puan hesabı ve dikte karşılaştırması.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { yukle } from './yardimci.mjs';
+import { createHash } from 'node:crypto';
+import { yukle, oku } from './yardimci.mjs';
 
 const { turKur, sonucEkle, soruAtla, testSonucu, enIyiSec, dikteSonucu } = await yukle('agac-test.js');
 const { DINLEME_SORULARI } = await yukle('agac-dinleme.js');
@@ -80,4 +81,31 @@ test('dikte: kısaltma ve küçük yazım hatası geçer, başka kelime geçmez'
   assert.ok(dikteSonucu(q, 'she is washng the dirty cups', new Set()).dogru);
   assert.ok(!dikteSonucu(q, 'she is washing the dirty cup', new Set(['cup'])).dogru);
   assert.ok(!dikteSonucu(q, 'he is washing the dirty cups', new Set(['he'])).dogru);
+});
+
+const { GOREVLER } = await yukle('agac-veri.js');
+const ileri = GOREVLER.filter(g => g.sev === 'B1' || g.sev === 'B2');
+
+test('B1-B2: her görevde 2 anlama + 1 dikte, anlama sesi birkaç cümlelik', () => {
+  for (const g of ileri) {
+    const q = DINLEME_SORULARI.filter(q => q.gorev === g.id);
+    assert.deepEqual(q.map(x => x.t).sort(), ['mc', 'mc', 'yaz'], g.id);
+    const [az, cok] = g.sev === 'B1' ? [2, 3] : [3, 4];
+    for (const x of q.filter(x => x.t === 'mc')) {
+      const n = x.ses.split(/[.?!]+(?:\s|$)/).filter(Boolean).length;
+      assert.ok(n >= az && n <= cok, `${x.id}: ${n} cümle`);
+    }
+    for (const x of q) assert.ok(x.ses.length <= 1500, `${x.id}: ses metni uzun`);
+  }
+  const idler = DINLEME_SORULARI.map(q => q.id);
+  assert.equal(new Set(idler).size, idler.length, 'yinelenen kimlik');
+});
+
+test('dinleme ses listesindeki her kayıt bir dinleme metni ve dosya adı metnin özeti', () => {
+  const metinler = new Set(DINLEME_SORULARI.map(q => q.ses));
+  const { cumleler } = JSON.parse(oku('docs/ses-bekleyen-dinleme.json'));
+  for (const c of cumleler) { // yükleme bitince liste boşaltılır
+    assert.ok(metinler.has(c.metin), c.metin);
+    assert.equal(c.dosya, createHash('sha256').update(c.metin.replace(/\s+/g, ' ').toLowerCase()).digest('hex') + '.mp3');
+  }
 });

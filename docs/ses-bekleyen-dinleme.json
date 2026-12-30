@@ -1,0 +1,560 @@
+{
+ "aciklama": "B1-B2 dinleme sorularının (agac-dinleme.js) seslendirilmeyi bekleyen metinleri. Biçim docs/ses-bekleyen.json ile aynı: her 'metin' Kokoro ile üretilir (ses af_heart, hız 0.95) ve ing-sesler kovasına 'dosya' adıyla yüklenir. Yükleme bitince 'cumleler' boşaltılır.",
+ "ses": "af_heart",
+ "hiz": 0.95,
+ "kova": "ing-sesler",
+ "cumleler": [
+  {
+   "metin": "We have already sent the final report to the client, haven't we? I checked my inbox twice this morning and could not find a confirmation message. Please check the shared folder before the afternoon meeting.",
+   "dosya": "125932092747cb5e279c302b476bd220930bab4209e9630404d5a39488d58da3.mp3"
+  },
+  {
+   "metin": "Hi, I am calling about tonight's dinner at the Italian restaurant. You don't eat seafood, do you? I want to ask the kitchen to prepare a separate starter for you before we arrive.",
+   "dosya": "46aafa7acb3226e7c526e14558e56927f3cc2b33e3f1b596ac4ad79ff43517c2.mp3"
+  },
+  {
+   "metin": "Your sister doesn't drink black coffee, does she?",
+   "dosya": "51820e2de286eebba9bea03e2ac03938f4ac01a2c8af27829f23fd01d279a4c8.mp3"
+  },
+  {
+   "metin": "Hello, I just got off the train with two heavy suitcases. Do you know how far the nearest taxi rank is from the north exit? I really do not want to walk across the square in this rain.",
+   "dosya": "9a2240610ff091a898f2f381f7a97b2d1322761d2a3eff86aed7eed44ed2a45d.mp3"
+  },
+  {
+   "metin": "Excuse me, I missed the first ten minutes of today's class because of traffic. I wonder if the teacher explained when we have to submit our essays. I want to finish mine before the weekend.",
+   "dosya": "1b9a4d49ab62da37b2d678efb4826b376a780a2e750037d1832a626dea92b544.mp3"
+  },
+  {
+   "metin": "Could you tell me when the library opens?",
+   "dosya": "f17f6351f296dad839f9268bdcdff98fc319b7fc51ec0109924e57bcf5c35ff5.mp3"
+  },
+  {
+   "metin": "I used to drive to the office every morning, and the traffic always put me in a bad mood. Since we moved closer to the underground line, I have been taking the train instead. Now I actually enjoy reading a chapter of my book on the way.",
+   "dosya": "c00108a8ec059ed563dfd723525d92531e095f334a16c26a9b49e22f024168ba.mp3"
+  },
+  {
+   "metin": "People are surprised when they see all the spicy dishes I cook now. I didn't use to eat anything with chilli when I was a student. Living abroad for three years completely changed my taste.",
+   "dosya": "8c538c77a9d039e28506e1be6fdd5cd4b076c42a7eaf9f0f1c3438b94514c9ad.mp3"
+  },
+  {
+   "metin": "My grandfather used to live near the mountains.",
+   "dosya": "42de741b831217b2eb3e8710819b5fb314537bbcd2c33ba2b9d2e24382acaab2.mp3"
+  },
+  {
+   "metin": "When I first moved to this city, I used to dread the crowded trains every morning. Now, after three years, I am completely used to standing for forty minutes on my way to the office. In fact, I usually listen to a podcast and barely notice the noise anymore. My new colleague still complains about the commute, though I tell him it gets easier with time.",
+   "dosya": "89d39ba70688de371dcc8f3b7647fde499a63a7ad2409843ec8998576a0580c0.mp3"
+  },
+  {
+   "metin": "Hi, I am calling to let you know I cannot make it to dinner tonight because of my new hospital schedule. I used to work regular daytime hours at my old clinic, so I am still getting used to sleeping during the afternoon. Honestly, my body has not adjusted yet and I feel exhausted before every shift. Let us catch up next Sunday when I finally have a full day off.",
+   "dosya": "7d2cd6c630352d46f12a1439c94bea5c4a5d1ed620319c0ab8b62c44964c5f06.mp3"
+  },
+  {
+   "metin": "She is used to working late on Fridays.",
+   "dosya": "ae8dc0c6051230f8b9b8bd7823edd72f024fac0bab311a080ffb90014652738b.mp3"
+  },
+  {
+   "metin": "Hi, I am calling to give you a quick update on the website redesign. Our designer has already finished the home page, and we have just uploaded the new photos. However, the client hasn't approved the final budget yet, so we cannot launch today.",
+   "dosya": "824346c8d938ca9f5a1bb28529063573381feb4fcc5431ba7b668126069b57c8.mp3"
+  },
+  {
+   "metin": "My sister has worked at the city hospital since 2019, and she still loves her team. Before that, she spent two years at a small clinic in another town. Next month she is finally getting promoted to head nurse.",
+   "dosya": "4b1cce3988485b9a96b925d9fb3e91cbfcbe44799abb9f5e9bb6a9888f329155.mp3"
+  },
+  {
+   "metin": "The students haven't finished the project yet.",
+   "dosya": "fa4b43af9e992b026c34bc5c038c68600e4f42a53dc3a3a420facaa2a9c101d3.mp3"
+  },
+  {
+   "metin": "I lost my office keys on Tuesday, so I had to ask security to let me in. Luckily, I have found a spare set in my desk drawer this morning. At least I will not need to pay for a replacement.",
+   "dosya": "9ea50f44ffd7373bd7eb65f1842d6a9fae6bf9ef30466fddddc2d45f7620fd4c.mp3"
+  },
+  {
+   "metin": "My colleague has visited Japan three times for business conferences. She went there for the first time five years ago when she joined our department. This year she is hoping to go back for a holiday instead of work.",
+   "dosya": "72b8efdb1faef14474293cdf9917350e19f0c9d2ae5ba6510bd9b7e25d1b3825.mp3"
+  },
+  {
+   "metin": "The workers have painted three rooms this month.",
+   "dosya": "4b5fcb375cc2798d38ed96102a44a01692e65678d57852c2f00041f7a4b209c5.mp3"
+  },
+  {
+   "metin": "Sorry I couldn't answer earlier, I have been painting the living room since nine o'clock. My hands are still covered in white paint, and I am only halfway done. I will call you back once I clean up the brushes.",
+   "dosya": "bcefe2b4ab1eb01fe9985aa425d2cdece94fde5d149ca702335a1777873acb80.mp3"
+  },
+  {
+   "metin": "You look exhausted, so why don't you take a proper break? You have been staring at those spreadsheets all afternoon without stepping away from your desk. Even a ten-minute walk outside will help you concentrate better.",
+   "dosya": "cc2ef9fd893219741df0b59fb14e6e29592b174c4cd27d8a79c3c9afc23faa8f.mp3"
+  },
+  {
+   "metin": "She's been learning Spanish since last winter.",
+   "dosya": "448a0896bde6ddb31914baa3c7a0aefaeee4c75ef20bce0b7025c37026bfd714.mp3"
+  },
+  {
+   "metin": "When I reached the station platform at six, the express train had already left. The station clerk told me the schedule changed last week. I ended up taking a slow local train and got home an hour late.",
+   "dosya": "3a8238ee32d95250b100542572d3ae00139f28d0c1b2a057286fb05012d0bc82.mp3"
+  },
+  {
+   "metin": "Our manager looked very relaxed during the presentation this morning. She had practised her slides three times the night before and fixed all the charts. That is why she answered every difficult question so calmly.",
+   "dosya": "80968b13d2e4bd5815b076707aa7ca62cec4d453f135bbbf64d4ac7147ec0038.mp3"
+  },
+  {
+   "metin": "The concert had already started when we arrived.",
+   "dosya": "059a38568a90c138171ea17383e30ca3dc1b0fa9b2a833dedf155782513c58d7.mp3"
+  },
+  {
+   "metin": "Whenever we visited my grandmother in the countryside, she would bake fresh apple pie in the morning. Afterwards, my cousins and I would walk down to the river and stay there until sunset. Those summer holidays are still my favourite memories.",
+   "dosya": "7098743dd1cd2749a3bcb53a13e958cc0ba80cbb89d5cc9a9f4cb0b226d1e51b.mp3"
+  },
+  {
+   "metin": "In my very first job, the office was quite small and informal. Every Friday afternoon, our boss would buy sandwiches for everyone and we would eat together in the garden. Now I work in a huge company where people barely talk at lunchtime.",
+   "dosya": "904de9df402378010ce08b3c5e4f190e46bfaa791b89f2056c2c965ef2243a3f.mp3"
+  },
+  {
+   "metin": "We would swim in the cold river every summer.",
+   "dosya": "7e57cb09c7ef227ca99c82cefc2e5c47cd7bf9feb591efab8b179d6da3aacdab.mp3"
+  },
+  {
+   "metin": "Oh no, I just realised we are completely out of milk and coffee. I am going to visit my parents this afternoon anyway, so I can pass by the supermarket on the way. Actually, wait a second, I will order them online right now so they arrive before lunch.",
+   "dosya": "bb4deb8acaa455bcb8d73a0a8671cc1a9bdfbe3eaabaec1f2391c569afd49099.mp3"
+  },
+  {
+   "metin": "Look at those dark storm clouds moving quickly toward the coast, and feel how strong the wind has become. It is definitely going to pour down in a few minutes. Please move all the garden chairs under the roof right away.",
+   "dosya": "0f8295512af57632d580a12cce8331124116059fd91e6112d1cacef6548adf18.mp3"
+  },
+  {
+   "metin": "She's going to study medicine next September.",
+   "dosya": "7b7507dbf08c9ebaddaa65edf024eee79edc578e8ee10920c07a8763c0a48fe6.mp3"
+  },
+  {
+   "metin": "Sorry I missed your call earlier, I was stuck in traffic. Please do not phone me between two and four tomorrow afternoon because I will be interviewing candidates for the marketing role. I should be back at my desk by four thirty, so we can go over the budget slides then. Just send me a quick text if anything urgent comes up before that.",
+   "dosya": "ff2d2ec29d2fdca9743e989e56b033642f4eeb26cf73610b1d28a03bc1063c27.mp3"
+  },
+  {
+   "metin": "I can hardly believe our flight finally leaves tonight after months of planning. This time tomorrow, instead of answering emails in a freezing office, I will be swimming in a warm sea. My boss asked if I could join a brief call on Thursday morning, but I politely reminded him I am taking a complete break. You will have to manage the weekly report without me until Monday.",
+   "dosya": "bc8cb660ace05f9904ff6631d5a73d9540131f58a0ab8f33497eca4b77138759.mp3"
+  },
+  {
+   "metin": "This time tomorrow we will be driving south.",
+   "dosya": "8c0a375ada33fab4468ac14f6cd7acc2dbbeef6ee1ab2b2a19663ee3ebf02dc1.mp3"
+  },
+  {
+   "metin": "I know the client wants to review the updated website before the weekend. We are still testing the payment page this morning, so it is not ready to launch right now. However, by five o'clock tomorrow afternoon, the team will have fixed every bug and uploaded the final version. You can safely schedule the client demonstration for Friday morning.",
+   "dosya": "f99c820590f981d24571f559c44632895c6f7266d2286a0818d93512c445aaaf.mp3"
+  },
+  {
+   "metin": "This semester has been surprisingly intense, especially with three essays due in the same month. By the time the library closes at ten tonight, I will have read all six chapters for tomorrow's seminar. I still need to write my summary notes on the bus in the morning, though. At least the hardest part of the assignment will finally be behind me.",
+   "dosya": "30e9c9cbc5f332efad4df7a6a1e0273a515835b255a9ab64de66be7637348ae8.mp3"
+  },
+  {
+   "metin": "They will have finished the project before Friday.",
+   "dosya": "afea65e5af8f4849c34417118cce30cadb8f416904b0c99c00723bd9686cdfdb.mp3"
+  },
+  {
+   "metin": "Attention all passengers waiting for the ferry to the island. Because of thick fog near the harbour, the afternoon departure might be delayed by thirty minutes. Please stay inside the terminal building until we make the next announcement.",
+   "dosya": "34c3838b7794fa0b6a3e8aacd3068b2e13f523164627d501300dbc9923a92951.mp3"
+  },
+  {
+   "metin": "Hi, thanks for inviting me to your birthday dinner on Saturday. I have a big family event earlier that day, so I may not be able to stay very long. Still, I could drop by around eight just to say hello and bring your gift.",
+   "dosya": "ec00f9e0a8172f5ded14fac9fb1377b7938a435ee22481f7d67b823a7bdfa9eb.mp3"
+  },
+  {
+   "metin": "The teacher might cancel the quiz tomorrow.",
+   "dosya": "0177b37eec0f609beb479fcd2f757cfa6e29082291c8ebc25f6caaea44e5bf7d.mp3"
+  },
+  {
+   "metin": "Look at our neighbour's flat across the street; all the curtains are closed and the postbox is full of letters. They can't be at home right now. They must be visiting their relatives in the countryside again.",
+   "dosya": "4fcb08a0686e147e45cef85c144035ac4b6e68d88cb463d8cc66020cfa263768.mp3"
+  },
+  {
+   "metin": "Wait, that coat on the chair can't be our manager's because it is much too small for him. Besides, he only wears dark jackets to the office. It must be one of the visitors' coats from the morning tour.",
+   "dosya": "f3612603f867f837ffbcbc7debf9703dc63fffed557815865a61110b8898d1a1.mp3"
+  },
+  {
+   "metin": "You must be very tired after that long drive.",
+   "dosya": "e08ce34eb7ce9567b75ad2705499add0a4df8af63323cf0a0aeef9ebfe04b770.mp3"
+  },
+  {
+   "metin": "That is really strange, my sister's umbrella is still by the door, even though it was pouring outside all afternoon. She can't have walked to the station in this storm without taking it. I suppose our neighbour might have offered her a lift on his way to town. Either way, she must have left in a huge hurry because she forgot to turn off the hall light.",
+   "dosya": "1dc77acdb7dbef00611af23327660190ee08befb23b4f3a970bbe704d37733ec.mp3"
+  },
+  {
+   "metin": "Nobody has heard from our designer since the lunch break, and he missed the afternoon briefing completely. He must have fallen ill suddenly, because he has never skipped a client meeting without warning before. Wait, his laptop is still plugged in on his desk, so he cannot have gone home for the day. Let me check the quiet room downstairs in case he just needed to lie down.",
+   "dosya": "82e9b39b3d75cfeed460481264e9254a04e5c0136ceb0869886327259b48da9a.mp3"
+  },
+  {
+   "metin": "He must have forgotten his wallet at home.",
+   "dosya": "c0e2cc0cc61837ff62e0b05ec56b347dc0ade7b15721ff1282275cb01cca959d.mp3"
+  },
+  {
+   "metin": "We waited nearly an hour for a table at that popular restaurant last night. I should have booked a table on Wednesday when my sister reminded me. Next time I will definitely call ahead.",
+   "dosya": "51d1f7fb8cecb1beae75a9020d0a29afcac0923da66eece98802e7e5fbfec02e.mp3"
+  },
+  {
+   "metin": "Now our whole team has to stay late to fix the figures before tomorrow's audit. You shouldn't have sent that draft report to the director without checking the totals first. Please double-check every page before you email anything again.",
+   "dosya": "0550ad37f224312ee1f03216151dd605cae4b88fd34bda040bcfc9857361b01c.mp3"
+  },
+  {
+   "metin": "We should have left the house much earlier.",
+   "dosya": "f8759f6d14e31c8a33c60675fb6b664d388a095dabe6b25d99851acdb5e48125.mp3"
+  },
+  {
+   "metin": "I usually love strong coffee, especially early in the morning before work. However, the coffee at this new cafe near the station tastes really burnt. I think I will just order tea when I come back here.",
+   "dosya": "9b2a25ca34021a6acb534f2eefbb6f0a74861001d4e1f0e5b61ca1be38467444.mp3"
+  },
+  {
+   "metin": "In general, good advice is hard to find when you are starting a small business. Luckily, the advice my former manager gave me last year saved me from a huge financial mistake. I still follow his tips every month.",
+   "dosya": "7c982ded825fd4e06ea6848756547626e72cd1b7390468eab01a2cc5878ad807.mp3"
+  },
+  {
+   "metin": "Fresh vegetables and clean water keep people healthy.",
+   "dosya": "662f332f6183ee0acc34f45763cfb0f7d303c0b6bf119197f0e743da3b0c6153.mp3"
+  },
+  {
+   "metin": "We have very little time left before the train leaves, so we cannot stop for a proper meal. Still, I packed a few sandwiches and a little fruit in my backpack. We can share them once we find our seats.",
+   "dosya": "51ea8ffa987418bac1a0ab27b424c416a65b0bad3bb22c5fd924572e2728be37.mp3"
+  },
+  {
+   "metin": "Unfortunately, few students attended the optional workshop on Friday evening, so the room felt almost empty. Next term we will move it to a weekday afternoon instead. That way, at least a few more people from each class should be able to join.",
+   "dosya": "8b58086d24af9073120e675c918fcb52668fdcf9f17a5e5b959fbedd879b112a.mp3"
+  },
+  {
+   "metin": "We packed a few apples and a little cheese.",
+   "dosya": "3291e05754137eca856548b3a842d8575b73d9ca721e558587879606e5d4567a.mp3"
+  },
+  {
+   "metin": "We looked at two flats yesterday afternoon before making a decision. The one near the park isn't as spacious as the flat in the city centre, and it has a smaller kitchen. However, it is much quieter at night, so we chose the one by the park.",
+   "dosya": "d1b286c303dbad1446b4902e0f3d981f8b3c51a3be5b706be543070586b3bf0a.mp3"
+  },
+  {
+   "metin": "Everyone in my class was nervous about the speaking test this morning. Honestly, the exam wasn't as difficult as the practice papers we did last week. I think most of us will get higher scores than we expected.",
+   "dosya": "209e528e7712517bdbf19f35ec0c09115194c576fbb96304230dcafe50c7ba95.mp3"
+  },
+  {
+   "metin": "These shoes aren't as comfortable as my boots.",
+   "dosya": "7ce93dba9d742673bb9d3cdb14269a553397cd1d424529e65900bbe488ef8118.mp3"
+  },
+  {
+   "metin": "I tried to lift that wooden wardrobe up the stairs by myself, but it was simply too heavy to carry alone. Also, the hallway was not wide enough to turn the corner safely. We had to ask two neighbours to help us move it.",
+   "dosya": "b2c4632334cb50df759e52b93da85026a5abd15fd4b03c4a494ddbdd637a432c.mp3"
+  },
+  {
+   "metin": "Our department interviewed three candidates for the marketing role this week. The youngest applicant was very friendly, yet he was not experienced enough to lead an international team. In the end, we offered the position to someone who had worked abroad.",
+   "dosya": "77980776c93a78100c23223e07c0ac1183ad22ef38909bafbc7e08bc2da661b7.mp3"
+  },
+  {
+   "metin": "These boxes are too heavy to carry alone.",
+   "dosya": "51c12a385eea24dc3a53e56063faf96f55d913f2677e70ed1a096700794f3057.mp3"
+  },
+  {
+   "metin": "My two colleagues worked in separate rooms all morning because they both wanted quiet space. At lunchtime, they finally met in the kitchen and showed each other their new designs. They realised their ideas fit together much better than they expected.",
+   "dosya": "9f6856fabe8d0e1e7946bdbf5115dd84123270174c954642e4818fa4d106a49e.mp3"
+  },
+  {
+   "metin": "Everyone assumed I hired a professional decorator to redesign my kitchen. Actually, I painted the cupboards and put up all the shelves myself over two weekends. It took longer than a professional would take, yet I saved a lot of money.",
+   "dosya": "9e3b0b55b2bbcbfeeeab216c6b25fc05ef2006bf005253dd7093a24baf699d94.mp3"
+  },
+  {
+   "metin": "They helped each other move the large sofa.",
+   "dosya": "51bf72850042ff8fa8466d52efd458333c88f4db12b940b1ebcde504679e03a5.mp3"
+  },
+  {
+   "metin": "Although the hotel looked quite old from the outside, the rooms were spotless and the staff gave us a warm welcome. We had worried about the noisy street nearby, yet we slept peacefully every single night. I would happily stay there again on our next trip.",
+   "dosya": "6b753f09895a31c3d0af357d42fe86b3eec2009825abf2e199c625c69f7d67ed.mp3"
+  },
+  {
+   "metin": "Despite having a terrible headache all morning, I managed to finish the monthly budget report before lunch. My manager offered to give me an extra day, which was very kind of her. Still, I preferred to get it out of the way before the weekend.",
+   "dosya": "81307bc8850fd77661178d1fd6c094a859ed4f43f69213fa314367367c2ea05d.mp3"
+  },
+  {
+   "metin": "Despite the heavy traffic, everyone arrived very early.",
+   "dosya": "7a444bbed24bb811d4f5448a6b5a66ad3f73bf8af344cbd480ce310b5148f5eb.mp3"
+  },
+  {
+   "metin": "Our recent employee survey showed that most staff enjoy working from home three days a week. Moreover, productivity in the engineering department actually rose during the trial period. However, several new hires reported feeling isolated and struggling to get quick feedback. Therefore, we are keeping hybrid schedules while adding a mandatory team lunch every Tuesday.",
+   "dosya": "9b042392d6ef6b748cf4bc9cadb2e3cfe6f6dc5fbe3b33e142bc7c31b570cbd0.mp3"
+  },
+  {
+   "metin": "The flat near the park had huge windows and a freshly renovated kitchen. Moreover, the rent was surprisingly reasonable for such a central neighbourhood. However, the building has no lift and the apartment is on the fifth floor, which would be awful with heavy groceries. In the end, I decided to keep looking for something more practical.",
+   "dosya": "62ebda44a207d8c1cdaddffeb485483dd9e86ad65270c83a15a40184330a64b9.mp3"
+  },
+  {
+   "metin": "Therefore, we decided to cancel the outdoor event.",
+   "dosya": "e82c47cc7b2a0de464790500c371742568558336334d1a73488acc0a2aa891a1.mp3"
+  },
+  {
+   "metin": "On my drive home from the office, I stopped to buy some fresh bread at the corner bakery. I have actually stopped eating sweet pastries because my doctor asked me to cut down on sugar. Even so, a warm loaf of bread is hard to resist.",
+   "dosya": "603cb31502fae4f155c38ed0f420af195d35e069bc57bfb8ee3c2e0cb6717c5e.mp3"
+  },
+  {
+   "metin": "Hello, this is a quick message about the locked filing cabinet in our office. I remember locking the top drawer yesterday afternoon, so the spare key must be inside my desk. If the lock gets stuck again, try turning the handle gently to the left instead of forcing it.",
+   "dosya": "75bd5d1ef772917dddd14756d583b4ad756d0ce09d91a74f6579fa4c73656be2.mp3"
+  },
+  {
+   "metin": "My brother stopped drinking coffee last winter.",
+   "dosya": "44af3a0559cfaaba55259844a438cd32d79c85e766f2a1f40763a015b5dd7f1a.mp3"
+  },
+  {
+   "metin": "Attention passengers, the evening ferry to the island will leave on schedule unless the wind gets much stronger. You can keep your current ticket as long as you board before seven o'clock. Please bring a light jacket in case the temperature drops out on the water.",
+   "dosya": "7e3a04bd77d1fd06496c9fcb2fe29154ef698b41a8450b86104ba1ede752cd5b.mp3"
+  },
+  {
+   "metin": "You are welcome to borrow my laptop for your presentation tomorrow, as long as you return it before my evening class. I saved a backup copy of your slides on a memory stick in case the projector fails. Just call me if you need the password.",
+   "dosya": "63c0e1ebf3c55d2548365b4f00e0667d42246f34d7de277b0b428ee2bda845d9.mp3"
+  },
+  {
+   "metin": "You'll miss the train unless you hurry.",
+   "dosya": "19ab512636bc98919c3301f0609b7bb52eae74e4dd632d17207b3522300a19f8.mp3"
+  },
+  {
+   "metin": "I really like the apartment near the park, and if the rent were a bit lower, I would sign the contract today. Unfortunately, my current salary barely covers my monthly bills and transport costs. For now, I will have to stay in my small studio.",
+   "dosya": "cac5d839436648c2facda3122d4e77d7282e398d070721e137f35959da033be2.mp3"
+  },
+  {
+   "metin": "Thanks for telling me about the job offer at the design agency. If I were you, I would ask about flexible working hours before making a final decision. A higher salary sounds great, but a long daily commute can quickly make you exhausted.",
+   "dosya": "8cb27ea86af8f534355846b047dc399775b710a2b65fc70e001422015110e741.mp3"
+  },
+  {
+   "metin": "If I were you, I would take this job.",
+   "dosya": "aad6b25c01b9831872918acaa8dac0e95ca669a71d1d918ae9206786ecdb0247.mp3"
+  },
+  {
+   "metin": "What a stressful morning at the airport! If I had checked my email last night, I would have seen that the flight was moved two hours earlier. Instead, I arrived at the gate just as they were closing the doors and had to book a later ticket.",
+   "dosya": "a2144cc266565ab0a9161388e5a0b9e6dc2836035dd3fcac396af1e12fe98832.mp3"
+  },
+  {
+   "metin": "Our team lost the local quiz competition by just a single point last Friday. If our captain had not changed our final answer at the last second, we would have won the trophy. Nobody blamed him, though, because he carried us through the earlier rounds.",
+   "dosya": "02a168aa39bc6bc0a4f9ced068388e174483d36a7cac2393383ebf020c6fe42e.mp3"
+  },
+  {
+   "metin": "If we had left earlier, we would have arrived.",
+   "dosya": "9cfe69bade01173cc4143d0aca017191bcf54b69571bde500f8f614edaf0e8d7.mp3"
+  },
+  {
+   "metin": "Sometimes I wonder what my life would look like if I had accepted that transfer abroad five years ago. If I had taken that overseas post back then, I would be leading the regional sales team right now instead of handling routine accounts. On the other hand, my parents needed a lot of help during that period, and I am glad I stayed close to them. Looking back, I think staying was still the right choice for my family.",
+   "dosya": "428c28877a88ed3f3a826d7c6539983687d7c78ba7743a43752bb6510eb6a459.mp3"
+  },
+  {
+   "metin": "My friend invited me on a three-day sailing trip last weekend, and the photos look incredible. If I were not so terrified of deep water, I would have joined them without hesitation. Instead, I spent Saturday reorganising my bookshelf while they watched the sunset from the deck. Maybe I should take swimming lessons before next summer comes around.",
+   "dosya": "109012a0a3303772726369256e11402b0ff65043cb477f090e3091f30868a797.mp3"
+  },
+  {
+   "metin": "If she had studied law, she would be happier.",
+   "dosya": "eb1ba9b44929e62bf652d980b88c61f9a8b4f0f09ddb6aae93eb5c9d3dda10d8.mp3"
+  },
+  {
+   "metin": "I love my new colleagues, and the projects we handle are genuinely interesting. Still, I wish the office were closer to my apartment because spending ninety minutes on crowded trains every day drains all my energy. At least we can work from home on Fridays.",
+   "dosya": "8595a155d00ca13fb7b007534c06c6684881182e1aa98de54f450086decd41b8.mp3"
+  },
+  {
+   "metin": "Every time our international clients visit the branch, I sit quietly during the coffee breaks and just smile. If only I spoke French fluently, I could join their conversations instead of waiting for a colleague to translate. I have finally decided to sign up for an evening course next month.",
+   "dosya": "46400156c8943c84410425cec705ba2c671ed65359e497b9d41b2a9dc489e428.mp3"
+  },
+  {
+   "metin": "I wish my apartment had a sunny balcony.",
+   "dosya": "95c37606f4e8e5bf10029f8503da1dbab7a821464dc2d7fa7f00389626c15f1d.mp3"
+  },
+  {
+   "metin": "I finally picked up my used car from the mechanic today, and the repair bill was nearly half of what I paid for the vehicle. I really wish I had asked a qualified inspector to check the engine before signing the contract. The seller seemed so honest that I trusted his word completely. At least the brakes and tyres are safe now, so I can drive to work without worrying.",
+   "dosya": "c3e3187bd665cf041fb9f60f42c134ff459dd0b70f9f9a11c8fa6bb1ac7d61ea.mp3"
+  },
+  {
+   "metin": "Working in an open-plan office is usually fine, especially when everyone respects shared spaces. Lately, though, the colleague sitting opposite me has been taking personal phone calls on speaker right at his desk. I wish he would step into the corridor whenever he needs to argue with his bank or his landlord. I have started wearing noise-cancelling headphones, yet I can still hear almost every word.",
+   "dosya": "bbfc18e3d8d202f90274a9798362ac60ad9e0e1caaf66f71f34ddf9581c50f01.mp3"
+  },
+  {
+   "metin": "I wish I had booked the hotel earlier.",
+   "dosya": "8bb952703c0e8716b2502590b20e91210d496028d3e772322efbc449725a2426.mp3"
+  },
+  {
+   "metin": "We have two delivery vans at the warehouse, and the driver who usually covers the northern route is on holiday this week. Please make sure the new driver takes the white van which has a working cooling system. The blue one needs a repair before we can load fresh food into it.",
+   "dosya": "716b44f4ddb7d264e2edd1ee20c219a63edfcd83f3ff28155a8d8e61bfa2327e.mp3"
+  },
+  {
+   "metin": "The pharmacist who helped me this morning explained the side effects very clearly. She recommended a mild syrup which does not cause drowsiness during the day. I usually hate taking medicine at work, so that was a huge relief.",
+   "dosya": "87612ed6814613767e4bf3d823cc98ebc3631aa935afd627183cbf0368766610.mp3"
+  },
+  {
+   "metin": "The woman who runs this bakery makes fresh soup.",
+   "dosya": "f0bb96e3d9ddfea3799127031a54608129419d98801b19a43e422d455091560f.mp3"
+  },
+  {
+   "metin": "I finally finished the mystery novel you lent me last month, and I could not put it down near the end. The twist the author hid in the final chapter completely surprised me. I will bring it back to the office on Monday along with the magazine I borrowed earlier.",
+   "dosya": "bbf8f3b9b02cb4bae04cf7e6cb1c644bf92f0e6ecc3ff877cf32bf6d21ab7e11.mp3"
+  },
+  {
+   "metin": "Do not worry about the salad dressing; the recipe my aunt taught me takes only five minutes to prepare. Just make sure you use the olive oil we bought at the local market on Saturday. The bottle from the supermarket tastes far too sharp for this dish.",
+   "dosya": "eb7d44a948bc3c247626f0f91d0a624896a8a7e2a60b53cffcda8e27ca463141.mp3"
+  },
+  {
+   "metin": "The movie we watched yesterday was very funny.",
+   "dosya": "7e0390641c724927b4602301f558995ced917c3b29c2dbb04eb57e741b8a8c68.mp3"
+  },
+  {
+   "metin": "I ran into an old classmate whose daughter just started studying architecture at the same university we attended. We ended up chatting for an hour at the quiet coffee shop where we used to review our exam notes. It felt strange to see how little that place had changed.",
+   "dosya": "62160ade1752fa2bf3c198e6f0337d431f516059e160f65aff99a282c9ae7469.mp3"
+  },
+  {
+   "metin": "Attention shoppers, could the customer whose silver car is blocking the loading entrance please move it immediately? A delivery truck needs to reach the side gate where all fresh produce is unloaded. Thank you for your quick cooperation.",
+   "dosya": "51c18e63f8ce0878ee854cf53fd0c75a09eaa3f1fc67b1d6191e1e51f9bf1070.mp3"
+  },
+  {
+   "metin": "That is the village where my grandfather lived.",
+   "dosya": "2d4cbbc9b8782e63f65649aa00bd76cebdb1eb759f1ddcd022f6354ab8688b97.mp3"
+  },
+  {
+   "metin": "My eldest sister, who works as a marine biologist on the coast, is visiting us for three days next week. She is bringing her rescue dog, which has already learnt five new tricks this month. I need to move all my fragile plants to the high shelves before they arrive.",
+   "dosya": "6a2302ab1f76db757493db82aece13cde1ea7c858160fcb0d47d5709714eaeb6.mp3"
+  },
+  {
+   "metin": "The central library, which opened in the nineteen fifties, is closing for two weeks so workers can replace the heating pipes. During the closure, readers can return their books at the community hall across the street. Regular opening hours will resume on the first Monday of next month.",
+   "dosya": "80c8acb84b8e5d73e196e4c82da0a365bbe8b8ebe8b86834b2ce2c326ea51f23.mp3"
+  },
+  {
+   "metin": "My cousin, who teaches history, loves old maps.",
+   "dosya": "24d55740ee4e01a79377056e7faa86a9c3cd3615b72d719a8d2b5e6db736e4a8.mp3"
+  },
+  {
+   "metin": "Welcome to the historic clock tower, which was designed by a local carpenter over two hundred years ago. The wooden stairs inside are inspected every spring to keep visitors safe. Please hold the handrail firmly because the steps get quite narrow near the top.",
+   "dosya": "5ec4162e8354f93c16fadd14615153a044a994ef4cfafff2bbee2fb392d44b9a.mp3"
+  },
+  {
+   "metin": "Hi, I am calling from the customer service desk about your online order. Your parcel was delivered to your building reception desk at noon, and it was signed for by the security guard. Please check with them when you get home this evening.",
+   "dosya": "9fbdcba3f5ddc15da7f3f157288df0137d0cb4fa3ba93ae28c5e14000a601549.mp3"
+  },
+  {
+   "metin": "This wooden bridge was built many years ago.",
+   "dosya": "71e79642dff6468947911892fd686dccfa7d51f8677bc2acdcbe82fa6ab737f1.mp3"
+  },
+  {
+   "metin": "Attention all passengers waiting for the express service to the coast. Due to a fallen tree on the tracks, the north line has been closed for emergency inspections. All tickets for this journey will be accepted on the replacement buses departing from outside the main entrance. Passengers with heavy luggage must be assisted by station staff before boarding.",
+   "dosya": "1f88c66e846fc2137be7a25f9b47ba891d1cf21e162b9edab75dad08b078620f.mp3"
+  },
+  {
+   "metin": "Quick update for everyone on the third floor regarding the office network. The old server has already been replaced, so your shared folders should load much faster now. However, all company laptops must be restarted before five today so the new security patch can take effect. Any files that have not been saved properly could be lost during the automatic update tonight.",
+   "dosya": "3969023fb3d8c470cb341045da45c0df062987fc16993e29532ff62d206c02b7.mp3"
+  },
+  {
+   "metin": "The final report will be published next month.",
+   "dosya": "6ce42dd817a410604dfe301e889e9bd8a613e07334e75447548a841c22347e51.mp3"
+  },
+  {
+   "metin": "I spent half of Saturday waiting at the garage because I needed to have my car brakes checked before our mountain trip. While I was there, I also got the headlights adjusted since the left one was pointing too low. The mechanic said everything is safe to drive now.",
+   "dosya": "caeb37685cbc97804e576a29f177bda42faa972e2147223e83f8228d7db874ea.mp3"
+  },
+  {
+   "metin": "My kitchen ceiling started leaking after last week's storm, so I finally had the roof tiles replaced yesterday. My neighbour kindly offered to climb up and patch it himself, yet I preferred to hire a certified roofer for safety. Thankfully, the whole job took less than three hours.",
+   "dosya": "8e878bc41995e40128a29e6f2dd3e8e4430a9d516d4e671d191a8c3502006bb6.mp3"
+  },
+  {
+   "metin": "My sister had her laptop repaired last Monday.",
+   "dosya": "666173e10a2e8e947b638466bef245c3cba53859c11eab5f2fd98316492c851d.mp3"
+  },
+  {
+   "metin": "As we walk past the old stone library, you might notice the narrow wooden door hidden behind the ivy. It is said that a secret tunnel once connected this cellar to the river harbour two centuries ago. Historians have never found written proof of it, yet local residents still repeat the story proudly. It is also believed that several rare manuscripts were stored down there during the great fire.",
+   "dosya": "9562e7e0c1a30c1d8278a3a1d39a054d194021f09cfcdd1734ac89c871d1f283.mp3"
+  },
+  {
+   "metin": "Have you seen the business news this morning about our biggest competitor? It is widely reported that they are planning to close three regional branches before the end of the year. Their directors have refused to confirm the rumour officially so far. Even so, it is expected that several experienced engineers from their firm will start applying for jobs in our sector soon.",
+   "dosya": "75c4f01c09386dbac7cdfd88070b3068b4d3e4aa4bb2d8f9f858f45f0ef22242.mp3"
+  },
+  {
+   "metin": "It is believed that the village survived the flood.",
+   "dosya": "e17831bb333c642d93cb8bdd50f2a3ef14d78ec71ac5533304d99d12813e3e32.mp3"
+  },
+  {
+   "metin": "I just got off the phone with our landlord about the broken washing machine. He said the technician was busy all afternoon, so he would send someone first thing tomorrow morning. He also promised that he would cover the entire repair bill himself.",
+   "dosya": "49a00b6a516b0610cbb24267e4894e729d0b637c257d93baff6d54d2f07b6985.mp3"
+  },
+  {
+   "metin": "During the staff meeting earlier, our director told us that the training workshop was moving to the third floor. She explained that the main hall had become too noisy because of the construction outside. She added that everyone would receive the updated schedule by email before five o'clock.",
+   "dosya": "83cb87624f79415578122b7a8f9106b6382b12ae8f8f2a166c86ac9a889efc4d.mp3"
+  },
+  {
+   "metin": "He said he was tired after the long trip.",
+   "dosya": "49fd61500c7696d0784160a23f1669dabe49ebb969de8c9b8fc6695b62646813.mp3"
+  },
+  {
+   "metin": "I just got out of my second interview with the operations director, and it went better than I feared. She asked whether I had ever managed a remote team across different time zones. Then she asked why I wanted to leave my current employer after only two years. At the end, she told me to send two references by Thursday afternoon.",
+   "dosya": "ad754f87ac9a9f2db726e972c36277169f73110b0fce1970c9f8f8cc53c36f97.mp3"
+  },
+  {
+   "metin": "I finally saw the physiotherapist about my shoulder pain this morning. First, he asked if I spent long hours working on a laptop without a proper chair. When I admitted I often work from the sofa, he told me not to lift any heavy shopping bags for two weeks. He also asked me to try some gentle stretching exercises every morning before breakfast.",
+   "dosya": "04687f19f7712b5b5953737037aedec83e160ec12db276241ba7c45582429d2b.mp3"
+  },
+  {
+   "metin": "She asked if I had finished the report.",
+   "dosya": "213ab01f6d06f275f736f252cc5db5f2a5da6a57249c1b352cf1d5c46bf344a1.mp3"
+  },
+  {
+   "metin": "Could you do me a huge favour this weekend? My aunt is travelling for a wedding, and I promised to look after her energetic puppy while she is away. I just found out that I have to attend a Saturday seminar, so I need someone to stay with him for a few hours.",
+   "dosya": "9435645e80e7ca2de08fd380fc39686e0940cc6ab08ef87865f6869cf00ea694.mp3"
+  },
+  {
+   "metin": "Learning to play the guitar was much harder than I expected, and my fingers hurt constantly during the first two months. Several times I nearly gave up and put the instrument in the cupboard for good. I am glad I kept practising, because I can now play three full songs without stopping.",
+   "dosya": "405bde115616f13a3bd5eac06a3cc6171b145f631b2f6909f02c6cca658615bc.mp3"
+  },
+  {
+   "metin": "She looks after her younger brother every afternoon.",
+   "dosya": "4c3bf2cbf24f9619efea1797b986fcbb8ce4c20bd36cd21df95aa0c9544510f6.mp3"
+  },
+  {
+   "metin": "Before you leave the meeting room, please remember to switch the projector off and put the remote back in the drawer. Yesterday someone left it on all night, and the bulb overheated before our morning presentation. Also, if you printed any extra handouts, just pick them up from the table.",
+   "dosya": "e01e1c3c4bedd2802ce36a530ac00b22dfd6c8ace97365f7bbf9aec9fbaf1f9b.mp3"
+  },
+  {
+   "metin": "I received the new winter coat I ordered online, and I tried it on as soon as the box arrived. The sleeves felt slightly tight around my shoulders, so I decided not to keep it. I have already filled the return form out and dropped the parcel off at the post office.",
+   "dosya": "73a404b14268604d04ab48ab5d4abf6080667892f6f71aff8fadb722b46395be.mp3"
+  },
+  {
+   "metin": "Please turn it off before leaving the kitchen.",
+   "dosya": "c715aca206add6b4c724249d3170f8d78073f1618dd7bf1539e5c8f190ddc71a.mp3"
+  },
+  {
+   "metin": "Before you choose a topic for your final essay, please take your time and do some thorough research in the academic database. Last term, several students made the mistake of picking an idea that had very few reliable sources. Also, pay close attention to the formatting guidelines posted on the course page. You do not need to make a final decision until next Wednesday.",
+   "dosya": "45c41ba9ca9dbb37c43eab3032174052e0b72ae9e89235eac8e611618fc74956.mp3"
+  },
+  {
+   "metin": "I am really glad I decided to take advantage of the free workshop our company offered last month. At first I felt shy speaking in front of strangers, but the trainer encouraged everyone to make an effort during group discussions. I have already made noticeable progress with my presentation skills since then. Even my supervisor noticed how much calmer I sounded during yesterday's review.",
+   "dosya": "b0d48783c14e5acd05336b2c431cfb69822790a8130e67c5ca387f4cd360a659.mp3"
+  },
+  {
+   "metin": "We need to make a difficult decision today.",
+   "dosya": "6bb216d589ec65e9f7888eef2cc46470e70378e3d686abb63cbe37f278c93246.mp3"
+  },
+  {
+   "metin": "I had to ask the waiter to check our bill because I think he misunderstood my order. He was very polite and immediately apologised for the mistake, so I did not feel uncomfortable raising the issue. Honestly, it is unusual for this restaurant to get anything wrong.",
+   "dosya": "aaef111870d885bab8ed82f5f52bc2f2ec9b960329c888d7d8bd3a274af695b3.mp3"
+  },
+  {
+   "metin": "Our team leader rejected the first draft of the schedule because the deadlines were completely unrealistic. Asking two designers to finish an entire website in three days is simply impossible without making careless errors. We are meeting after lunch to draw up a more practical plan.",
+   "dosya": "2c1c36dcddd4f7616909dba98d32cdf8fa56961268d36b76d609fc97cfbc0028.mp3"
+  },
+  {
+   "metin": "My boss was unhappy with the incomplete report.",
+   "dosya": "3e77d18635088dd67f6beb488a484e91ef7089ff6a8909e19ad6bfcb8990f285.mp3"
+  },
+  {
+   "metin": "I am calling to thank your reception team for their kindness during my mother's stay at your clinic last week. She was anxious before the operation, yet the nurses gave such clear explanations that she calmed down immediately. Their careful attention to every tiny detail made a stressful situation much easier for our whole family. We are truly grateful for the professional care she received.",
+   "dosya": "11abfb40bcad8b1188f9abd17050b3dce5959264b4ea237c70b6d9390226a857.mp3"
+  },
+  {
+   "metin": "At first I doubted the usefulness of the new scheduling software our office introduced in January. Setting up the shared calendar required some patience, and the initial confusion slowed everyone down for a few days. Now, however, it has brought real improvement to our weekly planning and reduced double bookings completely. Honestly, I was amazed by how peaceful our Monday meetings have become.",
+   "dosya": "0f16a9292d675487563ca044d15e8b643a77c712074c810aabe80eb4888e51fd.mp3"
+  },
+  {
+   "metin": "Her kindness and careful preparation impressed the manager.",
+   "dosya": "2d99a638241f3568f9c25ce01a271041c631b4413465edec44a73e319edfb0e1.mp3"
+  },
+  {
+   "metin": "I heard a rumour in the kitchen that our designer cancelled yesterday's presentation at the last minute. Actually, it was the client who asked to postpone the meeting until next Tuesday. Our designer had already finished every single slide and even printed handouts for the boardroom. In fact, it was the sudden change in their budget that forced everyone to rethink the launch date.",
+   "dosya": "4ba5b72fbae5ac9f03e26162cd0e82dbce3339a5e6955f99b17d672b03898034.mp3"
+  },
+  {
+   "metin": "Everyone assumed we missed the ferry because we left the hotel too late this morning. The truth is that we arrived at the port with twenty minutes to spare. It was the wrong ticket at the check-in desk that cost us nearly half an hour. My brother had accidentally printed the return confirmation instead of the outbound booking.",
+   "dosya": "a88fa311bafdc1b0a8472d2c1e78f7dcb4c73a244107aeae83436bd28e4facde.mp3"
+  },
+  {
+   "metin": "It was my sister who found the passport.",
+   "dosya": "8ec8cd2743cdeca9e2c753d8021547a94f0a358877b1df75e44499329a5cace7.mp3"
+  }
+ ]
+}
