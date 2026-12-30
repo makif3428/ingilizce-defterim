@@ -1,17 +1,17 @@
 // Görevler: seviye > konu hattı > görev durağı (hat haritası). Ders, detaylı ders ve test tam ekran açılır.
 // Tek başına (agac.html) ya da sitenin Görevler sekmesinde (kitapAc, app.js) çalışır.
-import { t, dilKod } from './dil.js?v=9';
+import { t, dilKod } from './dil.js?v=10';
 import { KAYNAKLAR, BOLUMLER, GOREVLER } from './agac-veri.js?v=3';
-import { kilitKur } from './kilit.js?v=4';
+import { kilitKur } from './kilit.js?v=5';
 import { simge, simgeli } from './simge.js?v=1';
 import { ESLEME } from './agac-esleme.js?v=3';
-import { YENI_SORULAR } from './agac-sorular.js?v=14';
+import { YENI_SORULAR } from './agac-sorular.js?v=15';
 import { DERSLER } from './agac-dersler.js?v=7';
 import { DETAYLI_DERSLER } from './agac-detayli.js?v=7';
 import { DINLEME_SORULARI } from './agac-dinleme.js?v=1';
-import { turKur, sonucEkle, soruAtla, testSonucu, enIyiSec, dikteSonucu } from './agac-test.js?v=2';
-import { SEVIYELER, TUM_SORULAR } from './sorular.js?v=20';
-import { ceviriNormal, ceviriEsit, yazNormal, yakinCevap, yazimHatasi, bilinenKur, cumleyeBenziyor } from './ceviri.js?v=12';
+import { turKur, sonucEkle, soruAtla, testSonucu, enIyiSec, dikteSonucu } from './agac-test.js?v=3';
+import { SEVIYELER, TUM_SORULAR } from './sorular.js?v=21';
+import { ceviriNormal, ceviriEsit, yazNormal, yakinCevap, yazimHatasi, bilinenKur, cumleyeBenziyor, kesinGramerHatasi } from './ceviri.js?v=13';
 import { DESTELER } from './desteler.js?v=6';
 import { MESLEKI_DESTELER } from './mesleki.js?v=5';
 
@@ -387,7 +387,7 @@ function soruGoster(g, ts) {
       if (q.a.some(k => ceviriEsit(k, cevap))) return kaydetVeGoster(true, cevap, girdi);
       const yazim = ceviriYazim(q, cevap);
       if (yazim) return kaydetVeGoster(true, cevap, girdi, yazim);
-      if (!cumleyeBenziyor(cevap, q.a)) return kaydetVeGoster(false, cevap, girdi);
+      if (kesinGramerHatasi(cevap, q.a) || !cumleyeBenziyor(cevap, q.a)) return kaydetVeGoster(false, cevap, girdi);
       kararBekliyor = true;
       if (girdi) girdi.disabled = true;
       if (kontrolBtn) kontrolBtn.hidden = true;

@@ -327,3 +327,74 @@ export function yazimHatasi(verilen, kabuller, normalize, cumle, bilinen) {
   }
   return null;
 }
+
+// ---------- kesin gramer hatası (Akif, 2026-12-30) ----------
+// Özne-fiil uyumu ve a/an: bu hatalarda "Benimki de doğruydu" sorulmadan yanlış sayılır. Yalnız emin olunan
+// durum true döner: fiil çifti kabul cevaplarından doğrulanır, özne cümlenin (ya da because/when'li parçanın) başında olmalı
+// ("Does he go", "He can go", "made her cry", "that Emre submit" dışarıda kalır). Emin değilse kişiye sorulur.
+const TEKIL_OZNE = new Set(['he', 'she', 'it']);
+const COGUL_OZNE = new Set(['we', 'you', 'they']);
+const KISI_TEKIL = new Set('brother sister mother father mum mom friend teacher boss manager dog cat son daughter wife husband aunt uncle grandmother grandfather neighbour neighbor doctor man woman boy girl baby'.split(' '));
+const KISI_COGUL = new Set('brothers sisters parents friends teachers bosses managers dogs cats sons daughters children people men women boys girls grandparents neighbours neighbors'.split(' '));
+const BELIRTEC = new Set('a an the my your his her our their this that these those'.split(' '));
+const SIKLIK = new Set('always usually often sometimes never also still really'.split(' '));
+const BAGLAC = new Set(['because', 'but', 'when', 'while', 'if']);
+const SORU_SOZU = new Set(['what', 'where', 'when', 'why', 'how', 'who']);
+const YARDIMCI = new Set(['do', 'does', 'is', 'are', 'am', 'has', 'have']);
+const OZNE_OLMAZ = new Set('the a an my your his her our their this that these those i you we they he she it there here what who where when why how if but because while everyone'.split(' '));
+
+// Aynı fiilin iki çekimi mi (go/goes, study/studies, is/are, have/has, was/were)
+function cekimCifti(a, b) {
+  if (a === b) return false;
+  const grup = [['am', 'is', 'are'], ['was', 'were'], ['have', 'has']];
+  if (grup.some(g => g.includes(a))) return grup.some(g => g.includes(a) && g.includes(b));
+  const ucuncu = (y, u) => u === y + 's' || u === y + 'es' || (/[^aeiou]y$/.test(y) && u === y.slice(0, -1) + 'ies');
+  return ucuncu(a, b) || ucuncu(b, a);
+}
+// Fiil bu özneye uymuyor mu? tekil: he/she/it ya da tekil ad; yoksa I, we/you/they ya da çoğul ad
+function uymaz(ozne, tekil, fiil) {
+  if (fiil === 'was') return !tekil && ozne !== 'i';
+  if (fiil === 'were') return false; // "I wish he were" doğru olabilir
+  if (fiil === 'am') return ozne !== 'i';
+  if (fiil === 'is' || fiil === 'has' || fiil === 'does') return !tekil;
+  if (fiil === 'are') return tekil || ozne === 'i';
+  if (fiil === 'have' || fiil === 'do') return tekil;
+  // Öteki fiiller: çifti doğrulandığı için "-s" ile bitip bitmediği yeter ("goes"/"go", "misses"/"miss")
+  const ucuncu = /(?:[^s]s|sses)$/.test(fiil);
+  return ucuncu ? !tekil : tekil;
+}
+// Cümledeki özne + fiil çiftleri: [{ ozne, tekil, fiil }]; ozne karşılaştırma anahtarıdır ("my sister")
+function ozneFiil(k, adlar) {
+  const sonuc = [];
+  for (let i = 0; i < k.length; i++) {
+    if (i > 0 && !BAGLAC.has(k[i - 1])) continue;
+    let j = i, ozne = k[i], tekil = null;
+    if (TEKIL_OZNE.has(ozne)) { tekil = true; j++; }
+    else if (COGUL_OZNE.has(ozne) || ozne === 'i') { tekil = false; j++; }
+    else if (BELIRTEC.has(ozne) && (KISI_TEKIL.has(k[i + 1]) || KISI_COGUL.has(k[i + 1]))) { tekil = KISI_TEKIL.has(k[i + 1]); ozne += ' ' + k[i + 1]; j += 2; }
+    else if (adlar.has(ozne)) { tekil = true; j++; }
+    if (tekil === null) continue;
+    while (SIKLIK.has(k[j])) j++;
+    if (k[j]) sonuc.push({ ozne, tekil, fiil: k[j] });
+  }
+  // Soru: "Do he …", "Where is you …"
+  const y = SORU_SOZU.has(k[0]) ? 1 : 0, ozne = k[y + 1];
+  if (YARDIMCI.has(k[y]) && (TEKIL_OZNE.has(ozne) || COGUL_OZNE.has(ozne))) sonuc.push({ ozne: '?' + ozne, tekil: TEKIL_OZNE.has(ozne), fiil: k[y] });
+  return sonuc;
+}
+
+export function kesinGramerHatasi(verilen, kabuller) {
+  const v = ceviriNormal(verilen).split(' ');
+  const hepsi = kabuller.flatMap(k => okunuslar(k).map(x => x.split(' ')));
+  const ikili = (a, b) => hepsi.some(k => k.some((w, i) => w === a && k[i + 1] === b));
+  // a / an: kabul cevabı aynı kelimenin önünde öteki artikeli kullanıyor ("an historic" iki türlü de yazılır)
+  for (let i = 0; i < v.length - 1; i++) {
+    if ((v[i] === 'a' || v[i] === 'an') && !/^(histor|hotel)/.test(v[i + 1]) && !ikili(v[i], v[i + 1]) && ikili(v[i] === 'a' ? 'an' : 'a', v[i + 1])) return true;
+  }
+  // Özel adlar: kabul cevabının büyük harfle başlayan ilk kelimesi ("Defne plays")
+  const adlar = new Set(kabuller.map(k => /^[A-Z][a-z]+(?= )/.exec(k)?.[0].toLowerCase()).filter(a => a && !OZNE_OLMAZ.has(a)));
+  const dogrular = hepsi.flatMap(k => ozneFiil(k, adlar));
+  return ozneFiil(v, adlar).some(x => uymaz(x.ozne.replace('?', ''), x.tekil, x.fiil)
+    && !dogrular.some(d => d.ozne === x.ozne && d.fiil === x.fiil)
+    && dogrular.some(d => d.ozne === x.ozne && cekimCifti(x.fiil, d.fiil) && !uymaz(d.ozne.replace('?', ''), d.tekil, d.fiil)));
+}

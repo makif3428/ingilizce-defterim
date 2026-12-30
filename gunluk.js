@@ -1,5 +1,5 @@
 // Bugün sayfasının ve ilerlemenin saf hesapları: ekrana, saate ve ağa dokunmaz (testler tests/gunluk.test.mjs).
-import { OTURUM_BOYU } from './kutu.js?v=1';
+import { OTURUM_BOYU } from './kutu.js?v=2';
 
 // ---------- günün kelime ve gramer turu ----------
 export const KELIME_TURU = 8;

@@ -3,25 +3,25 @@
 const { createClient } = window.supabase;
 import { SUPABASE_URL, SUPABASE_KEY } from './config.js';
 import { simge, simgeli, simgeleriYerlestir } from './simge.js?v=1';
-import { kilitKur } from './kilit.js?v=4';
-import { KONULAR, SEVIYELER, TUM_SORULAR, SORU } from './sorular.js?v=20';
-import { SBS_SORULAR, BECERILER } from './sbs_sorular.js?v=7';
+import { kilitKur } from './kilit.js?v=5';
+import { KONULAR, SEVIYELER, TUM_SORULAR, SORU } from './sorular.js?v=21';
+import { SBS_SORULAR, BECERILER } from './sbs_sorular.js?v=8';
 import { SBS_YERLESTIRME, yerlestir } from './sbs-kural.js?v=1';
-import { ceviriNormal, ceviriEsit, yazNormal, kelimeSonucu, yakinCevap, yazimHatasi, bilinenKur, cumleyeBenziyor } from './ceviri.js?v=12';
+import { ceviriNormal, ceviriEsit, yazNormal, kelimeSonucu, yakinCevap, yazimHatasi, bilinenKur, cumleyeBenziyor, kesinGramerHatasi } from './ceviri.js?v=13';
 import { OKUMALAR, OKUMA } from './okuma.js?v=9';
 import { DESTELER, DESTE } from './desteler.js?v=6';
 import { MESLEKI_ALANLAR, MESLEKI_SORULAR, MESLEKI_DESTELER } from './mesleki.js?v=5';
 import { GOREVLER, BOLUMLER } from './agac-veri.js?v=3';
-import { t, yuzdeYaz, dilLocale, dilAyarla, dilKod, dilSecimi, dilSecimiYaz, dilBelirle } from './dil.js?v=9';
+import { t, yuzdeYaz, dilLocale, dilAyarla, dilKod, dilSecimi, dilSecimiYaz, dilBelirle } from './dil.js?v=10';
 import { yolKur } from './yol.js?v=6';
-import { ARALIK, OTURUM_BOYU, kutuHesapla, gunlukPay } from './kutu.js?v=1';
-import { enIyiSec, dikteSonucu } from './agac-test.js?v=2';
-import { KELIME_TURU, kelimeTuruBitti, gramerTuruBitti, yarimYaz, yarimOku, yarimKaldir, soruSeviyesi, okumaSirala, zayifGorev, dinlemeGorevi } from './gunluk.js?v=1';
+import { OTURUM_BOYU, kutuHesapla, kelimeKutusu, gunlukPay } from './kutu.js?v=2';
+import { enIyiSec, dikteSonucu } from './agac-test.js?v=3';
+import { KELIME_TURU, kelimeTuruBitti, gramerTuruBitti, yarimYaz, yarimOku, yarimKaldir, soruSeviyesi, okumaSirala, zayifGorev, dinlemeGorevi } from './gunluk.js?v=2';
 import { ydsKur } from './yds.js?v=6';
 import { yazmaKur } from './yazma.js?v=2';
 import { sbsIstatistikKur } from './sbs-istatistik.js?v=1';
 import { karsilamaKur } from './karsilama.js?v=3';
-import { YENI_SORULAR } from './agac-sorular.js?v=14';
+import { YENI_SORULAR } from './agac-sorular.js?v=15';
 import { ESLEME } from './agac-esleme.js?v=3';
 // Mesleki sorular ve desteler arama tablolarına girer (tekrar kutusu ve deste sayfası için)
 // ama genel havuza ve konu listesine girmez: yalnız Mesleki dil sayfasından çalışılır.
@@ -897,7 +897,7 @@ function oturum({ baslik, sorular, kaynak, donus = { href: '#/', ad: t('Ana sayf
         if (q.a.some(x => ceviriEsit(x, girdi.value))) return sonuc(true, girdi.value);
         const yakin = yazimHatasi(girdi.value, q.a, ceviriNormal, true, bilinenKelimeler());
         if (yakin) return sonuc(true, girdi.value, t('Neredeyse tam! Küçük bir yazım farkı var. Doğru yazımı: {0}', [yakin]));
-        if (!cumleyeBenziyor(girdi.value, q.a)) return sonuc(false, girdi.value);
+        if (kesinGramerHatasi(girdi.value, q.a) || !cumleyeBenziyor(girdi.value, q.a)) return sonuc(false, girdi.value);
         geri.replaceChildren(h('div', { class: 'geri-bildirim', style: 'background:var(--uyari-acik)' },
           h('b', {}, t('Bu cevap listemde yok. Örnek doğru cevap:')),
           h('div', { class: 'ornek-cevap' }, q.a[0]),
@@ -1450,7 +1450,7 @@ async function sayfaGorevKitabi() {
   const kap = h('div', { class: 'kitap-gomulu' });
   ekrana(h('section', {}, kap));
   try {
-    const { kitapAc } = await import('./agac.js?v=34');
+    const { kitapAc } = await import('./agac.js?v=35');
     if (kap.isConnected) kitapAc(kap, window.ingKopru);
   } catch (e) {
     console.error(e);
@@ -1725,7 +1725,7 @@ async function kelimeleriEkle(liste) {
 // Kelimeyi hemen listeye koyar, Supabase'e kuyrukla gönderir. liste: [[en, tr, ornek], …]
 // Bir güne en çok GUNLUK_YENI_KELIME kelime 1. kutuda vadeye girer: "Hepsini ekle" denince
 // yüzlerce kelime aynı gün düşmesin, fazlası sonraki günlere yayılır.
-const GUNLUK_YENI_KELIME = 10;
+const GUNLUK_YENI_KELIME = 5;
 function yeniKelimeGunleri(adet) {
   const dolu = {};
   for (const k of S.kelimeler) if ((k.kutu || 1) === 1 && k.sonraki >= bugun()) dolu[k.sonraki] = (dolu[k.sonraki] || 0) + 1;
@@ -1762,10 +1762,10 @@ function sayfaDeste(id) {
     h('h1', { style: 'margin-top:10px' }, d.ad),
     h('span', { class: 'rozet' }, d.sev), ' ', h('span', { class: 'soluk kucuk' }, t('{0}/{1} kelime eklendi', [d.kelimeler.length - kalan.length, d.kelimeler.length])),
     kalan.length ? h('div', { class: 'btnler', style: 'margin:14px 0' },
-      h('button', { class: 'btn', style: 'flex:1', onclick: e => ekle(kalan.slice(0, 10), e.target) }, kalan.length > 10 ? t('10 yeni kelime ekle') : t('Kalan {0} kelimeyi ekle', [kalan.length])),
+      h('button', { class: 'btn', style: 'flex:1', onclick: e => ekle(kalan.slice(0, GUNLUK_YENI_KELIME), e.target) }, kalan.length > GUNLUK_YENI_KELIME ? t('{0} yeni kelime ekle', [GUNLUK_YENI_KELIME]) : t('Kalan {0} kelimeyi ekle', [kalan.length])),
       kalan.length > 10 ? h('button', { class: 'btn ikincil', style: 'flex:1', onclick: e => ekle(kalan, e.target) }, t('Hepsini ekle ({0})', [kalan.length])) : null)
       : h('p', { class: 'kural-kutu', style: 'margin:14px 0' }, t('Bu destenin tüm kelimeleri kelimelerinde. Tekrar zamanı gelince karşına çıkacaklar.')),
-    h('p', { class: 'soluk kucuk' }, t('İpucu: Günde 10 yeni kelime idealdir. Eklediklerin "Kelime tekrarı"nda sorulur.')),
+    h('p', { class: 'soluk kucuk' }, t('İpucu: Günde {0} yeni kelime idealdir. Eklediklerin "Kelime tekrarı"nda sorulur.', [GUNLUK_YENI_KELIME])),
     h('div', { class: 'kart' }, h('ul', { class: 'liste deste-liste' }, d.kelimeler.map(k => {
       const var_ = ekli.has(ciftAnahtar(k[0], k[1]));
       return h('li', {},
@@ -1841,9 +1841,7 @@ function kelimeTekrar({ enCok = 20, sonra = null, ust = '' } = {}) {
       if (bitti) return; bitti = true;
       girdi.disabled = true; kontrol.hidden = true; bilmiyorum.hidden = true; ip.dugme.hidden = true;
       if (dogru) bildi++;
-      // Doğru: bir üst kutu. İpucuyla doğru: kutu aynı kalır. Yanlış: 1. kutu, yarın.
-      const kutu = dogru ? (ipucu ? Math.max(k.kutu || 1, 1) : Math.min((k.kutu || 1) + 1, 6)) : 1;
-      const sonraki = gunEkle(dogru ? ARALIK[kutu] : 1);
+      const { kutu, sonraki } = kelimeKutusu(k, dogru, { ipucu, bugunTarih: bugun(), gunEkleFn: gunEkle });
       Object.assign(k, { kutu, sonraki });
       yaz({ tip: 'kelime-tekrar', profil: S.profil.id, id: k.id, istemci_id: k.istemci_id, kutu, sonraki });
       // Kelime de cevap olarak kaydedilir (kaynak 'kelime', konu 'kelime'): günlük hedefe, seriye ve yarışa sayılır;
