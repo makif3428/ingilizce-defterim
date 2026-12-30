@@ -14,6 +14,7 @@ import { SEVIYELER, TUM_SORULAR } from './sorular.js?v=19';
 import { ceviriNormal, ceviriEsit, yazNormal, yakinCevap, yazimHatasi, bilinenKur, cumleyeBenziyor } from './ceviri.js?v=11';
 import { DESTELER } from './desteler.js?v=6';
 import { MESLEKI_DESTELER } from './mesleki.js?v=5';
+import { tamEkranGecisi, tepki, say, konfeti } from './hareket.js?v=1';
 
 // ---------- yardımcılar ----------
 function h(etiket, ozellik = {}, ...cocuklar) {
@@ -213,8 +214,10 @@ function tamEkran(g, { orta = null, sag = null, govde, alt = null, altKap = null
     h('div', { class: 'tam-ust' }, h('button', { type: 'button', class: 'kapat', 'aria-label': t('Kapat'), onclick: () => ekranKapat() }, simge('kapat')), orta || h('span', { class: 'bosluk-doldur' }), sag),
     h('div', { class: 'tam-govde' }, govde),
     altKap || (alt ? h('div', { class: 'tam-alt' }, alt) : null));
-  ekranKap.replaceChildren(pencere);
-  ekranKap.scrollTop = 0;
+  tamEkranGecisi(kok, ekranKap, () => {
+    ekranKap.replaceChildren(pencere);
+    ekranKap.scrollTop = 0;
+  });
   if (!pencere.contains(kok.activeElement)) pencere.focus({ preventScroll: true });
 }
 // Odak açık ekranın içinde kalır
@@ -290,7 +293,7 @@ function dersGoster(g, i) {
       class: 'sik',
       onclick: e => {
         const dogru = j === q.a;
-        e.currentTarget.classList.add(dogru ? 'dogru' : 'yanlis');
+        e.currentTarget.classList.add('secilen', dogru ? 'dogru' : 'yanlis');
         if (dogru) {
           siklar.querySelectorAll('.sik').forEach(b => { b.disabled = true; });
           ipucu.className = 'geri-bildirim dogru';
@@ -358,9 +361,11 @@ function soruGoster(g, ts) {
     if (atlaDugmesi) atlaDugmesi.hidden = true;
     if (girdi) girdi.disabled = true;
     if (kontrolBtn) kontrolBtn.hidden = true;
+    tepki(girdi, dogru);
     govde.querySelectorAll('.sik').forEach((b, yer) => {
       const i = sira[yer];
       b.disabled = true;
+      if (i === cevap) b.classList.add('secilen');
       if (i === q.a) b.classList.add('dogru');
       else if (i === cevap) b.classList.add('yanlis');
     });
@@ -528,6 +533,8 @@ function sonucGoster(g, ts) {
       gecti ? null : h('button', { type: 'button', class: 'bag', onclick: () => dersGoster(g, 0) }, t('Dersi gör')),
       h('button', { type: 'button', class: 'btn', onclick: () => (sonraki ? git(sonraki) : ekranKapat()) }, sonraki ? t('Sıradaki görev') : t('Görevlere dön'))),
   });
+  say(ekranKap.querySelector('.sonuc-sayi'));
+  if (gecti) konfeti(kok);
 }
 
 // Görevleri bir kapsayıcının içine kurar. Stiller gölge kökte (shadow DOM) kalır, sitenin stillerine karışmaz;
@@ -547,7 +554,7 @@ export function kitapAc(kapsayici, kopruNesnesi = null) {
   liste = h('div', { class: 'gorevler ciziliyor' });
   ekranKap = h('div', { class: 'ekran', hidden: '' });
   ekranKap.addEventListener('keydown', odakTuzagi);
-  const stil = h('link', { rel: 'stylesheet', href: 'agac.css?v=16' });
+  const stil = h('link', { rel: 'stylesheet', href: 'agac.css?v=17' });
   kok.replaceChildren(stil, liste, ekranKap);
   // Stil gelmeden konum hesaplanmaz
   if (hedef) { goreveGit(hedef, false); stil.addEventListener('load', () => kok.querySelector(`[data-gorev-id="${hedef}"]`)?.scrollIntoView({ block: 'center' }), { once: true }); } else ciz();

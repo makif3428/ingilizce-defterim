@@ -167,6 +167,7 @@ export function ydsKur(ctx) {
         if (cevaplandi) return; cevaplandi = true;
         const dogru = idx === q.a;
         dugmeler.forEach((d, k) => { d.disabled = true; if (k === q.a) d.classList.add('dogru'); });
+        dugmeler[idx].classList.add('secilen');
         if (!dogru) dugmeler[idx].classList.add('yanlis');
         if (dogru) dogruSay++; else { yanlislar.push(q); verilen[q.id] = idx; }
         gorulduYaz(q.id);
@@ -336,7 +337,7 @@ export function ydsKur(ctx) {
         if (d.cevap[q.id] === idx) delete d.cevap[q.id]; else d.cevap[q.id] = idx; // aynı şıkka tekrar basınca boşa döner
         kaydet(); goster();
       } }, sikIcerik(idx, c)));
-      ekrana(h('section', { class: 'yds-sayfa' }, ust('soru'),
+      ekrana(h('section', { class: 'yds-sayfa', 'data-soru': d.i }, ust('soru'),
         h('div', { class: 'ilerleme-cubuk' }, h('i', { style: `width:${(cevaplanan() / DENEME_SORU) * 100}%` })),
         parcaDugumu(q), soruMetniDugumu(q), h('div', { class: 'siklar' }, dugmeler),
         h('div', { class: 'btnler yds-gezin' },
