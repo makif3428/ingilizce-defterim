@@ -534,6 +534,27 @@ a.satir, button.satir { text-decoration: none; color: inherit; background: none;
   body.odak main { padding: 0 20px; } .odak .ilerleme-cubuk { margin-bottom: 7vh; } .odak .soru-metin { font-size: 1.75rem; }
   .toast { bottom: 32px; }
 }
+.sik.dogru { position: relative; padding-right: 46px; }
+.sik.secilen.dogru, .tepki-dogru { animation: zipla .34s ease-out; }
+.sik.yanlis, .tepki-yanlis { animation: salla .32s ease-in-out; }
+.tepki-dogru { padding-right: 46px !important; }
+.tik-uc { position: absolute; width: 50px; height: 40px; pointer-events: none; }
+.sik.dogru::before, .sik.dogru::after, .tik-uc::before, .tik-uc::after { content: ""; position: absolute; top: calc(50% - 1.5px); height: 3px; border-radius: 2px; background: var(--dogru); transform-origin: left center; transform: rotate(var(--aci)); animation: ciz .12s ease-out .08s backwards; }
+.sik.dogru::before, .tik-uc::before { --aci: 45deg; right: 25.5px; width: 8.5px; }
+.sik.dogru::after, .tik-uc::after { --aci: -45deg; right: 11px; width: 17px; margin-top: 6px; animation-duration: .18s; animation-delay: .19s; }
+@keyframes ciz { from { transform: rotate(var(--aci)) scaleX(0); } }
+@keyframes zipla { 35% { transform: translateY(-4px) scale(1.035); } 70% { transform: translateY(1px) scale(.995); } }
+@keyframes salla { 20% { transform: translateX(-7px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(2px); } }
+/* basma hissi: küçülür, yaylanarak döner */
+@media (prefers-reduced-motion: no-preference) {
+  .btn, .cip, .alt a, .alt button, .oturum-kapat, .pin-tus, .dinle-buyuk, .mikrofon, .yds-hucre, .yds-chip, .ses-kucuk, .ekle-kucuk, .sik, .satir, .durak, .menu-liste a, .menu-degistir, .profil-kart, .seviye-sec, .liste li > a, .mesleki-giris, .yds-baglanti, .yaris { transition: transform .26s cubic-bezier(.34, 1.9, .5, 1), background-color .15s; }
+  :is(.btn, .cip, .alt a, .alt button, .oturum-kapat, .pin-tus, .dinle-buyuk, .mikrofon, .yds-hucre, .yds-chip, .ses-kucuk, .ekle-kucuk):active:not(:disabled) { transform: scale(.94); transition-duration: .05s; }
+  :is(.sik, .satir, .durak, .menu-liste a, .menu-degistir, .profil-kart, .seviye-sec, .liste li > a, .mesleki-giris, .yds-baglanti, .yaris):active:not(:disabled) { transform: scale(.975); transition-duration: .05s; }
+}
+/* çıkan eski ekran (hareket.js): yalnız görüntü */
+.hayalet-ekran { position: fixed; inset: 0; z-index: 4; overflow: hidden; pointer-events: none; }
+.hayalet-ekran *, .hayalet-ekran *::before, .hayalet-ekran *::after { animation: none !important; transition: none !important; }
+body { overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 .odak .kart { border-top: 0; padding-top: 0; }
 .kart > .btn:last-child, .kart > a:last-child > .btn { margin-bottom: 4px; }

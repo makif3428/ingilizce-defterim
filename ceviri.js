@@ -30,12 +30,12 @@ export const CEVIRI = [
   C('cv19', 'future', 'Bu akşam ne yapacaksın?', ['What are you going to do tonight', 'What are you doing tonight', 'What are you going to do this evening', 'What are you doing this evening', 'What will you do tonight', 'What will you do this evening'], 'Plan sorusu: What are you going to do…'),
   C('cv20', 'future', 'Merak etme, kimseye söylemeyeceğim.', ['Do not worry I will not tell anyone', 'Do not worry I will not tell anybody'], 'Söz: won\'t + yalın fiil.'),
   // modals
-  C('cv21', 'modals', 'İngilizce konuşabiliyor musun?', ['Can you speak English'], 'Yetenek: Can you + yalın fiil.'),
-  C('cv22', 'modals', 'Burada sigara içmemelisin. (yasak)', ['You must not smoke here', 'You cannot smoke here', 'You mustn\'t smoke here', 'You can\'t smoke here'], 'Yasak: mustn\'t / can\'t.'),
+  C('cv21', 'modals', 'İngilizce konuşabiliyor musun?', ['Can you speak English', 'Do you speak English'], 'Yetenek: Can you + yalın fiil.'),
+  C('cv22', 'modals', 'Burada sigara içemezsin. (yasak)', ['You must not smoke here', 'You cannot smoke here', 'You mustn\'t smoke here', 'You can\'t smoke here'], 'Yasak: mustn\'t / can\'t.'),
   C('cv23', 'modals', 'Yarın erken kalkmak zorunda değilim.', ['I do not have to get up early tomorrow', 'I do not have to wake up early tomorrow', 'Tomorrow I do not have to get up early', 'Tomorrow I do not have to wake up early', 'I do not need to get up early tomorrow', 'I do not need to wake up early tomorrow', 'Tomorrow I do not need to get up early', 'Tomorrow I do not need to wake up early', 'I need not get up early tomorrow'], 'Gerek yok: don\'t have to.'),
   C('cv24', 'modals', 'Doktora gitmelisin.', ['You should go to the doctor', 'You should see a doctor', 'You should go to a doctor', 'You should go to the doctor\'s'], 'Tavsiye: should.'),
   // present_perfect
-  C('cv25', 'present_perfect', 'Hiç Paris\'e gittin mi?', ['Have you ever been to Paris', 'Have you ever been to Paris before', 'Have you been to Paris before', 'Have you ever visited Paris', 'Have you visited Paris before', 'Have you ever gone to Paris'], 'Deneyim: Have you ever been to…'),
+  C('cv25', 'present_perfect', 'Hiç Paris\'e gittin mi?', ['Have you ever been to Paris', 'Have you ever been to Paris before', 'Have you been to Paris before', 'Have you ever visited Paris', 'Have you visited Paris before'], 'Deneyim: Have you ever been to…'),
   C('cv26', 'present_perfect', 'Anahtarlarımı kaybettim. (hâlâ bulamadım)', ['I have lost my keys'], 'Sonucu şimdi önemli: have lost.'),
   C('cv27', 'present_perfect', '2020\'den beri burada yaşıyorum.', ['I have lived here since 2020', 'I have been living here since 2020'], 'since + başlangıç, present perfect.'),
   C('cv28', 'present_perfect', 'Henüz ödevimi bitirmedim.', ['I have not finished my homework yet', 'I have not done my homework yet', 'I have not finished my homework'], 'Olumsuz + yet (sonda).'),
@@ -147,7 +147,7 @@ export const CEVIRI = [
   C('cv116', 'future', 'Kapıyı ben açacağım.', ['I\'ll open the door', 'I will open the door', 'I\'ll answer the door', 'I will answer the door', 'I\'ll get the door', 'I will get the door'], 'O an verilen karar ve gönüllü olma durumlarında \'will\' (\'ll) + yalın fiil kullanılır. Konuşmada genellikle kısaltmalı \'I\'ll\' tercih edilir.'),
   C('cv117', 'future', 'Bu hafta sonu odamı boyayacağım. (planlandı)', ['I\'m going to paint my room this weekend', 'I am going to paint my room this weekend', 'This weekend I\'m going to paint my room', 'This weekend I am going to paint my room'], 'Önceden planlanmış işler için \'be going to + yalın fiil\' kullanılır. \'I\' öznesiyle \'I\'m going to\' (I am going to) olur.'),
   C('cv118', 'modals', 'Araba kullanamıyorum.', ['I can\'t drive', 'I cannot drive', 'I can\'t drive a car', 'I cannot drive a car', 'I am not able to drive', 'I don\'t know how to drive', 'I am not able to drive a car', 'I don\'t know how to drive a car', 'I am unable to drive'], 'Yetenek veya yapamama durumlarında \'can\'t\' (cannot) + yalın fiil kullanılır. İngilizcede \'drive\' tek başına araba kullanmak anlamına gelir.'),
-  C('cv119', 'modals', 'Bu akşam ders çalışmak zorundayım.', ['I have to study tonight', 'I have to study this evening', 'I must study tonight', 'I must study this evening', 'I\'ve got to study tonight', 'I\'ve got to study this evening', 'I need to study tonight', 'I need to study this evening', 'I have to study this night'], 'Zorunluluk anlatırken \'have to\' + yalın fiil kullanılır (\'must\' da doğrudur). \'bu akşam\' için \'tonight\' veya \'this evening\' denir.'),
+  C('cv119', 'modals', 'Bu akşam ders çalışmak zorundayım.', ['I have to study tonight', 'I have to study this evening', 'I must study tonight', 'I must study this evening', 'I\'ve got to study tonight', 'I\'ve got to study this evening', 'I need to study tonight', 'I need to study this evening'], 'Zorunluluk anlatırken \'have to\' + yalın fiil kullanılır (\'must\' da doğrudur). \'bu akşam\' için \'tonight\' veya \'this evening\' denir.'),
   C('cv120', 'present_perfect', 'Hiç çadırda uyudun mu?', ['Have you ever slept in a tent', 'Have you ever slept inside a tent'], 'Hayat deneyimi sorarken Present Perfect ve \'ever\' (hiç) kullanılır. \'Sleep\' fiilinin üçüncü hâli \'slept\' olur.'),
   C('cv121', 'present_perfect', 'İki gündür hastayım.', ['I have been sick for two days', 'I\'ve been sick for two days', 'I have been ill for two days', 'I\'ve been ill for two days', 'I have been sick for 2 days', 'I\'ve been sick for 2 days', 'I have been ill for 2 days', 'I\'ve been ill for 2 days'], 'Geçmişte başlayıp şimdi de süren durumlar için Present Perfect (have/has been) kullanılır. Süre belirtirken \'for\' (for two days) eklenir.'),
   C('cv122', 'past_continuous', 'Dün öğleden sonra yağmur yağıyordu.', ['It was raining yesterday afternoon', 'Yesterday afternoon, it was raining', 'Yesterday afternoon it was raining'], 'Geçmişte belli bir zaman diliminde süren hava olaylarını anlatmak için Past Continuous (was + -ing) kullanılır.'),
@@ -175,11 +175,17 @@ export const CEVIRI = [
 // İngiliz ve Amerikan yazımı aynı kelimedir: ikisi de kabul edilir (realise = realize, colour = color).
 // Yalnız listedeki kelimeler eşlenir; "advise", "exercise" gibi tek yazımı olanlara dokunulmaz.
 const YAZIM = [
-  [/\b(real|organ|recogn|apolog|memor|special|critic|summar|emphas|priorit|modern|final|minim|maxim|util|general)is(e|es|ed|er|ers|ing|ation|ations)\b/g, '$1iz$2'],
-  [/\banalys(e|es|ed|ing)\b/g, 'analyz$1'],
-  [/\b(col|fav|flav|neighb|harb|behavi|hon|lab|hum|rum)our/g, '$1or'],
-  [/\b(cent|theat|lit|kilomet|centimet|met)re(s?)\b/g, '$1er$2'],
-  [/\b(travel|cancel|model|label)l(ed|ing|er|ers)\b/g, '$1$2'],
+  [/\b(real|organ|recogn|apolog|memor|special|critic|summar|emphas|priorit|modern|final|minim|maxim|util|general|civil|revital|conceptual|scrutin|jeopard|energ|fossil|author|visual|harmon|stabil|standard|optim|categor|character|symbol|sympath|mobil|local|social|normal|popular|central|neutral|industrial|commercial|legal|global)is(e|es|ed|er|ers|ing|ation|ations)\b/g, '$1iz$2'],
+  [/\b(anal|paral)ys(e|es|ed|ing)\b/g, '$1yz$2'],
+  [/\b(col|fav|flav|neighb|harb|behavi|hon|lab|hum|rum|tum|vap|od|arm|endeav|rig|vig|sav|splend)our/g, '$1or'],
+  [/\b(cent|theat|lit|kilomet|centimet|millimet|met|fib|calib)re(s?)\b/g, '$1er$2'],
+  [/\b(travel|cancel|model|label|fuel|signal|counsel|marvel)l(ed|ing|er|ers)\b/g, '$1$2'],
+  [/\b(defen|offen|preten|licen)ce(s?)\b/g, '$1se$2'],
+  [/\bpractis(e|es|ed|ing)\b/g, 'practic$1'],
+  [/\b(catalog|dialog|analog)ue(s?)\b/g, '$1$2'],
+  [/\b(fulfil|enrol|instil|distil)l(s|ment|ments)?\b/g, '$1$2'],
+  [/\b(instal|skil)l(ment|ments|ful|fully)\b/g, '$1$2'],
+  [/\bsceptic/g, 'skeptic'], [/\btyre(s?)\b/g, 'tire$1'], [/\baluminium\b/g, 'aluminum'], [/\bcheque(s?)\b/g, 'check$1'],
   [/\bgrey/g, 'gray'], [/\bjewellery\b/g, 'jewelry'], [/\bprogramme(s?)\b/g, 'program$1'],
   [/\b(learn|dream|burn)t\b/g, '$1ed'],
 ];
@@ -248,6 +254,14 @@ export function yakinCevap(verilen, kabuller, normalize, cumle) {
   return null;
 }
 
+// Kelime tekrarı: İngiliz/Amerikan yazımı aynı sayılır, küçük yazım hatası geçer ama başka bir kelime geçmez
+export function kelimeSonucu(verilen, kabuller, bilinen) {
+  const v = yazNormal(verilen);
+  if (kabuller.some(k => yazNormal(k) === v)) return { dogru: true, yakin: false };
+  const yakin = !!yazimHatasi(verilen, kabuller, yazNormal, false, bilinen);
+  return { dogru: yakin, yakin };
+}
+
 // Kabul listesinde olmayan cevap cümleye benziyor mu? Benziyorsa kişiye "seninki de doğru mu?" diye sorulur,
 // benzemiyorsa ("a", "xx", alakasız cümle) sormadan yanlış sayılır. Eşik bilerek gevşek: en az bir kabul
 // cevabının yarısı kadar (en az 2) kelime yazılmış ve o cevabın kelimelerinin üçte biri cevapta geçiyor olmalı.
@@ -312,4 +326,75 @@ export function yazimHatasi(verilen, kabuller, normalize, cumle, bilinen) {
     }
   }
   return null;
+}
+
+// ---------- kesin gramer hatası (Akif, 2026-12-30) ----------
+// Özne-fiil uyumu ve a/an: bu hatalarda "Benimki de doğruydu" sorulmadan yanlış sayılır. Yalnız emin olunan
+// durum true döner: fiil çifti kabul cevaplarından doğrulanır, özne cümlenin (ya da because/when'li parçanın) başında olmalı
+// ("Does he go", "He can go", "made her cry", "that Emre submit" dışarıda kalır). Emin değilse kişiye sorulur.
+const TEKIL_OZNE = new Set(['he', 'she', 'it']);
+const COGUL_OZNE = new Set(['we', 'you', 'they']);
+const KISI_TEKIL = new Set('brother sister mother father mum mom friend teacher boss manager dog cat son daughter wife husband aunt uncle grandmother grandfather neighbour neighbor doctor man woman boy girl baby'.split(' '));
+const KISI_COGUL = new Set('brothers sisters parents friends teachers bosses managers dogs cats sons daughters children people men women boys girls grandparents neighbours neighbors'.split(' '));
+const BELIRTEC = new Set('a an the my your his her our their this that these those'.split(' '));
+const SIKLIK = new Set('always usually often sometimes never also still really'.split(' '));
+const BAGLAC = new Set(['because', 'but', 'when', 'while', 'if']);
+const SORU_SOZU = new Set(['what', 'where', 'when', 'why', 'how', 'who']);
+const YARDIMCI = new Set(['do', 'does', 'is', 'are', 'am', 'has', 'have']);
+const OZNE_OLMAZ = new Set('the a an my your his her our their this that these those i you we they he she it there here what who where when why how if but because while everyone'.split(' '));
+
+// Aynı fiilin iki çekimi mi (go/goes, study/studies, is/are, have/has, was/were)
+function cekimCifti(a, b) {
+  if (a === b) return false;
+  const grup = [['am', 'is', 'are'], ['was', 'were'], ['have', 'has']];
+  if (grup.some(g => g.includes(a))) return grup.some(g => g.includes(a) && g.includes(b));
+  const ucuncu = (y, u) => u === y + 's' || u === y + 'es' || (/[^aeiou]y$/.test(y) && u === y.slice(0, -1) + 'ies');
+  return ucuncu(a, b) || ucuncu(b, a);
+}
+// Fiil bu özneye uymuyor mu? tekil: he/she/it ya da tekil ad; yoksa I, we/you/they ya da çoğul ad
+function uymaz(ozne, tekil, fiil) {
+  if (fiil === 'was') return !tekil && ozne !== 'i';
+  if (fiil === 'were') return false; // "I wish he were" doğru olabilir
+  if (fiil === 'am') return ozne !== 'i';
+  if (fiil === 'is' || fiil === 'has' || fiil === 'does') return !tekil;
+  if (fiil === 'are') return tekil || ozne === 'i';
+  if (fiil === 'have' || fiil === 'do') return tekil;
+  // Öteki fiiller: çifti doğrulandığı için "-s" ile bitip bitmediği yeter ("goes"/"go", "misses"/"miss")
+  const ucuncu = /(?:[^s]s|sses)$/.test(fiil);
+  return ucuncu ? !tekil : tekil;
+}
+// Cümledeki özne + fiil çiftleri: [{ ozne, tekil, fiil }]; ozne karşılaştırma anahtarıdır ("my sister")
+function ozneFiil(k, adlar) {
+  const sonuc = [];
+  for (let i = 0; i < k.length; i++) {
+    if (i > 0 && !BAGLAC.has(k[i - 1])) continue;
+    let j = i, ozne = k[i], tekil = null;
+    if (TEKIL_OZNE.has(ozne)) { tekil = true; j++; }
+    else if (COGUL_OZNE.has(ozne) || ozne === 'i') { tekil = false; j++; }
+    else if (BELIRTEC.has(ozne) && (KISI_TEKIL.has(k[i + 1]) || KISI_COGUL.has(k[i + 1]))) { tekil = KISI_TEKIL.has(k[i + 1]); ozne += ' ' + k[i + 1]; j += 2; }
+    else if (adlar.has(ozne)) { tekil = true; j++; }
+    if (tekil === null) continue;
+    while (SIKLIK.has(k[j])) j++;
+    if (k[j]) sonuc.push({ ozne, tekil, fiil: k[j] });
+  }
+  // Soru: "Do he …", "Where is you …"
+  const y = SORU_SOZU.has(k[0]) ? 1 : 0, ozne = k[y + 1];
+  if (YARDIMCI.has(k[y]) && (TEKIL_OZNE.has(ozne) || COGUL_OZNE.has(ozne))) sonuc.push({ ozne: '?' + ozne, tekil: TEKIL_OZNE.has(ozne), fiil: k[y] });
+  return sonuc;
+}
+
+export function kesinGramerHatasi(verilen, kabuller) {
+  const v = ceviriNormal(verilen).split(' ');
+  const hepsi = kabuller.flatMap(k => okunuslar(k).map(x => x.split(' ')));
+  const ikili = (a, b) => hepsi.some(k => k.some((w, i) => w === a && k[i + 1] === b));
+  // a / an: kabul cevabı aynı kelimenin önünde öteki artikeli kullanıyor ("an historic" iki türlü de yazılır)
+  for (let i = 0; i < v.length - 1; i++) {
+    if ((v[i] === 'a' || v[i] === 'an') && !/^(histor|hotel)/.test(v[i + 1]) && !ikili(v[i], v[i + 1]) && ikili(v[i] === 'a' ? 'an' : 'a', v[i + 1])) return true;
+  }
+  // Özel adlar: kabul cevabının büyük harfle başlayan ilk kelimesi ("Defne plays")
+  const adlar = new Set(kabuller.map(k => /^[A-Z][a-z]+(?= )/.exec(k)?.[0].toLowerCase()).filter(a => a && !OZNE_OLMAZ.has(a)));
+  const dogrular = hepsi.flatMap(k => ozneFiil(k, adlar));
+  return ozneFiil(v, adlar).some(x => uymaz(x.ozne.replace('?', ''), x.tekil, x.fiil)
+    && !dogrular.some(d => d.ozne === x.ozne && d.fiil === x.fiil)
+    && dogrular.some(d => d.ozne === x.ozne && cekimCifti(x.fiil, d.fiil) && !uymaz(d.ozne.replace('?', ''), d.tekil, d.fiil)));
 }

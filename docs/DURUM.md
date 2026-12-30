@@ -1,14 +1,32 @@
 # İngilizce Defterim: durum ve devir notu
 
-Son güncelleme: 2026-12-22 (Akif'in Claude'u). Akif'in limiti bittiğinde işi Karpuz devralsın diye yazıldı.
+Son güncelleme: 2026-12-30 (Akif'in Claude'u). Akif'in limiti bittiğinde işi Karpuz devralsın diye yazıldı.
 Kod bilgisi `CLAUDE.md`'de; burada ne yapıldı, nerede kalındı ve sırada ne var yazıyor.
 
+## Sunucu işleri (2026-12-30, canlı veritabanına uygulandı)
+- Uygulanma sırası: `20261230_ing_pinsiz_koruma`, `20261230_ing_eski_kayit_korumasi`, `20261230_ing_yazmalar`. Önce boş bir yerel veritabanında 35 denemeyle sınandı.
+- Eski cihazın geç gelen kutu ve kelime kaydı yeni ilerlemeyi ezmez; sessizce atlanır.
+- Yazma/mülakat metinleri yalnız PIN'li profilde `ing_yazmalar`'a yedeklenir; PIN'siz profilinkiler cihazdan çıkmaz (Akif kararı). Cevap sayılmaz.
+- PIN'siz profile PIN koymak ve onu kaldırmak yalnız yöneticiden.
+
 ## Nerede kaldık (2026-12-22 19:35)
-- **Canlıda:** `defter-v43`, `app.js?v=73`. Akşam çıkanlar: yerleştirme sınavında ek soru (PR 104), A1-A2 görev testlerine dinleme soruları (PR 103), sıfat-zarf görevi (PR 102). Ondan önce: hakemden kalan içerik + yazma ve mülakat (PR 96), son 41 ses (PR 97), yeni tasarım + görev kilidi (PR 98), anlamsız çeviri cevabı (PR 99). Yarım kalan iş yok.
+- **22 Aralık'ta canlıdaki:** `defter-v43`, `app.js?v=73`. Akşam çıkanlar: yerleştirme sınavında ek soru (PR 104), A1-A2 görev testlerine dinleme soruları (PR 103), sıfat-zarf görevi (PR 102). Ondan önce: hakemden kalan içerik + yazma ve mülakat (PR 96), son 41 ses (PR 97), yeni tasarım + görev kilidi (PR 98), anlamsız çeviri cevabı (PR 99). Yarım kalan iş yok.
 - **Karpuz'a:** A1-A2 testleri artık 13 soru, 3'ü dinleme; gerçek telefonda (özellikle iPhone) ses denenmedi, denersen yaz. Yerleştirme sınavı sınırda kalana ek soru soruyor, 40'ı geçmesi hata değil. Kilit artık herkes için geçerli; dün açık görünen üst seviye görevler kilitli olabilir. Biten görevler ve ilerleme duruyor. Renkler Akif'in sonraki kararına kadar böyle kalacak.
 - **Mikrofon:** Akif yaklaşık bir hafta önce telefonda denedi, çalışıyordu; yeni tasarımdan sonra yeniden denenmedi.
 - **Bilinen:** Beklenen cevapla neredeyse hiç ortak kelimesi olmayan doğru çeviri ("Don't worry" yerine "No problem") sorulmadan yanlış sayılır; çıkarsa kabul listesine eklenir. SBS sınavında alt menü hâlâ görünüyor.
 - **Açık işler:** #64 (dinleme soruları A1-A2'de canlıda; tutarsa B1 ve üstü), #15 (kalan maddeler; EGP'den farklı 22 görevin seviyesi Akif'in kararını bekliyor), #9 (eklenen kelimelere ses, planı hazır), #10 ve #11 (önce konuşulacak), #81 (yalnız depoda olmayan `ACIK-ISLER` dosyası kaldı).
+
+## 2026-12-30: hakem raporu, tekrar yükü ve gramer hatası
+- **Sürümler:** `app.js?v=76`, `agac.js?v=36`, `sw.js` `defter-v44`. Migration'lar üstteki bölümde.
+- **İçerik:** B1-B2'nin 46 görevine 138 dinleme sorusu, 394 okuma sorusuna açıklama, B2 destelerinde 30 yeni kelime, A1 yerleştirmeye 4 soru, hakem raporundaki hatalı sorular. 198 yeni ses kovada, listeler boş.
+- **Animasyonlar:** `hareket.js` (soru ve sayfa geçişi, doğru/yanlış tepkisi, puan sayacı, konfeti). "Hareketi azalt" açıkken kapalı.
+- **Denenmedi:** Gerçek telefon (özellikle iPhone'da ses ve animasyon), PIN'li profilde gerçek yazı yedeği.
+- **Tekrar [Akif]:** Bekleyen tekrar 30'u aşınca günlük turda yeni soru gelmez, 15 sorunun hepsi tekrar olur (`BIRIKME_ESIK`, `kutu.js`).
+- **Mezuniyet [Akif]:** 6. kutuda vadesi gelip ipucusuz bilinen gramer sorusu ve kelime bir daha sorulmaz (`sonraki` = 9999-12-31, şema aynı). Soru başka yerde yanlış yapılırsa 1. kutuya döner.
+- **Görev testi [Akif]:** Tekrar kutusuna yalnız yanlışlar girer. Doğru bilinen soru günlük turda yeni diye gelmez (cevap geçmişinden). Kutudaki kartlar silinmedi.
+- **Yeni kelime [Akif]:** Günde 5 (önce 10); eklenmiş kelimelerin tarihleri değişmedi.
+- **Gramer hatası [Akif]:** Çeviride özne-fiil uyumu ve a/an hatası "Benimki de doğruydu" sorulmadan yanlış sayılır (`kesinGramerHatasi`, `ceviri.js`); emin olunamayan cümlede yine sorulur.
+- **Açık:** Her gün 5 kelime eklenirse kelime yığını yine büyür (günlük turda 8 kelime sorulur).
 
 ## 2026-12-22: yerleştirme sınavında ek soru
 - **Sürümler:** `app.js?v=73`, `sbs-kural.js?v=1`, `sbs_sorular.js?v=7`, `agac.js?v=33`, `dil.js?v=8`, `sw.js` `defter-v43`. Migration yok.

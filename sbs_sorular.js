@@ -21,6 +21,10 @@ const HAM = {
     ['c', 'cumle', 'I|have|two|small|cats', null, null, 'Özne + fiil + sayı + sıfat + isim.'],
     ['c', 'cumle', 'Where|do|you|work', null, null, 'Soru kelimesi + do + özne + fiil.'],
     ['c', 'cumle', 'Doğru cümle hangisi?', ['She don\'t like tea.', 'She doesn\'t like tea.', 'She not like tea.', 'She doesn\'t likes tea.'], 1, 'She ile doesn\'t + yalın fiil.'],
+    ['g', 'modals', 'My sister can ___ English.', ['speaks', 'speaking', 'to speak', 'speak'], 3, 'Can yardımcı fiilinden sonra fiil yalın (ek almadan) gelir.'],
+    ['k', 'kelime', 'The day after Monday is ___.', ['Sunday', 'Wednesday', 'Tuesday', 'Thursday'], 2, 'Pazartesi (Monday) gününden sonraki gün Salı (Tuesday) olur.'],
+    ['k', 'kelime', 'We see with our ___.', ['ears', 'eyes', 'hands', 'feet'], 1, 'Görmek (see) için gözlerimizi (eyes) kullanırız.'],
+    ['c', 'cumle', 'He|wants|a|glass|of|water', null, null, 'Özne + fiil + nesne (a glass of water: bir bardak su).'],
   ],
   A2: [
     ['g', 'past_simple', 'I ___ my keys yesterday.', ['lose', 'lost', 'losed', 'have lost'], 1, 'lose → lost; "yesterday" past simple ister.'],

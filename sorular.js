@@ -1,9 +1,9 @@
-import { EK } from './pratik_ek.js?v=4';
-import { CEVIRI } from './ceviri.js?v=11';
+import { EK } from './pratik_ek.js?v=5';
+import { CEVIRI } from './ceviri.js?v=13';
 import { EK2 } from './pratik_ek2.js?v=4';
 import { EK3 } from './pratik_ek3.js?v=5';
 import { EK4 } from './pratik_ek4.js?v=4';
-import { YAZMALI } from './pratik_ek5.js?v=2';
+import { YAZMALI } from './pratik_ek5.js?v=3';
 // Soru bankası.
 // t: 'mc' (şıklı) ya da 'yaz' (cevabı yaz). a: mc'de doğru şıkkın sırası (0'dan), yaz'da kabul edilen cevaplar.
 // ac: cevaptan sonra gösterilen kısa Türkçe açıklama.
@@ -206,7 +206,7 @@ export const PRATIK = [
   { id: 'rp1', konu: 'reported', t: 'mc', s: '"I will call you." → He said he ___ call me.', c: ['would to', 'would', 'can', 'shall'], a: 1, ac: 'will → would.' },
   { id: 'rp2', konu: 'reported', t: 'mc', s: '"Where do you live?" → She asked me where ___.', c: ['do I live', 'I lived', 'did I live', 'lived I'], a: 1, ac: 'Soru düz sıraya döner, zaman geri kayar: I lived.' },
   { id: 'rp3', konu: 'reported', t: 'mc', s: 'He ___ me that he was busy.', c: ['said', 'told', 'spoke', 'talked'], a: 1, ac: 'Kişi varsa: told me.' },
-  { id: 'rp4', konu: 'reported', t: 'mc', s: '"I saw the film." → She said she ___ the film.', c: ['had see', 'has seen', 'had seen', 'sees'], a: 2, ac: 'Past simple → past perfect: had seen.' },
+  { id: 'rp4', konu: 'reported', t: 'mc', s: '"I saw the film." → She said she ___ the film.', c: ['had see', 'has seen', 'had seen', 'sees'], a: 2, ac: 'Dolaylı anlatımda Past Simple (saw) genellikle Past Perfect\'e (had seen) kayar; günlük dilde saw kalması da kabul edilir.' },
   // modals past
   { id: 'mp1', konu: 'modals_past', t: 'mc', s: 'She ___ been at home. I saw her at the cinema.', c: ['must have', 'can\'t have', 'should have', 'might have'], a: 1, ac: 'İmkânsız: can\'t have.' },
   { id: 'mp2', konu: 'modals_past', t: 'mc', s: 'I don\'t know where my phone is. I ___ left it in the taxi.', c: ['might have', 'should have', 'can\'t have', 'must'], a: 0, ac: 'Olasılık: might have.' },

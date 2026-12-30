@@ -1,0 +1,7 @@
+{
+ "aciklama": "B1-B2 dinleme sorularının (agac-dinleme.js) seslendirilmeyi bekleyen metinleri. Biçim docs/ses-bekleyen.json ile aynı: her 'metin' Kokoro ile üretilir (ses af_heart, hız 0.95) ve ing-sesler kovasına 'dosya' adıyla yüklenir. Yükleme bitince 'cumleler' boşaltılır.",
+ "ses": "af_heart",
+ "hiz": 0.95,
+ "kova": "ing-sesler",
+ "cumleler": []
+}

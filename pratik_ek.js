@@ -73,7 +73,7 @@ export const EK = [
   Y('pq5', 'past_continuous', 'At 10 o\'clock last night, I ___ (sleep).', ['was sleeping'], 'Geçmişte belli bir anda: was sleeping.'),
   M('pq6', 'past_continuous', 'They ___ football when it started to rain.', ['played', 'were playing', 'are playing', 'was playing'], 1, 'Süren olay: were playing (they).'),
   M('pq7', 'past_continuous', 'What were you doing when the earthquake ___?', ['happened', 'was happening', 'happens', 'has happened'], 0, 'Araya giren kısa olay: past simple.'),
-  Y('pq8', 'past_continuous', 'She ___ (not / listen) when the teacher explained the rule.', ['wasn\'t listening', 'was not listening'], 'Olumsuz: wasn\'t + -ing.'),
+  Y('pq8', 'past_continuous', 'She ___ (not / listen, past continuous) when the teacher explained the rule.', ['wasn\'t listening', 'was not listening'], 'Olumsuz: wasn\'t + -ing.'),
   M('pq9', 'past_continuous', 'While we ___ in the park, we saw a squirrel.', ['walked', 'were walking', 'walk', 'are walking'], 1, 'While + süren olay.'),
   M('pq10', 'past_continuous', D, ['I was read a book when you called.', 'I was reading a book when you called.', 'I reading a book when you called.', 'I were reading a book when you called.'], 1, 'was + -ing.'),
   M('pq11', 'past_continuous', 'The sun ___ and the birds were singing.', ['shone', 'was shining', 'shines', 'has shone'], 1, 'Arka plan betimlemesi: past continuous.'),
@@ -85,7 +85,7 @@ export const EK = [
   M('cd8', 'conditionals', 'What ___ you do if you lost your passport?', ['will', 'would', 'do', 'did'], 1, '2. tip (hayali): would.'),
   M('cd9', 'conditionals', 'I won\'t go ___ you come with me.', ['unless', 'if', 'so', 'because'], 0, 'unless = if not (gelmezsen gitmem).'),
   M('cd10', 'conditionals', D, ['If I would be rich, I would buy a boat.', 'If I were rich, I would buy a boat.', 'If I am rich, I would buy a boat.', 'If I were rich, I will buy a boat.'], 1, 'If + past, would + fiil. If kısmında would olmaz.'),
-  M('cd11', 'conditionals', 'If she ___ the bus, she\'ll be late.', ['misses', 'will miss', 'missed', 'would miss'], 0, '1. tip: If + present.'),
+  M('cd11', 'conditionals', 'If she ___ the bus, she\'ll be late.', ['misses', 'will miss', 'missing', 'would miss'], 0, '1. tip: If + present.'),
   M('cd12', 'conditionals', 'If I ___ you, I wouldn\'t do that.', ['am', 'were', 'will be', 'be'], 1, 'Tavsiye kalıbı: If I were you.'),
   // passive (B1)
   Y('pv5', 'passive', 'This song ___ (write) by a famous singer in 1985.', ['was written'], 'Geçmiş edilgen: was + V3 (written).'),

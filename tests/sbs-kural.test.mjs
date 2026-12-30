@@ -43,7 +43,7 @@ test('ek sorular o seviyeden gelir, sınavda sorulmuş soru tekrarlanmaz', () =>
   assert.equal(ilk.length, 40);
   for (const sv of SEV) {
     const ek = sec('yerlestirme', null, [], sv, ilk);
-    assert.equal(ek.length, sv === 'A1' ? 4 : 8, sv);
+    assert.equal(ek.length, 8, sv);
     assert.ok(ek.every(q => q.sev === sv && !ilk.includes(q)), sv);
   }
 });

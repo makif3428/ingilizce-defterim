@@ -96,12 +96,12 @@ test('yazmalı ve çeviri soruları: kabul listesi dolu, boş eleman yok', () =>
   sorunYoksa(assert, s, 'Yazmalı soru hatası');
 });
 
-test('dinleme soruları: her A1 ve A2 görevinde 3 tane, sesli metin benzersiz', () => {
+test('dinleme soruları: her A1-B2 görevinde 3 tane, sesli metin benzersiz', () => {
   const s = [], sayi = {}, sesler = new Set();
-  const hedef = GOREVLER.filter(g => g.sev === 'A1' || g.sev === 'A2').map(g => g.id);
+  const hedef = GOREVLER.filter(g => ['A1', 'A2', 'B1', 'B2'].includes(g.sev)).map(g => g.id);
   for (const q of DINLEME_SORULARI) {
     sayi[q.gorev] = (sayi[q.gorev] || 0) + 1;
-    if (!hedef.includes(q.gorev)) s.push(`${q.id}: A1/A2 görevi değil (${q.gorev})`);
+    if (!hedef.includes(q.gorev)) s.push(`${q.id}: A1-B2 görevi değil (${q.gorev})`);
     if (!metin(q.ses)) { s.push(`${q.id}: sesli metin boş`); continue; }
     // Parantez ve Türkçe harf seslendirilmez; ses dosyasının adı bu metnin özetidir
     if (!/^[A-Za-z0-9 ,.;'?!-]+$/.test(q.ses) || q.ses !== q.ses.trim().replace(/\s+/g, ' ')) s.push(`${q.id}: sesli metinde beklenmeyen karakter`);

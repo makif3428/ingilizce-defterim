@@ -1,9 +1,10 @@
 // Tekrar kutusu (Leitner) hesabı ve günlük tur payı: kutu.js saf işlevleri
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { yukle } from './yardimci.mjs';
 
-const { ARALIK, OTURUM_BOYU, kutuHesapla, gunlukPay } = await yukle('kutu.js');
+const { ARALIK, OTURUM_BOYU, MEZUN_TARIHI, BIRIKME_ESIK, kutuHesapla, kelimeKutusu, gunlukPay } = await yukle('kutu.js');
 
 const BUGUN = '2026-12-21', ZAMAN = '2026-12-21T10:00:00.000Z';
 // Sahte takvim: bugünün n gün sonrası (YYYY-AA-GG)
@@ -46,10 +47,47 @@ test('vadesi gelmiş doğru cevap bir kutu ilerler, aralık yeni kutuya göre', 
   }
 });
 
-test('vadesi gecikmiş doğru cevap da ilerler; 6. kutu 6\'da kalır', () => {
+test('vadesi gecikmiş doğru cevap da ilerler', () => {
   assert.equal(hesapla(kutuda(2, '2026-12-01'), true).kutu, 3);
-  const k = hesapla(kutuda(6, BUGUN), true);
-  assert.equal(k.kutu, 6); assert.equal(k.sonraki, gunEkleFn(60));
+});
+
+test('mezuniyet: 6. kutuda vadesi gelip doğru bilinen soru bir daha vadeye girmez', () => {
+  for (const sonraki of ['2026-12-01', BUGUN]) {
+    const k = hesapla(kutuda(6, sonraki), true);
+    assert.equal(k.kutu, 6); assert.equal(k.sonraki, MEZUN_TARIHI); assert.equal(k.dogru_sayisi, 3);
+  }
+  // 5. kutudan gelen önce 60 gün bekler
+  assert.equal(hesapla(kutuda(5, BUGUN), true).sonraki, gunEkleFn(60));
+});
+
+test('mezuniyet: ipuçlu doğru ve vadesi gelmemiş doğru mezun etmez', () => {
+  assert.equal(hesapla(kutuda(6, BUGUN), true, { ipucu: 1 }).sonraki, gunEkleFn(60));
+  assert.equal(hesapla(kutuda(6, gunEkleFn(9)), true).sonraki, gunEkleFn(9));
+});
+
+test('mezun soru: doğru cevap değiştirmez, başka yerde yanlış 1. kutuya döndürür', () => {
+  const mezun = kutuda(6, MEZUN_TARIHI);
+  assert.equal(hesapla(mezun, true).sonraki, MEZUN_TARIHI);
+  const k = hesapla(mezun, false);
+  assert.equal(k.kutu, 1); assert.equal(k.sonraki, gunEkleFn(1));
+});
+
+test('kelime kutusu: doğru ilerler, ipuçlu kalır, yanlış 1. kutu; 6. kutuda mezun olur', () => {
+  const kel = (eski, dogru, ek) => kelimeKutusu(eski, dogru, { bugunTarih: BUGUN, gunEkleFn, ...ek });
+  assert.deepEqual(kel({ kutu: 2, sonraki: BUGUN }, true), { kutu: 3, sonraki: gunEkleFn(7) });
+  assert.deepEqual(kel({ kutu: 3, sonraki: BUGUN }, true, { ipucu: 1 }), { kutu: 3, sonraki: gunEkleFn(7) });
+  assert.deepEqual(kel({ kutu: 4, sonraki: BUGUN }, false), { kutu: 1, sonraki: gunEkleFn(1) });
+  assert.deepEqual(kel({ kutu: 5, sonraki: BUGUN }, true), { kutu: 6, sonraki: gunEkleFn(60) });
+  assert.deepEqual(kel({ kutu: 6, sonraki: BUGUN }, true), { kutu: 6, sonraki: MEZUN_TARIHI });
+  assert.deepEqual(kel({ kutu: 6, sonraki: BUGUN }, true, { ipucu: 2 }), { kutu: 6, sonraki: gunEkleFn(60) });
+  assert.deepEqual(kel({ kutu: 6, sonraki: MEZUN_TARIHI }, false), { kutu: 1, sonraki: gunEkleFn(1) });
+});
+
+test('günde en çok 5 yeni kelime; mevcut kelimelerin tarihi değiştirilmez', () => {
+  const app = readFileSync(new URL('../app.js', import.meta.url), 'utf8');
+  assert.match(app, /const GUNLUK_YENI_KELIME = 5;/);
+  const govde = app.slice(app.indexOf('function yeniKelimeGunleri'), app.indexOf('function kelimeEkleYerel'));
+  assert.doesNotMatch(govde, /k\.sonraki =[^=]/);
 });
 
 test('yanlış cevap hangi kutuda olursa olsun 1. kutuya ve yarına alır', () => {
@@ -91,12 +129,35 @@ test('günlük pay: tekrar 10\'u aşınca (geciken) en çok 13 tekrar, en az 2 y
   assert.deepEqual(gunlukPay(11), { tekrar: 11, yeni: 4 });
   assert.deepEqual(gunlukPay(13), { tekrar: 13, yeni: 2 });
   assert.deepEqual(gunlukPay(14), { tekrar: 13, yeni: 2 });
-  assert.deepEqual(gunlukPay(400), { tekrar: 13, yeni: 2 });
+  assert.deepEqual(gunlukPay(BIRIKME_ESIK), { tekrar: 13, yeni: 2 });
 });
 
-test('günlük pay: her durumda tur en çok 15 soru, yeni soru hiç sıfırlanmaz', () => {
+test('günlük pay: tekrar birikince (30 üstü) yeni soru gelmez, tur tekrarla dolar', () => {
+  assert.equal(BIRIKME_ESIK, 30);
+  assert.deepEqual(gunlukPay(31), { tekrar: 15, yeni: 0 });
+  assert.deepEqual(gunlukPay(400), { tekrar: 15, yeni: 0 });
+});
+
+test('günlük pay: her durumda tur en çok 15 soru', () => {
   for (let n = 0; n <= 60; n++) {
     const { tekrar, yeni } = gunlukPay(n);
-    assert.ok(tekrar + yeni <= OTURUM_BOYU, `n=${n}`); assert.ok(yeni >= 2, `n=${n}`); assert.ok(tekrar <= n, `n=${n}`);
+    assert.ok(tekrar + yeni <= OTURUM_BOYU, `n=${n}`); assert.ok(tekrar <= n, `n=${n}`);
+    assert.equal(yeni === 0, n > BIRIKME_ESIK, `n=${n}`);
   }
+});
+
+test('görev testi: yalnız yanlışlar kutuya girer, kutudaki soru eski kuralla ilerler', () => {
+  const gorev = (eski, dogru) => hesapla(eski, dogru, { yalnizYanlis: true });
+  assert.equal(gorev(undefined, true), null);
+  assert.equal(gorev(undefined, false).kutu, 1);
+  assert.equal(gorev(kutuda(2, BUGUN), true).kutu, 3);
+  assert.equal(gorev(kutuda(4, BUGUN), false).kutu, 1);
+  const app = readFileSync(new URL('../app.js', import.meta.url), 'utf8');
+  assert.match(app, /tekrar \? 'tekrar' : 'gorev', \{ kutusuz: tekrar \|\| !kayitli, yalnizYanlis: true \}/);
+});
+
+test('doğru bilinen soru kutuda olmasa da günlük turda yeni soru diye gelmez', () => {
+  const app = readFileSync(new URL('../app.js', import.meta.url), 'utf8');
+  const govde = app.slice(app.indexOf('function yeniSorular'), app.indexOf('const zayif', app.indexOf('function yeniSorular')));
+  assert.match(govde, /sonDogru\.get\(q\.id\) !== true/);
 });

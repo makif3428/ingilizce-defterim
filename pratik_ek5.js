@@ -100,7 +100,7 @@ export const YAZMALI = {
   ci1:  { s: 'If we had left earlier, we ___ (not / miss) the train.', a: ["wouldn't have missed", 'would not have missed', "would not've missed"] },
   g_conditionals_ileri2: { s: "The investors wouldn't have rejected our proposal if the team ___ (prepare) the budget more carefully.", a: ['had prepared', "'d prepared"] },
   rp3:  { s: 'He ___ (say / tell) me that he was busy.', a: ['told'] },
-  rp4:  { s: '"I saw the film." → She said she ___ (see) the film.', a: ['had seen', "'d seen"] },
+  rp4:  { s: '"I saw the film." → She said she ___ (see) the film.', a: ['had seen', "'d seen", 'saw'] },
   k_rp7: { s: '"Don\'t touch it," the teacher said. → The teacher told us ___ (not / touch) it.', a: ['not to touch'] },
   ut3:  { s: 'It took me months to get used to ___ (live) in a big city.', a: ['living'] },
   g_used_to1: { s: 'As a night-shift nurse, Aylin is used to ___ (work) while everyone else is asleep.', a: ['working'] },

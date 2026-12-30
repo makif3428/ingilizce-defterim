@@ -1,7 +1,7 @@
 {
-  "aciklama": "Yeni genel kelime desteleri (8 deste, 240 kelime) için seslendirilecek kelimeler ve örnek cümleler. Biçim docs/ses-bekleyen.json ile aynı: her metin Kokoro ile üretilir (ses af_heart, hız 0.95), ing-sesler kovasına dosya adıyla yüklenir; \"s\"+ünsüzle başlayan tek kelimeler \"Street!\" biçiminde üretilir. Yükleme bitince cumleler boşaltılır.",
-  "ses": "af_heart",
-  "hiz": 0.95,
-  "kova": "ing-sesler",
-  "cumleler": []
+ "aciklama": "Yeni genel kelime desteleri (8 deste, 240 kelime) için seslendirilecek kelimeler ve örnek cümleler. Biçim docs/ses-bekleyen.json ile aynı: her metin Kokoro ile üretilir (ses af_heart, hız 0.95), ing-sesler kovasına dosya adıyla yüklenir; \"s\"+ünsüzle başlayan tek kelimeler \"Street!\" biçiminde üretilir. Yükleme bitince cumleler boşaltılır.",
+ "ses": "af_heart",
+ "hiz": 0.95,
+ "kova": "ing-sesler",
+ "cumleler": []
 }
