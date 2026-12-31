@@ -2,7 +2,7 @@
 // 1) konu: bulunduğun seviyede bir konuyu bitirince o konunun yalnız bir üst seviyesi açılır
 // 2) seviye: bir seviyenin %80'i bitince bir üst seviyeye geçilir, oradaki bütün konular açılır
 // Seviye sınavıyla gelen kişi kendi seviyesinden başlar; altındaki her şey açıktır. Eski sert ön koşullar durur.
-import { GOREVLER, kilitAcik } from './agac-veri.js?v=3';
+import { GOREVLER, BOLUMLER, kilitAcik } from './agac-veri.js?v=3';
 import { SEVIYELER } from './sorular.js?v=21';
 
 export const SEVIYE_ORANI = 0.8;
@@ -34,5 +34,22 @@ export function kilitKur({ tamamMi, profilSeviye }) {
   // Bitmemiş sert ön koşullar (yoksa boş)
   const sebep = id => (altta(id) || kilitAcik(GOREV[id], gecildi) ? [] : GOREV[id].on.filter(([o, t]) => t === 's' && !gecildi(o)).map(([o]) => o));
   const durum = id => (tamamMi(id) ? 'tamam' : hatAcik(GOREV[id].b, GOREV[id].sev) && !sebep(id).length ? 'acik' : 'kilitli');
-  return { hat, sevSay, sevAcik, simdiSev, hatBitti, erken, hatAcik, altta, gecildi, sebep, durum };
+  // Görevler sayfasında "sıradaki" işaretlenen görev: hattın ilk açık görevi
+  const siradaki = (b, sev) => hat(b, sev).find(g => durum(g.id) === 'acik')?.id || null;
+  // Seviyenin hatları, bakılacak sırayla: yarım kalan, bitmemiş, biten (ilki Görevler sayfasında açık durur)
+  const hatSirasi = sev => {
+    const tum = BOLUMLER.map(b => [b.id, hat(b.id, sev)]).filter(x => x[1].length), acik = tum.filter(x => hatAcik(x[0], sev));
+    const oncelik = ([, l]) => { const n = l.filter(g => tamamMi(g.id)).length; return n === l.length ? 2 : n ? 0 : 1; };
+    return (acik.length ? acik : tum).sort((x, y) => oncelik(x) - oncelik(y)).map(x => x[0]);
+  };
+  // Bugün sayfasındaki "Sıradaki ders": bulunulan seviye, sonra kişinin seviyesine kadar geride kalanlar,
+  // sonra erken açılan üst hat. Açık görev kalmadıysa null.
+  const sonrakiDers = () => {
+    const c = simdiSev(), i = sira(c);
+    for (const sev of [c, ...SEVIYELER.slice(taban(), i).reverse(), SEVIYELER[i + 1]].filter(Boolean)) {
+      for (const b of hatSirasi(sev)) { const id = siradaki(b, sev); if (id) return id; }
+    }
+    return null;
+  };
+  return { hat, sevSay, sevAcik, simdiSev, hatBitti, erken, hatAcik, altta, gecildi, sebep, durum, siradaki, hatSirasi, sonrakiDers };
 }

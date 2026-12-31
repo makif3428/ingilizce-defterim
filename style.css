@@ -455,6 +455,10 @@ body.odak main > section { min-height: 100dvh; display: flex; flex-direction: co
 .tabela .btn { margin-top: 14px; background: #fff; color: #0f3a96; font-size: 1.0625rem; min-height: 54px; }
 .tabela .btn:hover { background: #e4ecfb; }
 
+.tur-oneri { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+.tur-oneri h2 { font-size: 1.125rem; margin: 0 0 2px; }
+.tur-oneri p { margin: 0; }
+.kart .tur-oneri { border-top: 1px solid var(--cizgi); margin-top: 22px; padding-top: 18px; text-align: left; }
 .hafta { display: grid; grid-template-columns: repeat(7, 1fr); }
 .hafta li { display: grid; justify-items: center; gap: 6px; font-size: .85rem; color: var(--ikinci); position: relative; }
 .hafta li:not(:last-child)::before { content: ""; position: absolute; top: 11px; left: 50%; width: 100%; height: 3px; background: var(--cizgi); }
@@ -527,6 +531,7 @@ a.satir, button.satir { text-decoration: none; color: inherit; background: none;
   .tabela .btn { min-width: 260px; margin-top: 22px; }
   .iki-sutun { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; } .iki-sutun .bolum { border-top: 0; }
   .iki-sutun .genis, .iki-sutun > .kart { grid-column: 1 / -1; border-top: 1px solid var(--cizgi); }
+  .iki-sutun .genis.ilk { border-top: 0; }
   .iki-sutun .genis .satirlar { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0 32px; } .iki-sutun .genis .satirlar li + li { border-top: 0; }
   .tur .tren { left: 0; top: 15px; width: 32px; height: 18px; --varis: calc(100% - 4px); animation-name: tren-yatay; }
   .tur > .tren { --varis: calc(100% - 100% / var(--n, 3)); }

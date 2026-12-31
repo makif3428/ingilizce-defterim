@@ -3,7 +3,7 @@
 const { createClient } = window.supabase;
 import { SUPABASE_URL, SUPABASE_KEY } from './config.js';
 import { simge, simgeli, simgeleriYerlestir } from './simge.js?v=1';
-import { kilitKur } from './kilit.js?v=5';
+import { kilitKur } from './kilit.js?v=6';
 import { KONULAR, SEVIYELER, TUM_SORULAR, SORU } from './sorular.js?v=21';
 import { SBS_SORULAR, BECERILER } from './sbs_sorular.js?v=8';
 import { SBS_YERLESTIRME, yerlestir } from './sbs-kural.js?v=1';
@@ -12,14 +12,16 @@ import { OKUMALAR, OKUMA } from './okuma.js?v=10';
 import { DESTELER, DESTE } from './desteler.js?v=7';
 import { MESLEKI_ALANLAR, MESLEKI_SORULAR, MESLEKI_DESTELER } from './mesleki.js?v=6';
 import { GOREVLER, BOLUMLER } from './agac-veri.js?v=3';
-import { t, yuzdeYaz, dilLocale, dilAyarla, dilKod, dilSecimi, dilSecimiYaz, dilBelirle } from './dil.js?v=10';
+import { t, yuzdeYaz, dilLocale, dilAyarla, dilKod, dilSecimi, dilSecimiYaz, dilBelirle } from './dil.js?v=11';
 import { yolKur } from './yol.js?v=6';
 import { OTURUM_BOYU, kutuHesapla, kelimeKutusu, gunlukPay } from './kutu.js?v=2';
 import { enIyiSec, dikteSonucu } from './agac-test.js?v=3';
 import { KELIME_TURU, kelimeTuruBitti, gramerTuruBitti, yarimYaz, yarimOku, yarimKaldir, soruSeviyesi, okumaSirala, zayifGorev, dinlemeGorevi } from './gunluk.js?v=2';
 import { ydsKur } from './yds.js?v=7';
 import { ekranGecisi, tepki, say, konfeti } from './hareket.js?v=1';
-import { yazmaKur } from './yazma.js?v=3';
+import { yazmaKur, kayitlariOku } from './yazma.js?v=3';
+import { YAZMA_GOREVLERI } from './yazma_gorevleri.js?v=1';
+import { oneriTuru, yazmaGorevi } from './oneri.js?v=1';
 import { sbsIstatistikKur } from './sbs-istatistik.js?v=1';
 import { karsilamaKur } from './karsilama.js?v=3';
 import { YENI_SORULAR } from './agac-sorular.js?v=15';
@@ -1314,6 +1316,26 @@ function turDuraklari() {
     git: () => { akis = { okuma: okuma.id, adim: '' }; location.hash = '#/okuma/' + okuma.id; } });
   return l;
 }
+// Tur bitince çıkan tek, isteğe bağlı öneri (oneri.js). Bugün sayfasında ve okuma sonuç kartında aynıdır.
+function turOnerisi() {
+  const ders = kilitDurumu().sonrakiDers();
+  const tur = oneriTuru({ haftaGunu: new Date().getDay(), konusmaVar: !!TanimaSinifi, ders });
+  let baslik, aciklama, dugme, git;
+  if (tur === 'ders') {
+    baslik = t('Sıradaki ders'); aciklama = t('{0} ({1}). İstersen devam et.', [GOREV[ders].ad, GOREV[ders].sev]);
+    dugme = t('Derse git'); git = () => YOL.goreveGit(ders);
+  } else if (tur === 'konus') {
+    baslik = t('Biraz konuşma'); aciklama = t('İstersen birkaç cümleyi sesli oku.');
+    dugme = t('Konuşmaya git'); git = () => { location.hash = '#/konus'; };
+  } else {
+    const g = yazmaGorevi(YAZMA_GOREVLERI, kayitlariOku(localStorage, S.profil.id), S.profil.seviye, SEVIYELER);
+    baslik = t('Biraz yazma'); aciklama = g ? t('{0} ({1}). İstersen dene.', [g.baslik, g.sev]) : t('İstersen bir yazma görevi seç.');
+    dugme = t('Yazmaya git'); git = () => { location.hash = '#/yazma' + (g ? '/' + g.id : ''); };
+  }
+  return h('div', { class: 'tur-oneri' }, h('div', {}, h('h2', {}, baslik), h('p', { class: 'soluk' }, aciklama)),
+    h('button', { class: 'btn ikincil', type: 'button', onclick: git }, dugme));
+}
+
 let turGorulen = null; // { profil, gun, n }: durak yeni bittiyse tren bir kez yürür
 function sayfaBugun() {
   const zayif = zayifKonular(asilCevaplar(), S.eski?.konular).slice(0, 3);
@@ -1339,11 +1361,12 @@ function sayfaBugun() {
             h('button', { class: 'durak', type: 'button', onclick: d.git }, h('span', { class: 'im' }, d.bitti ? simge('tik') : null), h('span', {}, h('b', {}, d.ad), h('small', {}, d.bitti ? t('Bitti') : d.alt)))); })),
       h('button', { class: 'btn', type: 'button', onclick: tamam ? () => gunlukBaslat(true) : duraklar[simdi].git }, tamam ? t('Bir tur daha çöz') : duraklar[simdi].dugme))),
     h('div', { class: 'sayfa-ic iki-sutun' },
+      tamam ? h('section', { class: 'bolum ilk genis' }, turOnerisi()) : null,
       KARSILAMA.karsilamaKarti(), YDS.anaKart(),
       yarim ? h('div', { class: 'bolum genis yarim-satir' }, h('span', {}, h('b', {}, t('Yarım kaldı: ')), `${yarim.baslik} · ${Math.min(yarim.bitenler, yarim.toplam)}/${yarim.toplam}`),
         h('div', { class: 'btnler' }, h('button', { class: 'btn ikincil', type: 'button', onclick: () => yarimDevam(yarim) }, t('Devam et')),
           h('button', { class: 'btn hayalet', type: 'button', onclick: () => { yarimSil(false); sayfaBugun(); } }, t('Bırak')))) : null,
-      h('section', { class: 'bolum ilk' }, h('h2', {}, t('Bu hafta')), haftaCizgisi(), yarisSatiri()),
+      h('section', { class: 'bolum' + (tamam ? '' : ' ilk') }, h('h2', {}, t('Bu hafta')), haftaCizgisi(), yarisSatiri()),
       zayif.length ? h('section', { class: 'bolum' }, h('h2', {}, t('Zorlandığın konular')),
         h('ul', { class: 'satirlar' }, zayif.map(z => { const g = konuGorevi(z.id);
           return h('li', {}, h('button', { class: 'satir', type: 'button', onclick: () => (g ? YOL.goreveGit(g.id) : (location.hash = '#/konu/' + z.id)) },
@@ -1459,7 +1482,7 @@ async function sayfaGorevKitabi() {
   const kap = h('div', { class: 'kitap-gomulu' });
   ekrana(h('section', {}, kap));
   try {
-    const { kitapAc } = await import('./agac.js?v=36');
+    const { kitapAc } = await import('./agac.js?v=37');
     if (kap.isConnected) kitapAc(kap, window.ingKopru);
   } catch (e) {
     console.error(e);
@@ -2142,7 +2165,8 @@ function sayfaOkuma(id) {
           h('h2', {}, d === o.sorular.length ? t('Hepsi doğru!') : t('{0} / {1} doğru', [d, o.sorular.length])),
           h('p', { class: 'soluk' }, t('Beğendiğin kalıpları kelimelerine eklemeyi unutma.')),
           h('div', { class: 'btnler' }, h('a', { class: 'btn tam', href: '#/', onclick: () => { akis = null; } }, t('Ana sayfaya dön')),
-            h('a', { class: 'btn hayalet tam', href: `#/okuma/${sonraki.id}`, onclick: () => { akis = null; } }, t('Bir metin daha oku')))) : h('div', { class: 'kart ortala' },
+            h('a', { class: 'btn hayalet tam', href: `#/okuma/${sonraki.id}`, onclick: () => { akis = null; } }, t('Bir metin daha oku'))),
+          turDuraklari().every(x => x.bitti) ? turOnerisi() : null) : h('div', { class: 'kart ortala' },
           h('h2', {}, d === o.sorular.length ? t('Hepsi doğru!') : t('{0} / {1} doğru', [d, o.sorular.length])),
           h('p', { class: 'soluk' }, t('Beğendiğin kalıpları kelimelerine eklemeyi unutma.')),
           h('div', { class: 'btnler' }, h('a', { class: 'btn ikincil', href: '#/okuma', style: 'flex:1' }, t('Tüm metinler')),
