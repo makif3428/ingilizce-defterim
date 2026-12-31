@@ -80,12 +80,9 @@ const hatRengi = b => `--hat:var(--h${hatNo(b)})`;
 const rozet = b => h('span', { class: 'rozet-hat', style: hatRengi(b) }, String(hatNo(b)));
 const izCiz = l => (l?.length ? h('span', { class: 'iz', role: 'img', 'aria-label': t('Son {0} cevabın {1} tanesi doğru', [l.length, l.filter(Boolean).length]) }, l.map(d => h('i', { class: d ? '' : 'y' }))) : null);
 const biten = l => l.filter(g => tamamMi(g.id)).length;
-const siradaki = (b, sev) => kilit.hat(b, sev).find(g => durum(g.id) === 'acik')?.id || null;
+const siradaki = kilit.siradaki;
 // Seviyede açık duracak hat: yarım kalmış olan, yoksa bitmemiş ilk hat
-function ilkHat(sev) {
-  const tum = BOLUMLER.map(b => [b.id, kilit.hat(b.id, sev)]).filter(x => x[1].length), acik = tum.filter(x => kilit.hatAcik(x[0], sev)), l = acik.length ? acik : tum;
-  return (l.find(x => biten(x[1]) && biten(x[1]) < x[1].length) || l.find(x => biten(x[1]) < x[1].length) || l[0])[0];
-}
+const ilkHat = sev => kilit.hatSirasi(sev)[0];
 function sec(yeni, odak = null) {
   secim = { ...secim, ...yeni };
   localStorage.setItem(secimAnahtari(), JSON.stringify(secim));

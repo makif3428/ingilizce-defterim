@@ -21,7 +21,7 @@ const SES_YOLU = '/storage/v1/object/public/ing-sesler/';
 
 const DOSYALAR = [
   './', './index.html', './style.css', './app.js', './config.js', './kutuphane/supabase-2.120.0.js',
-  './kutu.js', './gunluk.js', './kilit.js', './simge.js', './sorular.js', './sbs_sorular.js', './sbs-kural.js', './pratik_ek.js', './pratik_ek2.js', './pratik_ek3.js', './pratik_ek4.js', './pratik_ek5.js', './ceviri.js', './okuma.js', './desteler.js', './mesleki.js',
+  './kutu.js', './gunluk.js', './kilit.js', './oneri.js', './simge.js', './sorular.js', './sbs_sorular.js', './sbs-kural.js', './pratik_ek.js', './pratik_ek2.js', './pratik_ek3.js', './pratik_ek4.js', './pratik_ek5.js', './ceviri.js', './okuma.js', './desteler.js', './mesleki.js',
   './agac.html', './agac.css', './agac.js', './agac-veri.js', './agac-sorular.js', './agac-esleme.js', './agac-dersler.js', './agac-detayli.js', './agac-dinleme.js', './agac-test.js', './yol.js', './yds.js', './yds_sorular.js', './yds_desteler.js', './sbs-istatistik.js', './yazma.js', './yazma_gorevleri.js', './karsilama.js', './dil.js', './dil-en.js', './hareket.js',
   './icon.svg', './apple-touch-icon.png', './manifest.webmanifest',
 ];
