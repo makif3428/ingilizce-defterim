@@ -2,16 +2,16 @@
 // Tek başına (agac.html) ya da sitenin Görevler sekmesinde (kitapAc, app.js) çalışır.
 import { t, dilKod } from './dil.js?v=10';
 import { KAYNAKLAR, BOLUMLER, GOREVLER } from './agac-veri.js?v=3';
-import { kilitKur } from './kilit.js?v=5';
+import { kilitKur } from './kilit.js?v=6';
 import { simge, simgeli } from './simge.js?v=1';
 import { ESLEME } from './agac-esleme.js?v=3';
 import { YENI_SORULAR } from './agac-sorular.js?v=15';
 import { DERSLER } from './agac-dersler.js?v=8';
 import { DETAYLI_DERSLER } from './agac-detayli.js?v=7';
 import { DINLEME_SORULARI } from './agac-dinleme.js?v=2';
-import { turKur, sonucEkle, soruAtla, testSonucu, enIyiSec, dikteSonucu } from './agac-test.js?v=3';
-import { SEVIYELER, TUM_SORULAR } from './sorular.js?v=21';
-import { ceviriNormal, ceviriEsit, yazNormal, yakinCevap, yazimHatasi, bilinenKur, cumleyeBenziyor, kesinGramerHatasi } from './ceviri.js?v=13';
+import { turKur, sonucEkle, soruAtla, testSonucu, enIyiSec, dikteSonucu } from './agac-test.js?v=4';
+import { SEVIYELER, TUM_SORULAR } from './sorular.js?v=22';
+import { ceviriNormal, ceviriEsit, yazNormal, yakinCevap, yazimHatasi, bilinenKur, cumleyeBenziyor, kesinGramerHatasi } from './ceviri.js?v=14';
 import { DESTELER } from './desteler.js?v=7';
 import { MESLEKI_DESTELER } from './mesleki.js?v=6';
 import { tamEkranGecisi, tepki, say, konfeti } from './hareket.js?v=1';
