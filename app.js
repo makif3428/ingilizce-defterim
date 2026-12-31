@@ -3,11 +3,11 @@
 const { createClient } = window.supabase;
 import { SUPABASE_URL, SUPABASE_KEY } from './config.js';
 import { simge, simgeli, simgeleriYerlestir } from './simge.js?v=1';
-import { kilitKur } from './kilit.js?v=5';
-import { KONULAR, SEVIYELER, TUM_SORULAR, SORU } from './sorular.js?v=21';
+import { kilitKur } from './kilit.js?v=6';
+import { KONULAR, SEVIYELER, TUM_SORULAR, SORU } from './sorular.js?v=22';
 import { SBS_SORULAR, BECERILER } from './sbs_sorular.js?v=8';
 import { SBS_YERLESTIRME, yerlestir } from './sbs-kural.js?v=1';
-import { ceviriNormal, ceviriEsit, yazNormal, kelimeSonucu, yakinCevap, yazimHatasi, bilinenKur, cumleyeBenziyor, kesinGramerHatasi } from './ceviri.js?v=13';
+import { ceviriNormal, ceviriEsit, yazNormal, kelimeSonucu, yakinCevap, yazimHatasi, bilinenKur, cumleyeBenziyor, kesinGramerHatasi } from './ceviri.js?v=14';
 import { OKUMALAR, OKUMA } from './okuma.js?v=10';
 import { DESTELER, DESTE } from './desteler.js?v=7';
 import { MESLEKI_ALANLAR, MESLEKI_SORULAR, MESLEKI_DESTELER } from './mesleki.js?v=6';
@@ -15,7 +15,7 @@ import { GOREVLER, BOLUMLER } from './agac-veri.js?v=3';
 import { t, yuzdeYaz, dilLocale, dilAyarla, dilKod, dilSecimi, dilSecimiYaz, dilBelirle } from './dil.js?v=10';
 import { yolKur } from './yol.js?v=6';
 import { OTURUM_BOYU, kutuHesapla, kelimeKutusu, gunlukPay } from './kutu.js?v=2';
-import { enIyiSec, dikteSonucu } from './agac-test.js?v=3';
+import { enIyiSec, dikteSonucu } from './agac-test.js?v=4';
 import { KELIME_TURU, kelimeTuruBitti, gramerTuruBitti, yarimYaz, yarimOku, yarimKaldir, soruSeviyesi, okumaSirala, zayifGorev, dinlemeGorevi } from './gunluk.js?v=2';
 import { ydsKur } from './yds.js?v=7';
 import { ekranGecisi, tepki, say, konfeti } from './hareket.js?v=1';
@@ -1459,7 +1459,7 @@ async function sayfaGorevKitabi() {
   const kap = h('div', { class: 'kitap-gomulu' });
   ekrana(h('section', {}, kap));
   try {
-    const { kitapAc } = await import('./agac.js?v=36');
+    const { kitapAc } = await import('./agac.js?v=37');
     if (kap.isConnected) kitapAc(kap, window.ingKopru);
   } catch (e) {
     console.error(e);
