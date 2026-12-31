@@ -1,17 +1,17 @@
 // Görevler: seviye > konu hattı > görev durağı (hat haritası). Ders, detaylı ders ve test tam ekran açılır.
 // Tek başına (agac.html) ya da sitenin Görevler sekmesinde (kitapAc, app.js) çalışır.
-import { t, dilKod } from './dil.js?v=10';
+import { t, dilKod } from './dil.js?v=12';
 import { KAYNAKLAR, BOLUMLER, GOREVLER } from './agac-veri.js?v=3';
-import { kilitKur } from './kilit.js?v=5';
+import { kilitKur } from './kilit.js?v=7';
 import { simge, simgeli } from './simge.js?v=1';
 import { ESLEME } from './agac-esleme.js?v=3';
 import { YENI_SORULAR } from './agac-sorular.js?v=15';
 import { DERSLER } from './agac-dersler.js?v=8';
 import { DETAYLI_DERSLER } from './agac-detayli.js?v=7';
 import { DINLEME_SORULARI } from './agac-dinleme.js?v=2';
-import { turKur, sonucEkle, soruAtla, testSonucu, enIyiSec, dikteSonucu } from './agac-test.js?v=3';
-import { SEVIYELER, TUM_SORULAR } from './sorular.js?v=21';
-import { ceviriNormal, ceviriEsit, yazNormal, yakinCevap, yazimHatasi, bilinenKur, cumleyeBenziyor, kesinGramerHatasi } from './ceviri.js?v=13';
+import { turKur, sonucEkle, soruAtla, testSonucu, enIyiSec, dikteSonucu } from './agac-test.js?v=4';
+import { SEVIYELER, TUM_SORULAR } from './sorular.js?v=22';
+import { ceviriNormal, ceviriEsit, yazNormal, yakinCevap, yazimHatasi, bilinenKur, cumleyeBenziyor, kesinGramerHatasi } from './ceviri.js?v=14';
 import { DESTELER } from './desteler.js?v=7';
 import { MESLEKI_DESTELER } from './mesleki.js?v=6';
 import { tamEkranGecisi, tepki, say, konfeti } from './hareket.js?v=1';
@@ -80,12 +80,9 @@ const hatRengi = b => `--hat:var(--h${hatNo(b)})`;
 const rozet = b => h('span', { class: 'rozet-hat', style: hatRengi(b) }, String(hatNo(b)));
 const izCiz = l => (l?.length ? h('span', { class: 'iz', role: 'img', 'aria-label': t('Son {0} cevabın {1} tanesi doğru', [l.length, l.filter(Boolean).length]) }, l.map(d => h('i', { class: d ? '' : 'y' }))) : null);
 const biten = l => l.filter(g => tamamMi(g.id)).length;
-const siradaki = (b, sev) => kilit.hat(b, sev).find(g => durum(g.id) === 'acik')?.id || null;
+const siradaki = kilit.siradaki;
 // Seviyede açık duracak hat: yarım kalmış olan, yoksa bitmemiş ilk hat
-function ilkHat(sev) {
-  const tum = BOLUMLER.map(b => [b.id, kilit.hat(b.id, sev)]).filter(x => x[1].length), acik = tum.filter(x => kilit.hatAcik(x[0], sev)), l = acik.length ? acik : tum;
-  return (l.find(x => biten(x[1]) && biten(x[1]) < x[1].length) || l.find(x => biten(x[1]) < x[1].length) || l[0])[0];
-}
+const ilkHat = sev => kilit.hatSirasi(sev)[0];
 function sec(yeni, odak = null) {
   secim = { ...secim, ...yeni };
   localStorage.setItem(secimAnahtari(), JSON.stringify(secim));

@@ -313,6 +313,8 @@ export function bilinenKur(sorular = [], desteler = []) {
 export function yazimHatasi(verilen, kabuller, normalize, cumle, bilinen) {
   const v = normalize(verilen);
   if (!v) return null;
+  // Kesin gramer hatası yazım hatası sayılmaz ("I writed" → "I write" 1 harf)
+  if (cumle && kesinGramerHatasi(verilen, kabuller)) return null;
   const vk = v.split(' ');
   const biliniyor = w => !!bilinen && (bilinen.has(w) || bilinen.has(ceviriNormal(w)));
   for (const k of kabuller) {
@@ -329,7 +331,7 @@ export function yazimHatasi(verilen, kabuller, normalize, cumle, bilinen) {
 }
 
 // ---------- kesin gramer hatası (Akif, 2026-12-30) ----------
-// Özne-fiil uyumu ve a/an: bu hatalarda "Benimki de doğruydu" sorulmadan yanlış sayılır. Yalnız emin olunan
+// Özne-fiil uyumu, a/an ve aşağıdaki kalıplar: bu hatalarda "Benimki de doğruydu" sorulmadan yanlış sayılır. Yalnız emin olunan
 // durum true döner: fiil çifti kabul cevaplarından doğrulanır, özne cümlenin (ya da because/when'li parçanın) başında olmalı
 // ("Does he go", "He can go", "made her cry", "that Emre submit" dışarıda kalır). Emin değilse kişiye sorulur.
 const TEKIL_OZNE = new Set(['he', 'she', 'it']);
@@ -383,16 +385,138 @@ function ozneFiil(k, adlar) {
   return sonuc;
 }
 
+// ---------- kesin kalıp hataları (Akif, 2026-12-31) ----------
+// did + geçmiş hâl, uydurma düzenli geçmiş, modal + to, more/most + kısa sıfat, there is + çoğul.
+// Her kural bilerek dar: doğru cümlede de görülebilecek biçim kişiye sorulur. Zaman uyumu ve soru sırası burada yok.
+const kelimeKumesi = s => new Set(s.split(' '));
+const ZAMIR = kelimeKumesi('i you he she it we they');
+const ARA_SOZ = kelimeKumesi('not even really ever actually also never always still just only probably');
+// Düzensiz geçmiş hâller. Yalın fiil de olabilenler (saw, found, felt, fell) BELIRSIZ_GECMIS'te.
+const GECMIS = kelimeKumesi('went ate came took gave made got bought brought thought taught caught knew wrote drove rode spoke broke woke chose stole drank swam sang ran began stood understood met left lost paid said told sold sent spent slept kept meant heard held built lent won wore threw grew drew blew flew forgot hid shook became had did was were swore tore froze sank rang hung dug stuck struck fought sought led fed fled slid spun swept wept dealt shot');
+const BELIRSIZ_GECMIS = { saw: 'see', found: 'find', felt: 'feel', fell: 'fall' }; // yalnız kabul cevabında yalın hâli varsa
+// Geçmiş hâli üçüncü hâlden ayrı olanlar: "Did the man arrested…" gibi bir ortaç olamaz
+const YALNIZ_GECMIS = kelimeKumesi('went ate came took saw gave knew wrote drove rode spoke broke woke chose drank swam sang ran began forgot wore threw grew drew blew flew became was were did');
+const DUZENLI = 'like love want need watch play call phone visit work study help listen open close start finish ask answer arrive stay live walk talk cook clean wash move try cry enjoy decide look learn wait travel rain snow dance smile laugh agree remember invite happen check paint repair fix rent borrow hate prefer miss pass fail believe change order push pull return save reach enter follow explain offer promise join jump climb carry marry'.split(' ');
+const ed = y => (y.endsWith('e') ? y + 'd' : /[^aeiou]y$/.test(y) ? y.slice(0, -1) + 'ied' : y + 'ed');
+const DUZENLI_GECMIS = new Set([...DUZENLI.map(ed), 'stopped', 'planned', 'dropped']);
+const ED_YALIN = kelimeKumesi('need seed feed bleed breed speed succeed proceed exceed embed shred shed wed bed red'); // yalın hâli -ed ile biter
+// Düzensiz fiile -ed: hiçbiri İngilizce kelime değil ("seed", "singed", "lied", "costed" gibi gerçek olanlar yok)
+const UYDURMA = kelimeKumesi('goed wented eated ated buyed bringed thinked teached catched maked taked gived getted comed camed becomed drinked swimmed swimed runned beginned speaked breaked choosed stealed drived rided writed knowed growed throwed drawed blowed flyed flied forgetted forgived keeped sleeped sweeped weeped feeled finded selled sended spended telled sayed standed understanded holded builded meeted meaned losed hitted letted cutted shutted sitted winned weared sweared freezed rised shaked shooted sinked stinked swinged spinned splitted spreaded sticked striked digged dealed fighted feeded bleeded seeked slided hurted readed beated falled leaved lended bited');
+
+const MODAL = kelimeKumesi('can cannot could should must may might will would shall');
+const YALIN_FIIL = kelimeKumesi('be go come swim speak play read write see do get make take give buy eat drink sleep work study visit help call watch wake stay leave meet tell say ask drive run walk learn wear bring pay open close start finish stop use find know think send sit stand cook travel dance sing ride fly smoke have like love wait listen look try clean wash move live talk answer arrive enter join carry change check fix paint');
+// "as much as I can to help", "all I could to…", "what you must to…" doğrudur
+const GORELI = kelimeKumesi('as what all everything anything whatever best most than way much');
+
+// Yalnız tek heceli, "-er/-est" alan sıfatlar (clever, simple, quiet, happy gibileri iki türlü de olur)
+const KISA = 'tall big small old young fast slow cold hot cheap large long short high low weak strong deep wide thick thin nice new rich poor dark'.split(' ');
+const cekimli = ek => KISA.map(a => (a === 'big' || a === 'hot' || a === 'thin' ? a + a.at(-1) : a.endsWith('e') ? a.slice(0, -1) : a) + ek);
+const KISA_YALIN = new Set(KISA);
+const KISA_ER = new Set([...cekimli('er'), 'easier', 'happier']);
+const KISA_EST = new Set([...cekimli('est'), 'easiest', 'happiest']);
+const BAG_FIIL = kelimeKumesi('am is are was were be been being get gets got getting become becomes became look looks looked feel feels felt seem seems seemed');
+const DERECE = kelimeKumesi('much even far a bit little lot not so');
+const THAN_SONRASI = kelimeKumesi('i you he she it we they me him her us them my your his our their the this that yesterday today before ever usual');
+const TEKIL_AD = kelimeKumesi('boy girl man woman person student city town country building house mountain river car dog cat animal problem');
+
+const SAYI = /^(two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty|thirty|hundred|many|several|[2-9]|[1-9]\d+)$/;
+// Tek miktar sayılan ölçüler ("There is five pounds in my pocket") ve -s ile biten tekiller
+const COGUL_SAYILMAZ = kelimeKumesi('dollars pounds liras euros cents pence seconds minutes hours days weeks months years miles kilometres kilometers metres meters centimetres centimeters litres liters kilos grams tons degrees percent thirds quarters fifths tenths times news series species means physics maths gas lens always perhaps its this yes');
+const cogulAd = w => /^(people|children|men|women|feet|teeth|mice)$/.test(w) || (/^[a-z]{2,}[^su'i]s$|^[a-z]+(ie|ue)s$/.test(w) && !COGUL_SAYILMAZ.has(w));
+
+// Bir parçadaki (noktalama arası) hatalı kelime aralıkları: [başlangıç, bitiş]
+function kalipHatalari(k, adlar, kabulde, kabulKelime) {
+  const bulunan = [];
+  const ekle = (i, j) => bulunan.push([i, j]);
+  const atla = j => { while (ARA_SOZ.has(k[j])) j++; return j; };
+  const geldiYer = w => GECMIS.has(w) || DUZENLI_GECMIS.has(w) || kabulKelime.has(BELIRSIZ_GECMIS[w])
+    || (/ed$/.test(w || '') && !ED_YALIN.has(w) && [w.slice(0, -1), w.slice(0, -2), w.slice(0, -3) + 'y'].some(y => y.length > 2 && kabulKelime.has(y) && ed(y) === w));
+  // Özne: zamir, ad ya da "my brother". [özneden sonraki yer, türü]
+  const ozneSonu = j => (ZAMIR.has(k[j]) || adlar.has(k[j]) ? [j + 1, 'kesin']
+    : BELIRTEC.has(k[j]) && (KISI_TEKIL.has(k[j + 1]) || KISI_COGUL.has(k[j + 1])) ? [j + 2, 'ad'] : null);
+
+  for (let i = 0; i < k.length; i++) {
+    const w = k[i];
+    if (UYDURMA.has(w)) ekle(i, i);
+
+    if (w === 'did') {
+      // "did not went"
+      if (k[i + 1] === 'not') { const j = atla(i + 2); if (geldiYer(k[j])) ekle(i, j); }
+      // Soru: "Did you went", "Why did she left". Cümle içindeki "did" soru sayılmaz
+      // ("What I did it changed", "The man who did it left"): başta, ya da baştaki soru sözünden hemen sonra olmalı
+      const yer = k[i + 1] === 'not' ? i + 2 : i + 1;
+      const soru = i === 0 || i === 1 && (/^(and|but|so|who|what|where|when|why|how)$/.test(k[0]))
+        || i === 2 && /^how (long|many|much|often|far|old)$|^what (time|kind)$/.test(k[0] + ' ' + k[1]);
+      // "What did it was his smile" (onu yapan şey) doğru olabilir
+      const ozne = soru && !(/^(who|what)$/.test(k[0]) && k[yer] === 'it') && ozneSonu(yer);
+      if (ozne) {
+        const j = atla(ozne[0]);
+        if (geldiYer(k[j]) && (ozne[1] === 'kesin' || YALNIZ_GECMIS.has(k[j]))) ekle(i, j);
+      }
+    }
+
+    if (MODAL.has(w)) {
+      const fiilli = t => k[t] === 'to' && (YALIN_FIIL.has(k[t + 1]) || kabulde([w, k[t + 1]]) || kabulde([w, 'not', k[t + 1]]));
+      // "I should to go": özne parçanın başında ya da and/but/because/so'dan sonra
+      let j = i - 1;
+      while (j >= 0 && ARA_SOZ.has(k[j])) j--;
+      const bas = [j, j - 1].find(b => b >= 0 && (b === 0 || /^(and|but|because|so|if)$/.test(k[b - 1])) && ozneSonu(b)?.[0] === j + 1);
+      if (bas !== undefined && !k.slice(0, bas).some(x => GORELI.has(x)) && fiilli(atla(i + 1))) ekle(i, atla(i + 1) + 1);
+      // Soru: "Can you to swim", "What can I to do"
+      const soru = i === 0 || i === 1 && SORU_SOZU.has(k[0]) && k[0] !== 'who';
+      const ozne = soru && ozneSonu(k[i + 1] === 'not' ? i + 2 : i + 1);
+      if (ozne && fiilli(ozne[0])) ekle(i, ozne[0] + 1);
+    }
+
+    // "more tall", "more taller": yalnız sıfat fiilin ardındaysa ve arkasından ad gelmiyorsa ("more cold water" miktar)
+    if (w === 'more' && (KISA_YALIN.has(k[i + 1]) || KISA_ER.has(k[i + 1]))) {
+      let j = i - 1;
+      while (j >= 0 && DERECE.has(k[j])) j--;
+      if (BAG_FIIL.has(k[0]) && ozneSonu(1)?.[0] === j + 1) j = 0; // "Is he more tall than you"
+      const son = k[i + 2];
+      const bitti = son === undefined || /^(today|now|yesterday|here)$/.test(son)
+        || son === 'than' && (THAN_SONRASI.has(k[i + 3]) || adlar.has(k[i + 3]));
+      if (BAG_FIIL.has(k[j]) && k[j - 1] !== 'there' && k[j + 1] !== 'there' && bitti) ekle(i, i + 1);
+    }
+    // "the most biggest" her zaman yanlış; "the most big" yalnız miktar anlamı olamayacaksa ("the most old coins" doğru)
+    if (w === 'most' && /^(the|my|your|his|her|our|their)$/.test(k[i - 1] || '')) {
+      if (KISA_EST.has(k[i + 1])) ekle(i - 1, i + 1);
+      else if (KISA_YALIN.has(k[i + 1]) && (TEKIL_AD.has(k[i + 2]) || BAG_FIIL.has(k[i - 2]) && /^(in|of|$)/.test(k[i + 2] || ''))) ekle(i - 1, i + 1);
+    }
+
+    // "There is five bananas". "There is a table and two chairs" sayıyla başlamadığı için dışarıda kalır
+    if (w === 'there' && k[i + 1] === 'is') {
+      const j = k[i + 2] === 'not' ? i + 3 : i + 2;
+      if (SAYI.test(k[j] || '')) {
+        for (let n = j + 1; n <= j + 3 && k[n] && !/^(and|or|of|in|on|a|an|the)$/.test(k[n]); n++) {
+          if (COGUL_SAYILMAZ.has(k[n])) break;
+          if (cogulAd(k[n])) { ekle(i, n); break; }
+        }
+      }
+    }
+  }
+  return bulunan;
+}
+
 export function kesinGramerHatasi(verilen, kabuller) {
   const v = ceviriNormal(verilen).split(' ');
   const hepsi = kabuller.flatMap(k => okunuslar(k).map(x => x.split(' ')));
-  const ikili = (a, b) => hepsi.some(k => k.some((w, i) => w === a && k[i + 1] === b));
+  // Kabul cevaplarından birinde aynı kelime dizisi varsa hata sayılmaz
+  const kabulde = dizi => hepsi.some(k => k.some((_, i) => dizi.every((w, j) => k[i + j] === w)));
+  const ikili = (a, b) => kabulde([a, b]);
   // a / an: kabul cevabı aynı kelimenin önünde öteki artikeli kullanıyor ("an historic" iki türlü de yazılır)
   for (let i = 0; i < v.length - 1; i++) {
     if ((v[i] === 'a' || v[i] === 'an') && !/^(histor|hotel)/.test(v[i + 1]) && !ikili(v[i], v[i + 1]) && ikili(v[i] === 'a' ? 'an' : 'a', v[i + 1])) return true;
   }
   // Özel adlar: kabul cevabının büyük harfle başlayan ilk kelimesi ("Defne plays")
   const adlar = new Set(kabuller.map(k => /^[A-Z][a-z]+(?= )/.exec(k)?.[0].toLowerCase()).filter(a => a && !OZNE_OLMAZ.has(a)));
+  const kabulKelime = new Set(hepsi.flat());
+  // Kalıplar noktalama arasında aranır ("Those who did not, left early")
+  const kalip = String(verilen).split(/[.!?;,:]+(?=\s|$)/).some(parca => {
+    const k = ceviriNormal(parca).split(' ');
+    return kalipHatalari(k, adlar, kabulde, kabulKelime).some(([i, j]) => !kabulde(k.slice(i, j + 1)));
+  });
+  if (kalip) return true;
   const dogrular = hepsi.flatMap(k => ozneFiil(k, adlar));
   return ozneFiil(v, adlar).some(x => uymaz(x.ozne.replace('?', ''), x.tekil, x.fiil)
     && !dogrular.some(d => d.ozne === x.ozne && d.fiil === x.fiil)
