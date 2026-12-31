@@ -12,11 +12,11 @@ import { OKUMALAR, OKUMA } from './okuma.js?v=10';
 import { DESTELER, DESTE } from './desteler.js?v=7';
 import { MESLEKI_ALANLAR, MESLEKI_SORULAR, MESLEKI_DESTELER } from './mesleki.js?v=6';
 import { GOREVLER, BOLUMLER } from './agac-veri.js?v=3';
-import { t, yuzdeYaz, dilLocale, dilAyarla, dilKod, dilSecimi, dilSecimiYaz, dilBelirle } from './dil.js?v=10';
+import { t, yuzdeYaz, dilLocale, dilAyarla, dilKod, dilSecimi, dilSecimiYaz, dilBelirle } from './dil.js?v=11';
 import { yolKur } from './yol.js?v=6';
 import { OTURUM_BOYU, kutuHesapla, kelimeKutusu, gunlukPay } from './kutu.js?v=2';
 import { enIyiSec, dikteSonucu } from './agac-test.js?v=4';
-import { KELIME_TURU, kelimeTuruBitti, gramerTuruBitti, yarimYaz, yarimOku, yarimKaldir, soruSeviyesi, okumaSirala, zayifGorev, dinlemeGorevi } from './gunluk.js?v=2';
+import { KELIME_TURU, GUNLUK_YENI_KELIME, kelimeTurSecimi, kelimeCevapKimligi, cumledeKelime, kelimeBicimAdi, kelimeTuruBitti, gramerTuruBitti, yarimYaz, yarimOku, yarimKaldir, soruSeviyesi, okumaSirala, zayifGorev, dinlemeGorevi } from './gunluk.js?v=3';
 import { ydsKur } from './yds.js?v=7';
 import { ekranGecisi, tepki, say, konfeti } from './hareket.js?v=1';
 import { yazmaKur } from './yazma.js?v=3';
@@ -745,6 +745,10 @@ function seri(cevaplar, eski) {
 const vadesiGelen = kutular => [...kutular.values()].filter(k => k.sonraki <= bugun() && SORU[k.soru_id]);
 // Vadesi gelenler arasında öncelik: küçük kutu önce (1. kutu = yeni yanlışlar), aynı kutuda en eski vade önce; eşitlikte rastgele
 const vadeSirala = liste => karistir(liste).sort((a, b) => (a.kutu || 1) - (b.kutu || 1) || (a.sonraki < b.sonraki ? -1 : a.sonraki > b.sonraki ? 1 : 0));
+// Sorulabilecek kelimeler (fren ve günlük yeni sınırı dahil, gunluk.js); durak, düğme ve tur aynı hesabı kullanır
+const KELIME_SERBEST_TUR = 20; // Kelimelerim sayfasından açılan tur
+const kelimeSecimi = enCok => kelimeTurSecimi(S.kelimeler, { bugun: bugun(), cevaplar: S.cevaplar, eskiSorular: S.eski?.sorular,
+  gunu: z => tarihStr(new Date(z)), enCok, karistir });
 const bugunCozulen = () => hedefCevaplari().filter(c => tarihStr(new Date(c.zaman)) === bugun()).length;
 
 function yeniSorular(adet) {
@@ -1302,7 +1306,7 @@ function turDuraklari() {
   const bugunku = S.cevaplar.filter(c => tarihStr(new Date(c.zaman)) === bugun());
   const say = k => bugunku.filter(c => c.kaynak === k).length;
   const gramerYarim = yarimOturum(true);
-  const kelimeVade = S.kelimeler.filter(k => k.sonraki <= bugun()).length;
+  const kelimeVade = kelimeSecimi().length;
   const okundu = bugunku.find(c => c.kaynak === 'okuma'), okuma = (okundu && OKUMA[String(okundu.soru_id).split('_').slice(1, 3).join('_')]) || gununOkumasi().metin;
   const vade = vadesiGelen(S.kutular).length, pay = gunlukPay(vade), adet = Math.min(vade, pay.tekrar) + pay.yeni;
   const l = [{ ad: t('Gramer'), alt: gramerYarim ? t('{0}/{1} soru çözüldü', [Math.min(gramerYarim.bitenler, gramerYarim.toplam), gramerYarim.toplam]) : t('{0} soru', [adet]), bitti: gramerTuruBitti(gunTuru(), bugun(), say('bugun')),
@@ -1372,7 +1376,7 @@ function zayifPratik(idler) {
 // sorular verilmezse (yarım kalan gramer adımı sürdürülürken) yalnız gramerden sonraki adımlar kurulur
 // ekTur: günün turu bitmişken "Bir tur daha": kelimeler yeniden gelir
 function gunlukAdimlari(sorular, ekTur = false) {
-  const vadeli = S.kelimeler.filter(k => k.sonraki <= bugun()).length;
+  const vadeli = kelimeSecimi().length;
   const n = ekTur ? 0 : S.cevaplar.filter(c => c.kaynak === 'kelime' && tarihStr(new Date(c.zaman)) === bugun()).length;
   const kelimeVar = vadeli > 0 && !kelimeTuruBitti(n, vadeli);
   const okuma = gununOkumasi().metin;
@@ -1578,7 +1582,7 @@ function sayfaKelimeler() {
     h('h3', {}, t('Yeni kelime ekle')),
     h('label', {}, t('İngilizcesi')), en, uyari, h('label', {}, t('Türkçesi')), tr, h('label', {}, t('Örnek cümle')), ornek,
     h('div', { class: 'btnler' }, ekleDugme));
-  const vade = S.kelimeler.filter(k => k.sonraki <= bugun()).length;
+  const vade = kelimeSecimi(KELIME_SERBEST_TUR).length;
   ekrana(h('section', {},
     h('h1', {}, t('Kelimelerim')),
     h('p', { class: 'soluk' }, t('Öğrendiğin kelimeleri ekle; bildikçe daha seyrek, unuttukça daha sık sorulur.')),
@@ -1732,9 +1736,8 @@ async function kelimeleriEkle(liste) {
 }
 
 // Kelimeyi hemen listeye koyar, Supabase'e kuyrukla gönderir. liste: [[en, tr, ornek], …]
-// Bir güne en çok GUNLUK_YENI_KELIME kelime 1. kutuda vadeye girer: "Hepsini ekle" denince
+// Bir güne en çok GUNLUK_YENI_KELIME kelime (gunluk.js) 1. kutuda vadeye girer: "Hepsini ekle" denince
 // yüzlerce kelime aynı gün düşmesin, fazlası sonraki günlere yayılır.
-const GUNLUK_YENI_KELIME = 5;
 function yeniKelimeGunleri(adet) {
   const dolu = {};
   for (const k of S.kelimeler) if ((k.kutu || 1) === 1 && k.sonraki >= bugun()) dolu[k.sonraki] = (dolu[k.sonraki] || 0) + 1;
@@ -1787,45 +1790,12 @@ function sayfaDeste(id) {
 // ---------- kelime tekrarı (yazmalı, 2026-12-14 hakem raporu #1) ----------
 // Kelime örnek cümlede boşluk olarak sorulur; cümlede çekimli geçiyorsa (eggs, caught, got on) o biçim yazılır.
 // Cümlede bulunamazsa (araya kelime giren ifadeler: "pick you up") Türkçesinden İngilizcesi yazılır.
-const DUZENSIZ_FIIL = {
-  be: 'am is are was were been being', have: 'has had having', do: 'does did done doing', go: 'goes went gone going',
-  get: 'gets got gotten getting', catch: 'caught', leave: 'left', spend: 'spent', make: 'made', take: 'took taken',
-  come: 'came', see: 'saw seen', buy: 'bought', bring: 'brought', think: 'thought', teach: 'taught', find: 'found',
-  give: 'gave given', keep: 'kept', feel: 'felt', meet: 'met', pay: 'paid', say: 'said', sell: 'sold', tell: 'told',
-  send: 'sent', lose: 'lost', win: 'won', break: 'broke broken', choose: 'chose chosen', drive: 'drove driven',
-  eat: 'ate eaten', fall: 'fell fallen', forget: 'forgot forgotten', grow: 'grew grown', know: 'knew known',
-  ride: 'rode ridden', run: 'ran', sing: 'sang sung', sit: 'sat', sleep: 'slept', speak: 'spoke spoken', stand: 'stood',
-  swim: 'swam swum', wear: 'wore worn', write: 'wrote written', begin: 'began begun', build: 'built', hold: 'held',
-  lend: 'lent', mean: 'meant', understand: 'understood', misunderstand: 'misunderstood', throw: 'threw thrown',
-  fly: 'flew flown', draw: 'drew drawn', steal: 'stole stolen', hide: 'hid hidden', shake: 'shook shaken',
-  wake: 'woke woken', rise: 'rose risen', feed: 'fed', fight: 'fought', lead: 'led', shoot: 'shot', deal: 'dealt',
-  withdraw: 'withdrew withdrawn', hang: 'hung', light: 'lit', bear: 'bore borne', forgive: 'forgave forgiven',
-};
-function kelimeBicimleri(w) {
-  const v = w.toLowerCase(); const kok = v.endsWith('e') ? v.slice(0, -1) : v;
-  const f = new Set([v, v + 's', v + 'es', v + 'd', v + 'ed', kok + 'ed', v + 'ing', kok + 'ing']);
-  if (/[^aeiou]y$/.test(v)) { f.add(v.slice(0, -1) + 'ies'); f.add(v.slice(0, -1) + 'ied'); }
-  if (/[^aeiou][aeiou][bdgklmnprt]$/.test(v)) { f.add(v + v.slice(-1) + 'ed'); f.add(v + v.slice(-1) + 'ing'); }
-  if (/(f|fe)$/.test(v)) f.add(v.replace(/fe?$/, 'ves'));
-  for (const x of (DUZENSIZ_FIIL[v] || '').split(' ')) if (x) f.add(x);
-  return [...f];
-}
-const reKacis = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-// Örnek cümlede kelimenin geçtiği biçim ve yeri: { bas, son, bicim } ya da null
-function cumledeKelime(en, cumle) {
-  if (!en || !cumle) return null;
-  const k = en.trim().split(/\s+/);
-  const ilk = kelimeBicimleri(k[0]).map(reKacis).join('|');
-  const orta = k.slice(1, -1).map(reKacis);
-  const son = k.length > 1 ? kelimeBicimleri(k[k.length - 1]).map(reKacis).join('|') : null;
-  const desen = '(' + ilk + ')' + orta.map(x => '\\s+' + x).join('') + (son ? '\\s+(?:' + son + ')' : '');
-  const m = new RegExp('(^|[^A-Za-z\'’-])(' + desen + ')(?=[^A-Za-z\'’-]|$)', 'i').exec(cumle);
-  return m ? { bas: m.index + m[1].length, son: m.index + m[1].length + m[2].length, bicim: m[2] } : null;
-}
+const bicimYazisi = ad => ({ cogul: t('çoğul'), gecmis: t('geçmiş zaman'), ing: t('-ing biçimi'), v3: t('geçmiş ortaç (V3)'),
+  ucuncu: t('he/she/it biçimi (-s)'), cekimli: t('çekimli biçim') })[ad];
 
 // enCok: bir turdaki en çok kelime; sonra: günlük akışta sıradaki adım ({ ad, git }); ust: üst çubuktaki ek yazı
-function kelimeTekrar({ enCok = 20, sonra = null, ust = '' } = {}) {
-  const liste = vadeSirala(S.kelimeler.filter(k => k.sonraki <= bugun())).slice(0, enCok);
+function kelimeTekrar({ enCok = KELIME_SERBEST_TUR, sonra = null, ust = '' } = {}) {
+  const liste = kelimeSecimi(enCok);
   let i = 0, bildi = 0;
   function goster() {
     if (i >= liste.length) {
@@ -1837,8 +1807,8 @@ function kelimeTekrar({ enCok = 20, sonra = null, ust = '' } = {}) {
     const k = liste[i];
     const yer = cumledeKelime(k.en, k.ornek);
     const beklenen = yer ? yer.bicim : k.en.trim();
-    // Cümledeki biçim kelimenin kendisinden farklıysa (caught ↔ catch) kök ipucu olarak verilir
-    const kokIpucu = yer && normal(yer.bicim) !== normal(k.en) ? k.en : null;
+    // Cümledeki biçim kelimenin kendisinden farklıysa yalnız biçimin adı yazılır (eggs: "çoğul"); kök cevabı ele verirdi
+    const bicimAdi = yer && normal(yer.bicim) !== normal(k.en) ? kelimeBicimAdi(k.en, yer.bicim, k.tr, k.ornek.slice(0, yer.bas)) || 'cekimli' : null;
     let ipucu = 0, bitti = false;
     const girdi = h('input', { type: 'text', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', placeholder: t('İngilizcesini yaz'), 'aria-label': t('Cevap') });
     const ip = ipucuAlani(beklenen, n => { ipucu = n; });
@@ -1855,7 +1825,7 @@ function kelimeTekrar({ enCok = 20, sonra = null, ust = '' } = {}) {
       yaz({ tip: 'kelime-tekrar', profil: S.profil.id, id: k.id, istemci_id: k.istemci_id, kutu, sonraki });
       // Kelime de cevap olarak kaydedilir (kaynak 'kelime', konu 'kelime'): günlük hedefe, seriye ve yarışa sayılır;
       // zayıf konu ve yıldız hesapları yalnız gramer konularına (KONULAR) baktığı için onlara karışmaz. soru_id en çok 40 karakter.
-      cevapKaydet({ id: `kelime:${k.en}`.slice(0, 40), konu: 'kelime' }, dogru, verilen, 'kelime', { kutusuz: true });
+      cevapKaydet({ id: kelimeCevapKimligi(k.en), konu: 'kelime' }, dogru, verilen, 'kelime', { kutusuz: true });
       geri.replaceChildren(h('div', { class: 'geri-bildirim ' + (dogru ? 'dogru' : 'yanlis') },
         h('b', {}, dogru ? (yakin ? t('Neredeyse tam! Doğru yazımı: {0}', [beklenen]) : ipucu ? t('İpucuyla doğru!') : t('Doğru!'))
           : verilen ? t('Doğrusu: {0}', [beklenen]) : t('Cevap: {0}', [beklenen])),
@@ -1868,7 +1838,7 @@ function kelimeTekrar({ enCok = 20, sonra = null, ust = '' } = {}) {
     }
     const form = h('form', { onsubmit: e => {
       e.preventDefault(); if (bitti || !girdi.value.trim()) return;
-      const s = kelimeSonucu(girdi.value, kokIpucu ? [beklenen] : [beklenen, k.en], bilinenKelimeler());
+      const s = kelimeSonucu(girdi.value, bicimAdi ? [beklenen] : [beklenen, k.en], bilinenKelimeler());
       sonuclandir(s.dogru, girdi.value, s.yakin);
     } }, girdi, ip.yazi, h('div', { class: 'btnler' }, bilmiyorum, kontrol, ip.dugme));
     const soru = yer
@@ -1876,7 +1846,7 @@ function kelimeTekrar({ enCok = 20, sonra = null, ust = '' } = {}) {
           h('p', { class: 'soluk kucuk' }, t('Boşluğa gelen kelimeyi yaz:')),
           h('p', { class: 'soru-metin' },
             k.ornek.slice(0, yer.bas), h('span', { class: 'bosluk' }, '\u00a0'), k.ornek.slice(yer.son)),
-          h('p', { class: 'kucuk', style: 'margin:0' }, h('b', {}, k.tr), kokIpucu ? h('span', { class: 'soluk' }, t(' · kelime: {0}', [kokIpucu])) : null))
+          h('p', { class: 'kucuk', style: 'margin:0' }, h('b', {}, k.tr), bicimAdi ? h('span', { class: 'soluk' }, t(' · biçim: {0}', [bicimYazisi(bicimAdi)])) : null))
       : h('div', {}, h('p', { class: 'soluk kucuk' }, t('İngilizcesi ne?')), h('div', { class: 'buyuk' }, k.tr));
     ekrana(h('section', {},
       h('div', { class: 'soru-ust' }, h('span', {}, t('Kelime tekrarı')), h('span', { class: 'soru-ust-sag' }, h('span', {}, `${i + 1} / ${liste.length}`), kapatDugmesi(() => { i = liste.length; goster(); }))),

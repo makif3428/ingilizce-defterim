@@ -85,7 +85,7 @@ test('kelime kutusu: doğru ilerler, ipuçlu kalır, yanlış 1. kutu; 6. kutuda
 
 test('günde en çok 5 yeni kelime; mevcut kelimelerin tarihi değiştirilmez', () => {
   const app = readFileSync(new URL('../app.js', import.meta.url), 'utf8');
-  assert.match(app, /const GUNLUK_YENI_KELIME = 5;/);
+  assert.match(readFileSync(new URL('../gunluk.js', import.meta.url), 'utf8'), /const GUNLUK_YENI_KELIME = 5;/);
   const govde = app.slice(app.indexOf('function yeniKelimeGunleri'), app.indexOf('function kelimeEkleYerel'));
   assert.doesNotMatch(govde, /k\.sonraki =[^=]/);
 });
