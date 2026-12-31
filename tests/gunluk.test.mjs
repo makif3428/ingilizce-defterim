@@ -15,8 +15,10 @@ const GOREV = Object.fromEntries(GOREVLER.map(g => [g.id, g]));
 const soruGorevi = q => (GOREV[ESLEME[q.id]] ? ESLEME[q.id] : q.gorev || GOREVLER.find(g => g.eski === q.konu)?.id);
 const sevSira = s => SEVIYELER.indexOf(s);
 
-test('kelime durağı: günün turu (8) bitince ya da vadeli kelime kalmayınca biter', () => {
-  assert.equal(G.kelimeTuruBitti(8, 130), true);
+test('kelime durağı: günün turu (12) bitince ya da sorulabilecek kelime kalmayınca biter', () => {
+  assert.equal(G.KELIME_TURU, 12);
+  assert.equal(G.kelimeTuruBitti(12, 130), true);
+  assert.equal(G.kelimeTuruBitti(8, 130), false);
   assert.equal(G.kelimeTuruBitti(3, 0), true);
   assert.equal(G.kelimeTuruBitti(3, 10), false);
   assert.equal(G.kelimeTuruBitti(0, 0), false);

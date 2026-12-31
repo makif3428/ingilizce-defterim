@@ -34,6 +34,7 @@ Repo: https://github.com/makif3428/ingilizce-defterim · Roadmap: GitHub Project
 - Şema depoda: `supabase/migrations/` canlıya uygulananlar (sırayla), `supabase/schema/00_baslangic.sql` boş projede kurulum için ilk durum (canlıya UYGULANMAZ, o yüzden migrations dışında). Canlı şema değişince ikisi de güncellenir.
 - Migration, edge function dağıtımı ve Supabase erişimi yalnız repo sahibinde (Akif). Diğer taraf bu tür bir ihtiyaç için issue açar.
 - Leitner (`kutu.js`: `kutuHesapla`, `gunlukPay`, saf işlevler, testli): `ARALIK = {1:1,2:3,3:7,4:14,5:30,6:60}` gün. İlk doğru cevap soruyu kutu 2'ye koyar; yanlış kutuyu düşürür, ertesi güne bırakır. Oturum sonunda yanlışlar bir kez tekrar sorulur; bu cevaplar `kaynak: 'tekrar'` ile kaydedilir ve istatistiğe girmez (hep `asilCevaplar()` kullan). İstisna: "Yanlışlarımı tekrar çöz" turunda `soru_id` sonuna `~t` eklenir, yalnız günlük hedef bunları da sayar (`hedefCevaplari()`).
+- Kelime tekrarı (`gunluk.js`, testli): tur `KELIME_TURU` = 12. Sorulacakları yalnız `kelimeTurSecimi()` seçer (Bugün durağı, düğme ve tur aynı hesap): bekleyen tekrar 12'yi aşınca yeni (hiç sorulmamış) kelime gelmez, yeni kelime günde en çok 5. Tarihler değiştirilmez. Boşluk sorusunda kök değil biçimin adı yazılır (`kelimeBicimAdi()`).
 - Çevrimdışı yazma kuyruğu (`kuyruk`, localStorage): cevap/kelime yazmaları `istemci_id` ile idempotent upsert edilir; yeni yazma türü eklerken aynı kalıbı koru.
 
 ## Ses
@@ -47,7 +48,7 @@ Repo: https://github.com/makif3428/ingilizce-defterim · Roadmap: GitHub Project
 - Testler yalnız kişinin kendi deneme profiliyle yapılır: Akif tarafı `denememak-04d2` ("Deneme-MAK"), Karpuz tarafı `denemesk-f742` ("Deneme-SK"). İkisi de PIN'siz ve haftalık yarışa girmez. Bu profiller silinmez; öteki tarafın deneme profiline ve gerçek profillere test verisi yazılmaz.
 - API anahtarları ve yönetici şifresi ajanlarda bulunmaz; koda ya da repoya yazılmaz (`config.js`'e yalnız publishable anahtar, asla service_role/secret).
 - Telifli soru bankaları birebir kopyalanmaz.
-- Yeni içerik dil açısından ayrıca denetlenir: iki doğru şık olmamalı, `yaz` sorularında kabul listesi eksik kalmamalı. Kelime örnek cümlesinde kelime ya da çekimli hâli geçmeli (kelime tekrarı onu boşluk yapar, `cumledeKelime`); düzensiz fiil gerekiyorsa `DUZENSIZ_FIIL`'e eklenir.
+- Yeni içerik dil açısından ayrıca denetlenir: iki doğru şık olmamalı, `yaz` sorularında kabul listesi eksik kalmamalı. Kelime örnek cümlesinde kelime ya da çekimli hâli geçmeli (kelime tekrarı onu boşluk yapar, `cumledeKelime`); düzensiz fiil gerekiyorsa `DUZENSIZ_FIIL`'e eklenir (`gunluk.js`).
 
 ## Çalışma akışı
 - Bir görev = bir GitHub issue = bir dal = bir PR. `main`'e doğrudan push yok. Dal adı: `issue-<no>-kisa-ad`.
