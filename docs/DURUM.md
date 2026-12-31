@@ -1,6 +1,6 @@
 # İngilizce Defterim: durum ve devir notu
 
-Son güncelleme: 2026-12-30 (Akif'in Claude'u). Akif'in limiti bittiğinde işi Karpuz devralsın diye yazıldı.
+Son güncelleme: 2026-12-31 (Akif'in Claude'u). Akif'in limiti bittiğinde işi Karpuz devralsın diye yazıldı.
 Kod bilgisi `CLAUDE.md`'de; burada ne yapıldı, nerede kalındı ve sırada ne var yazıyor.
 
 ## Sunucu işleri (2026-12-30, canlı veritabanına uygulandı)
@@ -15,6 +15,14 @@ Kod bilgisi `CLAUDE.md`'de; burada ne yapıldı, nerede kalındı ve sırada ne 
 - **Mikrofon:** Akif yaklaşık bir hafta önce telefonda denedi, çalışıyordu; yeni tasarımdan sonra yeniden denenmedi.
 - **Bilinen:** Beklenen cevapla neredeyse hiç ortak kelimesi olmayan doğru çeviri ("Don't worry" yerine "No problem") sorulmadan yanlış sayılır; çıkarsa kabul listesine eklenir. SBS sınavında alt menü hâlâ görünüyor.
 - **Açık işler:** #64 (dinleme soruları A1-A2'de canlıda; tutarsa B1 ve üstü), #15 (kalan maddeler; EGP'den farklı 22 görevin seviyesi Akif'in kararını bekliyor), #9 (eklenen kelimelere ses, planı hazır), #10 ve #11 (önce konuşulacak), #81 (yalnız depoda olmayan `ACIK-ISLER` dosyası kaldı).
+
+## 2026-12-31: v44 hakem raporundan dört karar
+- **Sürümler:** `app.js?v=78`, `agac.js?v=38`, `sw.js` `defter-v45`. Migration yok.
+- **Kelime freni [Akif]:** Günlük tur 12 kelime. Bekleyen tekrar 12'yi aşınca hiç sorulmamış kelime gelmez, günde en çok 5 yeni kelime (`kelimeTurSecimi`, `gunluk.js`). Kayıtlı kutu ve tarihler değişmedi.
+- **Kelime ipucu [Akif]:** Çekimli kelimede kök yerine biçim yazar ("biçim: çoğul").
+- **Çeviri [Akif]:** "didn't liked", "goed", "should to go", "more tall", "there is five" sormadan yanlış (`kalipHatalari`, `ceviri.js`). Zaman uyumu hataları hâlâ kişiye sorulur.
+- **Tur sonu önerisi [Akif]:** Tur bitince isteğe bağlı tek öneri (`oneri.js`): çarşamba yazma, cumartesi konuşma, öteki günler sıradaki ders. Durak değildir.
+- **Denenmedi:** Gerçek telefon.
 
 ## 2026-12-30: hakem raporu, tekrar yükü ve gramer hatası
 - **Sürümler:** `app.js?v=76`, `agac.js?v=36`, `sw.js` `defter-v44`. Migration'lar üstteki bölümde.
